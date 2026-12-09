@@ -183,7 +183,9 @@ def redditoRilevante (redditoComplessivo redditoCedolare : Euro) : Euro :=
 /-- @fonte tu_imposte_redditi 206 2
 Municipalities are given monitoring functions on residential leases, also
 using the condominium register (art. 1130 n. 6 c.c.). -/
-def comuneHaFunzioneMonitoraggio : Bool := true
+inductive Ente | comune | agenziaEntrate
+  deriving DecidableEq
+def titolareMonitoraggioLocazioni : Ente := .comune
 
 /-- @fonte tu_imposte_redditi 206 3
 While the option lasts, the right to ask for rent updates (including ISTAT
@@ -603,10 +605,7 @@ Insurers apply the substitute tax at the art. 307 rate on the net result
 accrued each period (art. 257 cc. 5, 8 apply); for contracts with insurers
 in free provision of services, the taxpayer applies it in the period the
 right to the benefit accrues, under art. 46 c. 1 m), paying it with the
-balance of income taxes. Returns (who applies, tax). -/
-inductive Applicante | impresaAssicurazione | contribuente
-  deriving DecidableEq, Repr
-
+balance of income taxes. Returns who applies it and the tax. -/
 def imposta (aliquotaArt307 : Frazione) (risultatoNetto : Euro) : Euro := quota risultatoNetto aliquotaArt307
 
 def chiApplica (liberaPrestazioneServizi : Bool) : Applicante :=

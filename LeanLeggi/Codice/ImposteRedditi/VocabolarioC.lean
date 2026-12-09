@@ -49,4 +49,22 @@ structure StatoEstero where
 /-- Days counted from an arbitrary origin; months as numbers. -/
 abbrev Mesi := Nat
 
+/-- The body of rules that governs liquidation, assessment, collection,
+refunds, penalties, interest and litigation of a substitute tax («si
+applicano le disposizioni previste per le imposte sui redditi» or «le
+ordinarie disposizioni in materia di imposte dirette»). -/
+inductive Disciplina | imposteSuiRedditi | imposteDirette
+  deriving DecidableEq, Repr
+
+/-- Who applies a tax or fulfils an obligation. -/
+inductive Applicante | sostitutoImposta | contribuente | intermediario | impresaAssicurazione
+  deriving DecidableEq, Repr
+
+/-- When a tax is paid, relative to the income-tax schedule. -/
+inductive Termine
+  | comeIRPEF                 -- «entro il termine stabilito per il versamento dell'IRPEF»
+  | saldoImposteRedditi       -- «entro il termine per il versamento a saldo»
+  | allaErogazione            -- withheld on payment
+  deriving DecidableEq, Repr
+
 end LeanLeggi.Codice.ImposteRedditi.VocC
