@@ -135,6 +135,9 @@ service of the cartella. -/
 def avvisoPreventivo213C (notificaCartella : DataCivile) (oggi : Giorno) (avvisoNotificato : Bool) : Bool :=
   avvisoPreventivo213 (avvisoNecessario146 notificaCartella oggi) avvisoNotificato
 
+theorem avvisoPreventivo213C_eq (n : DataCivile) (o : Giorno) (a : Bool) :
+    avvisoPreventivo213C n o a = avvisoPreventivo213 (avvisoNecessario146 n o) a := rfl
+
 /-! ## Artt. 216–217 — early discharge of art. 211 c. 2 -/
 
 /-- @fonte tu_versamenti 216 2
