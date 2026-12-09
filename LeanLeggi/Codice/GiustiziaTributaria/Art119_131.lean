@@ -8,7 +8,6 @@ Sentenze penali, revocazione, esecuzione, ottemperanza, norme finali.
 @nonnormativo tu_giustizia_trib 130 1 list of repealed provisions
 @nonnormativo tu_giustizia_trib 130 2 list of provisions that stay repealed
 @nonnormativo tu_giustizia_trib 130 3 renvoi clause: references to repealed provisions mean the corresponding TU provisions
-@nonnormativo tu_giustizia_trib 131 1 entry into application: the TU applies from 1 January 2027
 -/
 namespace LeanLeggi.Codice.GiustiziaTributaria
 open LeanLeggi.Codice
@@ -311,5 +310,16 @@ authorisation of the court president or, during the case, the section
 president. -/
 def modalitaCartaceaAmmessa (casoNormeTecniche normeTecnicheIndividuate autorizzazione : Bool) : Bool :=
   if normeTecnicheIndividuate then casoNormeTecniche else autorizzazione
+
+/-! ## Art. 131 — Decorrenza -/
+
+/-- @fonte tu_giustizia_trib 131 1
+«Le disposizioni del presente testo unico si applicano dal 1° gennaio 2027.»
+A date as (year, month, day): the TU applies on and after 1 January 2027,
+which is the same as the year being 2027 or later. -/
+def testoUnicoApplicabile (anno _mese _giorno : Nat) : Bool := decide (anno ≥ 2027)
+
+theorem non_applicabile_oggi : testoUnicoApplicabile 2026 12 9 = false := by decide
+theorem applicabile_2027 : testoUnicoApplicabile 2027 1 1 = true := by decide
 
 end LeanLeggi.Codice.GiustiziaTributaria
