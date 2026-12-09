@@ -49,6 +49,8 @@ structure RichiedenteUE where
   soloOperazioniSenzaDetrazione : Bool
   /-- pro-rata applied in its State, percent -/
   percentualeDetraibile : Int
+  /-- the tax claimed would be deductible under artt. 56, 58 and 59 -/
+  detraibileArt56_58_59 : Bool := true
 
 /-- @fonte tu_iva 118 1
 EU-established taxable persons may claim tax on imports and purchases if
@@ -56,7 +58,8 @@ deductible under artt. 56, 58, 59; not if they had an Italian permanent
 establishment or made other operations in Italy. Sub-annual claims at least
 400 euro; otherwise annual if at least 50 euro. -/
 def ammessoRimborsoUE (r : RichiedenteUE) : Bool :=
-  r.soggettoNelloStatoDiStabilimento && !r.stabileOrganizzazioneInItalia && !r.altreOperazioniInItalia
+  r.soggettoNelloStatoDiStabilimento && r.detraibileArt56_58_59 &&
+  !r.stabileOrganizzazioneInItalia && !r.altreOperazioniInItalia
 
 def importoMinimoUE (infrannuale : Bool) (importo : Euro) : Bool :=
   if infrannuale then importo ≥ euro 400 else importo ≥ euro 50
@@ -238,9 +241,13 @@ def termineRimborsoExtraUE (ricezione : Data) (infoAggiuntive : Bool) : Data :=
 Interest (art. 116 c. 1) from the day after the c. 3 deadline; none if the
 information is not supplied within one month of notice, nor until additional
 documents arrive. -/
-def interessiExtraUE (importo : Euro) (ricezione pagamento : Data) (infoAggiuntive rispostaEntroMese : Bool) : Euro :=
+def interessiExtraUE (importo : Euro) (ricezione pagamento : Data) (infoAggiuntive rispostaEntroMese : Bool)
+    (arrivoDocumenti : Option Data := none) : Euro :=
   if infoAggiuntive && !rispostaEntroMese then 0 else
   let dal := (termineRimborsoExtraUE ricezione infoAggiuntive).addGiorni 1
+  let dal := match arrivoDocumenti with
+    | some a => if decide (dal < a) then a else dal
+    | none => dal
   importo * 2 * max 0 (pagamento.toGiorno - dal.toGiorno) / (100 * 365)
 
 /-- @fonte tu_iva 120 5
@@ -329,31 +336,49 @@ inductive Interpello | nessuno | accolto | respinto
   deriving DecidableEq, Repr
 
 /-- @fonte tu_iva 122 5
-With a financial link, economic and organisational links are presumed, save
-c. 6 (and, by c. 7, never for debt-recovery shareholdings). -/
+«Salvo quanto disposto dal comma 6, se tra i soggetti passivi intercorre il
+vincolo finanziario …, si presumono sussistenti … anche i vincoli economico e
+organizzativo». The presumption covers both links; c. 7 removes only the
+economic one for debt-recovery shareholdings (see `vincoloEconomico`). -/
 def vincoliPresunti (f : FattiControllo) (anno : Int) : Bool :=
-  vincoloFinanziario f anno && !f.partecipazioniRecuperoCrediti
+  vincoloFinanziario f anno
 
 /-- @fonte tu_iva 122 6
 To prove the absence of the economic or organisational link an interpello is
-filed with the Agenzia; an accepted ruling rebuts the presumption. -/
+filed with the Agenzia; an accepted ruling rebuts the presumption for the link
+it concerns. -/
 def presunzioneVinta (interpelloInsussistenza : Interpello) : Bool := interpelloInsussistenza == .accolto
 
 /-- @fonte tu_iva 122 7
 The economic link is «in ogni caso insussistente» when the financial link
 arises from debt-recovery or debt-to-equity shareholdings (TU redditi art. 122
-c. 1); its existence may be shown only by interpello. -/
+c. 1); its existence may be shown only by interpello. Otherwise it is presumed
+from the financial link (c. 5) unless an interpello on its absence is accepted
+(c. 6), and without a financial link it rests on the c. 3 facts. -/
 def vincoloEconomico (f : FattiControllo) (anno : Int) (e : FattiEconomici)
     (interpelloInsussistenza interpelloSussistenza : Interpello) : Bool :=
-  if f.partecipazioniRecuperoCrediti then interpelloSussistenza == .accolto
-  else if vincoloFinanziario f anno then !presunzioneVinta interpelloInsussistenza
+  if f.partecipazioniRecuperoCrediti && vincoloFinanziario f anno then interpelloSussistenza == .accolto
+  else if vincoliPresunti f anno then !presunzioneVinta interpelloInsussistenza
   else vincoloEconomicoFatti e
 
-/-- All three links for a pair (cc. 1–7). -/
+/-- @fonte tu_iva 122 5
+Organisational link: presumed from the financial link (c. 5, not affected by
+c. 7) unless an interpello on its absence is accepted (c. 6); otherwise the
+c. 4 facts. -/
+def vincoloOrganizzativo (f : FattiControllo) (anno : Int) (dirittoCapoIX fatto : Bool)
+    (interpelloInsussistenzaOrg : Interpello) : Bool :=
+  if vincoliPresunti f anno then !presunzioneVinta interpelloInsussistenzaOrg
+  else vincoloOrganizzativoFatti dirittoCapoIX fatto
+
+/-- All three links for a pair (cc. 1–7); separate interpelli on the absence
+of the economic and of the organisational link. -/
 def vincoliCongiunti (f : FattiControllo) (anno : Int) (e : FattiEconomici) (dirittoCapoIX fatto : Bool)
-    (intInsussistenza intSussistenza : Interpello) : Bool :=
-  vincoloFinanziario f anno && vincoloEconomico f anno e intInsussistenza intSussistenza &&
-  (if vincoliPresunti f anno then !presunzioneVinta intInsussistenza else vincoloOrganizzativoFatti dirittoCapoIX fatto)
+    (intInsussistenzaEcon intSussistenza intInsussistenzaOrg : Interpello) : Bool :=
+  vincoloFinanziario f anno && vincoloEconomico f anno e intInsussistenzaEcon intSussistenza &&
+  vincoloOrganizzativo f anno dirittoCapoIX fatto intInsussistenzaOrg
+
+theorem es122c7_organizzativoPresunto :
+    vincoloOrganizzativo ⟨some ⟨2020, 1, 1⟩, none, true, false, true⟩ 2027 false false .nessuno = true := by decide
 
 /-! ## Art. 123 — Costituzione del gruppo IVA -/
 
@@ -516,8 +541,9 @@ def baseImponibileSedi (corrispettivo : Option Euro) (baseArt27 : Euro) : Option
 /-- @fonte tu_iva 125 1
 The excess from the year before joining does not pass to the group; it can be
 refunded even without art. 114 conditions or offset, except the part equal to
-the IVA payments made for that year. Returns (freely refundable/offsettable,
-part subject to ordinary rules). -/
+the IVA payments made for that year (to which the first sentence does not
+apply, so it is not kept outside the group). Returns (part refundable or
+offsettable by the member, part equal to the payments). -/
 def eccedenzaPreGruppo (eccedenza versamentiAnno : Euro) : Euro × Euro :=
   let vincolata := min eccedenza versamentiAnno
   (eccedenza - vincolata, vincolata)
