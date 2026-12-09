@@ -27,8 +27,8 @@ The workers who encoded each act noted these while reading the text (Normattiva,
 - **334 c.8, 347 c.1 a) 1), 352 cc.2–3**: Pillar Two cross-references to the wrong commi/articles (allocation in c.7, ETR in art. 333, option lists that disagree).
 
 ## TU IVA (D.Lgs. 10/2026)
-- **61 c.1 c), 63 c.3**: deduction adjustment «di cui all'articolo 57»; it is art. 59.
-- **45 c.2 vs 47 c.1 vs 39 c.6**: three different bases for the export plafond.
+- **⊢ 61 c.1 c), 63 c.3**: deduction adjustment «di cui all'articolo 57»; it is art. 59 (`AnomalieA.rinvio_rettifica_art57_errato`).
+- **⊢ 45 c.2 vs 47 c.1 vs 39 c.6**: three different bases for the export plafond: 45 c.2 counts lettere a) (residents only) and b), 47 c.1 also c) (humanitarian), 48, 49 (`AnomalieA.plafond_basi_divergenti`).
 - **162 c.1 c)**: cross-border SME regime ends above «100.000 euro di volume d'affari dello Stato»; art. 159 sets 85,000 for the national volume and 100,000 for the Union one.
 - **169 c.1 ii) vs 139 c.1 b)**: incompatible definitions of «supporti integrativi».
 - **169 c.1 hh) vs 114 c.2 a)**: the authentic interpretation drops the «maggiorata del 10 per cento» margin of the refund rule.

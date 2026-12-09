@@ -304,12 +304,32 @@ def presentazioneIdentificazione (m : ModalitaPresentazione) : Option Giorno := 
 
 /-! ## Art. 71 — Pubblicità della partita IVA -/
 
-/-- @fonte tu_iva 71 1
-The Agenzia offers anyone free online checks of the validity of a VAT number
-(artt. 68, 70): activity status and name (or surname and name). -/
+/-- Result of the public VAT-number check of art. 71. -/
 structure EsitoVerificaPartitaIva where
   valida : Bool
   attiva : Bool
   denominazione : String
+
+/-- What the tax register (anagrafe tributaria) holds for a VAT number. -/
+structure SchedaAnagrafe where
+  /-- assigned under art. 68 or art. 70 -/
+  attribuitaArt68o70 : Bool
+  /-- status of activity: not ceased -/
+  attiva : Bool
+  /-- name of the entity, if any -/
+  denominazione : Option String
+  /-- surname and name of the natural-person holder -/
+  cognomeNome : String
+
+/-- @fonte tu_iva 71 1
+The Agenzia offers anyone, free of charge, a check of the validity of a VAT
+number assigned under artt. 68 or 70 on the register data: it returns the
+activity status and the name of the entity «o, in assenza di questa, … il
+cognome e nome della persona fisica titolare». `none` = number not in the
+register. -/
+def verificaPartitaIva (scheda : Option SchedaAnagrafe) : EsitoVerificaPartitaIva :=
+  match scheda with
+  | none => ⟨false, false, ""⟩
+  | some s => ⟨s.attribuitaArt68o70, s.attiva, s.denominazione.getD s.cognomeNome⟩
 
 end LeanLeggi.Codice.Iva

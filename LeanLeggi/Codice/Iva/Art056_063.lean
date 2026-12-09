@@ -36,15 +36,19 @@ inductive Utilizzo
 inductive EccezioneC3
   /-- a) operations of artt. 45, 48, 49 and assimilated, incl. artt. 16 and 39 -/
   | a_esportazioniEAssimilate
-  /-- b) art. 37 c. 1 a)–d) to persons outside the EU or on goods for export -/
-  | b_finanziarieExtraUE
-  /-- c) operations abroad that would be deductible in Italy (not the
-  cross-border franchigia of titolo XVII, capo II) -/
-  | c_fuoriTerritorio
+  /-- b) art. 37 c. 1 a)–d) operations; `controparteExtraUEOBeniEsportati` =
+  made to persons established outside the EU or relating to goods to be
+  exported outside the EU -/
+  | b_finanziarie (controparteExtraUEOBeniEsportati : Bool)
+  /-- c) operations outside Italy; `franchigiaTransfrontaliera` = under the
+  cross-border franchigia of titolo XVII, capo II; `detraibileSeInItalia` = they
+  would give the right to deduct if made in Italy -/
+  | c_fuoriTerritorio (franchigiaTransfrontaliera detraibileSeInItalia : Bool)
   /-- d) art. 5 c. 3 a), b), d), e) -/
   | d_nonCessioniArt5
-  /-- e) investment gold supplies by producers/transformers -/
-  | e_oroProduttori
+  /-- e) investment-gold supplies (art. 37 c. 1 n)); `produttoreOTrasformatore`
+  = made by persons who produce investment gold or turn gold into it -/
+  | e_oro (produttoreOTrasformatore : Bool)
   /-- f) art. 37 c. 3 supplies to platforms -/
   | f_versoPiattaforme
   /-- g) art. 139 c. 1 operations -/
@@ -52,8 +56,15 @@ inductive EccezioneC3
   deriving DecidableEq, Repr
 
 /-- @fonte tu_iva 56 3
-The c. 2 non-deductibility does not apply to operations a)–g). -/
-def eccezioneC3 (_ : EccezioneC3) : Bool := true
+The c. 2 non-deductibility does not apply to operations a)–g): b) only towards
+persons established outside the EU or for goods to be exported; c) only if
+not under the cross-border franchigia and deductible if made in Italy; e) only
+for producers or transformers of investment gold. -/
+def eccezioneC3 : EccezioneC3 → Bool
+  | .b_finanziarie q => q
+  | .c_fuoriTerritorio franchigia detraibile => !franchigia && detraibile
+  | .e_oro p => p
+  | _ => true
 
 /-- @fonte tu_iva 56 2
 Input tax on goods and services for exempt or out-of-scope operations is not
@@ -293,13 +304,37 @@ Public and private entities and companies under c. 1 keep separate accounts for
 a) activities as taxable persons, b) others, as a condition of deduction. -/
 def detrazioneEnteAmmessa (contabilitaSeparata : Bool) : Bool := contabilitaSeparata
 
+/-- Kinds of entity for art. 60 c. 3. -/
+inductive EnteArt60
+  /-- regions, provinces, municipalities and their consortia, universities,
+  research bodies -/
+  | territorialeUniversitaRicerca
+  /-- public welfare, charity and social-security bodies, ACI and automobile
+  clubs, chambers of commerce -/
+  | assistenzaPrevidenzaACICamere
+  /-- any other entity or company within c. 1 -/
+  | altroSoggettoC1
+  | estraneo
+  deriving DecidableEq, Repr
+
+/-- How the separate accounts of c. 2 are kept. -/
+inductive ModoContabilitaSeparata
+  /-- inside the mandatory public accounting, with its rules -/
+  | nellaContabilitaPubblica
+  /-- separate accounts under c. 2 -/
+  | separataC2
+  | nonRichiesta
+  deriving DecidableEq, Repr
+
 /-- @fonte tu_iva 60 3
 Regions, provinces, municipalities and consortia, universities, research bodies
-keep separate accounts within public accounting; c. 2 also applies to public
-welfare and social-security bodies, ACI and automobile clubs, chambers of
-commerce. -/
-def contabilitaSeparataInContabilitaPubblica (enteTerritorialeUniversitaRicerca : Bool) : Bool :=
-  enteTerritorialeUniversitaRicerca
+keep the c. 2 separate accounts «nell'ambito … della contabilità pubblica
+obbligatoria»; c. 2 also applies to public welfare and social-security bodies,
+ACI and automobile clubs, chambers of commerce. -/
+def contabilitaSeparataInContabilitaPubblica : EnteArt60 → ModoContabilitaSeparata
+  | .territorialeUniversitaRicerca => .nellaContabilitaPubblica
+  | .assistenzaPrevidenzaACICamere | .altroSoggettoC1 => .separataC2
+  | .estraneo => .nonRichiesta
 
 /-! ## Art. 61 — Scissioni -/
 
@@ -388,10 +423,13 @@ def detrazioneAttivitaSeparata (contabilitaSeparata beneNonAmmortizzabilePromisc
 inductive AttivitaSeparataObbligatoria
   /-- retail trade of art. 87 c. 3, with ancillary and non-core activities -/
   | commercioMinuto
-  /-- art. 133 agricultural scheme (save its c. 2) -/
-  | agricoltura133
-  /-- art. 139 c. 6 activities with flat-rate deduction -/
-  | forfettarie139c6
+  /-- art. 133 agricultural scheme, «fermo restando il disposto del comma 2 dello
+  stesso articolo» (the definition of agricultural producer):
+  `produttoreAgricoloArt133c2` = the person qualifies under art. 133 c. 2 -/
+  | agricoltura133 (produttoreAgricoloArt133c2 : Bool)
+  /-- art. 139 c. 6 activities, only those for which the art. 56 deduction is
+  applied on a flat-rate basis -/
+  | forfettarie139c6 (detrazioneForfettaria : Bool)
   /-- art. 142 c. 5 activities -/
   | art142c5
   deriving DecidableEq, Repr
@@ -399,7 +437,10 @@ inductive AttivitaSeparataObbligatoria
 /-- @fonte tu_iva 63 4
 Tax applies «in ogni caso separatamente» to retail (art. 87 c. 3), art. 133,
 art. 139 c. 6 (flat deduction) and art. 142 c. 5 activities. -/
-def separazioneObbligatoria (_ : AttivitaSeparataObbligatoria) : Bool := true
+def separazioneObbligatoria : AttivitaSeparataObbligatoria → Bool
+  | .agricoltura133 p => p
+  | .forfettarie139c6 f => f
+  | _ => true
 
 /-- An internal transfer between separate activities. -/
 inductive PassaggioInterno

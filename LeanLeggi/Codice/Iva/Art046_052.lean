@@ -232,9 +232,12 @@ def meseRegolarizzazioneTaxFree : Nat := 6 + 1
 If the supplier charged the tax, the buyer gets a refund of the tax paid if the
 goods leave the EU by the third month and the stamped invoice is returned by
 the sixth; the supplier refunds and recovers it as a variation in the art. 88
-register. Returns the refund. -/
+register. The refund concerns «le cessioni di cui al comma 1», so the c. 1
+conditions on the sale (over 70 euro IVA included, personal or family use)
+must hold too. Returns the refund. -/
 def rimborsoTaxFree (t : TaxFree) (impostaPagata : Euro) : Euro :=
-  if (t.meseUscita.map (fun m => decide (m ≤ 3))).getD false && (t.meseRestituzione.map (fun m => decide (m ≤ 6))).getD false then
+  if t.importoIvato > 7000 && t.usoPersonale &&
+     (t.meseUscita.map (fun m => decide (m ≤ 3))).getD false && (t.meseRestituzione.map (fun m => decide (m ≤ 6))).getD false then
     impostaPagata else 0
 
 /-- @fonte tu_iva 51 3
