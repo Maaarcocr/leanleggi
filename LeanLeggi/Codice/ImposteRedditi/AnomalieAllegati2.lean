@@ -7,7 +7,7 @@ Each theorem states, over the encodings of the annexes and of the articles
 that use them, an anomaly of the consolidated text (Normattiva, vigenza 9 Dec
 2026). The docstrings quote both sides.
 -/
-namespace LeanLeggi.Codice.ImposteRedditi.AnomalieAllegati
+namespace LeanLeggi.Codice.ImposteRedditi.AnomalieAllegati2
 open LeanLeggi.Codice LeanLeggi.Codice.ImposteRedditi.Allegati LeanLeggi.Codice.ImposteRedditi.ParteB
 
 /-! ## Allegati H and I — three municipalities in both lists -/
@@ -69,4 +69,4 @@ theorem enti_parzialmente_commerciali :
     inTabella1 { ordinamento := .italia, entePubblicoOAltroEnte := true, attivitaCommerciale := true } = true ∧
     formaItalianaArt188 "" true false = false := by decide
 
-end LeanLeggi.Codice.ImposteRedditi.AnomalieAllegati
+end LeanLeggi.Codice.ImposteRedditi.AnomalieAllegati2

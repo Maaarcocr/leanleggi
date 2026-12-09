@@ -130,3 +130,17 @@ Proved:
 - **tributi minori 28-ter cc.1, 3** (`scadenze_28ter_anteriori`): deadlines in 2003–2004 for a TU applying from 2027.
 
 Not provable: redditi 347 c.3 (lettera a) for b)), 361 c.12, 228 c.3, 193 c.6; IVA 16 c.4 b) / 39 c.1 b) 2), 53 c.4, 76 cc.4, 7, 139 c.2; adempimenti 11.4 (duplicated clause), 132.5; versamenti 134 c.1, 203 c.3, 38 c.1 fifth period; giustizia 22-bis c.5; registro 13 c.1-bis.
+
+## Annexes (tariffs and tables): anomalies proved
+
+The 25 annexes (1,300 items) are encoded in `Codice/<Act>/Allegato*.lean`, `Tabella*.lean` and wired to the articles that use them. Proofs are in each act's `AnomalieAllegati*.lean`.
+
+- **TU IVA tabella A**: crude edible oils are in both II.11 (4 %) and IV.50 (10 %); fresh pasteurised milk in both II.1 (4 %) and IV.12 (10 %); II.24 gives hybrids two cylinder limits (2,000 and 2,800 cc); heading «0405» is butter in II.2/I.10 and eggs in IV.15; art. 35 c.1 overrides II.18 (pet food) and IV.79 (mineral water) to 22 %; tabella B d) with art. 58 gives a deduction cliff at 350 cc for motorcycles (40 % → 0 %).
+- **TU registro tariffs**: art. 7 c.1 («articoli 4, 5, 11 e 12») vs tariff I art. 12 («4, 5, 11, 13 e 14»): an authenticated car sale is exempt under one, due under the other; tariff I art. 12 excludes powers of attorney «parte II, articolo 6» (that is receipts; proxies are art. 7); nota V sends GEIE acts to the pleasure-craft amounts; all. 1 art. 1 c.3 (ipotecaria/catastale 50 €) vs all. 2 art. 1 (2 %); the age coefficients stop at 99; parte II art. 3 states no amount.
+- **TU redditi allegato B (Pillar 2)**: artt. 312 c.3 and 325 cite «numero 52» for permanent establishments (it is n. 53); n. 15 cites n. 56 for real-estate vehicles (n. 58); n. 7 d) third parties and related parties overlap under de facto control; n. 3 c) can never apply literally; n. 14 c) 4)–5) numbering gives two readings.
+- **TU redditi allegati A, H, I**: Ponte di Legno, Andalo Valtellino and Bema are in both H and I, so art. 221 c.5's limit to Ticino and Valais does not bind them; allegato A a-ter) (United Kingdom) is dead letter under art. 188 (EU residents); allegato A l) admits partly commercial entities that art. 188 c.1 a) excludes.
+- **TU adempimenti allegati**: allegato I B keeps the old 2,58 € receipt threshold while the registro tariff says 200 €; allegato 2 hallmarks A and B depend on a «vantaggio principale» test the TU never defines.
+- **TU giustizia tabelle**: art. 1 c.1 wants a court in every provincial capital, but tabella A has none for Monza, Fermo or Barletta-Andria-Trani; Trento and Bolzano second-degree courts share one name in tabella B.
+- **TU tributi minori allegati**: allegato 2 taxes coin-operated devices at 8 % (punto 2) and 6 % (nota 3); allegato 4 15.9 cites «entrata in vigore della presente legge»; allegato 5 D.1 an «esclusione» that still pays 5,17 €; tabella C devolves 50 % to staff while art. 93 sends the fees to the State budget.
+
+**Missing from the source**: the bollo tariff (registro allegato 3), tributi minori allegati 1 (tabelle A–C), 3 and 5 (tabelle A–B), part of TU redditi allegato A, and versamenti allegati A–B are images («Parte di provvedimento in formato grafico») in the Normattiva export. Those items are inputs, marked partial.
