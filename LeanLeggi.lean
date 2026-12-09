@@ -46,9 +46,12 @@ import LeanLeggi.Codice.Adempimenti.Art314_338
 import LeanLeggi.Codice.Adempimenti.Art339_347
 import LeanLeggi.Codice.Adempimenti.Art348_363
 import LeanLeggi.Codice.Adempimenti.Art364_368
+import LeanLeggi.Codice.Adempimenti.CollegamentiA
+import LeanLeggi.Codice.Adempimenti.CollegamentiB
 import LeanLeggi.Codice.Adempimenti.VocabolarioA
 import LeanLeggi.Codice.Adempimenti.VocabolarioB
 import LeanLeggi.Codice.Base
+import LeanLeggi.Codice.Collegamenti.AdempimentiRedditi
 import LeanLeggi.Codice.GiustiziaTributaria.AnomalieA
 import LeanLeggi.Codice.GiustiziaTributaria.AnomalieAllegati
 import LeanLeggi.Codice.GiustiziaTributaria.Art001_012
