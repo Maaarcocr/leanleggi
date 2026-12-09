@@ -315,8 +315,13 @@ taxed «a norma del comma 4 del suddetto articolo» (instalments allowed). -/
 def eccedenzaIndennita (indennita giaTassata : Euro) : Euro := max 0 (indennita - giaTassata)
 
 /-- @fonte tu_imposte_redditi 97 3 a
-Damages for losses other than those of art. 94 c. 1 f) and 95 c. 1 b). -/
-def risarcimentoAltriDanni (importo : Euro) : Euro := importo
+«le indennita' conseguite a titolo di risarcimento, anche in forma
+assicurativa, di danni diversi da quelli considerati all'articolo 94, comma 1,
+lettera f) e all'articolo 95, comma 1, lettera b)»: damages for the loss of
+art. 94 goods are revenue, for the loss of other business goods they are a
+realised gain; any other damage is a contingent gain. -/
+def risarcimentoAltriDanni (dannoBeniArt94c1f dannoBeniArt95c1b : Bool) (importo : Euro) : Euro :=
+  if dannoBeniArt94c1f || dannoBeniArt95c1b then 0 else importo
 
 /-- Kinds of grant for art. 97 c. 3 b). -/
 inductive Contributo
@@ -346,11 +351,15 @@ def contributoProceduraEscluso (inProcedura : Bool) (mesiDallaChiusura : Option 
   (inProcedura || (match mesiDallaChiusura with | some m => m ≤ 24 | none => false)) && !daSocietaDelGruppo
 
 /-- @fonte tu_imposte_redditi 97 5
-«Non si considerano sopravvenienze attive i versamenti … a fondo perduto o in
-conto capitale alle societa' e agli enti di cui all'articolo 82, comma 1,
-lettere a) e b), dai propri soci, ne' gli apporti … di strumenti similari» -/
-def versamentoSociEscluso (s : SoggettoIres) (daSocio : Bool) : Bool :=
-  daSocio && (s == .societaResidente || s == .enteCommerciale)
+«Non si considerano sopravvenienze attive i versamenti in denaro o in natura
+fatti a fondo perduto o in conto capitale alle societa' e agli enti di cui
+all'articolo 82, comma 1, lettere a) e b), dai propri soci, ne' gli apporti
+effettuati dai possessori di strumenti similari alle azioni.» The second
+exclusion is not limited to lettere a)–b) recipients. -/
+def versamentoSociEscluso (s : SoggettoIres) (versamentoFondoPerdutoOContoCapitaleDaSocio
+    apportoDaPossessoreStrumentiSimilari : Bool) : Bool :=
+  (versamentoFondoPerdutoOContoCapitaleDaSocio && (s == .societaResidente || s == .enteCommerciale))
+  || apportoDaPossessoreStrumentiSimilari
 
 /-- @fonte tu_imposte_redditi 97 6
 «La rinuncia dei soci ai crediti si considera sopravvenienza attiva per la
@@ -513,6 +522,18 @@ uncertain events accrues entirely to the holder when they become relevant.
 Returns the discount accrued over `giorniPossesso`. -/
 def scartoMaturato (rimborso emissione : Euro) (durataGiorni giorniPossesso : Int) : Euro :=
   if durataGiorni = 0 then 0 else (rimborso - emissione) / durataGiorni * giorniPossesso
+
+/-- @fonte tu_imposte_redditi 98 12
+«Qualora l'importo della differenza sia in tutto o in parte determinabile in
+funzione di eventi o di parametri non ancora certi … la parte di detto importo
+proporzionalmente riferibile al periodo di tempo intercorrente fra la data di
+emissione e quella in cui l'evento o il parametro assumono rilevanza … si
+considera interamente maturata in capo al possessore del titolo a tale ultima
+data.» Returns the uncertain part accrued to the holder at the event date
+(nothing before it). Dates are days. -/
+def scartoIncertoMaturato (parteIncerta : Euro) (emissione scadenza evento oggi : Giorno) : Euro :=
+  if oggi < evento || scadenza ≤ emissione then 0
+  else parteIncerta * (evento - emissione) / (scadenza - emissione)
 
 end A98
 

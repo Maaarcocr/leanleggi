@@ -82,6 +82,7 @@ import LeanLeggi.Codice.ImposteRedditi.Art173
 import LeanLeggi.Codice.ImposteRedditi.Art174_182
 import LeanLeggi.Codice.ImposteRedditi.Art183_186
 import LeanLeggi.Codice.ImposteRedditi.Art187_190
+import LeanLeggi.Codice.ImposteRedditi.AnomalieB
 import LeanLeggi.Codice.ImposteRedditi.Art191_200
 import LeanLeggi.Codice.ImposteRedditi.Art201_215
 import LeanLeggi.Codice.ImposteRedditi.Art216_231

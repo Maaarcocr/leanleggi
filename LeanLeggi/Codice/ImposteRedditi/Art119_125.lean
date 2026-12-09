@@ -386,19 +386,55 @@ def distribuzione (importo utiliImputatiDisponibili : Euro) (deliberaDiversa : B
   else let a := min importo utiliImputatiDisponibili; (a, importo - a)
 
 /-- @fonte tu_imposte_redditi 124 6
-If the conditions lapse, the option ceases from the start of the investee's
-current year; new partners meeting cc. 1–2 do not end it. -/
-def cessazione (condizioniVenuteMeno : Bool) : Bool := condizioniVenuteMeno
+«Nel caso vengano meno le condizioni per l'esercizio dell'opzione,
+l'efficacia della stessa cessa dall'inizio dell'esercizio sociale in corso
+della societa' partecipata. Gli effetti dell'opzione non vengono meno nel caso
+di mutamento della compagine sociale … mediante l'ingresso di nuovi soci con i
+requisiti di cui al comma 1 o 2.» `esercizioVenutaMeno` = investee's year in
+which a condition lapsed (none if none did); a change due only to the entry of
+qualifying partners is not a lapse. Returns the first year without the option. -/
+def cessazione (esercizioVenutaMeno : Option Nat) (soloIngressoNuoviSociConRequisiti : Bool) : Option Nat :=
+  if soloIngressoNuoviSociConRequisiti then none else esercizioVenutaMeno
+
+/-- Whether the option is effective in year `n`, given its first year and the
+year from which c. 6 ends it. -/
+def efficaceNellEsercizio (n primoEsercizio : Nat) (fineEfficacia : Option Nat) : Bool :=
+  primoEsercizio ≤ n && (match fineEfficacia with | some f => n < f | none => true)
+
+/-- Situation of the investee for advance payments, c. 7. -/
+inductive StatoAcconto
+  | primoEsercizio | esercizioSuccessivo | cessataPerCondizioni | revocata
+  deriving DecidableEq, Repr
 
 /-- @fonte tu_imposte_redditi 124 7
-In the first year the investee keeps advance obligations; on lapse art. 132
-c. 2 applies; on revocation, advances ignore the option. -/
-def accontoPartecipata (primoEsercizio : Bool) : Bool := primoEsercizio
+«Nel primo esercizio di efficacia dell'opzione gli obblighi di acconto
+permangono anche in capo alla partecipata. Per la determinazione degli
+obblighi di acconto … nel caso venga meno l'efficacia dell'opzione, si
+applica quanto previsto dall'articolo 132, comma 2. Nel caso di revoca
+dell'opzione, gli obblighi di acconto si determinano senza considerare gli
+effetti dell'opzione sia per la societa' partecipata, sia per i soci.»
+Returns the tax the investee's advance is based on (none: no advance, its
+income being imputed to the partners). -/
+def accontoPartecipata (s : StatoAcconto) (impostaSenzaOpzione impostaArt132c2 : Euro) : Option Euro :=
+  match s with
+  | .primoEsercizio => some impostaSenzaOpzione
+  | .esercizioSuccessivo => none
+  | .cessataPerCondizioni => some impostaArt132c2
+  | .revocata => some impostaSenzaOpzione
+
+/-- Amounts due on a partner's imputed income. -/
+structure DebitoImputazione where
+  imposta : Euro
+  sanzioni : Euro
+  interessi : Euro
 
 /-- @fonte tu_imposte_redditi 124 8
 «La societa' partecipata e' solidalmente responsabile con ciascun socio per
-l'imposta, le sanzioni e gli interessi». -/
-def responsabileSolidale : Bool := true
+l'imposta, le sanzioni e gli interessi conseguenti all'obbligo di imputazione
+del reddito.» Returns the amount the investee answers for jointly (0 for
+debts of the partner not arising from the imputation). -/
+def responsabileSolidale (d : DebitoImputazione) (conseguenteImputazione : Bool) : Euro :=
+  if conseguenteImputazione then d.imposta + d.sanzioni + d.interessi else 0
 
 /-- @fonte tu_imposte_redditi 124 10
 Art. 256 c. 2 TU adempimenti applies to the c. 1 subjects.

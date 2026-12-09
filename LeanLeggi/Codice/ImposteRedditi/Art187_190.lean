@@ -60,16 +60,22 @@ def conguaglioAmmesso (conguaglio valoreNominale : Euro) : Bool := 10 * conguagl
 
 inductive Operazione
   | a_fusione | b_scissioneTotale | c_scissioneParziale | d_conferimentoRamo
-  | e_operazioniSuSO | f_scambioPartecipazioni
+  /-- e): one of a)–d) between non-resident eligible entities, as regards
+  their Italian PEs -/
+  | e_operazioniSuSO (base : Operazione)
+  | f_scambioPartecipazioni
   deriving DecidableEq
 
 /-- Facts of an operation. -/
 structure Fatti where
   op : Operazione
   partecipanti : List Soggetto
-  /-- at least one in a different EU State -/
+  /-- a)–d): the participants are resident in different EU States (a) and d):
+  one Italian, the other in another Member State; b), c): at least one
+  beneficiary in a State other than the demerged entity's) -/
   statiDiversi : Bool
-  /-- at least one participant (or the exchanging shareholder, or the PE) in Italy -/
+  /-- at least one participant (or the exchanging shareholder) resident in
+  Italy; for e) and f) also an Italian PE that is the object of the operation -/
   collegamentoItalia : Bool
   conguaglio : Euro
   valoreNominale : Euro
@@ -93,19 +99,29 @@ partial demergers keeping at least one business, same conditions;
 contributions of businesses or branches between eligible companies of
 different EU States, one Italian;
 @fonte tu_imposte_redditi 188 1 e
-the above between non-residents, as regards their Italian PEs;
+the above between non-residents, as regards their Italian PEs (the
+conditions of the underlying operation still apply);
 @fonte tu_imposte_redditi 188 1 f
 share exchanges acquiring or increasing control, 10 % cap, with an Italian
-shareholder or an Italian PE. -/
-def ambito (f : Fatti) : Bool :=
-  f.partecipanti.all ammesso && f.collegamentoItalia &&
-  match f.op with
-  | .a_fusione => conguaglioAmmesso f.conguaglio f.valoreNominale
+shareholder or an Italian PE; here the acquired company may be resident «anche
+se diverso» State, so no different-States requirement. -/
+def condizioni (f : Fatti) : Operazione → Bool
+  | .a_fusione => f.statiDiversi && conguaglioAmmesso f.conguaglio f.valoreNominale
   | .b_scissioneTotale | .c_scissioneParziale =>
       f.statiDiversi && f.aziendaORamo && f.proporzionale && conguaglioAmmesso f.conguaglio f.valoreNominale
   | .d_conferimentoRamo => f.statiDiversi && f.aziendaORamo
-  | .e_operazioniSuSO => true
+  | .e_operazioniSuSO b =>
+      (match b with | .e_operazioniSuSO _ | .f_scambioPartecipazioni => false | _ => true) &&
+      f.partecipanti.all (!·.residenteItalia) && condizioni f b
   | .f_scambioPartecipazioni => f.controllo && conguaglioAmmesso f.conguaglio f.valoreNominale
+
+def ambito (f : Fatti) : Bool :=
+  f.partecipanti.all ammesso && f.collegamentoItalia && condizioni f f.op
+
+/-- A merger between two Italian companies is not a cross-border operation. -/
+theorem fusione_interna_esclusa (s : Soggetto) :
+    ambito (Fatti.mk .a_fusione [s, s] false true 0 100 false false false) = false := by
+  simp [ambito, condizioni]
 
 end A188
 
@@ -120,12 +136,15 @@ inductive Regime | artt172_173 | art176 | nessuno
 Art. 188 a), b), c) operations follow artt. 172 and 173.
 @fonte tu_imposte_redditi 189 2
 d) contributions follow art. 176; also for the non-resident beneficiary as to
-its Italian PE, limited to the assets actually allocated to it. -/
+its Italian PE, limited to the assets actually allocated to it (for e), of the
+non-resident contributor). An e) operation follows the regime of the
+underlying operation; f) is governed by c. 4 alone. -/
 def regime (o : A188.Operazione) : Regime :=
   match o with
   | .a_fusione | .b_scissioneTotale | .c_scissioneParziale => .artt172_173
   | .d_conferimentoRamo => .art176
-  | _ => .nessuno
+  | .e_operazioniSuSO b => regime b
+  | .f_scambioPartecipazioni => .nessuno
 
 /-- @fonte tu_imposte_redditi 189 3
 Gains of a resident contributor's foreign PE are taxed at normal value, with a

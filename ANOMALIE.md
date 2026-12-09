@@ -1,6 +1,6 @@
 # Anomalies found while formalizing the testi unici
 
-The workers who encoded each act noted these while reading the text (Normattiva, vigenza 9 Dec 2026). They are **unverified leads**: each has article, comma and the operative words so it can be checked. Two have a Lean proof (marked ⊢). Pure typos are left out.
+The workers who encoded each act noted these while reading the text (Normattiva, vigenza 9 Dec 2026). They are **unverified leads**: each has article, comma and the operative words so it can be checked. Those marked ⊢ have a Lean proof. Pure typos are left out.
 
 ## TU imposte sui redditi (D.Lgs. 117/2026)
 - **19 c.1 q)**: cites art. 14 c.1 d) «quinto e sesto periodo» for refunded expenses; those periods are about vehicles (the rule is in periods 12–13).
@@ -9,10 +9,14 @@ The workers who encoded each act noted these while reading the text (Normattiva,
 - **44 c.3**: unused rural buildings must meet the conditions of c.2 «lettere a), c), d) ed e)», and a) requires the building to be lived in.
 - **53 c.4**: «Il limite di cui al primo periodo e' elevato a euro 2.000»; the first period sets no limit.
 - **69 c.4**: excludes a «rideterminazione della percentuale di cui al comma 2» that no provision creates.
-- **98 c.4**: «articolo 82 … del presente articolo».
-- **132 c.1**: control «definito dall'articolo 126»; it is defined in art. 129.
-- **138 c.5 / 139 c.1**: cite art. 137 and 138 for each other's content (option vs return).
-- **112 c.7**: share «del 13 per cento» for 2025–26 while c.5 gives 12 % (the c.5 shares sum to 100).
+- **98 c.4**: «articolo 82, comma 1, lettera d), del presente articolo»; art. 98 has no art. 82, «testo unico» is meant (confirmed in review).
+- **132 c.1**: control «definito dall'articolo 126»; it is defined in art. 129. *Rejected in review*: art. 126 c.1 sets the control requirement by reference to art. 129, and art. 129 c.3 itself calls it «di cui all'art. 126, comma 1», so the reference is sound.
+- **138 c.5 / 139 c.1**: cite art. 137 and 138 for each other's content (option vs return). Confirmed in review: art. 137 provides no return, and the option is in art. 137 c.1, not art. 138.
+- **⊢ 112 c.7**: share «del 13 per cento» for 2025–26 while c.5 gives 12 % (the c.5 shares sum to 100; 13 % would make 102) (`AnomalieB.art112_quota_13_inesistente`).
+- **⊢ 91 c.1**: refers to art. 95 c.4 for gains on own shares, but art. 95 c.4 allows spreading only for businesses and athletes' rights, so the reference only taxes the gain in full in the year (`AnomalieB.art91_rinvio_senza_rateizzazione`).
+- **⊢ 161 c.1 a) 4) vs b)**: the same definition (holding companies of financial intermediaries) appears as an intermediario finanziario and as a società di partecipazione finanziaria; b) is never reached on its own (`AnomalieB.art161_lettera_b_assorbita`).
+- **121 c.2 b)**: values securities contracts under «articolo 103, comma 4, lettere a) e b)»; art. 103 c.4 has no lettere.
+- **117 c.2**: «Le spese del periodo precedente sono commisurate …»: the deduction cap reads as applying to the expenses of the previous period, while the first period makes them deductible in the period they are incurred.
 - **210 vs heading**: heading limits it to plans set up in 2019, c.1 says «a decorrere dal 1° gennaio 2019» with no end, overlapping art. 211.
 - **221 c.5**: Brescia and Sondrio workers qualify only for work in Ticino and Valais, not Grigioni, which Sondrio borders.
 - **222 c.5 ↔ 215 c.1**: circular exemption references.

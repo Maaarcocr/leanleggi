@@ -24,6 +24,18 @@ at no less than the value obtained by grouping «in categorie omogenee per
 natura e per valore». -/
 def variazione (rimanenzeFinali esistenzeIniziali : Euro) : Euro := rimanenzeFinali - esistenzeIniziali
 
+/-- @fonte tu_imposte_redditi 101 1
+«le rimanenze finali, la cui valutazione non sia effettuata a costi specifici o
+a norma dell'articolo 102, sono assunte per un valore non inferiore a quello
+che risulta raggruppando i beni in categorie omogenee per natura e per valore e
+attribuendo a ciascun gruppo un valore non inferiore a quello determinato a
+norma delle disposizioni che seguono». `categorie` = (value booked, minimum
+value under cc. 2–5) for each homogeneous group. -/
+def rimanenzeFiscali (costiSpecificiOArt102 : Bool) (valoreBilancio : Euro)
+    (categorie : List (Euro × Euro)) : Euro :=
+  if costiSpecificiOArt102 then valoreBilancio
+  else somma (categorie.map fun c => max c.1 c.2)
+
 /-- Value of a list of layers. -/
 def valoreStrati (s : List Strato) : Euro := somma (s.map fun x => x.quantita * x.costoUnitario)
 
@@ -200,9 +212,31 @@ contributions by holders of similar instruments. -/
 def costoAumentato (costo versamenti creditoRinunciato valoreFiscaleCredito : Euro) : Euro :=
   costo + versamenti + min creditoRinunciato valoreFiscaleCredito
 
-/-- @fonte tu_imposte_redditi 103 8
-Cc. 1–7 apply also to holdings not represented by securities (art. 94 c. 1 c)). -/
-def applicaAQuoteNonTitoli : Bool := true
+/-- Goods that art. 103 may cover. -/
+inductive Bene
+  /-- shares of art. 94 c. 1 c), represented by securities -/
+  | titoloC
+  /-- similar instruments of art. 94 c. 1 d) -/
+  | titoloD
+  /-- bonds and mass securities of art. 94 c. 1 e) -/
+  | titoloE
+  /-- holdings in companies and entities not represented by securities, art. 94 c. 1 c) -/
+  | quotaNonTitoloC
+  | altro
+  deriving DecidableEq, Repr
+
+/-- @fonte tu_imposte_redditi 103 1
+Scope of cc. 1–7: «I titoli indicati nell'articolo 94, comma 1, lettere c), d)
+ed e)».
+@fonte tu_imposte_redditi 103 8
+«Le disposizioni dei commi da 1 a 7 si applicano anche per la valutazione
+delle quote di partecipazione in societa' ed enti non rappresentate da titoli,
+indicati nell'articolo 94, comma 1, lettera c).» -/
+def valutatoArt103 (b : Bene) : Bool := b != .altro
+
+/-- c) holdings, whether or not represented by securities, are «lettera c)»
+goods for c. 5 and c. 7; c. 4 (art. 101 c. 5) only for e) securities. -/
+def letteraC (b : Bene) : Bool := b == .titoloC || b == .quotaNonTitoloC
 
 end A103
 
@@ -272,6 +306,17 @@ Directors' fees «sono deducibili nell'esercizio in cui sono corrisposti»;
 profit-sharing ones (also to promoters and founders) are deductible «anche se
 non imputati al conto economico». -/
 def esercizioDeduzioneAmministratori (esercizioPagamento : Anno) : Anno := esercizioPagamento
+
+/-- @fonte tu_imposte_redditi 104 7
+Directors' fees of art. 82 c. 1 companies and entities: deductible «nell'esercizio
+in cui sono corrisposti» (none while unpaid); those paid as a share of profits
+(also to promoters and founding members) are deductible «anche se non imputati
+al conto economico», the others only if booked. Returns the year of deduction. -/
+def deduzioneCompensoAmministratore (esercizioPagamento : Option Anno)
+    (partecipazioneUtili imputatoContoEconomico : Bool) : Option Anno :=
+  match esercizioPagamento with
+  | none => none
+  | some a => if partecipazioneUtili || imputatoContoEconomico then some a else none
 
 /-- @fonte tu_imposte_redditi 104 8
 Employees' and associati's profit shares are deducted in the accrual year

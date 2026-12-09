@@ -130,19 +130,43 @@ comunicazione inizia a decorrere il termine per la rettifica». -/
 def decorrenzaRettifica (dataRicevimentoComunicazione : Giorno) : Giorno := dataRicevimentoComunicazione
 
 /-- @fonte tu_imposte_redditi 109 2 q
-Goods given free under q) are not «destinati a finalita' estranee» under artt.
-94 c. 2 and 95 c. 1 c).
-@fonte tu_imposte_redditi 109 6
-Unsold or unsaleable publishing products and IT equipment given free to local
-authorities, prisons, schools, orphanages and religious bodies are deemed
-destroyed for VAT and not destined to extraneous purposes. -/
-def nonEstraneo (cessioneGratuitaAmmessa : Bool) : Bool := cessioneGratuitaAmmessa
+«Non si considerano destinati a finalita' estranee all'esercizio dell'impresa
+ai sensi degli articoli 94, comma 2, e 95, comma 1, lettera c), i beni ceduti
+gratuitamente ai sensi della presente lettera» (free transfers for the
+populations hit by public calamities or other extraordinary events, also
+abroad, through foundations, associations, committees and entities). -/
+def nonEstraneo (cessioneGratuitaPerCalamitaTramiteEnti : Bool) : Bool :=
+  cessioneGratuitaPerCalamitaTramiteEnti
+
+/-- Recipients named in art. 109 c. 6. -/
+inductive Destinatario
+  | enteLocale | istitutoPrevenzionePena | istituzioneScolastica | orfanotrofio | enteReligioso | altro
+  deriving DecidableEq, Repr
+
+/-- @fonte tu_imposte_redditi 109 6
+«I prodotti editoriali e le dotazioni informatiche non piu' commercializzati o
+non idonei alla commercializzazione, ceduti gratuitamente agli enti locali,
+agli istituti di prevenzione e pena, alle istituzioni scolastiche, agli
+orfanotrofi ed enti religiosi, sono considerati distrutti agli effetti
+dell'imposta sul valore aggiunto e non si considerano destinati a finalita'
+estranee all'esercizio dell'impresa ai sensi dell'articolo 94, comma 2 … e
+dell'articolo 95, comma 1, lettera c)». Returns whether the rule applies (both
+effects follow together). -/
+def cessioneProdottiEditorialiInformatici (editorialeOInformatico nonPiuCommercializzatoONonIdoneo
+    gratuita : Bool) (d : Destinatario) : Bool :=
+  editorialeOInformatico && nonPiuCommercializzatoONonIdoneo && gratuita && d != .altro
 
 /-- @fonte tu_imposte_redditi 109 3
-Gifts by public bodies, foundations or recognised associations to pay defence
-costs of persons with legal aid: «non si applica il limite di cui al comma
-1», even if the giver lacks the c. 1 aims. -/
-def patrocinio (importo : Euro) : Euro := importo
+Cash gifts «di enti o di istituzioni pubbliche, di fondazioni o di associazioni
+legalmente riconosciute, effettuate per il pagamento delle spese di difesa dei
+soggetti ammessi al patrocinio a spese dello Stato»: «non si applica il limite
+di cui al comma 1, anche quando il soggetto erogatore non abbia le finalita'
+statutarie istituzionali di cui al medesimo comma 1». Otherwise the c. 1
+ceiling (5 per mille of labour cost) applies. -/
+def patrocinio (erogatoreAmmesso inDenaro perSpeseDifesaPatrocinio : Bool)
+    (importo costoLavoroDichiarato : Euro) : Euro :=
+  if erogatoreAmmesso && inDenaro && perSpeseDifesaPatrocinio then importo
+  else utilitaSociale importo costoLavoroDichiarato
 
 /-- @fonte tu_imposte_redditi 109 4
 «Le erogazioni liberali diverse da quelle considerate nei commi da 1 a 3 e

@@ -194,10 +194,19 @@ delle plusvalenze e minusvalenze». -/
 def realizzo (_trasformazione : Bool) : Bool := false
 
 /-- @fonte tu_imposte_redditi 170 2
-Transformation between IRES and non-IRES company: income of the stub period
-up to the transformation follows the pre-transformation rules on a separate
-P&L. Returns which rules apply to the stub period. -/
-def regolePeriodoAnte (soggettaPrima : Bool) : Bool := soggettaPrima
+«In caso di trasformazione di una societa' soggetta all'imposta di cui alla
+parte I, titolo II, in societa' non soggetta a tale imposta, o viceversa, il
+reddito del periodo compreso tra l'inizio del periodo di imposta e la data in
+cui ha effetto la trasformazione e' determinato secondo le disposizioni
+applicabili prima della trasformazione in base alle risultanze di apposito
+conto economico.» Returns whether IRES rules govern the income of day `g`
+(`none` when there is no IRES ↔ non-IRES change, so c. 2 does not apply). -/
+def regolePeriodoAnte (soggettaPrima soggettaDopo : Bool) (g dataEffetto : Giorno) : Option Bool :=
+  if soggettaPrima == soggettaDopo then none
+  else some (if g < dataEffetto then soggettaPrima else soggettaDopo)
+
+/-- A separate P&L for the stub period is needed exactly when c. 2 applies. -/
+def contoEconomicoSeparato (soggettaPrima soggettaDopo : Bool) : Bool := soggettaPrima != soggettaDopo
 
 /-- @fonte tu_imposte_redditi 170 3
 Partnership → IRES company: reserves of profits already imputed to partners

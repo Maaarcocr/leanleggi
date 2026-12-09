@@ -26,9 +26,15 @@ if applicable, artt. 69 and 96. Returns the cash adjustment taxable as such. -/
 def conguaglioSoci (conguaglio : Euro) : Euro := conguaglio
 
 /-- @fonte tu_imposte_redditi 172 4
-From the effective date the surviving company «subentra negli obblighi e nei
-diritti» of the merged ones, save cc. 5 and 7. -/
-def subentro (dopoEfficacia : Bool) : Bool := dopoEfficacia
+«Dalla data in cui ha effetto la fusione la societa' risultante dalla fusione o
+incorporante subentra negli obblighi e nei diritti delle societa' fuse o
+incorporate relativi alle imposte sui redditi, salvo quanto stabilito nei
+commi 5 e 7.» Returns whether, at day `oggi`, a right or obligation of a
+merged company is the survivor's: from the effective date, except
+tax-suspended reserves (c. 5) and losses (c. 7), which follow their own
+rules. -/
+def subentro (oggi dataEfficacia : Giorno) (riservaComma5OPerditaComma7 : Bool) : Bool :=
+  oggi ≥ dataEfficacia && !riservaComma5OPerditaComma7
 
 /-- @fonte tu_imposte_redditi 172 5
 Tax-suspended reserves of the merged companies are taxed on the survivor «se

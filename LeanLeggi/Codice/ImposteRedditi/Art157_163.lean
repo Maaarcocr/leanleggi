@@ -135,8 +135,10 @@ def nonCommerciale (a : Associazione) (s : Statuto) (o : Operazione) : Bool :=
   clausoleRispettate a s &&
   match o.attivita with
   | .istituzionaleConCorrispettivo =>
-      a != .altra && a != .promozioneSocialeRiconosciuta && a != .religiosaConIntesa &&
-        o.versoSoggettiComma3 && o.dirittaAttuazione
+      -- every listed kind is one of the c. 3 associations: recognised APS are
+      -- «assistenziali» (c. 5: «finalita' assistenziali … riconosciute»), and
+      -- associations recognised by confessions with agreements are «religiose»
+      a != .altra && o.versoSoggettiComma3 && o.dirittaAttuazione
   | .cessionePubblicazioniAgliAssociati =>
       a != .altra && o.pubblicazioniPrevalentementeAgliAssociati
   | .barPressoSede => a == .promozioneSocialeRiconosciuta && o.complementare && o.versoSoggettiComma3
@@ -222,27 +224,33 @@ def detrazione (impostaLorda oneri : Euro) (deducibiliImpresa : Bool) : Euro :=
 
 /-- Deductions of c. 6. -/
 inductive Erogazione
-  /-- a) gifts for environmental heritage (art. 136 c. 1 a), b) d.lgs. 42/2004);
-  lost on unauthorised change of use or pre-emption breach -/
-  | a_patrimonioAmbientale (violazione : Bool)
+  /-- a) gifts for environmental heritage (art. 136 c. 1 a), b) d.lgs. 42/2004) -/
+  | a_patrimonioAmbientale
   /-- b) gifts to park and reserve bodies -/
   | b_parchi
-  /-- c) maintenance of listed buildings by those obliged -/
-  | c_manutenzioneVincolati
+  /-- c) maintenance of listed buildings by those obliged; `violazione` =
+  change of use without the State authority's authorisation, or breach of the
+  duties enabling the State's pre-emption (stated at the end of lettera a)) -/
+  | c_manutenzioneVincolati (violazione : Bool)
 
 /-- @fonte tu_imposte_redditi 159 6
 «Sono altresi' deducibili»:
 @fonte tu_imposte_redditi 159 6 a
-environmental heritage gifts (not after unauthorised change of use or
-pre-emption breach; terms for payment run from the authority's notice);
+environmental heritage gifts; the same lettera adds: «il mutamento di
+destinazione degli immobili indicati alla lettera c) del presente comma, senza
+la preventiva autorizzazione dell'autorita' statale competente, come pure il
+mancato assolvimento degli obblighi di legge per consentire l'esercizio del
+diritto di prelazione dello Stato sui beni immobili vincolati, determina la
+indeducibilita' delle spese dal reddito» (terms for payment run from the
+authority's notice);
 @fonte tu_imposte_redditi 159 6 b
 parks and reserves;
 @fonte tu_imposte_redditi 159 6 c
-maintenance of listed buildings. -/
+maintenance of listed buildings, lost on those violations. -/
 def deducibile (e : Erogazione) (importo : Euro) : Euro :=
   match e with
-  | .a_patrimonioAmbientale v => if v then 0 else importo
-  | .b_parchi | .c_manutenzioneVincolati => importo
+  | .c_manutenzioneVincolati v => if v then 0 else importo
+  | .a_patrimonioAmbientale | .b_parchi => importo
 
 /-- @fonte tu_imposte_redditi 159 7
 State and regions supervise use of gifts to private bodies; the agreed terms

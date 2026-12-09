@@ -168,10 +168,20 @@ def esclusioneAmmessa (rilevante : Bool) (ueSeeONonParadiso : Bool) (concessaInI
   !rilevante && ueSeeONonParadiso && concessaInInterpello
 
 /-- @fonte tu_imposte_redditi 139 5
-Changes of c. 3 data may be communicated «entro il mese successivo alla fine
-del periodo d'imposta»; a parent entering the regime without a positive
-ruling must report it in the return. -/
-def obbligoSegnalazione (accedeSenzaInterpelloPositivo : Bool) : Bool := accedeSenzaInterpelloPositivo
+«Le variazioni dei dati di cui al comma 3 possono essere comunicate … entro il
+mese successivo alla fine del periodo d'imposta durante il quale si possono
+essere verificate.» Months counted from the start of the period in which the
+change occurred (`durataPeriodoMesi` = its length). -/
+def variazioneTempestiva (meseComunicazione durataPeriodoMesi : Nat) : Bool :=
+  meseComunicazione ≤ durataPeriodoMesi + 1
+
+/-- @fonte tu_imposte_redditi 139 5
+«La societa' o ente controllante che intende accedere al regime … ma non ha
+presentato l'istanza di interpello prevista dal comma 3 ovvero, avendola
+presentata, non ha ricevuto risposta positiva deve segnalare detta circostanza
+nella dichiarazione dei redditi.» -/
+def obbligoSegnalazione (intendeAccedere interpelloPresentato rispostaPositiva : Bool) : Bool :=
+  intendeAccedere && !(interpelloPresentato && rispostaPositiva)
 
 end A139
 

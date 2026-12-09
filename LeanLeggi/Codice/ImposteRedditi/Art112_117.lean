@@ -1,4 +1,5 @@
 import LeanLeggi.Codice.ImposteRedditi.VocabolarioB
+import LeanLeggi.Codice.ImposteRedditi.Art111
 /-!
 # TU imposte sui redditi (D.Lgs. 117/2026), IRES: artt. 112–117
 Intangibles, devolvable assets, provisions, multi-year costs.
@@ -75,9 +76,15 @@ theorem totale_100 :
   decide
 
 /-- @fonte tu_imposte_redditi 112 8
-«Si applica la disposizione dell'articolo 111, comma 13» (leased businesses:
-the tenant depreciates). -/
-def affittoAzienda : Bool := true
+«Si applica la disposizione dell'articolo 111, comma 13»: for intangibles of a
+business let or held in usufruct, the tenant deducts the quotas on the
+grantor's original cost up to the undepreciated cost (50 % of the elapsed
+quotas deemed taken if the grantor kept no register), unless the parties
+derogated art. 2561 c.c. Returns the tenant's residual depreciable cost. -/
+def affittoAzienda (costoOriginario ammortamentoContabilizzato quoteTeoricheDecorse : Euro)
+    (registroTenuto derogaArt2561 : Bool) : Option Euro :=
+  A111.residuoAffittuario costoOriginario ammortamentoContabilizzato quoteTeoricheDecorse
+    registroTenuto derogaArt2561
 
 end A112
 
@@ -264,11 +271,6 @@ theorem plafond_esempio : plafond 6000000000 = 15000000 + 24000000 + 4000000 := 
 def rappresentanzaDeducibile (spese omaggiFinoA50 ricavi : Euro) (inerente tracciabile : Bool) : Euro :=
   if tracciabile && inerente then min spese (plafond ricavi) + omaggiFinoA50 else 0
 
-/-- @fonte tu_imposte_redditi 117 2-bis
-The investments of art. 15 cc. 2–3 d.lgs. 41/2024 made by gaming
-concessionaires are «in ogni caso, spese di rappresentanza». -/
-def investimentoConcessionarioGioco (concessionario : Bool) : Bool := concessionario
-
 /-- @fonte tu_imposte_redditi 117 2-ter
 Sponsorships (art. 9 d.l. 87/2018) by entities linked to legal-gaming
 operators providing gaming information or odds comparison «non sono
@@ -291,6 +293,18 @@ The taxpayer may ask a ruling (art. 11 c. 1 b) l. 212/2000) on whether costs
 are advertising or entertainment. Advertising is fully deductible;
 entertainment follows c. 2. -/
 inductive Qualificazione | pubblicita | rappresentanza
+  deriving DecidableEq, Repr
+
+/-- @fonte tu_imposte_redditi 117 2-bis
+«Ai fini del presente articolo si considerano, in ogni caso, spese di
+rappresentanza gli investimenti di cui all'articolo 15, commi 2 e 3, del
+decreto legislativo 25 marzo 2024, n. 41, sostenuti dai concessionari di cui
+all'articolo 2, comma 1, lettera b)» (gaming concessionaires): the
+qualification otherwise given (also by a c. 5 ruling) is overridden. -/
+def investimentoConcessionarioGioco (concessionarioArt2c1b investimentoArt15c2o3 : Bool)
+    (qualificaAltrimenti : Qualificazione) : Qualificazione :=
+  if concessionarioArt2c1b && investimentoArt15c2o3 then .rappresentanza else qualificaAltrimenti
+
 def deducibileSecondoQualifica (q : Qualificazione) (spese omaggi ricavi : Euro) (inerente tracciabile : Bool) : Euro :=
   match q with
   | .pubblicita => spese

@@ -1,4 +1,5 @@
 import LeanLeggi.Codice.ImposteRedditi.VocabolarioB
+import LeanLeggi.Codice.ImposteRedditi.Art094_100
 /-!
 # TU imposte sui redditi (D.Lgs. 117/2026), Titolo II (IRES): artt. 81–93
 -/
@@ -421,15 +422,57 @@ comma 6.» -/
 def categoria (s : SoggettoIres) (c : Categoria) : Categoria :=
   if s == .societaResidente || s == .enteCommerciale then .impresa else c
 
+/-- How the income of an art. 82 c. 1 a)–b) subject is determined. -/
+inductive Determinazione
+  /-- «secondo le disposizioni di questa sezione» (artt. 90–123) -/
+  | sezioneI
+  /-- art. 66 rules (art. 66 c. 6: subjects that opted under art. 287 c. 1) -/
+  | art66
+  deriving DecidableEq, Repr
+
+/-- @fonte tu_imposte_redditi 90 1
+«… ed e' determinato secondo le disposizioni di questa sezione fatto salvo
+quanto stabilito all'articolo 66, comma 6»: art. 66 c. 6 extends art. 66 to
+«i soggetti che hanno esercitato l'opzione di cui all'articolo 287, comma 1»
+(società agricole: srl and cooperatives among the art. 82 c. 1 a) subjects).
+`none` for subjects outside lettere a) and b). -/
+def determinazione (s : SoggettoIres) (opzioneArt287c1 : Bool) : Option Determinazione :=
+  if s == .societaResidente then some (if opzioneArt287c1 then .art66 else .sezioneI)
+  else if s == .enteCommerciale then some .sezioneI
+  else none
+
 end A90
 
 /-! ## Art. 91 — Cessioni obbligatorie di partecipazioni sociali -/
 namespace A91
 
+/-- Civil-law titles of a compulsory sale of own or parent shares, art. 91. -/
+inductive Titolo
+  /-- art. 2357 c. 4 c.c.: own shares bought beyond the limits -/
+  | cc2357c4
+  /-- art. 2357-bis c. 2 c.c. -/
+  | cc2357bisC2
+  /-- art. 2359-ter c.c.: parent shares held by a subsidiary -/
+  | cc2359ter
+  /-- art. 121 d.lgs. 58/1998 (cross-holdings in listed companies) -/
+  | tuf121
+  | altro
+  deriving DecidableEq, Repr
+
 /-- @fonte tu_imposte_redditi 91 1
-Gains on shares sold under artt. 2357 c. 4, 2357-bis c. 2, 2359-ter c.c. and
-art. 121 TUF follow art. 95 c. 4 (spreading over up to five periods). -/
-def applicaRateizzazioneArt95c4 (cessioneObbligatoria : Bool) : Bool := cessioneObbligatoria
+«Alle plusvalenze imponibili relative alle azioni o quote alienate a norma
+degli articoli 2357, quarto comma, 2357-bis, secondo comma, e 2359-ter, del
+codice civile e a norma dell'articolo 121 del decreto legislativo 24 febbraio
+1998, n. 58, si applicano le disposizioni dell'articolo 95, comma 4.» -/
+def rinvioArt95c4 (t : Titolo) : Bool := t != .altro
+
+/-- @fonte tu_imposte_redditi 91 1
+Taxation of the gain over the periods: art. 95 c. 4 as it now reads allows
+spreading only for going concerns and athletes' rights, so a share is an
+«ordinaria» gain, taxed in full in the year of sale (see
+`AnomalieB.art91_rinvio_senza_rateizzazione`). -/
+def ripartizione (_t : Titolo) (plusvalenza : Euro) (anniPossesso rate : Nat) (scelta : Bool) : List Euro :=
+  A95.ripartizione .ordinaria plusvalenza anniPossesso rate scelta (1, 1)
 
 end A91
 

@@ -44,8 +44,10 @@ def esercizioCompetenza : Operazione → Nat
 /-- @fonte tu_imposte_redditi 118 2 c
 Bond issuers deduct the difference between redemption sums and issue
 proceeds «per una quota determinata in conformita' al piano di ammortamento del
-prestito». -/
-def disaggio (quotaPiano : Euro) : Euro := quotaPiano
+prestito»: the difference times the period's share of the plan. -/
+def disaggio (sommeDovuteScadenza sommeRicevuteEmissione quotaPianoPeriodo totalePiano : Euro) : Euro :=
+  if totalePiano = 0 then 0
+  else (sommeDovuteScadenza - sommeRicevuteEmissione) * quotaPianoPeriodo / totalePiano
 
 /-- @fonte tu_imposte_redditi 118 3
 «I ricavi, gli altri proventi di ogni genere e le rimanenze concorrono a
@@ -175,12 +177,20 @@ def periodiOpzione (anno : Nat) : List Nat := (List.range 5).map (anno + ·)
 /-- @fonte tu_imposte_redditi 118 20
 R&D costs for qualifying assets «sono maggiorati del 110 per cento».
 @fonte tu_imposte_redditi 118 22
-The option also counts for IRAP.
-@fonte tu_imposte_redditi 118 25
-For options from the period at 22.10.2021 onwards. Returns the extra
-deduction. -/
+The option also counts for IRAP. Returns the extra deduction. -/
 def maggiorazione (p : PatentBox) (costiRS : Euro) : Euro :=
   if ammesso p then pct costiRS 110 100 else 0
+
+/-- @fonte tu_imposte_redditi 118 25
+«Le disposizioni … di cui ai commi da 18 a 27 si applicano alle opzioni
+esercitate con riguardo al periodo d'imposta in corso alla data del 22 ottobre
+2021 e ai successivi periodi d'imposta.» `annoPeriodoOpzione` = calendar year
+in which the first period of the option is in progress. -/
+def opzioneNelNuovoRegime (annoPeriodoOpzione : Nat) : Bool := annoPeriodoOpzione ≥ 2021
+
+/-- The uplift for an option exercised for the period of year `anno`. -/
+def maggiorazioneNelTempo (anno : Nat) (p : PatentBox) (costiRS : Euro) : Euro :=
+  if opzioneNelNuovoRegime anno then maggiorazione p costiRS else 0
 
 theorem maggiorazione_esempio : maggiorazione ⟨true, false, false, true, true⟩ 1000 = 1100 := by decide
 
