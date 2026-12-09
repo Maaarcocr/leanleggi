@@ -83,7 +83,7 @@ LeanLeggi/Codice/Registro/Allegato1.lean	decadenzaPrimaCasa / recuperoDecadenza	
 LeanLeggi/Codice/Registro/Allegato1.lean	voceDecretoIngiuntivo	sostitutivoArt644	c.p.c. art. 644	external	
 LeanLeggi/Codice/Registro/Allegato1.lean	rientraII_2_1	contrattoArt5	tu_registro all.1 I.5	kept	classification of the contract is a fact
 LeanLeggi/Codice/Registro/Allegato1.lean	voceLodo	corrispondenteArt8	tu_registro all.1 I.8	kept	the corresponding voce is the act classification (fact)
-LeanLeggi/Codice/Registro/Allegato1.lean	voceAttoEstero	fissaArt44	tu_registro 44	kept	art. 44 fixed status needs the cc. 1-3 regime and facts the voce does not carry
+LeanLeggi/Codice/Registro/Allegato1.lean	voceAttoEstero	fissaArt44	tu_registro 44 1; 44 2	wired	Allegato1.voceAttoEsteroC (review 2: soggettaIvaArt44 and the c. 2 lease exception are encoded in Art044_070)
 LeanLeggi/Codice/Registro/Allegato1.lean	voceLocazioneBreve	(measure)	tu_registro all.1 II.3.1	kept	the text gives no measure; nothing to link
 LeanLeggi/Codice/Registro/Allegato1.lean	impostaRegistroVoce etc.	(tariff)	tu_registro 1, 5, 32, 33, 35, 44 2, 45 2	wired	pre-existing in Allegato1
 LeanLeggi/Codice/Registro/Allegato2.lean	impostaIpotecariaVoce etc.	(tariff)	tu_registro 71, 72, 74, 84, 85	wired	pre-existing in Allegato2

@@ -293,8 +293,12 @@ inductive ConferimentoA
   /-- 1) immovables or real rights of enjoyment on them, save n. 2) -/
   | n1 (f : FattiArt1)
   /-- 2) buildings specifically for commercial, artistic or professional
-  activity (or areas for building them), completed within five years -/
-  | n2
+  activity (or areas for building them), «sempreche' i fabbricati siano
+  ultimati entro cinque anni dal conferimento e presentino le indicate
+  caratteristiche» (`condizioniRispettate`); when they are not, the
+  contribution falls back to n. 1) («salvo il successivo n. 2)»), the art. 1
+  rates on the facts `f` -/
+  | n2 (condizioniRispettate : Bool) (f : FattiArt1)
   /-- 3) businesses, business branches, professional complexes -/
   | n3
   /-- 4) pleasure craft -/
@@ -320,7 +324,7 @@ cui al successivo articolo 7»; 5) money, movables and other rights «euro
 (Only the rates of art. 1 are recalled, not its c. 2 floor.) -/
 def misuraConferimento : ConferimentoA → Misura
   | .n1 f => .proporzionale (aliquotaI_1 f)
-  | .n2 => .proporzionale (4, 100)
+  | .n2 ok f => if ok then .proporzionale (4, 100) else .proporzionale (aliquotaI_1 f)
   | .n3 => .fissa (euro 200)
   | .n4 u => .fissa (importoI_7 u)
   | .n5 => .fissa (euro 200)
@@ -774,6 +778,26 @@ stabilite per i corrispondenti atti formati nello Stato». -/
 def voceAttoEstero (fissaArt44 : Bool) (corrispondente : VoceTariffa1) : VoceTariffa1 :=
   if fissaArt44 then .II_12_a else .II_12_b corrispondente
 
+/-- @fonte tu_registro all.1 II.12.1.a
+@collega tu_registro 44 1
+@collega tu_registro 44 2
+Parte II art. 12 a) with TU art. 44: a foreign act is in a) when, formed in
+the State, it «sarebbe soggetto all'imposta fissa ai sensi dell'articolo 44»,
+i.e. when `misuraArt44` gives the fixed measure (a supply subject to IVA under
+c. 1, not a lease of business immovables under c. 2). -/
+def voceAttoEsteroC (o : OperazioneIva) (locazioneStrumentale : Bool) (corrispondente : VoceTariffa1) :
+    VoceTariffa1 :=
+  voceAttoEstero (!locazioneStrumentale && soggettaIvaArt44 o) corrispondente
+
+theorem voceAttoEsteroC_eq (o : OperazioneIva) (l : Bool) (c : VoceTariffa1) :
+    voceAttoEsteroC o l c = voceAttoEstero (!l && soggettaIvaArt44 o) c := rfl
+
+/-- The flag passed to `voceAttoEstero` is exactly «fixed under art. 44». -/
+theorem voceAttoEsteroC_fissa (o : OperazioneIva) (l : Bool) (a : Aliquota) :
+    (!l && soggettaIvaArt44 o) = true ↔ misuraArt44 o l fissa200 a = .fissa fissa200 := by
+  unfold misuraArt44
+  cases l <;> cases h : soggettaIvaArt44 o <;> simp
+
 /-! ## Content checks -/
 
 /-- Sample prima casa facts: buyer resident in the comune, b) and c) declared. -/
@@ -791,6 +815,12 @@ theorem primaCasa200k :
 /-- A villa in A8 pays 9 % even with all the conditions. -/
 theorem villaA8 :
     aliquotaI_1 { fattiPrimaCasa with oggetto := .casaAbitazione true } = (9, 100) := rfl
+
+/-- A shop contributed to a company: 4 % if completed within five years with
+the stated features, otherwise the art. 1 rate (9 %). -/
+theorem conferimentoStrumentale :
+    misuraConferimento (.n2 true { oggetto := .altroImmobile }) = .proporzionale (4, 100)
+    ∧ misuraConferimento (.n2 false { oggetto := .altroImmobile }) = .proporzionale (9, 100) := ⟨rfl, rfl⟩
 
 /-- A cheap plot (5,000 euro at 9 % = 450) still pays the 1,000 euro floor. -/
 theorem minimoMille : impostaTariffa (.I_1 { oggetto := .altroImmobile }) (euro 5000) = some (euro 1000) := by
