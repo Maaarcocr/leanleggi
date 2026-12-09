@@ -203,8 +203,15 @@ structure Debito where
   beniAcquistatiNellAttivo : Option (Euro × Euro) := none
   /-- contracted in the last six months -/
   ultimiSeiMesi : Bool := false
-  /-- part used as in art. 107 c. 2 a)–c) -/
+  /-- part used as in art. 107 c. 2 a), b) and for the medical and surgical
+  costs of c) -/
   impiegoQualificato : Euro := 0
+  /-- part used for maintenance (art. 107 c. 2 c)), counted within the monthly
+  caps -/
+  speseMantenimento : Euro := 0
+  /-- whole months of maintenance («computando soltanto i mesi interi») -/
+  mesiInteriMantenimento : Nat := 0
+  familiariACarico : Nat := 0
   /-- contracted in business or professional activity -/
   inEsercizioImpresa : Bool := false
   /-- art. 107 c. 4: deceased's share of a joint debt -/
@@ -229,8 +236,24 @@ professional debts. -/
 def mantenimentoMassimo (mesiInteri familiariACarico : Nat) : Euro :=
   (51600 + 25800 * (familiariACarico : Int)) * (mesiInteri : Int)
 
+def impiegoAmmesso107 (d : Debito) : Euro :=
+  d.impiegoQualificato
+    + min d.speseMantenimento (mantenimentoMassimo d.mesiInteriMantenimento d.familiariACarico)
+
 def deducibile107c2 (d : Debito) (base : Euro) : Euro :=
-  if d.ultimiSeiMesi && !d.inEsercizioImpresa then min base d.impiegoQualificato else base
+  if d.ultimiSeiMesi && !d.inEsercizioImpresa then min base (impiegoAmmesso107 d) else base
+
+/-- Maintenance counts at most 516 euro a month for the deceased and 258 per
+dependant: six whole months, one dependant, 10,000 euro spent → 4,644 euro. -/
+def debitoEsempio107 : Debito :=
+  { importo := 1000000
+    prova := .attoDataCertaOProvvedimento
+    ultimiSeiMesi := true
+    speseMantenimento := 1000000
+    mesiInteriMantenimento := 6
+    familiariACarico := 1 }
+
+theorem mantenimentoLimitato : deducibile107c2 debitoEsempio107 1000000 = 464400 := by decide
 
 /-- @fonte tu_registro 107 3
 Current-account balance: ignore debits from cheques not presented at least four

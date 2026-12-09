@@ -431,6 +431,8 @@ inductive Ruolo
   | richiedenteArt825
   | agenteImmobiliare
   | utilizzatoreLeasing
+  /-- c. 11: the expropriating body or forced buyer -/
+  | espropianteOAcquirente
   deriving DecidableEq, Repr
 
 /-- Facts for art. 58. -/
@@ -444,6 +446,8 @@ structure FattiObbligo where
   parteStato : Bool := false
   /-- c. 11: expropriation or forced transfer -/
   espropriazione : Bool := false
+  /-- c. 11: the expropriating body or buyer is the State -/
+  espropianteStato : Bool := false
   /-- c. 3: negotial deed concluded via the agent -/
   tramiteAgente : Bool := false
   /-- c. 4: immovable bought by the lessor for a finance lease -/
@@ -488,6 +492,10 @@ Case-of-use and voluntary registrations: «obbligato al pagamento
 dell'imposta e' esclusivamente chi ha richiesto la registrazione». -/
 def obbligatiPagamento (f : FattiObbligo) : List Ruolo :=
   if f.casoDUsoOVolontaria then [.interessatoRegistrazione]
+  -- c. 11: only the expropriating body or buyer, nobody if it is the State
+  else if f.espropriazione then (if f.espropianteStato then [] else [.espropianteOAcquirente])
+  -- c. 10: in contracts with the State, only the other contracting party
+  else if f.parteStato then [.parteContraente]
   else soloImputabile f (senzaUfficiali f (conUtilizzatore f (conAgente f solidaliBase)))
 
 /-- @fonte tu_registro 58 2
@@ -636,16 +644,20 @@ structure ContestoUso where
 
 /-- @fonte tu_registro 66 1
 Public officials may not mention, attach, receive on deposit or base their
-measures on unregistered fixed-term acts (in their acts not subject to
-fixed-term registration). -/
-def vietatoUfficiale (registrato : Bool) (c : ContestoUso) (_u : Uso) : Bool :=
-  !registrato && !c.giudiziale
+measures on unregistered acts subject to fixed-term registration, «negli atti
+non soggetti a registrazione in termine fisso da loro formati». The ban covers
+every use (mention, attachment, deposit, basis of a measure); `usatoTermineFisso`
+says the act used is subject to fixed-term registration, `attoProprioTermineFisso`
+that the official's own act is. C. 6 lifts it in court and arbitration. -/
+def vietatoUfficiale (attoProprioTermineFisso usatoTermineFisso registrato : Bool)
+    (c : ContestoUso) (_u : Uso) : Bool :=
+  !attoProprioTermineFisso && usatoTermineFisso && !registrato && !c.giudiziale
 
 /-- @fonte tu_registro 66 2
 State and local-government employees may not receive on deposit or base
 measures on unregistered fixed-term acts, except the art. 67 c. 2 e) case. -/
-def vietatoImpiegato (registrato : Bool) (c : ContestoUso) (u : Uso) : Bool :=
-  !registrato && !c.giudiziale && !c.casoArt67e && (u == .deposito || u == .baseProvvedimento)
+def vietatoImpiegato (usatoTermineFisso registrato : Bool) (c : ContestoUso) (u : Uso) : Bool :=
+  usatoTermineFisso && !registrato && !c.giudiziale && !c.casoArt67e && (u == .deposito || u == .baseProvvedimento)
 
 /-- @fonte tu_registro 66 3
 They may receive case-of-use acts and use them, but must send them (original

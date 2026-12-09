@@ -132,9 +132,10 @@ theorem rate : rateMassime 2500000 = 12 ∧ rateMassime 50000 = 0 ∧ rateMassim
 Heirs and legatees may, with the declaration, offer to the State in payment of
 succession, mortgage and cadastral taxes, interest and sanctions, cultural
 goods (protected or not) and works of living authors or made within fifty
-years. -/
-def beneCedibile (culturale : Bool) (autoreVivente : Bool) (anniOpera : Nat) : Bool :=
-  culturale || autoreVivente || anniOpera ≤ 50
+years. The living-author and fifty-year tests concern works («opere»), not
+any good. -/
+def beneCedibile (culturale opera autoreVivente : Bool) (anniOpera : Nat) : Bool :=
+  culturale || (opera && (autoreVivente || anniOpera ≤ 50))
 
 /-- @fonte tu_registro 122 2
 The proposal, detailed and documented, is signed «a pena di nullita'» by all
@@ -278,6 +279,17 @@ def impostaCondSospensiva (impostePossibiliSuccessibili : List Euro) : Euro :=
   match impostePossibiliSuccessibili with
   | [] => 0
   | x :: xs => xs.foldl min x
+
+/-- @fonte tu_registro 127 2
+Second limb of c. 2: «salva l'applicazione della maggiore imposta se
+l'eredita' viene devoluta a persona diversa per effetto dell'avveramento o del
+mancato avveramento della condizione». Returns the supplement due once the
+actual heir is known. -/
+def supplementoCondSospensiva (impostePossibiliSuccessibili : List Euro)
+    (devolutaAPersonaDiversa : Bool) (impostaEredeEffettivo : Euro) : Euro :=
+  if devolutaAPersonaDiversa then
+    max 0 (impostaEredeEffettivo - impostaCondSospensiva impostePossibiliSuccessibili)
+  else 0
 
 /-- @fonte tu_registro 127 3
 Legacy under suspensive condition: taxed as if not made, then on the legatee

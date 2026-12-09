@@ -284,10 +284,12 @@ Parties must declare whether they are spouses or direct-line relatives;
 failing that, the transfer «si considera a titolo gratuito» unless absence of
 the relation is proved at registration; it can be proved within one year of
 the act, giving a refund of the higher tax. Returns (treated as free, refund
-available). -/
-def mancataDichiarazioneRapporto (dichiarato rapportoSussiste inesistenzaProvataAllaRegistrazione : Bool)
+available). When the declaration is made, c. 2 does not deem the transfer
+free: the c. 1 test (`presuntaDonazione`) decides, so the result is
+`(false, false)` whatever the declared relation. -/
+def mancataDichiarazioneRapporto (dichiarato inesistenzaProvataAllaRegistrazione : Bool)
     (giorniDallAttoAllaProva : Option Nat) : Bool × Bool :=
-  if dichiarato then (rapportoSussiste, false)
+  if dichiarato then (false, false)
   else if inesistenzaProvataAllaRegistrazione then (false, false)
   else match giorniDallAttoAllaProva with
     | some g => (true, decide (g ≤ 365))

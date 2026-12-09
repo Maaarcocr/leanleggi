@@ -265,15 +265,20 @@ def usoContrassegnoLecito (scritteOTimbri : Bool) : Bool := !scritteOTimbri
 /-! ## Art. 147 — Bollo virtuale sostitutivo -/
 
 /-- @fonte tu_registro 147 1
-Where virtual payment replaces or is alternative to ordinary payment, the limit
-of one hundred lines per sheet applies. -/
-def fogliPerLinee (linee : Nat) (esente147c2 : Bool) : Nat :=
-  if esente147c2 then 1 else (linee + 99) / 100
+Where virtual payment replaces or is alternative to ordinary payment, «si
+osservano i limiti di cento linee per ciascun foglio»: the number of sheets
+is the lines in hundreds, rounded up. Returns `none` when the 100-line limit
+does not apply (c. 2): the sheet count then follows the general rules
+(art. 143). -/
+def fogliPerLinee (linee : Nat) (esente147c2 : Bool) : Option Nat :=
+  if esente147c2 then none else some ((linee + 99) / 100)
 
 /-- @fonte tu_registro 147 2
-Not for printouts, repertories, registers and service records issued by public
-administrations. -/
-theorem registriEsenti (n : Nat) : fogliPerLinee n true = 1 := rfl
+The limit does not apply to printouts, repertories, registers and copies of
+service records issued by public administrations. -/
+theorem registriEsenti (n : Nat) : fogliPerLinee n true = none := rfl
+
+theorem centoLinee : fogliPerLinee 250 false = some 3 := rfl
 
 /-! ## Art. 148 — Contrassegno sugli atti dall'origine -/
 
