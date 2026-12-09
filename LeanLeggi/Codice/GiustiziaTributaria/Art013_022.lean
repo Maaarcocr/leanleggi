@@ -455,8 +455,8 @@ def trattamentoMagistratoTributario (regolaMagistratiOrdinari : Euro) : Euro := 
 
 /-- @fonte tu_giustizia_trib 20 2
 Salaries «esclusivamente in base all'anzianita' di servizio» per tabella D,
-from 1 Jan 2024, plus the indennità integrativa speciale.
-@parziale tabella D is an input -/
+from 1 Jan 2024, plus the indennità integrativa speciale. Tabella D is a
+parameter here; it is supplied in `Allegati.stipendioArt20` (TabelleCD.lean). -/
 def stipendio (tabellaD : Nat → Euro) (anniServizio : Nat) (indennitaIntegrativa : Euro) : Euro :=
   tabellaD anniServizio + indennitaIntegrativa
 

@@ -47,6 +47,7 @@ import LeanLeggi.Codice.Adempimenti.VocabolarioA
 import LeanLeggi.Codice.Adempimenti.VocabolarioB
 import LeanLeggi.Codice.Base
 import LeanLeggi.Codice.GiustiziaTributaria.AnomalieA
+import LeanLeggi.Codice.GiustiziaTributaria.AnomalieAllegati
 import LeanLeggi.Codice.GiustiziaTributaria.Art001_012
 import LeanLeggi.Codice.GiustiziaTributaria.Art013_022
 import LeanLeggi.Codice.GiustiziaTributaria.Art024_044
@@ -56,6 +57,8 @@ import LeanLeggi.Codice.GiustiziaTributaria.Art075_095
 import LeanLeggi.Codice.GiustiziaTributaria.Art096_102
 import LeanLeggi.Codice.GiustiziaTributaria.Art103_118
 import LeanLeggi.Codice.GiustiziaTributaria.Art119_131
+import LeanLeggi.Codice.GiustiziaTributaria.TabelleAB
+import LeanLeggi.Codice.GiustiziaTributaria.TabelleCD
 import LeanLeggi.Codice.GiustiziaTributaria.VocabolarioA
 import LeanLeggi.Codice.ImposteRedditi.AnomalieA
 import LeanLeggi.Codice.ImposteRedditi.AnomalieB

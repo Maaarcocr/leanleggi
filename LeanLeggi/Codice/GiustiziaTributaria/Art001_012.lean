@@ -69,7 +69,9 @@ def ambitoCompetenzaCorte (t : Territorio) (g : Grado) : String :=
 /-- @fonte tu_giustizia_trib 1 4
 «Le corti …, il numero delle relative sezioni e i corrispondenti organici sono
 indicati nelle tabelle A e B». The tables are inputs; the number of sections
-of a court is what tabella A/B says unless changed by the decree of c. 5. -/
+of a court is what tabella A/B says unless changed by the decree of c. 5
+(tabella A supplied in `Allegati.numeroSezioniPrimo`/`numeroSezioniSecondo`,
+TabelleAB.lean). -/
 def numeroSezioni (tabella : String → Nat) (adeguamentoDM : String → Option Nat)
     (corte : String) : Nat :=
   (adeguamentoDM corte).getD (tabella corte)
