@@ -1,4 +1,4 @@
-import LeanLeggi.Codice.Registro.Art132_151
+import LeanLeggi.Codice.Registro.Allegato3Tariffa
 /-!
 # TU imposta di registro: imposta di bollo (artt. 152–166) and special
 provisions (artt. 167–170)
@@ -43,10 +43,24 @@ Coercive collection by roll under TU versamenti parte I, titolo V.
 @parziale external reference -/
 def modoRiscossioneCoattivaBollo : String := "ruolo (TU versamenti, parte I, titolo V)"
 
+/-- The input variant of `bolloSentenzePenali`: the tariff rule as an amount. -/
+def bolloSentenzePenaliDa (regolaArt16Tariffa : Euro) : Euro := regolaArt16Tariffa
+
 /-- @fonte tu_registro 153 2
-Duty on criminal judgments and decrees: allegato 3 parte I art. 16.
-@parziale the tariff rule is external to the articles -/
-def bolloSentenzePenali (regolaArt16Tariffa : Euro) : Euro := regolaArt16Tariffa
+«Per l'imposta dovuta sulle sentenze e i decreti penali si applica l'articolo
+16 della parte I della tariffa»: c. 1 b), «sentenze e decreti penali di
+condanna; sentenze penali della Corte di cassazione e del tribunale supremo
+militare che respingono o dichiarano inammissibile il ricorso di parte;
+sentenze di non doversi procedere per remissione anche tacita di querela, per
+ogni foglio euro 16,00», paid under TU versamenti art. 3; nota 1: on
+judgments of non-prosecution for withdrawal of the complaint, borne by the
+person withdrawing it. Returns the duty and who bears it. -/
+def bolloSentenzePenali (fogli : Nat) (nonDoversiProcederePerRemissione ricorsoRespinto : Bool) :
+    Euro × Allegati.DebitoreBolloPenale :=
+  (Allegati.impostaVoce .I_16_1_b { fogli := fogli },
+   Allegati.debitoreSentenzaPenale nonDoversiProcederePerRemissione ricorsoRespinto)
+
+theorem sentenzaPenaleTreFogli : (bolloSentenzePenali 3 false false).1 = 4800 := by decide
 
 /-! ## Art. 154 — Procedimenti giurisdizionali -/
 
@@ -297,6 +311,20 @@ def ivafe (a : AttivitaEstera) (valore fissaConti : Euro) (personaFisica : Bool)
     | .contoOLibretto => fissaConti
     | .criptoAttivita => applica valore aliquotaCripto
   if personaFisica then i else min i 1400000
+
+/-- @fonte tu_registro 168 4
+For current accounts and savings books held abroad, «l'imposta è stabilita in
+misura fissa pari a quella prevista dall'articolo 9, comma 3, lettere a) e b),
+della parte I della tariffa»: 34,20 euro for natural persons, 118 euro (100
+before D.L. 38/2026) for the others; the value-based part for financial
+products as `ivafe`. -/
+def fissaContiEsteri (personaFisica dalDL38 : Bool) : Euro :=
+  Allegati.impostaVoce (if personaFisica then .I_9_3_a else .I_9_3_b dalDL38)
+
+def ivafeConTariffa (a : AttivitaEstera) (valore : Euro) (personaFisica dalDL38 : Bool) (aliquotaCripto : Aliquota) : Euro :=
+  ivafe a valore (fissaContiEsteri personaFisica dalDL38) personaFisica aliquotaCripto
+
+theorem contoEsteroSocieta : ivafeConTariffa .contoOLibretto 0 false true (0, 1) = 11800 := by decide
 
 /-- @fonte tu_registro 168 5
 From 2024, 4 per mille for products held in privileged-tax states (D.M. 4 May

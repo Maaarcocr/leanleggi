@@ -1,81 +1,21 @@
-import LeanLeggi.Codice.Registro.Allegato1
+import LeanLeggi.Codice.Registro.Allegato3Tariffa
 import LeanLeggi.Codice.Registro.Art152_170
 /-!
 # TU imposta di registro — Allegato 3: imposta di bollo
 
 The allegato has a tariff (parte I, «atti, documenti e registri soggetti
-all'imposta di bollo fin dall'origine», and parte II) and a tabella of acts
-«esenti dall'imposta di bollo in modo assoluto» (35 articles).
-
-The tariff is published as an image in the Normattiva export («Parte di
-provvedimento in formato grafico … SI RIMANDA TEMPORANEAMENTE AL PORTALE»): its
-content is not in the source. Only the fragments quoted by the AGGIORNAMENTO
-notes are encoded; the tariff measure of an act otherwise stays an input.
+all'imposta di bollo fin dall'origine», and parte II, «in caso d'uso»), encoded
+in `Allegato3Tariffa.lean` from the Gazzetta Ufficiale text, and a tabella of
+acts «esenti dall'imposta di bollo in modo assoluto» (35 articles), encoded
+here.
 
 The tabella is encoded as `EsenzioneBollo`, one constructor per numbered item
 (comma or letter), with the conditions the item states; `esente` tells whether
-the exemption applies. Wiring: TU art. 139 (`dovutoBollo`).
+the exemption applies. Wiring: TU art. 139 (`dovutoBolloVoce`,
+`impostaBolloVoce`), art. 140 (`obbligoBolloVoce`), art. 141 (`modiBolloVoce`).
 -/
 namespace LeanLeggi.Codice.Registro.Allegati
 open LeanLeggi.Codice LeanLeggi.Codice.Registro
-
-/-! ## Tariffa (fragments) -/
-
-/-- @fonte tu_registro all.3 tariffa.I
-@fonte tu_registro all.3 tariffa.I.1.3
-@fonte tu_registro all.3 tariffa.I.9.3.nota2
-@fonte tu_registro all.3 tariffa.I.9.4
-«TARIFFA Parte I — Atti, documenti e registri soggetti all'imposta di bollo fin
-dall'origine. Parte di provvedimento in formato grafico». The tariff entries
-are not in the source: the measure of an entry is an input. The AGGIORNAMENTO
-(7) notes only renumber references in art. 1 c. 3 («comma 1-bis» → «comma 2»)
-and in art. 9 c. 3 nota 2 and c. 4 (TUIR art. 67 c. 1 c-sexies → TU redditi
-art. 76 c. 1 i)).
-@parziale the tariff text is a graphic missing from the source -/
-def impostaBolloTariffa (misuraTariffa : Misura) (base : Euro) : Euro := importoMisura base misuraTariffa
-
-/-- @fonte tu_registro all.3 tariffa.I.6.nota3
-Nota 3 to parte I art. 6, as replaced by D.Lgs. 192/2025: «Fermo quanto
-previsto nell'articolo 5, comma 6, della tabella di cui al presente allegato,
-all'imposta fissa di euro 16,00, da corrispondere mediante contrassegno
-telematico, sono soggette le delegazioni di pagamento rilasciate dalle regioni
-e da altri enti pubblici, a favore degli istituti di previdenza, nonche' degli
-istituti di credito autorizzati a concedere mutui ai predetti enti.»
-`art3L843`: a delegation under art. 3 L. 843/1978 (tabella art. 5 c. 6). -/
-def bolloDelegazionePagamento (rilasciataDaRegioneOEntePubblico aFavoreIstitutoPrevidenzaOCredito
-    art3L843 : Bool) : Option Euro :=
-  if art3L843 then some 0
-  else if rilasciataDaRegioneOEntePubblico && aFavoreIstitutoPrevidenzaOCredito then some (euro 16)
-  else none
-
-/-- @fonte tu_registro all.3 tariffa.I.2.nota3
-L. 199/2025 art. 1 cc. 145–146 inserts into nota 3 to parte I art. 2, after
-the TUB titolo VI contracts, «esclusi i contratti di credito di importo
-inferiore a 200 euro, i contratti di credito nei quali e' escluso il pagamento
-di interessi o di altri oneri e i contratti di credito a fronte dei quali il
-consumatore e' tenuto a corrispondere esclusivamente commissioni per un
-importo non significativo se il rimborso deve avvenire entro tre mesi
-dall'utilizzo delle somme», for contracts made from 20 November 2026 (day
-`decorrenza`). Returns whether a credit contract is excluded from nota 3.
-@parziale the rest of nota 3 is in the missing graphic -/
-def esclusoDaNota3Art2 (decorrenza stipula : Giorno) (importo : Euro)
-    (senzaInteressiNeOneri soloCommissioniNonSignificative rimborsoEntroTreMesi : Bool) : Bool :=
-  decide (stipula ≥ decorrenza)
-    && (decide (importo < euro 200) || senzaInteressiNeOneri
-        || (soloCommissioniNonSignificative && rimborsoEntroTreMesi))
-
-/-- @fonte tu_registro all.3 tariffa.I.9.3.b
-D.L. 38/2026 art. 12: in parte I art. 9 c. 3 b) «le parole «euro 100,00» sono
-sostituite dalle seguenti «euro 118,00»», for account statements and reports
-issued from the decree's entry into force (day `vigore`). The amount of
-lettera b) by issue day.
-@parziale the rest of art. 9 c. 3 (to whom b) applies, the periods) is in the missing graphic -/
-def importoArt9c3b (vigore emissione : Giorno) : Euro :=
-  if emissione ≥ vigore then euro 118 else euro 100
-
-/-! Items with no rule content:
-@nonnormativo tu_registro all.3 tariffa.I.15.nota3 «all'articolo 15 della tariffa, parte I, allegato 3, la nota 3, e' abrogata» (repealed)
--/
 
 /-! ## Tabella — atti esenti in modo assoluto -/
 
@@ -360,11 +300,84 @@ def dovutoBollo (inTariffaAllegato3 attoLegislativo attoAmministrativoEnteTerrit
   soggettoBollo inTariffaAllegato3 attoLegislativo attoAmministrativoEnteTerritoriale previstoEspressamente
     && !(esenzione.map esente).getD false
 
-/-- TU art. 139 with the tariff and the tabella: the stamp duty on an act. -/
-def impostaBolloVoce (inTariffa attoLegislativo attoAmministrativo previsto : Bool)
+/-- The input-measure variant of `impostaBolloVoce` (before the tariff was
+encoded): the tariff measure of the act is given. -/
+def impostaBolloTariffa (misuraTariffa : Misura) (base : Euro) : Euro := importoMisura base misuraTariffa
+
+/-- The input-measure variant of `impostaBolloVoce`. -/
+def impostaBolloVoceMisura (inTariffa attoLegislativo attoAmministrativo previsto : Bool)
     (esenzione : Option EsenzioneBollo) (misuraTariffa : Misura) (base : Euro) : Euro :=
   if dovutoBollo inTariffa attoLegislativo attoAmministrativo previsto esenzione
   then impostaBolloTariffa misuraTariffa base else 0
+
+/-- Tariff items that expressly provide for administrative acts of the State,
+regions, provinces, comuni and their consortia (TU art. 139 c. 2, «se non
+espressamente previsti nella tariffa»): parte I art. 4 cc. 1 and 4, «Atti e
+provvedimenti degli organi dell'amministrazione dello Stato, delle regioni,
+delle province, dei comuni, loro consorzi e associazioni …». -/
+def attoAmministrativoPrevistoVoce : VoceBollo → Bool
+  | .I_4_1 | .I_4_4 => true
+  | _ => false
+
+/-- @fonte tu_registro 139 1
+@fonte tu_registro 139 2
+TU art. 139 with the allegato 3 tariff and tabella: «Sono soggetti all'imposta
+di bollo gli atti, i documenti e i registri indicati nella tariffa» (`voce`:
+the tariff item of the act, `none` if not in the tariff); not legislative acts
+nor administrative acts of territorial entities not expressly in the tariff
+(c. 2, computed from the item); and not acts in the tabella of absolute
+exemptions. -/
+def dovutoBolloVoce (voce : Option VoceBollo) (attoLegislativo attoAmministrativoEnteTerritoriale : Bool)
+    (esenzione : Option EsenzioneBollo) : Bool :=
+  dovutoBollo voce.isSome attoLegislativo attoAmministrativoEnteTerritoriale
+    ((voce.map attoAmministrativoPrevistoVoce).getD false) esenzione
+
+/-- @fonte tu_registro 139 1
+TU art. 139 with the tariff and the tabella: the stamp duty on an act, from
+its tariff item and the facts of the document (`impostaVoce`, with TU art. 141
+cc. 3–4 on proportional duties). -/
+def impostaBolloVoce (voce : Option VoceBollo) (attoLegislativo attoAmministrativoEnteTerritoriale : Bool)
+    (esenzione : Option EsenzioneBollo) (f : FattiBollo := {}) : Euro :=
+  match voce with
+  | some v => if dovutoBolloVoce voce attoLegislativo attoAmministrativoEnteTerritoriale esenzione
+              then impostaVoce v f else 0
+  | none => 0
+
+/-- @fonte tu_registro 140 1
+TU art. 140 c. 1 on a tariff item: from the outset for parte I items formed in
+Italy, in case of use for parte II items (art. 141 c. 2 aside). -/
+def obbligoBolloVoce (v : VoceBollo) (formatoNelloStato : Bool) : Obbligo :=
+  obbligoBollo (parteVoce v) formatoNelloStato
+
+/-- @fonte tu_registro 141 1
+TU art. 141 c. 1: «L'imposta di bollo si corrisponde secondo le indicazioni
+della tariffa»: the modes of the item, read by the art. 141 modes (contrassegno
+= c. 1 a); the virtual and versamento modes = c. 1 b)); `none` when the
+tariff names no mode for the item. -/
+def modoArt141 : ModoTariffaBollo → Option ModoBollo
+  | .contrassegno | .contrassegniCambiali => some .contrassegnoTelematico
+  | .virtuale | .versamentoTUVersamenti | .conTributiFormalita | .conAltriTributiLiquidati
+  | .dispPagamentoTelematica | .virtualeCamereCommercio | .contoCorrentePostale
+  | .riscossaDagliUffici => some .virtuale
+  | .conImpostaRegistro => some .conRegistrazione
+
+def modiBolloVoce (v : VoceBollo) : List ModoBollo := (modiVoce v).filterMap modoArt141
+
+/-- Tabella art. 3 c. 1 exempts acts of criminal, public-security and
+disciplinary proceedings «esclusi gli atti di cui all'articolo 16 della
+tariffa»: the exclusion computed from the tariff item. -/
+def esenzionePenale (v : VoceBollo) : EsenzioneBollo :=
+  .e3_1 (match v with | .I_16_1_a | .I_16_1_b | .I_16_2 => true | _ => false)
+
+/-- Tabella art. 6 c. 1 covers «Fatture e altri documenti di cui agli articoli
+9 e 10 della tariffa» paying for IVA operations: whether an item is one of
+them. -/
+def voceArtt9e10 : VoceBollo → Bool
+  | .I_9_1 | .I_9_2 | .I_9_3_a | .I_9_3_b _ | .I_9_4 _ | .I_10_1 => true
+  | _ => false
+
+def esenzioneFatturaIva (v : VoceBollo) (ivaEvidenziata indicazione : Bool) : Option EsenzioneBollo :=
+  if voceArtt9e10 v then some (.e6 ivaEvidenziata indicazione) else none
 
 /-! ## Content checks -/
 
@@ -386,5 +399,27 @@ nota 3); under art. 3 L. 843/1978: exempt. -/
 theorem delegazioni :
     bolloDelegazionePagamento true true false = some 1600 ∧ bolloDelegazionePagamento true true true = some 0 :=
   ⟨rfl, rfl⟩
+
+/-- An invoice with IVA shown: exempt (tabella art. 6); a 200 euro invoice for
+an operation outside IVA: 2 euro (tariff art. 9 c. 1). -/
+theorem fatture :
+    impostaBolloVoce (some .I_9_1) false false (esenzioneFatturaIva .I_9_1 true false) { somma := euro 200 } = 0
+    ∧ impostaBolloVoce (some .I_9_1) false false none { somma := euro 200 } = euro 2 := by decide
+
+/-- A criminal judgment of condemnation pays (tariff art. 16, excluded from
+tabella art. 3); a criminal-procedure petition is exempt. -/
+theorem penale :
+    impostaBolloVoce (some .I_16_1_b) false false (some (esenzionePenale .I_16_1_b)) { fogli := 2 } = euro 32
+    ∧ impostaBolloVoce (some .I_3_1) false false (some (esenzionePenale .I_3_1)) = 0 := by decide
+
+/-- A certificate issued by a comune pays (tariff art. 4 c. 1 expressly
+provides for it); an act of a comune not in the tariff does not. -/
+theorem attiComune :
+    impostaBolloVoce (some .I_4_1) false true none = euro 16
+    ∧ dovutoBolloVoce none false true none = false := by decide
+
+/-- Parte II items are due in case of use; parte I items from the outset. -/
+theorem obblighi :
+    obbligoBolloVoce .II_23_1 true = .casoDUso ∧ obbligoBolloVoce .I_2_1 true = .termineFisso := by decide
 
 end LeanLeggi.Codice.Registro.Allegati

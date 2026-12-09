@@ -167,9 +167,11 @@ import LeanLeggi.Codice.Registro.Allegato1
 import LeanLeggi.Codice.Registro.Allegato1Tabella
 import LeanLeggi.Codice.Registro.Allegato2
 import LeanLeggi.Codice.Registro.Allegato3
+import LeanLeggi.Codice.Registro.Allegato3Tariffa
 import LeanLeggi.Codice.Registro.Allegato4
 import LeanLeggi.Codice.Registro.AnomalieA
 import LeanLeggi.Codice.Registro.AnomalieAllegati
+import LeanLeggi.Codice.Registro.AnomalieAllegatiGU
 import LeanLeggi.Codice.Registro.Art001_020
 import LeanLeggi.Codice.Registro.Art021_043
 import LeanLeggi.Codice.Registro.Art044_070

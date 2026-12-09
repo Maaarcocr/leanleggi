@@ -9,9 +9,9 @@ Anomalies inside the annexes and between annexes and articles, stated as
 theorems over the encodings. Each docstring quotes both sides.
 
 Not statable over the encodings (listed only):
-* allegato 3: the whole bollo tariff (parti I and II) is a graphic missing
-  from the Normattiva export («SI RIMANDA TEMPORANEAMENTE AL PORTALE»), yet TU
-  art. 139 and many articles depend on it;
+* allegato 3: the bollo tariff (parti I and II) is a graphic in the Normattiva
+  export («SI RIMANDA TEMPORANEAMENTE AL PORTALE»); it is now encoded from the
+  Gazzetta Ufficiale text, and its anomalies are in `AnomalieAllegatiGU.lean`;
 * allegato 1, parte I art. 1, nota I c. 1 speaks of «case di abitazione non di
   lusso», while c. 1 of the article uses the cadastral categories («ad
   eccezione di quelle di categoria catastale A1, A8 e A9»);
