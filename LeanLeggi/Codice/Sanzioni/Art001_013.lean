@@ -559,10 +559,15 @@ def sanzioneIntegrativa (complessivaRideterminata giaIrrogata : Euro) : Euro :=
 
 /-- @fonte tu_sanzioni 13 6
 «Il concorso e la continuazione sono interrotti dalla constatazione della
-violazione.» A violation can be joined to an earlier one only if committed
-before the earlier one was ascertained. -/
-def nelloStessoConcorso (commessaPrimaDellaConstatazione : Bool) : Bool :=
-  commessaPrimaDellaConstatazione
+violazione.» A later violation (committed on day `commissioneSuccessiva`) can
+be joined to an earlier one only if committed before the earlier one was
+ascertained (`constatazione = none`: not yet ascertained). -/
+def nelloStessoConcorso (constatazione : Option Giorno) (commissioneSuccessiva : Giorno) : Bool :=
+  match constatazione with
+  | none => true
+  | some c => decide (commissioneSuccessiva < c)
+
+theorem concorso_interrotto : nelloStessoConcorso (some 10) 12 = false := by decide
 
 /-- @fonte tu_sanzioni 13 7
 The single sanction «non puo' essere comunque superiore a quella risultante
@@ -600,9 +605,11 @@ def stessoGruppoDeflattivo (a b : Violazione) (ia ib : IstitutoDeflattivo) : Boo
 /-- @fonte tu_sanzioni 13 8
 The sanction settled by renunciation, appeal or definition under artt. 18
 and 20 «non puo' stabilirsi in progressione con violazioni non indicate
-nell'atto»: only violations named in the act count. -/
-def violazioniComputabiliDefinizione (indicateNellAtto : List Violazione) : List Violazione :=
-  indicateNellAtto
+nell'atto»: of all the violations, only those named in the act of
+contestation or imposition (`indicataNellAtto`) count for the progression. -/
+def violazioniComputabiliDefinizione (tutte : List Violazione)
+    (indicataNellAtto : Violazione → Bool) : List Violazione :=
+  tutte.filter indicataNellAtto
 
 /-- Tax-creditor groups of art. 13 c. 9. -/
 inductive GruppoTributi

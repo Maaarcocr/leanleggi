@@ -538,14 +538,23 @@ def cessioneViaggiatoriNonRegolarizzata (tributo : Euro) (regolarizzata : Bool) 
   if regolarizzata then 0 else pct tributo 50 100
 
 /-- @fonte tu_sanzioni 32 3
-Operations without VAT lacking the letter of intent (art. 46 c. 1 b TU IVA):
-«70 per cento dell'imposta», tax still due; if the letter was issued without
-its conditions, only the issuers owe the tax. Returns (sanction, who owes
-the tax: true = the issuer of the letter). -/
-def senzaDichiarazioneIntento (imposta : Euro) (dichiarazioneRilasciataSenzaPresupposti : Bool) :
-    Euro × Bool :=
-  if dichiarazioneRilasciataSenzaPresupposti then (pct imposta 70 100, true)
-  else (pct imposta 70 100, false)
+Operations without VAT «in mancanza della dichiarazione d'intento» (art. 46
+c. 1 b TU IVA): the supplier gets «70 per cento dell'imposta, fermo l'obbligo
+del pagamento del tributo». If the letter was received but «rilasciata in
+mancanza dei presupposti», the supplier did not act without it, so no c. 3
+sanction falls on him, and «dell'omesso pagamento del tributo rispondono
+esclusivamente» the issuers (who are themselves sanctioned under c. 6).
+Returns (sanction on the supplier, who owes the tax: `true` = the issuer of
+the letter). -/
+def senzaDichiarazioneIntento (imposta : Euro) (dichiarazioneRicevuta
+    rilasciataSenzaPresupposti : Bool) : Euro × Bool :=
+  if !dichiarazioneRicevuta then (pct imposta 70 100, false)
+  else (0, rilasciataSenzaPresupposti)
+
+theorem intento_mancante :
+    senzaDichiarazioneIntento (euro 1000) false false = (euro 700, false) := by decide
+theorem intento_senza_presupposti :
+    senzaDichiarazioneIntento (euro 1000) true true = (0, true) := by decide
 
 /-- @fonte tu_sanzioni 32 4
 C. 3 also applies to operations without the declaration of art. 48 c. 3 TU

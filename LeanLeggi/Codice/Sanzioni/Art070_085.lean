@@ -146,7 +146,8 @@ def creditoNonSpettante_070_085 (violaModalitaOEccedenza fattiNonRientranti adem
 /-- @fonte tu_sanzioni 74 2
 The fact is committed «avvalendosi» of false invoices when they are recorded
 in the mandatory books or held as evidence towards the administration. -/
-def avvalimento (registrateOrDetenuteAProva : Bool) : Bool := registrateOrDetenuteAProva
+def avvalimento (registrateNelleScritture detenuteAFineDiProva : Bool) : Bool :=
+  registrateNelleScritture || detenuteAFineDiProva
 
 /-- @fonte tu_sanzioni 74 1
 To evade income tax or VAT, using invoices for non-existent operations,
@@ -202,7 +203,8 @@ def mezzoFraudolentoArt75 (mezzo soloViolazioneFatturazioneOAnnotazione : Bool) 
 /-- @fonte tu_sanzioni 75 2
 False documents count when recorded in the mandatory books or held as
 evidence. -/
-def documentiFalsiRilevanti (registratiODetenuti : Bool) : Bool := registratiODetenuti
+def documentiFalsiRilevanti (registratiNelleScritture detenutiAFineDiProva : Bool) : Bool :=
+  registratiNelleScritture || detenutiAFineDiProva
 
 /-- @fonte tu_sanzioni 75 1
 Outside art. 74, with simulated operations, false documents or other

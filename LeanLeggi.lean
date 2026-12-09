@@ -160,6 +160,7 @@ import LeanLeggi.Codice.Sanzioni.Art069bis_069triciester
 import LeanLeggi.Codice.Sanzioni.Art070_085
 import LeanLeggi.Codice.Sanzioni.Art086_102
 import LeanLeggi.Codice.Sanzioni.VocabolarioA
+import LeanLeggi.Codice.Sanzioni.AnomalieA
 import LeanLeggi.Codice.TributiMinori.Art001_023
 import LeanLeggi.Codice.TributiMinori.Art024_037
 import LeanLeggi.Codice.TributiMinori.Art038_050
