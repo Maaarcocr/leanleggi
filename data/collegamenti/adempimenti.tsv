@@ -15,7 +15,7 @@ LeanLeggi/Codice/Adempimenti/Art001_018.lean	trasferimentoDaTrasmettere	esoneroA
 LeanLeggi/Codice/Adempimenti/Art001_018.lean	trasferimentoDaTrasmettere	criptoAttivita	tu_imposte_redditi 76 1 i	wired	
 LeanLeggi/Codice/Adempimenti/Art001_018.lean	iscrittoAnagrafe	(coding system)	ministerial decree	external	
 LeanLeggi/Codice/Adempimenti/Art019_031.lean	obbligoScrittureAllevamento	entroArt34c2b	tu_imposte_redditi 34 2 b	wired	
-LeanLeggi/Codice/Adempimenti/Art019_031.lean	bilancioAmmesso	rispettaArt54c2	tu_adempimenti 54 2	wired	
+LeanLeggi/Codice/Adempimenti/Art019_031.lean	bilancioAmmesso	rispettaArt54c2	tu_adempimenti 54 2	kept	art. 54 c. 2 only lifts the c. 1 duty of simplified-regime subjects; it sets no requirement on the method of a balance sheet that is drawn up, so there is nothing to wire (the earlier bilancioAmmessoC made such balance sheets inadmissible and was removed in review)
 LeanLeggi/Codice/Adempimenti/Art019_031.lean	bilancioAmmesso	rispettaCodiceCivileELeggiSpeciali	civil code, special laws	external	
 LeanLeggi/Codice/Adempimenti/Art019_031.lean	obbligoCommi2_4	esoneratoArt133Iva	tu_iva 133 5	wired	
 LeanLeggi/Codice/Adempimenti/Art019_031.lean	obbligoRegistroAnimaliArt64	soggettoArt64c2c	tu_imposte_redditi 64 2 c	wired	

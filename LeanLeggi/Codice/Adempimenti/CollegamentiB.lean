@@ -347,7 +347,12 @@ prorogati al 31 dicembre 2027» (art. 365: «al 31 dicembre 2028»; art.
 quinto anno successivo a quello in cui e' stata presentata la dichiarazione».
 For the last year each article lists (2021, 2022, 2023), whose return is
 filed the year after, the art. 293 term already falls on the new date: the
-«proroga» extends nothing. -/
+«proroga» extends nothing.
+
+Scope (review): this holds for the ordinary five-year term of an ordinary
+return (`periodoOrdinario`); with the doubled terms of art. 293 (omitted
+return) the base term is later and the proroga is irrelevant for another
+reason, and with a shortened term (art. 293 c. 7) it does extend. -/
 theorem proroga_c17_vuota_ultimo_anno (d : ParteB.Data) :
     ParteB.termineAccertamento (periodoOrdinario 2021) = cfg364.prorogaRavvedimento ∧ cfg364.anniProroga.contains 2021 ∧
     ParteB.termineAccertamento (periodoOrdinario 2022) = cfg365.prorogaRavvedimento ∧ cfg365.anniProroga.contains 2022 ∧
