@@ -507,3 +507,8 @@ theorem es93 : ammessoBollettario (euro 600000) [.altreAttivita] false 0 0 = tru
 theorem es94 : dispensaInVigore 2025 (some 2026) 2027 = true := by decide
 
 end LeanLeggi.Codice.Iva
+
+/-!
+@nonnormativo tu_iva 89 4 delegation to a provvedimento of the Agenzia for implementing provisions
+@nonnormativo tu_iva 93 3 delegation to ministerial decrees on the characteristics of the bollettario
+-/
