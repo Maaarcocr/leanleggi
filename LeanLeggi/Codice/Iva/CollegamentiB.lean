@@ -148,7 +148,8 @@ def registroCallOffC (entrata : Option CallOff) (uscita : Option CallOffUscita) 
 
 /-- @fonte tu_iva 101 6
 @collega tu_iva 17 2
-The «soggetti di cui all'articolo 17, comma 2, lettere b) e c)». -/
+The «soggetti di cui all'articolo 17, comma 2, lettere b) e c)».
+@parziale simplification measures are left to a provvedimento -/
 def elenchiDovutiC (contribuente : Bool) (c : FattiCommittente) : List ParteB.TipoElenco :=
   ParteB.elenchiDovuti contribuente (c.enteArt3c4 || c.enteIdentificato)
 
