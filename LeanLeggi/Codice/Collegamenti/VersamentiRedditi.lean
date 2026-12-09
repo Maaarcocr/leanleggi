@@ -118,16 +118,21 @@ theorem ritenutaPensioneC_esempio : ritenutaPensioneC 150000 12 365 365 0 false 
 @collega tu_imposte_redditi 12 1 a
 @collega tu_imposte_redditi 12 1 b
 @collega tu_imposte_redditi 12 1 c
+@collega tu_imposte_redditi 12 1 d
 The art. 12 family credits the employer applies once the employee has made
 the declaration of art. 33 c. 3 a), computed from the art. 12 encodings on
 the annualised pay: dependent spouse (letters a)–b)), `figli` children
-giving the right under letter c), at the parent's `quota`. -/
+giving the right under letter c), at the parent's `quota`, and the cohabiting
+ascendants of letter d) (`ascendenti` lists, for each, how many share it).
+
+Deepened (review): letter d) was missing. -/
 def detrazioniFamiliariC (redditoAnnuo : Euro) (coniugeACarico : Bool) (figli : Nat)
-    (quota : ImposteRedditi.ParteA.Quota) : Euro :=
+    (quota : ImposteRedditi.ParteA.Quota) (ascendenti : List Nat := []) : Euro :=
   (if coniugeACarico then
       ImposteRedditi.ParteA.detrazioneConiuge redditoAnnuo + ImposteRedditi.ParteA.maggiorazioneConiuge redditoAnnuo
     else 0)
     + ImposteRedditi.ParteA.applicaQuota (ImposteRedditi.ParteA.detrazioneFigli redditoAnnuo figli) quota
+    + (ascendenti.map (ImposteRedditi.ParteA.detrazioneAscendente redditoAnnuo)).foldl (· + ·) 0
 
 /-- 2,500 euro a month, twelve periods, full year, no family credits: annual
 income 30,000 euro, tax 7,100 euro, art. 13 c. 1 c) credit 1,910 ×
@@ -228,13 +233,40 @@ theorem conguaglioFineAnnoC_esempio :
 /-- @fonte tu_versamenti 34 1
 @collega tu_versamenti 33 3 a
 @collega tu_imposte_redditi 11 1
+@collega tu_imposte_redditi 13 1
+@collega tu_imposte_redditi 13 5
 Assimilated income: the art. 33 c. 3 a) withholding with the art. 11
-schedule; 20 % on art. 19 c. 1 c) indemnities. -/
-def ritenutaAssimilatiC (indennitaArt19c : Bool) (imponibilePeriodo : Euro) (periodiAnno : Nat)
-    (giorni giorniAnno : Int) (tempoDeterminato : Bool) : Euro :=
+schedule («Si applicano, in quanto compatibili, tutte le disposizioni
+dell'articolo 33 e, in particolare, i commi 3, 4 e 5»), with the art. 13
+credit that fits the income's letter of art. 52 c. 1: the c. 1 credit (and
+its c. 2 increase) for letters a), b), c), d), e), m), o); the c. 5 credit
+(and its c. 7 increase) for letters f), g), i), l), n); none for h), p).
+The art. 12 family credits apply on the employee's declaration as in art. 33
+c. 3 a). 20 % on art. 19 c. 1 c) indemnities.
+
+Fixed (review): the wired variant used to apply the art. 13 c. 1 work credit
+to every letter of art. 52 and to drop the art. 12 family credits. -/
+def ritenutaAssimilatiC (lettera : ImposteRedditi.ParteA.Lettera52) (indennitaArt19c : Bool)
+    (imponibilePeriodo : Euro) (periodiAnno : Nat) (giorni giorniAnno : Int) (tempoDeterminato : Bool)
+    (detrazioniFamiliariAnnue : Euro := 0) (dichiarazioneFamiliari : Bool := false) : Euro :=
+  let r := imponibilePeriodo * (periodiAnno : Int)
+  let detr : Euro := match lettera with
+    | .a | .b | .c | .d | .e | .m | .o => detrazioneLavoroRitenuta r giorni giorniAnno tempoDeterminato
+    | .f | .g | .i | .l | .n =>
+        ImposteRedditi.ParteA.detrazioneAltriRedditi r + ImposteRedditi.ParteA.maggiorazioneAltri r
+    | .h | .p => 0
   Versamenti.ritenutaAssimilati
-    (ritenutaPeriodoPagaC imponibilePeriodo periodiAnno giorni giorniAnno tempoDeterminato 0 false)
+    (Versamenti.ritenutaPeriodoPaga irpefArt11 imponibilePeriodo periodiAnno detr
+      detrazioniFamiliariAnnue dichiarazioneFamiliari)
     indennitaArt19c imponibilePeriodo
+
+/-- Letter c) (collaboration) gets the same withholding as employment. -/
+theorem ritenutaAssimilatiC_c (i : Euro) (p : Nat) (g ga : Int) (t : Bool) (df : Euro) (d : Bool) :
+    ritenutaAssimilatiC .c false i p g ga t df d = ritenutaPeriodoPagaC i p g ga t df d := rfl
+
+/-- 2,500 euro a month of a letter h) annuity: no art. 13 credit, so the full
+monthly gross 591.66 euro is withheld (441.57 with the c. 1 credit). -/
+theorem ritenutaAssimilatiC_h : ritenutaAssimilatiC .h false 250000 12 365 365 false = 59166 := by decide
 
 /-- @fonte tu_versamenti 34 2
 @collega tu_imposte_redditi 11 1 a
@@ -349,7 +381,10 @@ def ritenutaStatoErediC (parteImponibile : Euro) : Euro :=
 /-- @fonte tu_versamenti 44 3
 @collega tu_versamenti 44 1 a
 @collega tu_imposte_redditi 11 1
-Constitutional bodies withhold with the c. 1 criteria. -/
+Constitutional bodies withhold with the c. 1 criteria; this covers the
+fixed and continuing pay of c. 1 a) (for the c. 1 b) items use
+`ritenutaStatoVariabileC`; the art. 52 c. 1 i) allowances of the second
+sentence are not wired here). -/
 def ritenutaOrganiCostituzionaliC (imponibilePeriodo : Euro) (periodiAnno : Nat) (giorni giorniAnno : Int)
     (tempoDeterminato : Bool) (detrFam : Euro) (dich : Bool) : Euro :=
   Versamenti.ritenutaOrganiCostituzionali
@@ -445,10 +480,19 @@ theorem accontoStoricoC_esempio :
 @collega tu_imposte_redditi 11 4
 Excess acconto over the year's net tax (as computed for art. 72). -/
 def eccedenzaAccontoC (accontoVersato : Euro) (anno : FattiIrpef) : Euro :=
-  Versamenti.eccedenzaAcconto accontoVersato (impostaNettaPerAcconto anno)
+  Versamenti.eccedenzaAcconto accontoVersato (max 0 (impostaNettaPerAcconto anno))
 
 theorem eccedenzaAccontoC_eq (a : Euro) (f : FattiIrpef) :
-    eccedenzaAccontoC a f = Versamenti.eccedenzaAcconto a (impostaNettaPerAcconto f) := rfl
+    eccedenzaAccontoC a f = Versamenti.eccedenzaAcconto a (max 0 (impostaNettaPerAcconto f)) := rfl
+
+/-- What art. 74 c. 1 refunds is the acconto paid in excess, never more than
+the acconto itself, even when withholdings exceed the tax (that further credit
+is the return's, not the acconto's). -/
+theorem eccedenzaAccontoC_le (a : Euro) (f : FattiIrpef) (h : 0 ≤ a) : eccedenzaAccontoC a f ≤ a := by
+  simp only [eccedenzaAccontoC, Versamenti.eccedenzaAcconto]
+  generalize impostaNettaPerAcconto f = x
+  have := Int.le_max_left 0 x
+  exact Int.max_le.mpr ⟨h, by omega⟩
 
 /-! ## Art. 72 c. 1 for IRES taxpayers ← TU redditi artt. 86, 87 -/
 
@@ -497,9 +541,9 @@ theorem accontoIresC_esempio :
 @collega tu_imposte_redditi 86 1
 Excess IRES acconto over the year's net tax. -/
 def eccedenzaAccontoIresC (accontoVersato : Euro) (anno : FattiIres) : Euro :=
-  Versamenti.eccedenzaAcconto accontoVersato (impostaNettaIresPerAcconto anno)
+  Versamenti.eccedenzaAcconto accontoVersato (max 0 (impostaNettaIresPerAcconto anno))
 
 theorem eccedenzaAccontoIresC_eq (a : Euro) (f : FattiIres) :
-    eccedenzaAccontoIresC a f = Versamenti.eccedenzaAcconto a (impostaNettaIresPerAcconto f) := rfl
+    eccedenzaAccontoIresC a f = Versamenti.eccedenzaAcconto a (max 0 (impostaNettaIresPerAcconto f)) := rfl
 
 end LeanLeggi.Codice.Collegamenti.VersamentiRedditi
