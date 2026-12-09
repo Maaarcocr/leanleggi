@@ -104,9 +104,12 @@ def remissioneInBonis (r : RemissioneInBonis) : Bool :=
 @fonte tu_adempimenti 344 2 c
 From financial year 2012, entities that missed the 5-per-mille deadlines may
 still join if a) they meet substantive requirements, b) apply and complete
-documents by 30 September, c) pay the minimum penalty without set-off. -/
+documents by 30 September (of the financial year of the share), c) pay the
+minimum penalty without set-off. -/
 def cinquePerMilleTardivo (esercizio : Int) (requisiti : Bool) (domanda : Data) (sanzioneVersata : Bool) : Bool :=
-  esercizio ≥ 2012 && requisiti && Data.le domanda ⟨domanda.anno, 9, 30⟩ && sanzioneVersata
+  esercizio ≥ 2012 && requisiti && Data.le domanda ⟨esercizio, 9, 30⟩ && sanzioneVersata
+
+theorem cinquePerMille_fuori_anno : cinquePerMilleTardivo 2026 true ⟨2027, 9, 1⟩ true = false := by decide
 
 /-! ## Art. 345 — Adesione: ambito -/
 

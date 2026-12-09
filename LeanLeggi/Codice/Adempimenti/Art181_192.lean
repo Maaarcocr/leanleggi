@@ -71,9 +71,11 @@ conducting the inquiries of c. 3.
 @fonte tu_adempimenti 181 6
 «L'accesso … e' altresi' consentito nello svolgimento dei controlli
 finalizzati alla verifica del corretto adempimento delle procedure di
-adeguata verifica ai fini fiscali». -/
+adeguata verifica ai fini fiscali». The c. 6 extension («altresi'») widens
+the purposes, not the bodies: access stays reserved to the offices of the
+Agenzia and of the Guardia di finanza named in c. 4. -/
 def accessoConsentito (a : AccessoAdeguataVerifica) : Bool :=
-  (a.agenziaOGdF && a.indagineComma3) || a.controlloAdeguataVerificaFiscale
+  a.agenziaOGdF && (a.indagineComma3 || a.controlloAdeguataVerificaFiscale)
 
 /-- @fonte tu_adempimenti 181 5
 If the CDD data are held by obliged entities of art. 3 D.Lgs. 231/2007

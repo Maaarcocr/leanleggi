@@ -258,13 +258,35 @@ The Agenzia and operators are controllers when, alone or jointly, they
 determine the purposes and means of processing (GDPR). -/
 def titolareTrattamento (determinaFinalitaEMezzi : Bool) : Bool := determinaFinalitaEMezzi
 
+/-- What an operator did towards one data subject (art. 226 cc. 2–3). -/
+structure InformativaDAC7 where
+  /-- a) told that the data will be collected and transferred under dir. 2011/16 -/
+  avvisoRaccoltaTrasferimento : Bool
+  /-- b) date the GDPR / D.Lgs. 196/2003 information was given, if at all -/
+  dataInformativaGDPR : Option Data
+  /-- the subject is a reportable seller (c. 3) -/
+  venditoreOggettoComunicazione : Bool
+  /-- c. 3: the seller was told the consideration reported under art. 220 -/
+  informatoCorrispettivi : Bool
+
 /-- @fonte tu_adempimenti 226 2 a
 @fonte tu_adempimenti 226 2 b
 @fonte tu_adempimenti 226 3
-Operators inform each person that data will be collected and transferred
-(a), and give GDPR information in time and in any case before reporting (b);
-in any case they inform sellers of the consideration reported (c. 3). -/
+Operators a) inform each person that the data will be collected and
+transferred under dir. 2011/16, and b) give the GDPR information «in tempo
+utile per poter esercitare i propri diritti … e, in ogni caso, prima che le
+informazioni siano comunicate» (the «tempo utile» test is kept as the
+strict-before bound); c. 3: reportable sellers are also told the
+consideration reported. Returns whether the operator complied, given the
+date of the report to the Agenzia. -/
 def informativaTempestiva (informativa comunicazione : Data) : Bool := Data.lt informativa comunicazione
+
+def informativaDAC7Adempiuta (i : InformativaDAC7) (comunicazione : Data) : Bool :=
+  i.avvisoRaccoltaTrasferimento &&
+  (match i.dataInformativaGDPR with
+   | some d => informativaTempestiva d comunicazione
+   | none => false) &&
+  (!i.venditoreOggettoComunicazione || i.informatoCorrispettivi)
 
 /-! ## Art. 227 — Procedura amichevole/arbitrale -/
 

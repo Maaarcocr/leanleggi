@@ -351,6 +351,16 @@ and means; providers inform data subjects of collection and transfer, and
 give GDPR information in time and in any case before reporting. -/
 def informativaCriptoTempestiva (informativa comunicazione : Data) : Bool := Data.lt informativa comunicazione
 
+/-- Compliance of a provider towards one data subject (c. 2): a) notice of
+collection and transfer under dir. 2011/16; b) GDPR / D.Lgs. 196/2003
+information given, and before the report. -/
+def informativaCriptoAdempiuta (avvisoRaccoltaTrasferimento : Bool) (dataInformativaGDPR : Option Data)
+    (comunicazione : Data) : Bool :=
+  avvisoRaccoltaTrasferimento &&
+  (match dataInformativaGDPR with
+   | some d => informativaCriptoTempestiva d comunicazione
+   | none => false)
+
 /-! ## Art. 241 -/
 
 /-- @fonte tu_adempimenti 241 2
