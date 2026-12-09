@@ -46,6 +46,11 @@ Users are relieved from the duties of title XII; if an invoice is issued,
 artt. 72 ff. apply. -/
 def dispensaTitoloXII (aderente : Bool) : Bool := aderente
 
+/-- @fonte tu_iva 149 2
+Number of the title of this TU whose duties OSS users are relieved from, as
+written: «dispensati dagli obblighi di cui al titolo XII». -/
+def titoloDispensaOSS : Nat := 12
+
 /-- @fonte tu_iva 149 3
 The request contains at least a) name or business name, b) postal and
 electronic addresses incl. websites, c) foreign tax code if provided,
@@ -212,6 +217,11 @@ def esigibilitaIOSS (accettazionePagamento : Data) : Data := accettazionePagamen
 Users are relieved from the duties of title II; artt. 72 ff. apply if an
 invoice is issued. -/
 def dispensaTitoloII (aderente : Bool) : Bool := aderente
+
+/-- @fonte tu_iva 151 3
+Number of the title whose duties IOSS users are relieved from, as written:
+«dispensati dagli obblighi di cui al titolo II». -/
+def titoloDispensaIOSS : Nat := 2
 
 /-- @fonte tu_iva 151 4
 Option by request to the Agenzia, which assigns an IOSS number; with a PE in

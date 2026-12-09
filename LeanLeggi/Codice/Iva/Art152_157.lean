@@ -45,6 +45,10 @@ def documentazioneSuRichiesta (richiesta : Bool) : Bool := richiesta
 For these operations in Italy they are relieved from the duties of title XII. -/
 def dispensaArt152 (s : SoggettoIdentificatoAltrove) : Bool := soggettoArt152 s
 
+/-- @fonte tu_iva 152 4
+Number of the title of the dispensation, as written: «titolo XII». -/
+def titoloDispensaArt152 : Nat := 12
+
 /-! ## Art. 153 — Riscossione e ripartizione -/
 
 /-- @fonte tu_iva 153 1

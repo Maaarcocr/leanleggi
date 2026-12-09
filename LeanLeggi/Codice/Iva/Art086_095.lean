@@ -390,6 +390,15 @@ def registroCorrezione (aumento : Bool) (erroreTrascrizioneCorrispettivi : Bool)
   if erroreTrascrizioneCorrispettivi then .corrispettivi87
   else if aumento then .fatture86 else .acquisti88
 
+/-- @fonte tu_iva 92 7
+Articles whose registrations c. 7 says are corrected this way, as written:
+«registrazioni di cui agli articoli 86, 88 e 95». -/
+def articoliRegistrazioniArt92c7 : List Nat := [86, 88, 95]
+
+/-- Articles of this chapter that prescribe registrations: 86 (invoices),
+87 (takings), 88 (purchases); art. 95 only governs keeping and storage. -/
+def articoliCheDisciplinanoRegistrazioni : List Nat := [86, 87, 88]
+
 /-- @fonte tu_iva 92 8
 The variations of cc. 2–5 and 7 may be made also by correcting entries:
 supplier on the registers of artt. 86/87, purchaser on art. 88. -/
