@@ -140,6 +140,57 @@ def esenteOrganizzazioniAgricole (stipulanteOrganizzazioneArt11 aFavoreDeiSoci :
 del codice dei beni culturali e del paesaggio». -/
 def esenteBeniCulturali (beneCulturale : Bool) : Bool := beneCulturale
 
+/-- How an insurance contract is treated under art. 1. -/
+inductive RegimeArt1
+  | fuoriCampo | abbonamento | esente | soggetta (aliquota : PuntiBase)
+  deriving DecidableEq, Repr
+
+/-- Facts on exemptions and tariffs, art. 1 cc. 2–7. -/
+structure FattiRegimeArt1 where
+  /-- c. 2: activity or entity whose indirect taxes are paid «in abbonamento» -/
+  impostaIndirettaInAbbonamento : Bool := false
+  /-- c. 4: listed in tabella C -/
+  inTabellaC : Bool := false
+  /-- c. 4: exempt under a special law -/
+  esenteLeggeSpeciale : Bool := false
+  /-- c. 6: contract stipulated by an art. 11 D.Lgs. 102/2004 farmers' organisation -/
+  stipulanteOrganizzazioneArt11 : Bool := false
+  /-- c. 6: in favour of its members -/
+  aFavoreDeiSoci : Bool := false
+  /-- c. 7: the insured goods are subject to the codice dei beni culturali -/
+  beneCulturale : Bool := false
+  /-- c. 1: rate of tariff A for the contract -/
+  aliqA : PuntiBase := 0
+  /-- c. 3: rate of tariff B, when the contract is listed there -/
+  aliqB : Option PuntiBase := none
+
+/-- @fonte tu_tributi_minori 1 2
+@fonte tu_tributi_minori 1 4
+@fonte tu_tributi_minori 1 7
+Art. 1 as a whole: outside the scope of c. 1 → not taxed; «non si applicano»
+to insurance of activities or entities in abbonamento (c. 2); exempt when in
+tabella C or under special laws (c. 4), for farmers' organisations (c. 6) or
+for cultural goods (c. 7); otherwise taxed at tariff B's reduced rate if
+listed there (c. 3), else at tariff A's. -/
+def regimeArt1 (a : Assicurazione) (f : FattiRegimeArt1) : RegimeArt1 :=
+  if !soggettaTariffa a then .fuoriCampo
+  else if esclusaAbbonamento f.impostaIndirettaInAbbonamento then .abbonamento
+  else if esenteTabellaC f.inTabellaC f.esenteLeggeSpeciale
+      || esenteOrganizzazioniAgricole f.stipulanteOrganizzazioneArt11 f.aFavoreDeiSoci
+      || esenteBeniCulturali f.beneCulturale then .esente
+  else .soggetta (aliquotaTariffa f.aliqA f.aliqB)
+
+/-- Tax on a premium payment under art. 1 (and art. 5 c. 1). -/
+def impostaArt1 (a : Assicurazione) (f : FattiRegimeArt1) (imponibile : Euro) : Euro :=
+  match regimeArt1 a f with
+  | .soggetta aliq => applicaPB imponibile aliq
+  | _ => 0
+
+theorem beneCulturale_esente (a : Assicurazione) (f : FattiRegimeArt1)
+    (h : soggettaTariffa a = true) (hab : f.impostaIndirettaInAbbonamento = false)
+    (hc : f.beneCulturale = true) : regimeArt1 a f = .esente := by
+  simp [regimeArt1, h, esclusaAbbonamento, hab, esenteBeniCulturali, hc]
+
 /-! ## Art. 2 — Assicurazioni obbligatorie dei veicoli e dei natanti -/
 
 inductive RischioVeicolo
@@ -224,7 +275,10 @@ D.Lgs. 68/2011), not in the Regione Siciliana; resolutions adopted before
 D.L. 16/2012 are saved. -/
 def commi4_7Applicabili (regioneSiciliana : Bool) : Bool := !regioneSiciliana
 
-def deliberaSalvata (anteriorDL16_2012 : Bool) : Bool := anteriorDL16_2012
+/-- @fonte tu_tributi_minori 2 8
+«Sono fatte salve le deliberazioni emanate prima dell'approvazione del
+decreto-legge 2 marzo 2012, n. 16». -/
+def deliberaSalvata (dataDelibera : Data) : Bool := dataDelibera.lt ⟨2012, 3, 2⟩
 
 /-! ## Art. 3 — Coassicurazione -/
 
@@ -395,8 +449,10 @@ structure PartitaRegistro where
   numeriSufficienti : Bool
   /-- @fonte tu_tributi_minori 7 3 d
   months of the arrears, current or advance instalments after the first, for
-  continuing policies; the year too when not the current one -/
-  mesiScadenzaRate : List (Nat × Option Nat)
+  continuing policies; the year too when not the current one. Each entry is
+  (month, year the instalment actually falls in, year written in the
+  register). -/
+  mesiScadenzaRate : List (Nat × Nat × Option Nat)
   /-- @fonte tu_tributi_minori 7 3 e
   period covered by the collection, for subscription policies settled by
   periodic accounts -/
@@ -404,6 +460,9 @@ structure PartitaRegistro where
   /-- @fonte tu_tributi_minori 7 3 f
   month of the contraente's payment, with the year when not the current one -/
   mesePagamento : Nat
+  /-- year in which the contraente actually paid -/
+  annoEffettivoPagamento : Nat
+  /-- year written in the register, if any -/
   annoPagamento : Option Nat
   /-- @fonte tu_tributi_minori 7 3 g
   amount collected for premium and accessories -/
@@ -414,14 +473,17 @@ structure PartitaRegistro where
 
 /-- @fonte tu_tributi_minori 7 3
 All indications are present: date when numbers are insufficient; year when
-the month is not in the current year (lettere c, d, f). -/
+the month is not in the current year (lettere c, d, f): a month of another
+year must carry that year. -/
 def partitaCompleta (p : PartitaRegistro) (annoCorrente : Nat) (polizzaContinuativa polizzaAbbonamento : Bool) : Bool :=
   -- a year left implicit (`none`) means the current year
   (p.numeriSufficienti || p.dataPolizza.isSome) &&
   (!polizzaAbbonamento || p.periodoAbbonamento.isSome) &&
   (!polizzaContinuativa || !p.mesiScadenzaRate.isEmpty) &&
-  p.mesiScadenzaRate.all (fun (m, a) => 1 ≤ m && m ≤ 12 && (a.getD annoCorrente == annoCorrente || a.isSome)) &&
-  (p.annoPagamento.getD annoCorrente == annoCorrente || p.annoPagamento.isSome)
+  p.mesiScadenzaRate.all (fun (m, eff, ind) => 1 ≤ m && m ≤ 12 &&
+    (eff == annoCorrente || ind == some eff)) &&
+  1 ≤ p.mesePagamento && p.mesePagamento ≤ 12 &&
+  (p.annoEffettivoPagamento == annoCorrente || p.annoPagamento == some p.annoEffettivoPagamento)
 
 /-- @fonte tu_tributi_minori 7 4
 Items are entered «entro il secondo mese successivo al trimestre in cui il
@@ -505,11 +567,25 @@ When the insurer uses the option, agents keep the art. 7 register for their
 operations and copies of all rendiconti sent. -/
 def obblighiAgente (assicuratoreUsaFacolta : Bool) : Bool := assicuratoreUsaFacolta
 
+/-- @fonte tu_tributi_minori 8 3
+The agent complies when, the option being used, he keeps the art. 7 register
+for his operations and a copy of every rendiconto sent to the insurer. -/
+def agenteInRegola (assicuratoreUsaFacolta tieneRegistroArt7 : Bool)
+    (rendicontiInviati copieTenute : List Nat) : Bool :=
+  !obblighiAgente assicuratoreUsaFacolta ||
+    (tieneRegistroArt7 && rendicontiInviati.all (copieTenute.contains ·))
+
 /-- @fonte tu_tributi_minori 8 4
 For art. 14 and art. 56 TU sanzioni, rendiconti whose totals have been
 carried into the register «sono considerati come parte integrante del
 registro». -/
 def rendicontoParteRegistro (totaliRiportati : Bool) : Bool := totaliRiportati
+
+/-- @fonte tu_tributi_minori 8 4
+The register as seen by art. 14 and art. 56 TU sanzioni: its own pages plus
+every rendiconto (number, totals carried?) whose totals were carried into it. -/
+def registroIntegrato (pagineRegistro : List Nat) (rendiconti : List (Nat × Bool)) : List Nat :=
+  pagineRegistro ++ (rendiconti.filter (fun r => rendicontoParteRegistro r.2)).map (·.1)
 
 /-! ## Art. 9 — Coassicurazione comunitaria -/
 
@@ -665,10 +741,33 @@ On request they supply the inspectors with the data showing that the register
 matches the records and that each policy's premiums are entered. -/
 def informazioniDovute (richiesta : Bool) : Bool := richiesta
 
+/-- Conduct of the insurer or agent during an inspection, art. 14. -/
+structure CondottaVerifica where
+  /-- c. 1: the register was requested by the art. 28 L. 1216/1961 officials or the offices -/
+  richiestaRegistro : Bool
+  registroEsibito : Bool
+  /-- c. 1: examination and comparison with books, policies, receipts, papers and art. 12 denunce allowed -/
+  riscontroConsentito : Bool
+  /-- c. 2: information requested by the inspectors -/
+  richiestaInformazioni : Bool
+  informazioniFornite : Bool
+
+/-- @fonte tu_tributi_minori 14 1
+@fonte tu_tributi_minori 14 2
+The duties of cc. 1–2 are met: on request the register is shown and its
+comparison allowed (c. 1); the information asked for is supplied (c. 2). -/
+def obblighiVerificaAdempiuti (c : CondottaVerifica) : Bool :=
+  (!esibizioneDovuta c.richiestaRegistro || (c.registroEsibito && c.riscontroConsentito)) &&
+  (!informazioniDovute c.richiestaInformazioni || c.informazioniFornite)
+
 /-- @fonte tu_tributi_minori 14 3
 On any refusal, even partial, of cc. 1–2 the inspectors draw up a processo
 verbale di constatazione (art. 151 TU adempimenti). -/
 def verbaleRifiuto (rifiutoAnchePArziale : Bool) : Bool := rifiutoAnchePArziale
+
+/-- @fonte tu_tributi_minori 14 3
+A verbale is due as soon as any duty of cc. 1–2 is not met. -/
+def verbaleDovuto (c : CondottaVerifica) : Bool := verbaleRifiuto (!obblighiVerificaAdempiuti c)
 
 /-! ## Art. 15 — Bollo e registro -/
 
@@ -685,6 +784,13 @@ def bolloSeparato (attoInerenteContrattoAssicurazione : Bool) (bolloOrdinario : 
 Those contracts, receipts and quittances are exempt from registro tax and
 from registration. -/
 def esenteRegistro (attoComma1 : Bool) : Bool := attoComma1
+
+/-- @fonte tu_tributi_minori 15 2
+Registro tax on a contract, receipt or quittance of c. 1, and whether
+registration is required: none for c. 1 acts. -/
+def registroAttoAssicurativo (attoComma1 : Bool) (impostaOrdinaria : Euro) (registrazioneOrdinaria : Bool) :
+    Euro × Bool :=
+  if esenteRegistro attoComma1 then (0, false) else (impostaOrdinaria, registrazioneOrdinaria)
 
 /-! ## Art. 16 — Rivalsa -/
 
@@ -779,6 +885,18 @@ liable with the insurer for taxes and sanctions. -/
 def solidaleRappresentante (rappresentanteOIncaricatoDiEstero : Bool) : Bool :=
   rappresentanteOIncaricatoDiEstero
 
+/-- Who answers for a foreign insurer's taxes and sanctions. -/
+inductive ObbligatoEstero | assicuratoreEstero | rappresentante | incaricatoSpeciale
+  deriving DecidableEq, Repr
+
+/-- @fonte tu_tributi_minori 20 1
+Joint debtors for a foreign insurer's taxes and sanctions (and for breaches
+of the rules): the insurer plus its representatives and special agents in
+the State. -/
+def solidaliAssicuratoreEstero (haRappresentante haIncaricatiSpeciali : Bool) : List ObbligatoEstero :=
+  [.assicuratoreEstero] ++ (if haRappresentante then [.rappresentante] else []) ++
+    (if haIncaricatiSpeciali then [.incaricatoSpeciale] else [])
+
 /-- Persons involved in an insurance taken abroad. -/
 inductive Coobbligato | contraente | assicuratoreEstero | intermediarioInItalia | perContoDi
   deriving DecidableEq, Repr
@@ -828,6 +946,17 @@ The weekly average rate used is the one valid on the day the premium was
 paid: the week whose rate applies is the week of payment. -/
 def settimanaCambio (settimanaPagamento : Nat) : Nat := settimanaPagamento
 
+/-- @fonte tu_tributi_minori 21 2
+@fonte tu_tributi_minori 21 1 a
+Rate for a premium paid on day `giorno` (days numbered from a Monday, weeks
+of seven days): the weekly average «valido per il giorno» of payment, i.e.
+the average of the daily quotations of the week before the payment week
+(lettera a). `quotazione d` = quotation of day `d`, if any. -/
+def cambioPerPagamento (quotazione : Nat → Option Cambio) (giorno : Nat) : Cambio :=
+  let s := settimanaCambio (giorno / 7)
+  if s = 0 then 0 else
+  cambioNegoziabile (((List.range 7).map (fun i => (s - 1) * 7 + i)).filterMap quotazione)
+
 /-! ## Art. 22 — Comunicazione delle infrazioni -/
 
 /-- @fonte tu_tributi_minori 22 1
@@ -838,6 +967,21 @@ def comunicaAgliUfficiFinanziari (infrazioneVigilanzaAccertata : Bool) : Bool :=
 /-- @fonte tu_tributi_minori 22 2
 Tax offices communicate to those bodies the infringements they find. -/
 def comunicaAgliOrganiVigilanza (infrazioneAccertataDagliUffici : Bool) : Bool := infrazioneAccertataDagliUffici
+
+/-- Bodies exchanging information under art. 22. -/
+inductive Organo22 | organiVigilanzaCAP | ufficiFinanziari
+  deriving DecidableEq, Repr
+
+/-- @fonte tu_tributi_minori 22 1
+@fonte tu_tributi_minori 22 2
+The two-way flow: an infringement found by the supervisory bodies (of
+insurance-supervision rules) goes to the tax offices for tax measures; one
+found by the tax offices goes to the supervisory bodies for measures under
+the insurance code. Returns the recipient, if a communication is due. -/
+def destinatarioComunicazione (accertatoDa : Organo22) (infrazioneAccertata : Bool) : Option Organo22 :=
+  match accertatoDa with
+  | .organiVigilanzaCAP => if comunicaAgliUfficiFinanziari infrazioneAccertata then some .ufficiFinanziari else none
+  | .ufficiFinanziari => if comunicaAgliOrganiVigilanza infrazioneAccertata then some .organiVigilanzaCAP else none
 
 /-! ## Art. 23 — Trentino-Alto Adige -/
 
