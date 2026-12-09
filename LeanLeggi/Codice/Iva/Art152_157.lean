@@ -171,8 +171,8 @@ def aliquotaImportazioneSpeciale (aliquotaOrdinaria : Int) (aliquotaRidotta : Op
 
 /-- @fonte tu_iva 157 1
 Natural persons in business, arts or professions apply for IVA the regime of
-TU redditi part II title I chapter XXI (flat-rate regime).
-@parziale its conditions are in TU redditi -/
+TU redditi part II title I chapter XXI (flat-rate regime); its conditions
+are computed in `Collegamenti.Iva.regimeFranchigiaNazionaleC`. -/
 def regimeFranchigiaNazionale (personaFisica requisitiCapoXXI : Bool) : Bool := personaFisica && requisitiCapoXXI
 
 /-!

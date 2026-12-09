@@ -333,4 +333,29 @@ def esenzioneTrasportoTerzoContraenteC (veicoloDaPiazza stessoComune : Bool) (di
     (contraenteDiverso : Bool) : Bool :=
   ParteB.esenzioneTrasportoTerzoContraente (esenteQ veicoloDaPiazza stessoComune distanzaKm) contraenteDiverso
 
+/-! ## Art. 64 c. 8 against art. 171 -/
+
+/-- Art. 64 c. 8 TU IVA: «Le disposizioni di cui al comma 6, lettere e), f),
+g), h) e i), si applicano alle operazioni effettuate fino al 31 dicembre
+2026.» Art. 171 c. 1: «Le disposizioni del presente testo unico si applicano a
+decorrere dal 1° gennaio 2027.» Read together, the reverse charge of c. 6
+e)–i) (mobile phones, consoles/tablets/laptops/chips, emission allowances,
+other certificates, gas and power to resellers) never applies under the TU:
+on every date from which the TU applies (yyyymmdd ≥ 20270101, the first day
+of `ParteB.testoUnicoApplicabile`) the test is false, whatever the other
+facts. -/
+theorem art64c8_vs_art171 (data : Nat) (h : 20270101 ≤ data) (cessionarioItalia autorizzazioneUE : Bool) :
+    reverseCharge .e_telefoniCellulari cessionarioItalia autorizzazioneUE data = false ∧
+    reverseCharge .f_consoleTabletLaptopChip cessionarioItalia autorizzazioneUE data = false ∧
+    reverseCharge .g_quoteEmissione cessionarioItalia autorizzazioneUE data = false ∧
+    reverseCharge .h_altreUnitaCertificati cessionarioItalia autorizzazioneUE data = false ∧
+    reverseCharge .i_gasEnergiaRivenditore cessionarioItalia autorizzazioneUE data = false := by
+  have hd : ¬ data ≤ 20261231 := by omega
+  simp [reverseCharge, termineC6eI, hd]
+
+/-- The yyyymmdd bound used above is the first day of art. 171. -/
+theorem art171_primo_giorno :
+    ParteB.testoUnicoApplicabile ⟨2027, 1, 1⟩ = true ∧ ParteB.testoUnicoApplicabile ⟨2026, 12, 31⟩ = false := by
+  decide
+
 end LeanLeggi.Codice.Iva.Collegamenti

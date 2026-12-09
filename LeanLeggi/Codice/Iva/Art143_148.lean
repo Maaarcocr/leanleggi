@@ -204,8 +204,8 @@ def ripartizioneMargineGlobale (margine : Euro) (corrispettiviPerAliquota : List
 
 /-- @fonte tu_iva 146 1
 Omissions or errors in the art. 145 cc. 2–4 registers are punished as the
-corresponding violations of art. 31 cc. 1 and 3 TU sanzioni.
-@parziale the penalty amounts are in TU sanzioni -/
+corresponding violations of art. 31 cc. 1 and 3 TU sanzioni (amounts
+computed in `Collegamenti.Iva.sanzioneRegistriMargineC`). -/
 def sanzioneRegistriMargine (violazioneRegistro145 : Bool) : Option String :=
   if violazioneRegistro145 then some "art. 31, commi 1 e 3, TU sanzioni" else none
 
