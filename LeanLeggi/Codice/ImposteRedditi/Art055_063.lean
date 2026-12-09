@@ -91,10 +91,22 @@ def categoriaCessioneQuotaStudio : CategoriaVoce := .diversi
 Positive differentials from selling or offsetting tax credits (other than
 those from tax returns; incl. art. 121 c. 2 D.L. 34/2020 bonuses) are
 income; on offsetting, against the part of the purchase cost proportional
-to the sums offset. -/
-def differenzialeCredito (compensatoOCeduto costoAcquisto valoreNominale : Euro) : Euro :=
+to the sums offset. `incasso` is the price received (sale) or the sums
+offset (offsetting); `nominaleUtilizzato` the nominal amount of credit sold
+or offset (equal to `incasso` for an offset); the cost set against it is the
+share of the purchase cost proportional to that nominal amount. -/
+def differenzialeCredito (incasso nominaleUtilizzato costoAcquisto valoreNominale : Euro) : Euro :=
   if valoreNominale = 0 then 0
-  else max 0 (compensatoOCeduto - costoAcquisto * compensatoOCeduto / valoreNominale)
+  else max 0 (incasso - costoAcquisto * nominaleUtilizzato / valoreNominale)
+
+/-- Offsetting (second period): the sums offset are both the proceeds and
+the nominal amount used. -/
+theorem differenziale_compensazione :
+    differenzialeCredito 10000 10000 8000 10000 = 2000 := by decide
+
+/-- A sale of the whole credit at 90 bought at 80: differential 10. -/
+theorem differenziale_cessione :
+    differenzialeCredito 9000 10000 8000 10000 = 1000 := by decide
 
 /-- @fonte tu_imposte_redditi 56 6-ter
 Those differentials bear a substitute tax at the rate of art. 304 cc. 1–5,

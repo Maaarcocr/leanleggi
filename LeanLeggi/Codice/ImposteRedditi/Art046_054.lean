@@ -534,8 +534,22 @@ def trasfertaImponibile (estero : Bool) : RimborsoTrasferta → Euro
       max 0 (ind - lim')
   | .analitico altre => max 0 (altre - (if estero then 2582 else 1549))
 
+/-- @fonte tu_imposte_redditi 53 7
+Fifth period: reimbursements of meals, lodging, travel and non-scheduled
+public transport (taxi, NCC) incurred in Italy are excluded only if paid
+traceably; for the armed forces, police and fire service (from 1 Jan 2025)
+the traceability condition does not apply. Expenses abroad are not
+affected. -/
 def rimborsoTrasfertaEscluso (inItalia tracciabile forzeArmatePoliziaVVF : Bool) : Bool :=
   !inItalia || tracciabile || forzeArmatePoliziaVVF
+
+/-- @fonte tu_imposte_redditi 53 7
+Fourth period: «Le indennita' o i rimborsi di spese per le trasferte
+nell'ambito del territorio comunale, tranne i rimborsi di spese di viaggio e
+trasporto comprovate e documentate, concorrono a formare il reddito.»
+Returns the taxable part. -/
+def trasfertaComunaleImponibile (indennitaERimborsi rimborsiViaggioDocumentati : Euro) : Euro :=
+  max 0 (indennitaERimborsi - rimborsiViaggioDocumentati)
 
 /-- @fonte tu_imposte_redditi 53 8
 Allowances for workers in ever-changing places, navigation and flight
