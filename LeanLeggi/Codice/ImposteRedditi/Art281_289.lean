@@ -356,6 +356,29 @@ def redditoEnergia (fonte : FonteEnergia) (kWh : Nat) (corrispettiviEnergiaSenza
   else if opzioneOrdinaria then some redditoOrdinario
   else some (pct corrispettiviEnergiaSenzaIncentivo 25 100)
 
+/-- What a farmer produces and sells under c. 1. -/
+inductive ProdottoAgroforestale
+  | energia (fonte : FonteEnergia) (kWh : Nat)
+  /-- carburanti e prodotti chimici di origine agroforestale -/
+  | carburantiOChimici (provenientiPrevalentementeDalFondo : Bool)
+  deriving DecidableEq, Repr
+
+/-- @fonte tu_imposte_redditi 288 1
+First period: production and sale by an imprenditore agricolo of renewable
+energy within the ceilings, and of agroforestry fuels and chemicals
+«provenienti prevalentemente dal fondo», «costituiscono attivita' connesse ai
+sensi dell'articolo 2135, terzo comma, del codice civile e si considerano
+produttive di reddito agrario». -/
+def redditoAgrario288 (imprenditoreAgricolo : Bool) : ProdottoAgroforestale → Bool
+  | .energia f k => imprenditoreAgricolo && k ≤ limiteAgrarieta f
+  | .carburantiOChimici prev => imprenditoreAgricolo && prev
+
+/-- @fonte tu_imposte_redditi 288 1
+Second period: the 25 % coefficient is for «persone fisiche, … societa'
+semplici e … altri soggetti di cui all'articolo 287, comma 1». -/
+def soggettoCoefficiente288 (t : TipoSoggetto) (srlOCooperativaAgricola : Bool) : Bool :=
+  t == .personaFisica || t == .societaSemplice || opzioneArt34Ammessa t srlOCooperativaAgricola true
+
 /-- @fonte tu_imposte_redditi 288 2
 Ground-mounted PV above the c. 1 ceiling «determinano il reddito d'impresa
 nei modi ordinari» (no 25 % coefficient).
