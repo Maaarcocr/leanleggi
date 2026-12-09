@@ -76,6 +76,22 @@ theorem art178c2_condizioni177_circolari (i : Immobile177) (credito : Euro) (e :
     presuppostoIpoteca178C i credito none e oggi = decide (credito ≥ euroInteri 20000) := by
   simp [presuppostoIpoteca178C, presuppostoIpoteca178, espropriazioneImmobiliareAmmessa, sogliaECarenza177c]
 
+/-- Deepened (review): the alternative is void for *every* mortgage, not only
+the first: the art. 177 c. 1 c) threshold (credit above 120,000 euro) already
+exceeds the art. 178 c. 2 floor of 20,000 euro, so the art. 177 branch of
+art. 178 c. 2 never decides anything. -/
+theorem art178c2_condizioni177_ridondanti (i : Immobile177) (credito : Euro) (ip : Option DataCivile)
+    (e : Bool) (oggi : Giorno) :
+    presuppostoIpoteca178C i credito ip e oggi = decide (credito ≥ euroInteri 20000) := by
+  simp only [presuppostoIpoteca178C, presuppostoIpoteca178, espropriazioneImmobiliareAmmessa,
+    sogliaECarenza177c]
+  by_cases h : credito > euroInteri 120000
+  · have : credito ≥ euroInteri 20000 := by
+      unfold euroInteri at *
+      exact Int.le_of_lt (Int.lt_trans (by decide) h)
+    simp [this]
+  · simp [h]
+
 /-- @fonte tu_versamenti 178 4
 @collega tu_versamenti 177 1
 @collega tu_versamenti 177 2 -/
