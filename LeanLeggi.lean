@@ -5,6 +5,8 @@ import LeanLeggi.Findings
 import LeanLeggi.Sistema.IrpefTeoremi
 import LeanLeggi.Sistema.Ravvedimento
 import LeanLeggi.Sistema.Stranezze
+import LeanLeggi.Codice.Adempimenti.AnomalieA
+import LeanLeggi.Codice.Adempimenti.AnomalieB
 import LeanLeggi.Codice.Adempimenti.Art001_018
 import LeanLeggi.Codice.Adempimenti.Art019_031
 import LeanLeggi.Codice.Adempimenti.Art032_048
@@ -41,7 +43,6 @@ import LeanLeggi.Codice.Adempimenti.Art314_338
 import LeanLeggi.Codice.Adempimenti.Art339_347
 import LeanLeggi.Codice.Adempimenti.Art348_363
 import LeanLeggi.Codice.Adempimenti.Art364_368
-import LeanLeggi.Codice.Adempimenti.AnomalieB
 import LeanLeggi.Codice.Adempimenti.VocabolarioA
 import LeanLeggi.Codice.Adempimenti.VocabolarioB
 import LeanLeggi.Codice.Base
@@ -56,6 +57,10 @@ import LeanLeggi.Codice.GiustiziaTributaria.Art096_102
 import LeanLeggi.Codice.GiustiziaTributaria.Art103_118
 import LeanLeggi.Codice.GiustiziaTributaria.Art119_131
 import LeanLeggi.Codice.GiustiziaTributaria.VocabolarioA
+import LeanLeggi.Codice.ImposteRedditi.AnomalieA
+import LeanLeggi.Codice.ImposteRedditi.AnomalieB
+import LeanLeggi.Codice.ImposteRedditi.AnomalieC
+import LeanLeggi.Codice.ImposteRedditi.AnomalieD
 import LeanLeggi.Codice.ImposteRedditi.Art011_018
 import LeanLeggi.Codice.ImposteRedditi.Art019_026
 import LeanLeggi.Codice.ImposteRedditi.Art01_10
@@ -64,7 +69,6 @@ import LeanLeggi.Codice.ImposteRedditi.Art046_054
 import LeanLeggi.Codice.ImposteRedditi.Art055_063
 import LeanLeggi.Codice.ImposteRedditi.Art064_075
 import LeanLeggi.Codice.ImposteRedditi.Art076_080
-import LeanLeggi.Codice.ImposteRedditi.AnomalieA
 import LeanLeggi.Codice.ImposteRedditi.Art081_093
 import LeanLeggi.Codice.ImposteRedditi.Art094_100
 import LeanLeggi.Codice.ImposteRedditi.Art101_104
@@ -84,7 +88,6 @@ import LeanLeggi.Codice.ImposteRedditi.Art173
 import LeanLeggi.Codice.ImposteRedditi.Art174_182
 import LeanLeggi.Codice.ImposteRedditi.Art183_186
 import LeanLeggi.Codice.ImposteRedditi.Art187_190
-import LeanLeggi.Codice.ImposteRedditi.AnomalieB
 import LeanLeggi.Codice.ImposteRedditi.Art191_200
 import LeanLeggi.Codice.ImposteRedditi.Art201_215
 import LeanLeggi.Codice.ImposteRedditi.Art216_231
@@ -92,7 +95,6 @@ import LeanLeggi.Codice.ImposteRedditi.Art232_243
 import LeanLeggi.Codice.ImposteRedditi.Art244_255
 import LeanLeggi.Codice.ImposteRedditi.Art256_268
 import LeanLeggi.Codice.ImposteRedditi.Art269_280
-import LeanLeggi.Codice.ImposteRedditi.AnomalieC
 import LeanLeggi.Codice.ImposteRedditi.Art281_289
 import LeanLeggi.Codice.ImposteRedditi.Art290_300
 import LeanLeggi.Codice.ImposteRedditi.Art301_307
@@ -104,11 +106,12 @@ import LeanLeggi.Codice.ImposteRedditi.Art340_347
 import LeanLeggi.Codice.ImposteRedditi.Art348_360
 import LeanLeggi.Codice.ImposteRedditi.Art361_370
 import LeanLeggi.Codice.ImposteRedditi.Art371_377
-import LeanLeggi.Codice.ImposteRedditi.AnomalieD
 import LeanLeggi.Codice.ImposteRedditi.VocabolarioA
 import LeanLeggi.Codice.ImposteRedditi.VocabolarioB
 import LeanLeggi.Codice.ImposteRedditi.VocabolarioC
 import LeanLeggi.Codice.ImposteRedditi.VocabolarioD
+import LeanLeggi.Codice.Iva.AnomalieA
+import LeanLeggi.Codice.Iva.AnomalieB
 import LeanLeggi.Codice.Iva.Art001_010
 import LeanLeggi.Codice.Iva.Art011_023
 import LeanLeggi.Codice.Iva.Art024_033
@@ -122,7 +125,6 @@ import LeanLeggi.Codice.Iva.Art068_071
 import LeanLeggi.Codice.Iva.Art072_075
 import LeanLeggi.Codice.Iva.Art076_077
 import LeanLeggi.Codice.Iva.Art078_085
-import LeanLeggi.Codice.Iva.AnomalieA
 import LeanLeggi.Codice.Iva.Art086_095
 import LeanLeggi.Codice.Iva.Art096_106
 import LeanLeggi.Codice.Iva.Art108_116
@@ -134,10 +136,10 @@ import LeanLeggi.Codice.Iva.Art149_151
 import LeanLeggi.Codice.Iva.Art152_157
 import LeanLeggi.Codice.Iva.Art158_168
 import LeanLeggi.Codice.Iva.Art169_171
-import LeanLeggi.Codice.Iva.AnomalieB
 import LeanLeggi.Codice.Iva.VocabolarioA
 import LeanLeggi.Codice.Iva.VocabolarioB
 import LeanLeggi.Codice.NonNormativi
+import LeanLeggi.Codice.Registro.AnomalieA
 import LeanLeggi.Codice.Registro.Art001_020
 import LeanLeggi.Codice.Registro.Art021_043
 import LeanLeggi.Codice.Registro.Art044_070
@@ -150,8 +152,8 @@ import LeanLeggi.Codice.Registro.Art132_151
 import LeanLeggi.Codice.Registro.Art152_170
 import LeanLeggi.Codice.Registro.Art171_190
 import LeanLeggi.Codice.Registro.Art191_205
-import LeanLeggi.Codice.Registro.AnomalieA
 import LeanLeggi.Codice.Registro.VocabolarioA
+import LeanLeggi.Codice.Sanzioni.AnomalieA
 import LeanLeggi.Codice.Sanzioni.Art001_013
 import LeanLeggi.Codice.Sanzioni.Art014_026
 import LeanLeggi.Codice.Sanzioni.Art027_032
@@ -162,15 +164,16 @@ import LeanLeggi.Codice.Sanzioni.Art069bis_069triciester
 import LeanLeggi.Codice.Sanzioni.Art070_085
 import LeanLeggi.Codice.Sanzioni.Art086_102
 import LeanLeggi.Codice.Sanzioni.VocabolarioA
-import LeanLeggi.Codice.Sanzioni.AnomalieA
+import LeanLeggi.Codice.TributiMinori.AnomalieA
 import LeanLeggi.Codice.TributiMinori.Art001_023
 import LeanLeggi.Codice.TributiMinori.Art024_037
 import LeanLeggi.Codice.TributiMinori.Art038_050
 import LeanLeggi.Codice.TributiMinori.Art051_061
 import LeanLeggi.Codice.TributiMinori.Art062_082
 import LeanLeggi.Codice.TributiMinori.Art083_100
-import LeanLeggi.Codice.TributiMinori.AnomalieA
 import LeanLeggi.Codice.TributiMinori.VocabolarioA
+import LeanLeggi.Codice.Versamenti.AnomalieA
+import LeanLeggi.Codice.Versamenti.AnomalieB
 import LeanLeggi.Codice.Versamenti.Art001_010
 import LeanLeggi.Codice.Versamenti.Art011_032
 import LeanLeggi.Codice.Versamenti.Art033_047
@@ -179,7 +182,6 @@ import LeanLeggi.Codice.Versamenti.Art056_071
 import LeanLeggi.Codice.Versamenti.Art072_088
 import LeanLeggi.Codice.Versamenti.Art089_104
 import LeanLeggi.Codice.Versamenti.Art105_120
-import LeanLeggi.Codice.Versamenti.AnomalieA
 import LeanLeggi.Codice.Versamenti.Art121_135
 import LeanLeggi.Codice.Versamenti.Art136_152
 import LeanLeggi.Codice.Versamenti.Art153_176
@@ -189,4 +191,3 @@ import LeanLeggi.Codice.Versamenti.Art209_222
 import LeanLeggi.Codice.Versamenti.Art223_243
 import LeanLeggi.Codice.Versamenti.VocabolarioA
 import LeanLeggi.Codice.Versamenti.VocabolarioB
-import LeanLeggi.Codice.Versamenti.AnomalieB

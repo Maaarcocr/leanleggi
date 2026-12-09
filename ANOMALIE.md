@@ -84,3 +84,49 @@ The workers who encoded each act noted these while reading the text (Normattiva,
 - **39 c.1 a)**: aircraft tax by weight applies one rate to the whole weight, so 1,000 kg pays 750 € and 1,001 kg pays 1,251.25 €.
 - **61 c.3**: reliefs «di cui all'articolo 59», which is about withholding from pensions.
 - **41 c.4**: foreign properties «classificate nelle categorie catastali A/1, A/8 e A/9», a test a foreign property cannot meet.
+
+## Review pass (14 independent reviewers): status of every lead
+
+Each act was re-read comma by comma by a second agent, who checked the leads above against the text and, where possible, proved them over the encodings. The proofs are in `LeanLeggi/Codice/<Act>/Anomalie*.lean`; all build, with no `sorry`, `axiom` or `native_decide`.
+
+### Proved (⊢)
+- **TU redditi** (`ImposteRedditi.AnomalieA`–`D`): 19 c.1 q); 39 c.7; 44 c.1 d) and 80 c.3 (same wrong lettera); 44 c.3 (unused rural buildings can never qualify); 53 c.4; 112 c.7; 91 c.1; 161 c.1 b) absorbed; 210/211 overlap (`pir_2020_due_regimi`); 221 c.5 Allegato H vs I; 236 c.1 amendment hits the wrong period (`art236_modifica_a_vuoto`); 253 c.1 retroactive exit (`siiq_secondo_dei_due`); 257 c.2 11 % credit on 20 % tax; 306 c.6 / 307 c.13 → 77 c.4 never applicable; 352 cc.2–3 election lists (347 c.2 has no duration).
+- **TU IVA** (`Iva.AnomalieA`–`B`): 61 c.1 c) / 63 c.3 → art. 57 (adjustment is in 59); 45 c.2 vs 47 c.1 plafond bases diverge; 169 hh) vs 114 c.2 a); 169 ii) vs 139 c.1 b); 162 c.1 c) vs 159 threshold; 149 c.2 / 152 c.4 vs 151 c.3 «titolo XII/II» (textual only); 133 c.5 cessation clause inverted.
+- **TU adempimenti** (`Adempimenti.AnomalieA`–`B`): 80 c.2 decree «n. 11» for n. 117; 149 has no c.2-quinquies; 202 c.1 e) profits vs capital (real, but copies DAC6 art. 3(23): deliberate); 211 c.1 e)–g) text missing while 210 cites lettera g); 286 c.4 danger reasons for partial assessments; 364/365/365-bis c.6 cuts by 30 % a tax not set for 2020–21; 365-bis c.17 «proroga» brings a 2031 term forward.
+- **TU versamenti** (`Versamenti.AnomalieA`–`B`): 49 c.1 vs c.5 (literal reading: 100 % advance); 57 c.6 b) certificate impossible for EU parents; 65 c.5 cites repealed c.4; 43 cc.3–4 → 44 c.4; 44 c.1 c)–d) wrong TUIR articles; l. 244/2007 dated 27 vs 24 Dec; 72 c.7 no rule for 2025; 122 vs 125 (artt. 75, 76, 77, 83, 86; art. 79 survives, so the lead was slightly overstated); 144 c.3-bis b) empty.
+- **TU sanzioni** (`Sanzioni.AnomalieA`): 42 c.1 vs 48 c.2 tolerance; 30 c.2 vs c.4 late IVA return; 69-quaterdecies zero sanction; 69-triciester → 149 c.2-quinquies; 69-viciessexies self-reference.
+- **TU giustizia** (`GiustiziaTributaria.AnomalieA`): 102 c.1 «69-trices»; 28 c.4 regional electoral office does not exist; 38 c.2 «servizi di cui all'art. 44»; 22-quater c.5 missing «o» (two readings diverge); 22 c.5 vs 22-ter c.1 e) minimum suspension.
+- **TU registro** (`Registro.AnomalieA`): 124 c.1 → art. 112 (forfeiture is 121 c.3); 118 c.1 → 113 c.6 (refunds are c.7); 114 c.2 suppressed lettera e).
+- **TU tributi minori** (`TributiMinori.AnomalieA`): 12 c.2 12.5 % rate is dead letter; 39 c.1 a) aircraft tax steps; 61 c.3 «agevolazione» of art. 59 is no relief; 41 c.4 luxury exception never applies abroad (assumes the cadastre covers only Italy).
+
+### Confirmed, not provable (citation or text defect with no computable effect)
+redditi 69 c.4, 98 c.4, 138 c.5 / 139 c.1, 334 c.8 (should be c.7); versamenti 54 c.6, 58 c.1; registro 110 cc.4–5 and 112 c.5 (amendment note not applied in the text); adempimenti art. 103 missing, art. 150 broken text.
+
+### Rejected
+- **redditi 132 c.1**: the reference to art. 126 is sound (see above).
+- **redditi 222 c.5 ↔ 215 c.1**: not circular; the chain ends in the IRPEF exemption, IRAP art. 10-bis and the social-security rules.
+- **versamenti 120 c.5 vs c.2**: suspension is not cancellation, so the commi are consistent.
+- **redditi 347 c.1 a) 1)**: weak; 334 c.2 restates the ETR, so the reference is defensible.
+
+### New anomalies found in review
+Proved:
+- **redditi 224 cc.1, 3** (`bonus_scalino`): one cent above three times the fixed pay makes the bonus surtax jump from 0 to 10 % of twice the fixed pay.
+- **redditi 13 c.5** (`anomalia_13_5_due_letture`): the literal text removes the detrazione for artt. 55, 75, 76 s)–t) income; the source rule keeps it.
+- **redditi 14 c.1 b)** (`anomalia_14_1_b_termine_sei_mesi_inesistente`): cites a six-month term that the lettera no longer sets.
+- **IVA 92 c.7** (`art92c7_rinvia_a_95`): registrations «di cui agli articoli 86, 88 e 95»; art. 95 has none (source: 86, 87, 88).
+- **adempimenti 125 c.3 a)** (`casoA_impossibile_bilaterale`): «rejected by at least one but not all» other States cannot occur in a bilateral case; a request rejected only by Italy has no remedy.
+- **versamenti 15 c.1 vs c.2**: spending ceiling 40 M€/yr vs authorization 10 M€/yr.
+- **versamenti 145 c.5 vs 120 c.3** (`art145_c5_eccezione_irraggiungibile`): the exception requires a notice by the Agenzia that 120 c.3 assigns to the creditor body; for comuni or INPS rolls it can never apply.
+- **versamenti 178 c.3 vs 177 c.1 c)** (`art178_c3_vs_177`): expropriation after six months even for credits ≤ 120,000 € that 177 forbids.
+- **versamenti 214 c.6 vs c.2 b), c.10 b)** (`art214_c6_vs_c10`): start dates differ (entry into force vs 8 Aug 2024).
+- **versamenti 217 c.5** (`art217_c5_revoca_sospensione_senza_oggetto`): revocation of a suspension that c.4 b) never provides.
+- **sanzioni art. 30 note (5)** (`art30_novella_1973_non_trova_il_testo`): the amendment replaces «26 ottobre 1973», but the text says 1972, so it cannot apply as written; same for 36 c.15 (`art36c15_novella_non_trova_il_testo`).
+- **sanzioni 41-bis c.2 vs 48-bis c.1** (`riduzione_di_vs_a_un_terzo`): «ridotto di un terzo» vs «ridotta a un terzo» for the same kind of payment: 666.67 € vs 333.33 € on 1,000 €.
+- **giustizia 26 cc.1–2** (`censurato_eleggibile_non_elettore`): after three years a censured judge can be elected but can never vote.
+- **registro 5 c.2 vs 44 c.1** (`art5_art44_lettereDiverse`): the same exclusion lists lettera l) in one article and not the other.
+- **registro 123 c.2** (`art123c2_restoNullo`): «un terzo … due terzi … e per il resto» leaves nothing for «il resto».
+- **tributi minori 13 c.3, 20 c.3** (`merci_mai_lettera_e`): cite lettera e) for wording that belongs to lettera d).
+- **tributi minori 1 c.5** (`giacenza_breve_esclusa_lunga_agevolata`): read literally, storage up to 60 days loses the reduced rate while longer storage keeps it.
+- **tributi minori 28-ter cc.1, 3** (`scadenze_28ter_anteriori`): deadlines in 2003–2004 for a TU applying from 2027.
+
+Not provable: redditi 347 c.3 (lettera a) for b)), 361 c.12, 228 c.3, 193 c.6; IVA 16 c.4 b) / 39 c.1 b) 2), 53 c.4, 76 cc.4, 7, 139 c.2; adempimenti 11.4 (duplicated clause), 132.5; versamenti 134 c.1, 203 c.3, 38 c.1 fifth period; giustizia 22-bis c.5; registro 13 c.1-bis.
