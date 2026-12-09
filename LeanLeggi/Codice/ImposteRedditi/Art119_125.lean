@@ -437,8 +437,8 @@ def responsabileSolidale (d : DebitoImputazione) (conseguenteImputazione : Bool)
   if conseguenteImputazione then d.imposta + d.sanzioni + d.interessi else 0
 
 /-- @fonte tu_imposte_redditi 124 10
-Art. 256 c. 2 TU adempimenti applies to the c. 1 subjects.
-@parziale pure cross-reference to another act -/
+Art. 256 c. 2 TU adempimenti applies to the c. 1 subjects (wired in
+`Collegamenti.Redditi.regolaRettificaArt124`). -/
 def rinvioArt256 : Bool := true
 
 /-- @fonte tu_imposte_redditi 124 11

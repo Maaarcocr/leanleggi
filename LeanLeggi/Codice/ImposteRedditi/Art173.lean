@@ -120,8 +120,8 @@ def designata (designataNellAtto : Option Nat) : Nat := designataNellAtto.getD 0
 /-- @fonte tu_imposte_redditi 173 14
 On request, the demerged or designated company must say where the books are
 kept; with third parties, the art. 161 c. 11 TU adempimenti attestation is
-shown; failure triggers that article's c. 5.
-@parziale the consequence is in another act -/
+shown; failure triggers that article's c. 5 (wired in
+`Collegamenti.Redditi.scrittureUtilizzabiliScissione`). -/
 def adempiuto (indicaLuoghi attestazioneTerzi : Bool) (pressoTerzi : Bool) : Bool :=
   indicaLuoghi && (!pressoTerzi || attestazioneTerzi)
 
