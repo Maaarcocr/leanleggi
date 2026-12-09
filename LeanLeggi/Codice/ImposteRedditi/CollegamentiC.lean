@@ -126,6 +126,21 @@ def erogatoreArt161ab (soggettoD38OConfidiOMicrocredito : Bool) (b : ParteB.A161
   let q := ParteB.A161.qualifica soggettoD38OConfidiOMicrocredito b
   q == .intermediario || q == .partecipazioneFinanziaria
 
+/-- @fonte tu_imposte_redditi 224 1
+The bonus surtax applies to pay from an art. 161 c. 1 a) or b) entity, as
+classified by art. 161.
+@collega tu_imposte_redditi 161 1 -/
+def soggettaC (dirigenteOCollaboratoreFinanziario : Bool) (soggettoD38OConfidiOMicrocredito : Bool)
+    (b : ParteB.A161.Bilancio) (parteFissa variabile versatoTerzoSettore : Euro) : Bool :=
+  ParteC.A224.soggetta ⟨dirigenteOCollaboratoreFinanziario, erogatoreArt161ab soggettoD38OConfidiOMicrocredito b,
+    parteFissa, variabile, versatoTerzoSettore⟩
+
+/-- A holding whose assets are 60 % holdings in intermediaries pays bonuses
+under the surtax. -/
+theorem soggettaC_esempio :
+    soggettaC true false ⟨60, 100, 0, 100, 0, 100⟩ 1000 4000 0 = true ∧
+    soggettaC true false ⟨10, 100, 0, 100, 0, 100⟩ 1000 4000 0 = false := by decide
+
 /-- Art. 161 c. 1 b) («società di partecipazione finanziaria») can never be the
 outcome of the art. 161 classification, because a) 4) («società di
 partecipazione … in intermediari finanziari») is tested first on the same

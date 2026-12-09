@@ -1,0 +1,195 @@
+file	decl	param	target	status	note
+Art01_10.lean	marittimoEscluso	naveArt6terIscrittaElenco	DL 457/1997 art. 6-ter c. 1-2	external	
+Art01_10.lean	TitoloBene.fondoPatrimoniale	art171Unico	c.c. art. 171	external	
+Art01_10.lean	quotaPresunta	quotaAtto	deed of the partnership (facts)	external	
+Art01_10.lean	redditoComplessivo	compensiArt71	tu_imposte_redditi 71 1	wired	
+Art01_10.lean	valoreNormale	mediaMercato	market prices (facts)	external	
+Art01_10.lean	deducibile	contributiSanitariArt53	tu_imposte_redditi 53 2 a	wired	
+Art01_10.lean	deducibile	h), p), q) caps	other laws (D.Lgs. 252/2005, L. 222/1985, L. 101/1989)	external	
+Art011_018.lean	impostaLorda	oneriDeducibili	tu_imposte_redditi 10 1, 10 5	wired	
+Art011_018.lean	impostaNetta	detrazioni	tu_imposte_redditi 12 1, 13 1, 13 10, 14 1	wired	
+Art011_018.lean	impostaNetta	detrazioni (artt. 15-17 and other laws)	tu_imposte_redditi 15-17	kept	each art. 15-17 relief needs its own facts (rent contracts, works); the wired list covers 12-14 and the others stay one input each
+Art011_018.lean	applicaCrediti	creditiArt185	tu_imposte_redditi 185 1	wired	
+Art011_018.lean	FonteC5.assimilato	assegnoConiugeArt10c	tu_imposte_redditi 10 1 c	kept	classification of the income received, not a result of art. 10
+Art011_018.lean	onereE	animaleAmmessoDM	ministerial decree	external	
+Art011_018.lean	onereH	limiteDM	ministerial decree	external	
+Art011_018.lean	regolamentoDM41_1998Applicabile	-	D.M. 41/1998	external	
+Art019_026.lean	rimborsoSeparato	speseSanitarieArt14d	tu_imposte_redditi 14 1 d	kept	classification of the refunded expense (fact), not a result of art. 14
+Art019_026.lean	sostitutivaEstera	aliquotaRitenuta	tu_versamenti 63 2, 55 6	wired	
+Art019_026.lean	sostitutivaEstera	utiliArt55c6	tu_versamenti 55 6	wired	
+Art019_026.lean	aliquotaMediaQuinquennio	2300 (first-bracket rate)	tu_imposte_redditi 11 1	wired	
+Art019_026.lean	prelievoRidotto	riduzioneDM	ministerial decree	external	
+Art019_026.lean	complessivoNonResidente	produced in Italy (Bool)	tu_imposte_redditi 25 1	wired	
+Art027_045.lean	UsoTerreno	redditoImpresaArt64c2c	tu_imposte_redditi 64 2	wired	
+Art027_045.lean	FattiFabbricato	vegetaliArt34c	tu_imposte_redditi 34 2 c	wired	
+Art027_045.lean	percentualeBaseC7	aumentoDM	ministerial decree	external	
+Art027_045.lean	FattiRuralita	limiteEsoneroArt133IVA	tu_iva 133 5	wired	
+Art027_045.lean	immobileStrumentale	casoArt104	tu_imposte_redditi 104 2	wired	
+Art046_054.lean	interessiPresunti	saggioLegale4	c.c. art. 1284	external	
+Art046_054.lean	utiliParadiso	giaImputatoArt186c9	tu_imposte_redditi 186 9	kept	past imputation of an earlier period (fact of the taxpayer's history)
+Art046_054.lean	esclusoCapitale	enteArt82ab	tu_imposte_redditi 82 1	wired	
+Art046_054.lean	Esclusione53.a_contributi	sanitariArt10i	tu_imposte_redditi 10 1 i	wired	
+Art046_054.lean	Regola54.d_previdenzaComplementare	imponibileD252	D.Lgs. 252/2005	external	
+Art055_063.lean	tassazioneDifferenziale	aliquotaArt304	tu_imposte_redditi 304 1	wired	
+Art055_063.lean	speseLavoro	vittoAlloggioEntroArt104	tu_imposte_redditi 104 3	wired	
+Art064_075.lean	attivitaCommercialeAiFiniFiscali	impresaArt64	tu_imposte_redditi 64 1, 64 2	wired	
+Art064_075.lean	proventiEsentiPerC2	quotaEsenteArt96	tu_imposte_redditi 69 2	wired	
+Art064_075.lean	soggettoArt66	opzioneArt287	tu_imposte_redditi 287 1 (option exercised: fact)	external	
+Art064_075.lean	percentualeEsenzione	soggettoArt5	tu_imposte_redditi 5 1, 5 3	wired	
+Art064_075.lean	beneRelativoImpresaIndividuale	merceArt94	tu_imposte_redditi 94 1 a-b	wired	
+Art064_075.lean	beneRelativoImpresaIndividuale	immobileArt45c2	tu_imposte_redditi 45 2	wired	
+Art064_075.lean	disposizioniApplicabiliImpreseMinori	list of provisions	tu_imposte_redditi 65 5, 74, 99 2, 100, 104, 108, 109, 117, 118, 119	kept	a list of whole articles applied to minor businesses; each is encoded where it stands, there is no single result to compose
+Art064_075.lean	deduzioneAutotrasportatori	importoGiornaliero	budget allocations (facts)	external	
+Art076_080.lean	plusvalenzaImmobiliare	rivalutazioneISTAT4	ISTAT index	external	
+Art076_080.lean	soggettoUEConPlusQualificate5	requisitiArt96abcd	tu_imposte_redditi 96 1	wired	
+Art076_080.lean	plusParadisoIntegrale	esimente	tu_imposte_redditi 162 2 b (proof given: fact)	external	
+Art076_080.lean	creditoCessioneParadiso	usatoArt49	tu_imposte_redditi 49 4	kept	amount already used in earlier periods; the art. 49 c. 4 encoding returns only eligibility
+Art076_080.lean	redditoDiversoNetto	p), q) gains «as under art. 95»	tu_imposte_redditi 95 2	kept	the encoding takes the net amount; art. 95 c. 2 needs business-asset facts the occasional seller has not got
+Art081_093.lean	A81.presupposto	categorieArt6	tu_imposte_redditi 6 1	kept	the categories are those of art. 6 by construction of the type
+Art081_093.lean	A82.votiPersonaFisica	votiFamiliariArt5c5	tu_imposte_redditi 5 5	wired	
+Art081_093.lean	A85.CollegamentoPeriodi	eccedenzaRiportataArt89, perditeRiportateArt93	tu_imposte_redditi 89 1, 93 1	wired	
+Art081_093.lean	A87.detrazione	onereArt14u, onereArt14dd	tu_imposte_redditi 14 1 u, 14 1 dd	wired	
+Art081_093.lean	A90.determinazione	opzioneArt287c1	tu_imposte_redditi 287 1 (option exercised: fact)	external	
+Art081_093.lean	A91.rinvioArt95c4	-	tu_imposte_redditi 95 4	wired	already composed in the act (A91.ripartizione calls A95.ripartizione)
+Art081_093.lean	A93.utilizzoPerCrediti	24 (rate)	tu_imposte_redditi 86 1	wired	
+Art094_100.lean	A94.Voce.c_partecipazioni	esenteArt96	tu_imposte_redditi 96 1	kept	field of a classification; composing it would make art. 94 depend on art. 96 facts the voce does not carry
+Art094_100.lean	A95.plusvalenzaRilevante	beneRicavoArt94	tu_imposte_redditi 94 1	wired	
+Art094_100.lean	A96.esenzioneEstesa	similareArt46	tu_imposte_redditi 46 2 a	wired	
+Art094_100.lean	A97.risarcimentoAltriDanni	dannoBeniArt94c1f, dannoBeniArt95c1b	tu_imposte_redditi 94 1 f, 95 1 b	wired	
+Art094_100.lean	A97.contributoSopravvenienza	mountain/Mezzogiorno incentives	other laws	external	
+Art094_100.lean	A98.rinvioArtt48_49	compatibile	tu_imposte_redditi 48, 49	discretion	«ove compatibili»: compatibility of each rule is a judgment
+Art101_104.lean	A101.rimanenzeFiscali	costiSpecificiOArt102	tu_imposte_redditi 102 (method adopted: fact)	external	
+Art101_104.lean	A101.obbligoMediaOFifo	sogliaStudiSettore	ministerial decree (studi di settore)	external	
+Art101_104.lean	A102.valoreCommessaCompletata	valoreArt102	tu_imposte_redditi 102 1-3	wired	
+Art101_104.lean	A104.speseLavoro	capArt109c1	tu_imposte_redditi 109 1	wired	
+Art101_104.lean	A104.deducibileStruttura	fringeBenefitArt53	tu_imposte_redditi 53 6 c	wired	
+Art101_104.lean	A104.partecipazioneUtiliDeducibile	contrattoArt118c15b	tu_imposte_redditi 118 15 b (kind of contract: fact)	external	
+Art101_104.lean	A104.costoPonderato	coeff	ministerial decree (art. 104 c. 15)	external	
+Art105_108.lean	A106.immobiliarePrevalente	commission reforms	spent study commission	external	
+Art109_110.lean	A110.minusvalenzaDeducibile	beneArt94, beneArt96	tu_imposte_redditi 94 1, 96 1	wired	
+Art109_110.lean	A110.svalutazioneImmobilizzazioni	valoreArt103, valoreArt119c2	tu_imposte_redditi 103, 119 2	kept	the art. 103 and 119 c. 2 values are valuations of booked securities with their own facts; no encoding returns the single value used here
+Art111.lean	A111.quotaMassima	coefficienteBp	ministerial decree	external	
+Art111.lean	A111.durataMinimaLeasing	veicoloArt168b	tu_imposte_redditi 168 1 b (kind of vehicle: fact)	external	
+Art111.lean	A111.residuoAffittuario	derogaArt2561	c.c. art. 2561	external	
+Art112_117.lean	A112.affittoAzienda	-	tu_imposte_redditi 111 13	wired	already composed in the act (calls A111.residuoAffittuario)
+Art112_117.lean	A117.investimentoConcessionarioGioco	concessionarioArt2c1b, investimentoArt15c2o3	D.Lgs. 41/2024	external	
+Art118.lean	A118.usufruttoPartecipazione	utiliEsclusiArt98	tu_imposte_redditi 98 2	kept	the holding «yielding» excluded dividends is a property of future dividends; a Bool fact
+Art119_125.lean	A119.costoFiscale	beneArt94abe	tu_imposte_redditi 94 1 a, b, e	wired	
+Art119_125.lean	A119.valutazioneAzioniIrrilevante	immobilizzazioneArt94c4	tu_imposte_redditi 94 4	wired	
+Art119_125.lean	A119.transferPricing	diminuzioneAmmessaArt116	tu_adempimenti 116 1	wired	
+Art119_125.lean	A121.Valore	valoreArt103, valoreArt9c4c	tu_imposte_redditi 103, 9 4 c	kept	constructors carrying an already computed value; wiring would duplicate `A121.valoreChiusura`
+Art119_125.lean	A124.accontoPartecipata	impostaArt132c2	tu_imposte_redditi 132 2	kept	art. 132 c. 2 sets a top-up procedure; the tax the advance is based on is the subsidiary's own, an input there too
+Art119_125.lean	A124.rinvioArt256	-	tu_adempimenti 256 2	wired	
+Art119_125.lean	A125.quotaImponibileSocioPF	quotaArt69c2, quotaArt70	tu_imposte_redditi 69 2, 70 1	wired	
+Art126_136.lean	A132.continua	further cases	ministerial decree (art. 136)	external	
+Art137_148.lean	A137.partecipazioneFamiliare	familiariArt5c5	tu_imposte_redditi 5 5	wired	
+Art137_148.lean	A139.Istanza	elencoImposteArt185	tu_imposte_redditi 185 (content of the ruling request: fact)	external	
+Art137_148.lean	A139	Agenzia conditions	Agenzia delle entrate	discretion	
+Art137_148.lean	A141.rimanenzeRiconosciute	valoreNormaleArt101c5	tu_imposte_redditi 101 5	wired	
+Art137_148.lean	A148.altaInflazione	criteria	ministerial decree	external	
+Art149_156.lean	A149.Voce	prodottoInItaliaArt25	tu_imposte_redditi 25 1	wired	
+Art149_156.lean	A152.beniRelativiImpresa	relativoSecondoArt74	tu_imposte_redditi 74 1, 74 4	wired	
+Art149_156.lean	A152.speseMembriReligiosi	importoCriteriL222	L. 222/1985	external	
+Art149_156.lean	A153.utiliImponibili	quotaDecreto	ministerial decree	external	
+Art157_163.lean	A158.perdeQualifica	prevalenzaCommercialeIntero	tu_imposte_redditi 158 2 (indices to be weighed)	discretion	
+Art157_163.lean	A161.qualifica	soggettoD38OConfidiOMicrocredito	D.Lgs. 38/2005, TUB	external	
+Art172.lean	A172.affrancamentoAmmesso	opzioneArt176c4	tu_imposte_redditi 176 4 (option exercised: fact)	external	
+Art173.lean	A173.adempiuto	consequence	tu_adempimenti 161 5, 161 11	wired	
+Art173.lean	A173.affrancamentoAmmesso	opzioneArt176c4	tu_imposte_redditi 176 4 (option exercised: fact)	external	
+Art174_182.lean	A179.ordineUtilizzo	group-period criteria	ministerial decree	external	
+Art183_186.lean	A184.redditoPESeparato	redditoArt150	tu_imposte_redditi 150 1, 150 3	wired	
+Art183_186.lean	A186.condizioneA	impostaVirtualeItaliana	Agenzia measure	external	
+Art191_200.lean	A191.perditeAmmesse	ammessoArt172c7	tu_imposte_redditi 172 7	wired	
+Art191_200.lean	A191.perditeAmmesse	operazioneArt188ab	tu_imposte_redditi 188 1 (kind of operation: fact)	external	
+Art191_200.lean	A192.valoreDiMercato	prezzoLiberaConcorrenza	arm's-length valuation (facts)	external	
+Art191_200.lean	A193.valoreDiMercato	prezzoLiberaConcorrenza	arm's-length valuation (facts)	external	
+Art191_200.lean	A193.FattiPerdite	limiteArt93	tu_imposte_redditi 93 1, 93 2	wired	
+Art191_200.lean	A193.FattiPerdite	operazioneArt188	tu_imposte_redditi 188 1 (kind of operation: fact)	external	
+Art191_200.lean	A193.interessiRata	tassoArt10	tu_versamenti 10 2 → ministerial decree	external	
+Art191_200.lean	A195.impresaAssociataSoglia	n	tu_imposte_redditi 195 4	kept	the threshold is a parameter by design: c. 1 u) uses 50, c. 4 uses 25
+Art191_200.lean	A198.applicabile	oicrArt82c9	tu_imposte_redditi 82 9 (kind of fund: fact)	external	
+Art201_215.lean	A203.Contratto	estensioneArt205	tu_imposte_redditi 205 2, 205 3	wired	
+Art201_215.lean	A203.percentualeAcconto	option modalities	Agenzia measure	external	
+Art201_215.lean	A204.redditoMinimo	redditoArt39c1	tu_imposte_redditi 39 1	wired	
+Art201_215.lean	A209.vincoloConcentrazione	limitePct	tu_imposte_redditi 209 4, 211 3	kept	parameter by design: 10 % in art. 209, 20 % in art. 211
+Art201_215.lean	A210.fondoVentureCapital	ogniPMIRequisitiArt21	Reg. (UE) 651/2014 art. 21	external	
+Art201_215.lean	A211.rinvio	-	tu_imposte_redditi 209, 210	discretion	«in quanto compatibili»
+Art201_215.lean	A213.imposta	aliquotaArt307	tu_imposte_redditi 307 4	wired	
+Art201_215.lean	A214	reduction amount	DPCM	external	
+Art201_215.lean	A215.Trattamento	esenteIRPEFArt222c1, irapArt10bis, previdenzaL335art2c26	tu_imposte_redditi 222 1; D.Lgs. 446/1997; L. 335/1995	kept	flags stating which regime applies; art. 222 c. 1 is an exemption with no amount to compose, the other two are outside the testi unici
+Art216_231.lean	A221.Frontaliere	tassatoArt3	Italy-Switzerland agreement art. 3	external	
+Art216_231.lean	A224.Remunerazione	erogatoreArt161ab	tu_imposte_redditi 161 1 a, b	wired	
+Art216_231.lean	A225.entroDeMinimis	massimaleDeMinimis	EU de minimis regulations	external	
+Art216_231.lean	A226.entroDeMinimis	massimaleDeMinimis	EU de minimis regulations	external	
+Art216_231.lean	A228.contrattoQualificato	aziendaleOTerritorialeArt51	D.Lgs. 81/2015 art. 51	external	
+Art216_231.lean	A228.criteriDecreto	incrementoMisurabileSecondoDM	ministerial decree	external	
+Art232_243.lean	ricaviPerVerifica	_componentiUlterioriArt49c13	tu_adempimenti 49 13	kept	the encoding already ignores the amount, as the text excludes it; nothing to compute
+Art232_243.lean	Deroga	inteseArt8	DL 138/2011 art. 8	external	
+Art232_243.lean	Forfetario.imposta	limiteOrdinario	tu_imposte_redditi 8 3	wired	
+Art232_243.lean	Forfetario.imposta	al	tu_imposte_redditi 235 2	wired	
+Art232_243.lean	entiCompetenti	modalities	Agenzia, INPS	discretion	
+Art232_243.lean	deveOperareRitenuta	articoloTUVersamenti	tu_versamenti 33, 34	kept	selects which withholding articles apply; no value to compose
+Art244_255.lean	A244.esclusoDaiControlli	avvalsoComma1EArt299c10	tu_adempimenti 299 10 (option used: fact)	external	
+Art244_255.lean	A244.ammessaPerArt76c	plusvalenzaArt76c	tu_imposte_redditi 76 1 c (kind of gain: fact)	kept	classification of the gain; `Lettera76` carries no facts to derive it
+Art244_255.lean	A246.cumulabile	conArt225, conArt226	tu_imposte_redditi 225, 226 (regimes used: fact)	external	
+Art244_255.lean	SIIQ.rinvioArt57	comma	tu_versamenti 57	discretion	«in quanto compatibili»
+Art256_268.lean	A258.imponibile	rendimentiArt46n	tu_imposte_redditi 46 1 n (yields already taxed: fact)	external	
+Art256_268.lean	A264.esclusioneConsumo	aiutiResidui	Reg. (UE) 2023/2831	external	
+Art256_268.lean	A265.decadenza	ottemperaArt11	L. 59/1992 art. 11	external	
+Art256_268.lean	A268.applicabili	confidiArt106	TUB art. 106	external	
+Art269_280.lean	Cooperative.redditoEsente	interplay with art. 269 a)	tu_imposte_redditi 269 1 a	kept	the 20 % share of art. 269 is approximated; the two provisions' bases differ (net profit vs qualified income)
+Art269_280.lean	Cooperative.requisitiSoci	sociConRequisitiArt23	D.Lgs.C.P.S. 1577/1947 art. 23	external	
+Art269_280.lean	Cooperative.recuperoFondiSospensione	operazioneArt13c38_43	DL 269/2003 art. 13	external	
+Art269_280.lean	A276.rinvioDM2011	-	D.M. 8 June 2011	external	
+Art269_280.lean	A277.globale	aliquotaOrdinaria	tu_imposte_redditi 86 1 + IRAP (D.Lgs. 446/1997)	external	IRAP and regional surcharges are outside the testi unici
+Art281_289.lean	perditaSenzaLimite93	periodoArt362c2, componentiArt278c1	tu_imposte_redditi 362 2, 278 1	kept	the period and the DTA components are facts of the bank's accounts; art. 278 c. 1 returns only whether conversion is triggered
+Art281_289.lean	PosizioneCedente	perditeArt93	tu_imposte_redditi 93	kept	a stock carried from earlier periods (state), not computed in the period
+Art281_289.lean	FattiInvestimento	pmiRequisitiArt21	Reg. (UE) 651/2014 art. 21	external	
+Art281_289.lean	esenzioneRitenutaNonResidenti	soggettoArt55c4	tu_versamenti 55 4	wired	
+Art281_289.lean	obbligoComunicazione286	corrispondeUtiliANonResidentiArt55c4	tu_versamenti 55 4 (payments made: fact)	external	
+Art281_289.lean	CondizioniGiovaniAgricoltori	soggettoArt2L36_2024	L. 36/2024 art. 2	external	
+Art290_300.lean	Nave	naveArt48TuIva	tu_iva 48 1 a, 48 3	wired	
+Art290_300.lean	opzioneValida290c6	validaSecondoDl16_2012	DL 16/2012 art. 2 c. 1	external	
+Art290_300.lean	obbligoContabilitaSeparata	attivitaConnesseArt290c4	tu_imposte_redditi 290 4 (activities carried on: fact)	external	
+Art290_300.lean	addizionale298	materiale pornografico	DPCM	external	
+Art301_307.lean	FattiMaggiorazione	redditoImputatoDaPartecipataArt124	tu_imposte_redditi 124 1	wired	
+Art301_307.lean	FattiMaggiorazione	redditoImputatoDaComodoArt5	tu_imposte_redditi 5 1 + 301 (another company's result)	kept	needs the partnership's own art. 301-302 computation; it is that company's output, an input here
+Art301_307.lean	versanti302	partecipataArt124o125	tu_imposte_redditi 124, 125 (option exercised: fact)	external	
+Art301_307.lean	SocioSS.nonResidente	art55c5	tu_versamenti 55 5 (kind of partner: fact)	external	
+Art301_307.lean	trattamentoDividendoSS	aliquota55, aliquota55c5	tu_versamenti 55 1, 55 5	wired	
+Art301_307.lean	obbligoDichiarazione304	opzioneArt306	tu_imposte_redditi 306 (option exercised: fact)	external	
+Art301_307.lean	esenteNonResidente	soggettoArt67c1	tu_versamenti 67 1	wired	
+Art301_307.lean	opzioneAmministratoAmmessa	operatoreVaspArt3	D.Lgs. 231/2007 art. 3	external	
+Art301_307.lean	valoreConferimento	valoreArt306c7	tu_imposte_redditi 306 7	kept	value of the instruments when they left the art. 306 regime: a past-period figure
+Art301_307.lean	termineDichiarazioneGestore	enteArt82c1aOd	tu_imposte_redditi 82 1	wired	
+Art308_321.lean	quotaTerziIpotetica	hypothetical consolidation	OECD GloBE rules	external	
+Art308_321.lean	esclusioneFaseInizialeQdmtt	_esclusioneArt356	tu_imposte_redditi 356	kept	the rule disapplies art. 356: the result is false whatever art. 356 gives
+Art322_326.lean	Partecipazione	entitaInvestimentoArt350	tu_imposte_redditi 350 (option exercised: fact)	external	
+Art322_326.lean	Variazioni323	plusMinusArt342	tu_imposte_redditi 342	kept	art. 342 is an election on the treatment of gains; the excluded amount is an accounting figure
+Art322_326.lean	redditoRettificato323	sign of adjustments	OECD GloBE art. 3.2.1	external	
+Art322_326.lean	erroreNellEsercizioCorrente	opzioneArt332	tu_imposte_redditi 332 (option exercised: fact)	external	
+Art327_332.lean	imposteRilevantiRettificate	differite329	tu_imposte_redditi 329	kept	art. 329 recomputes each deferred tax item; the total is an aggregate of accounting data
+Art333_339bis.lean	EccezioniSafeHarbourQdmtt	senzaRegoleArt354	foreign QDMTT rules (facts)	external	
+Art333_339bis.lean	riduzioneSalari	imputabiliArt324	tu_imposte_redditi 324 4	wired	
+Art340_347.lean	differiteTrasferite	eAnticipataArt330	tu_imposte_redditi 330 (kind of deferred tax: fact)	external	
+Art348_360.lean	EntitaInvestimento	imposteArt331	tu_imposte_redditi 331	kept	art. 331 says to whom taxes are allocated, not how much; the amounts come from the accounts
+Art348_360.lean	ContenutoRidotto	infoArt315, infoArt320	tu_imposte_redditi 315, 320 (content of the return: fact)	external	
+Art348_360.lean	aliquotaSostanzaTransitoria	allegatoC	tu_imposte_redditi all.C	wired	already composed in the act (AllegatoC.lean)
+Art361_370.lean	soggettoImpostaStraordinaria	bancaArt1Tub	TUB art. 1	external	
+Art361_370.lean	distribuzioneImputataRiserva	quotaArt37	TUB art. 37	external	
+Art361_370.lean	perditeUtilizzabili362	perditeOrdinarieUtilizzabili	tu_imposte_redditi 93 1	wired	
+Art361_370.lean	InvestimentoIper	beniAllegatiEF	tu_imposte_redditi all.E, all.F	wired	already composed in the act (AllegatoE.lean)
+Art361_370.lean	InvestimentoIper.autoproduzioneRinnovabile	moduliArt12	DL 181/2023 art. 12	external	
+Art371_377.lean	deduzioneInteressiGrandfathering	deducibileArt105	tu_imposte_redditi 105 2	wired	
+Art371_377.lean	disposizioneCessataApplicabile	derivatoValutatoArt13bisC5Esistente	old TUIR art. 13-bis (facts)	external	
+Art371_377.lean	scomputoSostitutivaRiallineamento	dovutaArt277	tu_imposte_redditi 277 1	wired	
+Art371_377.lean	redditoPerRequisiti	redditiArt3c3f	tu_imposte_redditi 3 3 f	wired	
+Art371_377.lean	rinvioDisposizioneAbrogata	vecchia, nuova	tu_imposte_redditi 376 2 (generic renvoi)	kept	generic rule over any repealed provision; no single target
+Art371_377.lean	beneficioC11Spettante	ENEA authorization	spending authorization	external	
+AllegatoA.lean	inTabella1	aggiuntaDaModificaDirettiva	Dir. 2009/133/CE annex	external	
+AllegatoB.lean	FattiSedeAffari	attribuzioneArt7	OECD Model art. 7	external	
+AllegatoB.lean	trasparentePerPresunzione	«nella misura in cui»	tu_imposte_redditi all.B 21	kept	partial transparency per item is not modelled (not a link)
+AllegatoC.lean	riduzioneSalariTransitoria	imputabiliArt324	tu_imposte_redditi 324 4	kept	same parameter as art. 335; wired in `riduzioneSalariC` for the permanent rate
+AllegatoG.lean	costoPonderatoAllegatoG	coeff	ministerial decree (art. 104 c. 15)	external	
+AllegatoG.lean	SoggettoParagrafo2	giovaneIncentiviArt27DL48	DL 48/2023 art. 27	external	
+AllegatoI.lean	FrontaliereComune	tassatoArt3	Italy-Switzerland agreement art. 3	external	
