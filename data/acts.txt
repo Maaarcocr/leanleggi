@@ -1,0 +1,18 @@
+# slug  urn   (fiscal law corpus, first batch)
+statuto_contribuente  urn:nir:stato:legge:2000-07-27;212
+tuir                  urn:nir:presidente.repubblica:decreto:1986-12-22;917
+iva                   urn:nir:presidente.repubblica:decreto:1972-10-26;633
+accertamento          urn:nir:presidente.repubblica:decreto:1973-09-29;600
+riscossione           urn:nir:presidente.repubblica:decreto:1973-09-29;602
+sanzioni_471          urn:nir:stato:decreto.legislativo:1997-12-18;471
+sanzioni_472          urn:nir:stato:decreto.legislativo:1997-12-18;472
+contenzioso_546       urn:nir:stato:decreto.legislativo:1992-12-31;546
+tu_sanzioni           urn:nir:stato:decreto.legislativo:2024-11-05;173
+tu_giustizia_trib     urn:nir:stato:decreto.legislativo:2024-11-14;175
+tu_versamenti         urn:nir:stato:decreto.legislativo:2025-03-24;33
+# testi unici applicable from 1 January 2027 (riforma fiscale, L. 111/2023)
+tu_tributi_minori     urn:nir:stato:decreto.legislativo:2024-11-05;174
+tu_registro           urn:nir:stato:decreto.legislativo:2025-08-01;123
+tu_iva                urn:nir:stato:decreto.legislativo:2026-01-19;10
+tu_imposte_redditi    urn:nir:stato:decreto.legislativo:2026-06-19;117
+tu_adempimenti        urn:nir:stato:decreto.legislativo:2026-08-05;141

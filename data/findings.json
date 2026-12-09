@@ -1,0 +1,815 @@
+[
+ {
+  "id": "E01",
+  "scope": "new",
+  "title": "TU sanzioni, art. 69-triciester, cites a comma 2-quinquies that art. 149 of the TU adempimenti does not have",
+  "refs": [
+   [
+    "tu_sanzioni",
+    "69-triciester",
+    "1",
+    "tu_adempimenti",
+    "149",
+    "2-quinquies"
+   ]
+  ],
+  "note": "Art. 149 of the TU adempimenti e accertamento (D.Lgs. 141/2026) has commi 1, 2, 2-bis, 2-ter, 2-quater and 3. The instalment rule that art. 69-triciester sanctions (\"Le somme dovute in esecuzione della risposta dell'Agenzia delle entrate possono essere versate ... in forma rateale\") is comma 2-quater. Both texts apply from 1 January 2027.",
+  "fix": "Replace \"149, comma 2-quinquies\" with \"149, comma 2-quater\"."
+ },
+ {
+  "id": "E02",
+  "scope": "new",
+  "title": "TU imposte sui redditi, art. 10: commi numbered 1, 2, 4, 5, 6 (no comma 3)",
+  "gap": [
+   "tu_imposte_redditi",
+   "10"
+  ],
+  "note": "In the Normattiva text the sentence that follows comma 2 (\"Le somme di cui al comma 1, lettera e), se assoggettate a ritenuta, sono restituite al netto della ritenuta subita e non costituiscono oneri deducibili.\") carries no number, and the next comma is numbered 4. Either the \"3.\" label was lost, or two commi were merged. To check against the Gazzetta Ufficiale text.",
+  "fix": "Number the sentence as comma 3."
+ },
+ {
+  "id": "E03",
+  "scope": "new",
+  "title": "TU versamenti e riscossione, art. 65, comma 5, cites comma 4, repealed in August 2026",
+  "refs": [
+   [
+    "tu_versamenti",
+    "65",
+    "5",
+    "tu_versamenti",
+    "65",
+    "4"
+   ]
+  ],
+  "note": "Comma 4 was repealed by D.Lgs. 5 agosto 2026, n. 141; comma 5 still says \"ferma restando l'applicazione delle sanzioni previste dal comma 4\".",
+  "fix": "Point to the provision that now holds the intermediaries' sanctions, or drop the clause."
+ },
+ {
+  "id": "E04",
+  "scope": "new",
+  "title": "TU giustizia tributaria, art. 102: \"articolo 69-trices\" (typo for 69-tricies)",
+  "refs": [
+   [
+    "tu_giustizia_trib",
+    "102",
+    "1",
+    "tu_sanzioni",
+    "69-trices",
+    null
+   ]
+  ],
+  "note": "The TU sanzioni has arts. 69-tricies, 69-triciessemel, 69-triciesbis, 69-triciester, but no \"69-trices\". The conciliation reduction is art. 69-tricies.",
+  "fix": "Read \"69-tricies\"."
+ },
+ {
+  "id": "E05",
+  "scope": "old",
+  "title": "TUIR art. 7, comma 3: \"comma 3 dell'articolo 16\" points to the rent-deduction article",
+  "refs": [
+   [
+    "tuir",
+    "7",
+    "3",
+    "tuir",
+    "16",
+    "3"
+   ]
+  ],
+  "note": "Art. 16 is \"Detrazioni per canoni di locazione\" (commi 01 to 1-sexies). The rule meant is art. 17 (\"Tassazione separata\"), comma 3. The new TU (art. 7, comma 3) reads \"salvo il disposto dell'articolo 19, comma 3\", art. 19 being its \"Tassazione separata\": the drafters fixed it.",
+  "fix": "Already fixed in the new TU; for the TUIR, read art. 17."
+ },
+ {
+  "id": "E06",
+  "scope": "old",
+  "title": "TUIR: four more references to commi that do not exist",
+  "refs": [
+   [
+    "tuir",
+    "30",
+    "4",
+    "tuir",
+    "26",
+    "5"
+   ],
+   [
+    "tuir",
+    "34",
+    "4",
+    "tuir",
+    "25",
+    "4-bis"
+   ],
+   [
+    "tuir",
+    "164",
+    "3",
+    "tuir",
+    "67",
+    "7"
+   ],
+   [
+    "tuir",
+    "190",
+    "2",
+    "tuir",
+    "40",
+    "2"
+   ],
+   [
+    "tuir",
+    "190",
+    "2",
+    "tuir",
+    "129",
+    "2"
+   ]
+  ],
+  "note": "Art. 26 has three commi, art. 25 two, art. 67 commi 1 to 1-quater, arts. 40 and 129 one each. The new TU rewrote the first three: art. 32 cites art. 31, art. 36 cites art. 30, comma 5 (serre), art. 168 cites art. 111, comma 12 (leasing).",
+  "fix": "Fixed in the new TU (art. 190 was not carried over)."
+ },
+ {
+  "id": "E07",
+  "scope": "old",
+  "title": "TUIR: four references to art. 68, comma 3, repealed by L. 205/2017",
+  "refs": [
+   [
+    "tuir",
+    "24-bis",
+    "1",
+    "tuir",
+    "68",
+    "3"
+   ],
+   [
+    "tuir",
+    "176",
+    "3",
+    "tuir",
+    "68",
+    "3"
+   ],
+   [
+    "tuir",
+    "177",
+    "1",
+    "tuir",
+    "68",
+    "3"
+   ],
+   [
+    "tuir",
+    "179",
+    "4",
+    "tuir",
+    "68",
+    "3"
+   ]
+  ],
+  "note": "Art. 24-bis (flat tax for new residents) sends excluded foreign income to the \"regime ordinario di imposizione di cui all'articolo 68, comma 3\", a comma repealed by L. 27 dicembre 2017, n. 205.",
+  "fix": "Rewritten in the new TU (arts. 176 and 246)."
+ },
+ {
+  "id": "E08",
+  "scope": "old",
+  "title": "References to the black-list decree of TUIR art. 168-bis, repealed in 2015",
+  "refs": [
+   [
+    "tuir",
+    "15",
+    "1",
+    "tuir",
+    "168-bis",
+    null
+   ],
+   [
+    "tuir",
+    "132",
+    "4",
+    "tuir",
+    "168-bis",
+    null
+   ],
+   [
+    "accertamento",
+    "27",
+    "3",
+    "tuir",
+    "168-bis",
+    null
+   ]
+  ],
+  "note": "TUIR art. 168-bis was repealed by D.Lgs. 14 settembre 2015, n. 147.",
+  "fix": "Rewritten in the new TU (art. 14 cites the list of the TU versamenti)."
+ },
+ {
+  "id": "E09",
+  "scope": "old",
+  "title": "TUIR art. 100, comma 2, cites art. 154, comma 4, repealed in 2015",
+  "refs": [
+   [
+    "tuir",
+    "100",
+    "2",
+    "tuir",
+    "154",
+    "4"
+   ]
+  ],
+  "note": "Art. 154 was repealed by D.Lgs. 147/2015. The new TU (art. 109, comma 2) cites art. 159, comma 6.",
+  "fix": "Fixed in the new TU."
+ },
+ {
+  "id": "E10",
+  "scope": "old",
+  "title": "References to DPR 600 art. 37-bis (anti-avoidance), repealed in 2015",
+  "refs": [
+   [
+    "tuir",
+    "109",
+    "3-quater",
+    "accertamento",
+    "37-bis",
+    null
+   ],
+   [
+    "contenzioso_546",
+    "30",
+    "2",
+    "accertamento",
+    "37-bis",
+    null
+   ]
+  ],
+  "note": "Art. 37-bis was repealed by D.Lgs. 5 agosto 2015, n. 128, whose art. 1, comma 2, adds: \"Le disposizioni che richiamano tale articolo si intendono riferite all'articolo 10-bis della legge 27 luglio 2000, n. 212\". The meaning is saved by that clause, the text was never updated. The new TU (art. 118, comma 6) cites art. 10-bis.",
+  "fix": "Fixed in the new TU."
+ },
+ {
+  "id": "E11",
+  "scope": "old",
+  "title": "References to TUIR arts. 62, 97, 98 and 123, repealed by L. 244/2007",
+  "refs": [
+   [
+    "tuir",
+    "121",
+    "1",
+    "tuir",
+    "123",
+    null
+   ],
+   [
+    "tuir",
+    "124",
+    "1",
+    "tuir",
+    "123",
+    null
+   ],
+   [
+    "tuir",
+    "124",
+    "1",
+    "tuir",
+    "97",
+    "2"
+   ],
+   [
+    "tuir",
+    "138",
+    "1",
+    "tuir",
+    "97",
+    "2"
+   ],
+   [
+    "tuir",
+    "134",
+    "1",
+    "tuir",
+    "98",
+    null
+   ],
+   [
+    "tuir",
+    "43",
+    "2",
+    "tuir",
+    "62",
+    "1-bis"
+   ],
+   [
+    "accertamento",
+    "26-quater",
+    "3",
+    "tuir",
+    "98",
+    null
+   ],
+   [
+    "accertamento",
+    "27",
+    "3-bis",
+    "tuir",
+    "98",
+    null
+   ]
+  ],
+  "note": "All four articles were repealed by L. 24 dicembre 2007, n. 244. The new TU (arts. 130, 132 and 144) keeps the references to arts. 97 and 123 but adds \"nel testo previgente alle modifiche apportate dalla legge 24 dicembre 2007, n. 244\": the drafters treated the TUIR wording as stale and fixed it.",
+  "fix": "Fixed in the new TU."
+ },
+ {
+  "id": "E12",
+  "scope": "old",
+  "title": "TUIR: references to art. 13, comma 2, and art. 106, comma 5, repealed by L. 147/2013",
+  "refs": [
+   [
+    "tuir",
+    "13",
+    "5",
+    "tuir",
+    "13",
+    "2"
+   ],
+   [
+    "tuir",
+    "13",
+    "5-bis",
+    "tuir",
+    "13",
+    "2"
+   ],
+   [
+    "tuir",
+    "21",
+    "4",
+    "tuir",
+    "13",
+    "2"
+   ],
+   [
+    "tuir",
+    "114",
+    "2",
+    "tuir",
+    "106",
+    "5"
+   ]
+  ],
+  "note": "Both commi were repealed by L. 27 dicembre 2013, n. 147. Art. 13, comma 5, reads \"non cumulabile con quelle previste ai commi 1, 2, 3 e 4 del presente articolo\".",
+  "fix": "Rewritten in the new TU (arts. 13 and 123)."
+ },
+ {
+  "id": "E13",
+  "scope": "old",
+  "title": "Cross-act references to TUIR provisions that no longer exist",
+  "refs": [
+   [
+    "sanzioni_471",
+    "8",
+    "3-quater",
+    "tuir",
+    "167",
+    "8-quater"
+   ],
+   [
+    "riscossione",
+    "25",
+    "1",
+    "tuir",
+    "20",
+    null
+   ],
+   [
+    "accertamento",
+    "61",
+    "3",
+    "tuir",
+    "75",
+    "4"
+   ]
+  ],
+  "note": "TUIR art. 167 (CFC) has commi 1 to 13, with 4-bis to 4-quater, and no comma 8-quater; art. 20 was repealed by D.Lgs. 5 dicembre 2005, n. 252; art. 75 has two commi.",
+  "fix": "Update the citations."
+ },
+ {
+  "id": "E14",
+  "scope": "old",
+  "title": "DPR 600: references to the filing rules repealed by DPR 322/1998 and DPR 126/2003",
+  "refs": [
+   [
+    "accertamento",
+    "1",
+    "4",
+    "accertamento",
+    "8",
+    "1"
+   ],
+   [
+    "accertamento",
+    "1",
+    "4",
+    "accertamento",
+    "7-bis",
+    null
+   ],
+   [
+    "accertamento",
+    "1",
+    "4",
+    "accertamento",
+    "12",
+    null
+   ],
+   [
+    "accertamento",
+    "2",
+    "1",
+    "accertamento",
+    "8",
+    "1"
+   ],
+   [
+    "accertamento",
+    "3",
+    "3",
+    "accertamento",
+    "8",
+    null
+   ],
+   [
+    "accertamento",
+    "4",
+    "1",
+    "accertamento",
+    "8",
+    "1"
+   ],
+   [
+    "accertamento",
+    "5",
+    "4",
+    "accertamento",
+    "8",
+    null
+   ],
+   [
+    "accertamento",
+    "6",
+    "5",
+    "accertamento",
+    "8",
+    null
+   ],
+   [
+    "accertamento",
+    "12-bis",
+    "1",
+    "accertamento",
+    "12",
+    "11"
+   ],
+   [
+    "accertamento",
+    "39",
+    "1",
+    "accertamento",
+    "7",
+    null
+   ],
+   [
+    "accertamento",
+    "65",
+    "3",
+    "accertamento",
+    "12",
+    "2"
+   ]
+  ],
+  "note": "Arts. 7, 8 and 12 were repealed by D.P.R. 22 luglio 1998, n. 322, art. 7-bis by D.P.R. 16 aprile 2003, n. 126. The sentence of art. 65 that cites art. 12 is marked \"(( ))\" in Normattiva, i.e. it was inserted or changed by a later amendment. The commi of DPR 600 are not numbered in the official text: the comma numbers here are counted from its line breaks.",
+  "fix": "Point to DPR 322/1998 (or to the TU adempimenti from 2027)."
+ },
+ {
+  "id": "E15",
+  "scope": "old",
+  "title": "DPR 600: other references to repealed articles",
+  "refs": [
+   [
+    "accertamento",
+    "14",
+    "3",
+    "accertamento",
+    "17",
+    null
+   ],
+   [
+    "accertamento",
+    "20",
+    "1",
+    "accertamento",
+    "17",
+    null
+   ],
+   [
+    "accertamento",
+    "32",
+    "3",
+    "accertamento",
+    "34",
+    null
+   ],
+   [
+    "accertamento",
+    "68",
+    "1",
+    "accertamento",
+    "45",
+    null
+   ],
+   [
+    "accertamento",
+    "71",
+    "3",
+    "accertamento",
+    "46",
+    null
+   ],
+   [
+    "accertamento",
+    "71",
+    "6",
+    "accertamento",
+    "9",
+    "4"
+   ],
+   [
+    "accertamento",
+    "73",
+    "3",
+    "accertamento",
+    "54",
+    "3"
+   ],
+   [
+    "accertamento",
+    "68",
+    "2",
+    "riscossione",
+    "12",
+    "6"
+   ]
+  ],
+  "note": "Art. 17 was repealed in 1978, art. 34 in 1991, art. 45 in 2010, arts. 46 and 54 by D.Lgs. 471/1997, art. 9 by DPR 322/1998. DPR 602 art. 12 has commi 1 to 4 and 4-bis, so there is no \"sesto comma\". Arts. 71 and 73 are transitional rules of 1973-75.",
+  "fix": "Update or repeal."
+ },
+ {
+  "id": "E16",
+  "scope": "old",
+  "title": "DPR 600 art. 27-ter: \"articolo 4428/11/031 del testo unico\"",
+  "refs": [
+   [
+    "accertamento",
+    "27-ter",
+    "1",
+    "accertamento",
+    "4428",
+    null
+   ]
+  ],
+  "note": "The consolidated text reads \"strumenti finanziari similari alle azioni di cui all'articolo 4428/11/031 del testo unico delle imposte sui redditi\". No article of any act has that number; the meaning is TUIR art. 44, comma 2, lettera a). This may be a corruption in Normattiva's consolidated text rather than in the law: to check against the Gazzetta Ufficiale.",
+  "fix": "Read \"articolo 44, comma 2, lettera a)\"."
+ },
+ {
+  "id": "E17",
+  "scope": "old",
+  "title": "D.Lgs. 546/1992 art. 6, comma 2: abstention of tax judges tied to art. 13, comma 3, repealed in 2002",
+  "refs": [
+   [
+    "contenzioso_546",
+    "6",
+    "2",
+    "contenzioso_546",
+    "13",
+    "3"
+   ]
+  ],
+  "note": "Art. 13 was repealed by D.P.R. 30 maggio 2002, n. 115. The TU giustizia tributaria (art. 51, comma 2) cites \"articolo 139, comma 2, del decreto del Presidente della Repubblica 30 maggio 2002, n. 115\".",
+  "fix": "Fixed in the TU."
+ },
+ {
+  "id": "E18",
+  "scope": "old",
+  "title": "DPR 633 (IVA): references to articles repealed between 1982 and 1999",
+  "refs": [
+   [
+    "iva",
+    "30",
+    "2",
+    "iva",
+    "28",
+    null
+   ],
+   [
+    "iva",
+    "36",
+    "6",
+    "iva",
+    "28",
+    "1"
+   ],
+   [
+    "iva",
+    "36",
+    "6",
+    "iva",
+    "33",
+    null
+   ],
+   [
+    "iva",
+    "38",
+    "1",
+    "iva",
+    "33",
+    null
+   ],
+   [
+    "iva",
+    "54",
+    "2",
+    "iva",
+    "33",
+    null
+   ],
+   [
+    "iva",
+    "54",
+    "2",
+    "iva",
+    "51-bis",
+    null
+   ],
+   [
+    "iva",
+    "54-bis",
+    "2",
+    "iva",
+    "33",
+    "1"
+   ],
+   [
+    "iva",
+    "55",
+    "1",
+    "iva",
+    "33",
+    null
+   ],
+   [
+    "iva",
+    "55",
+    "2",
+    "iva",
+    "28",
+    null
+   ],
+   [
+    "iva",
+    "55",
+    "3",
+    "iva",
+    "33",
+    null
+   ],
+   [
+    "iva",
+    "60",
+    "6",
+    "iva",
+    "44",
+    null
+   ],
+   [
+    "iva",
+    "64",
+    "1",
+    "iva",
+    "46",
+    "5"
+   ],
+   [
+    "iva",
+    "70",
+    "2",
+    "iva",
+    "46",
+    "3"
+   ],
+   [
+    "iva",
+    "74",
+    "4",
+    "iva",
+    "33",
+    null
+   ],
+   [
+    "iva",
+    "74-bis",
+    "2",
+    "iva",
+    "33",
+    null
+   ],
+   [
+    "iva",
+    "77",
+    "1",
+    "iva",
+    "28",
+    null
+   ],
+   [
+    "iva",
+    "81",
+    "1",
+    "iva",
+    "43",
+    "5"
+   ],
+   [
+    "iva",
+    "81",
+    "2",
+    "iva",
+    "31",
+    null
+   ],
+   [
+    "iva",
+    "81",
+    "2",
+    "iva",
+    "33",
+    "2"
+   ],
+   [
+    "iva",
+    "86",
+    "1",
+    "iva",
+    "50",
+    "4"
+   ],
+   [
+    "iva",
+    "88",
+    "1",
+    "iva",
+    "28",
+    null
+   ],
+   [
+    "iva",
+    "88",
+    "1",
+    "iva",
+    "31",
+    null
+   ]
+  ],
+  "note": "Art. 28 (annual return) was repealed by DPR 322/1998, art. 33 (quarterly payments) by DPR 542/1999, arts. 31 and 51-bis by L. 413/1991, arts. 43, 44 and 46 by D.Lgs. 471/1997, art. 50 in 1982. Art. 30, comma 2, the VAT refund rule, still computes the credit from \"l'ammontare detraibile di cui al n. 3) dell'articolo 28\". The commi of DPR 633 are not numbered in the official text: the comma numbers here are counted from its line breaks.",
+  "fix": "Replaced by the TU IVA from 2027 (e.g. art. 114 for art. 30)."
+ },
+ {
+  "id": "E19",
+  "scope": "old",
+  "title": "DPR 602: references to repealed articles",
+  "refs": [
+   [
+    "riscossione",
+    "5-bis",
+    "4",
+    "riscossione",
+    "93",
+    null
+   ],
+   [
+    "riscossione",
+    "100",
+    "5",
+    "riscossione",
+    "18",
+    null
+   ],
+   [
+    "riscossione",
+    "103",
+    "1",
+    "riscossione",
+    "23",
+    null
+   ]
+  ],
+  "note": "Art. 93 was repealed by D.Lgs. 471/1997, arts. 18 and 23 by D.Lgs. 26 febbraio 1999, n. 46.",
+  "fix": "Update or repeal."
+ }
+]
