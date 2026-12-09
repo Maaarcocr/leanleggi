@@ -51,7 +51,10 @@ import LeanLeggi.Codice.Adempimenti.CollegamentiB
 import LeanLeggi.Codice.Adempimenti.VocabolarioA
 import LeanLeggi.Codice.Adempimenti.VocabolarioB
 import LeanLeggi.Codice.Base
+import LeanLeggi.Codice.Collegamenti.AdempimentiIvaRegistro
 import LeanLeggi.Codice.Collegamenti.AdempimentiRedditi
+import LeanLeggi.Codice.Collegamenti.AdempimentiSanzioni
+import LeanLeggi.Codice.Collegamenti.AdempimentiVersamenti
 import LeanLeggi.Codice.GiustiziaTributaria.AnomalieA
 import LeanLeggi.Codice.GiustiziaTributaria.AnomalieAllegati
 import LeanLeggi.Codice.GiustiziaTributaria.Art001_012

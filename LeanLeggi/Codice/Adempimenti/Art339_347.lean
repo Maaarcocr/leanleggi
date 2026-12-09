@@ -213,8 +213,8 @@ def adesioneIndirettaAmmessa (beniAtto beniAdesione : List String) (disposizioni
   disposizioniAutonome || beniAtto.all (beniAdesione.contains ·)
 
 /-- @fonte tu_adempimenti 347 3
-Penalties after settlement: art. 69-viciesocties TU sanzioni.
-@parziale renvoi -/
+Penalties after settlement: art. 69-viciesocties TU sanzioni (wired in
+`Collegamenti.AdempimentiSanzioni`). -/
 def regolaSanzioniAdesioneIndiretta : String := "art. 69-viciesocties TU sanzioni"
 
 end LeanLeggi.Codice.Adempimenti.ParteB

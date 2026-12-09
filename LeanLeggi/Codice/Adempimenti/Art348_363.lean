@@ -216,8 +216,8 @@ def termineQuietanza (versamento : Data) : Data := versamento.addGiorni 10
 /-- @fonte tu_adempimenti 353 5
 @fonte tu_adempimenti 361 1
 Payment by F24 (artt. 3 and 9 TU versamenti), save other methods by tax
-kind; on default in instalments art. 96 TU versamenti applies.
-@parziale renvoi to TU versamenti for default -/
+kind; on default in instalments art. 96 TU versamenti applies (wired in
+`Collegamenti.AdempimentiVersamenti`). -/
 def modalitaPagamentoAdesione (modalitaSpecifica : Option String) : String :=
   modalitaSpecifica.getD "F24 (artt. 3 e 9 TU versamenti)"
 
