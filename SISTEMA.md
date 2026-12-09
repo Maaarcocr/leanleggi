@@ -76,3 +76,35 @@ At 20,000 euro an employee pays 1,957.80, a pensioner 3,385.20 and a self-employ
 - Regional and municipal surcharges, social contributions, the assegno unico and other benefits, which create further cliffs.
 - Mixed incomes, part-year work (the detrazioni are pro-rated) and family detrazioni (art. 12).
 - Rounding to the cent: the model truncates where the law is silent. This changes amounts by at most a cent and does not affect any cliff.
+
+## Weird conditions
+
+Proved in [`LeanLeggi/Sistema/Stranezze.lean`](LeanLeggi/Sistema/Stranezze.lean). A scan of every comma of the 16 acts (plus L. 207/2024 and D.L. 3/2020) for thresholds whose boundary value is covered by both sides or by neither found one real case (§1). The rest come from the IRPEF model.
+
+### 1. A town of exactly 15,000 inhabitants has no cap
+
+L. 83/2023 (frontier workers under the Italy–Switzerland tax agreement), art. 10 c. 5, as rewritten by L. 207/2024 art. 1 c. 101:
+
+> «…non puo' eccedere la quota del 4 per cento per i comuni con popolazione **superiore a 15.000** abitanti e del 3 per cento per i comuni con popolazione **inferiore a 15.000** abitanti.»
+
+Both bounds are strict, so a town of exactly 15,000 falls under neither. `tetto_solo_buco` proves this is the only population with no cap. Before 2025 the text set a single 3% cap, so the gap was introduced by the amendment.
+
+### 2. A provision that can never change the result
+
+TU art. 11 c. 2 (TUIR art. 11 c. 2) exempts people whose only income is a full-year pension up to 7,500 euro plus land up to 185.92 euro and their main home: «l'imposta non e' dovuta». Since the pension detrazione rose to 1,955 euro, all such people already owe nothing. Their income is at most 7,685.92 euro, inside the 8,500 no-tax area (`art11c2_superfluo`). The provision was carried into the 2027 testo unico even though it has no effect on IRPEF.
+
+### 3. The "incapienza" test no longer tests incapienza
+
+The trattamento integrativo goes to workers whose gross tax exceeds «la detrazione spettante ai sensi dell'articolo 13, comma 1 …, diminuita dell'importo di 75 euro». In 2022 the detrazione was 1,880 euro, and the test started exactly where a worker began to owe tax (8,173.91 euro). L. 207/2024 raised the detrazione to 1,955 and subtracted 75 in the test, so the test still starts at 8,173.92 while tax now starts at 8,500. `incapienti_con_ti` proves that **every** worker between 8,173.92 and 8,500 euro owes zero IRPEF and still receives the full 1,200 euro. The test meant to separate those who pay tax from those who don't now draws the line in the wrong place.
+
+### 4. A special rule that contradicts its own formula
+
+TU art. 12 c. 5: «Se i rapporti di cui al comma 1, lettera a), numeri 1) e 3), sono uguali a zero, la detrazione non compete.» The ratio in number 1) is income / 15,000, which is zero only at zero income, where the formula gives the full 800 euro. The special rule overrides the formula at the one point where it cannot matter, since there is no tax (`c5_contraddice_formula`, `c5_irrilevante`). The next sentence («Se il rapporto … e' uguale a uno, la detrazione compete nella misura di euro 690») only repeats what the formula already gives (`c5_ripete_formula`).
+
+### 5. The spouse bonus is a tent
+
+Art. 12 c. 1 b) adds 10, 20, 30, 20, 10 euro to the spouse detrazione on narrow bands between 29,000 and 35,200, first rising and then falling. That gives three more 10-euro cliffs. At 35,000 one of them falls on the same cent where the employee's 65-euro bonus ends, so a single-earner couple loses **75 euro** for one more cent (`coppia_cliff_35000`).
+
+### 6. Not proved: credits that can't be combined, with no rule for choosing
+
+TU art. 13 cc. 5 and 6 say their detrazioni are «non cumulabile» with those of cc. 1 and 3, but don't say which one applies to someone who has both kinds of income (e.g. a part-time employee who also invoices). The text leaves the case open; in practice the taxpayer takes the larger one.
