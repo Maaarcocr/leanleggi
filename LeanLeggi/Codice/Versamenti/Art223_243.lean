@@ -11,8 +11,6 @@ riscossione, disposizioni finali)
 @nonnormativo tu_versamenti 239 1 list of repealed interpretive provisions
 @nonnormativo tu_versamenti 240 1 list of provisions that remain repealed
 @nonnormativo tu_versamenti 241 1 list of repealed provisions
-@nonnormativo tu_versamenti 241 2 renvoi clause: references to repealed provisions read as references to the corresponding TU provisions
-@nonnormativo tu_versamenti 243 1 entry into application («si applicano a decorrere dal 1° gennaio 2027»)
 -/
 namespace LeanLeggi.Codice.Versamenti.ParteB
 open LeanLeggi.Codice
@@ -353,5 +351,31 @@ For those provisions, references in this TU to the roll and the cartella
 «si intendono effettuati agli atti indicati dalle predette disposizioni» and
 to sums entered in the roll, to the sums entrusted to the agent. -/
 def rinvioRuolo242 (_a : AttoEquiparato242) (sommeAffidate : Euro) : Euro := sommeAffidate
+
+/-! ## Art. 241 c. 2 — Rinvio alle disposizioni abrogate -/
+
+/-- @fonte tu_versamenti 241 2
+«Salvo che sia diversamente previsto dal presente testo unico e fuori dei
+casi di abrogazione per incompatibilita', quando leggi, regolamenti, decreti,
+o altre norme o provvedimenti, fanno riferimento a disposizioni espressamente
+abrogate dal comma 1, il riferimento si intende alle corrispondenti
+disposizioni del presente testo unico, come riportate da ciascun articolo.»
+`corrispondente` = the TU provision that, per its article, reproduces the
+repealed one (`none` if no article reports it). Returns the TU provision the
+reference is read as, or `none` if the rule does not redirect it. -/
+def rinvioDisposizioneAbrogata241 (abrogataEspressamenteDalComma1 diversamentePrevisto
+    abrogazionePerIncompatibilita : Bool) (corrispondente : Option Rif) : Option Rif :=
+  if abrogataEspressamenteDalComma1 && !diversamentePrevisto && !abrogazionePerIncompatibilita
+  then corrispondente else none
+
+/-! ## Art. 243 — Decorrenza -/
+
+/-- @fonte tu_versamenti 243 1
+«Le disposizioni del presente testo unico si applicano a decorrere dal 1°
+gennaio 2027.» -/
+def decorrenzaTU243 : DataCivile := ⟨2027, 1, 1⟩
+
+/-- @fonte tu_versamenti 243 1 -/
+def tuApplicabile243 (oggi : Giorno) : Bool := oggi ≥ decorrenzaTU243.num
 
 end LeanLeggi.Codice.Versamenti.ParteB

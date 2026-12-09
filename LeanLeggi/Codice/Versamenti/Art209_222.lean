@@ -305,9 +305,29 @@ def termineContestazione214 (avvio : Giorno) (richiestaDocumenti trasmissione : 
       | none => r + 120
     base + 180
 
-/-- @fonte tu_versamenti 214 6 -/
-def contestabile214 (q : Quota) (decadenzaOPrescrizione soloPrescrizione : Bool) : Bool :=
-  if dal2025 q then decadenzaOPrescrizione else soloPrescrizione
+/-- Loss of the claim caused by the agent's failure (art. 214 cc. 6, 10). -/
+inductive PerditaCredito214 | decadenza | prescrizione
+  deriving DecidableEq, Repr
+
+/-- @fonte tu_versamenti 214 6
+For quotas entrusted up to 31 December 2024 only failures of art. 226 c. 1
+b) «relativamente agli adempimenti posti in essere a decorrere dalla data di
+entrata in vigore del presente decreto» count. `vigoreDecreto` is that date
+(the TU's own, not 8 August 2024: see `AnomalieB.art214_c6_vs_c10`). -/
+def adempimentoRilevante214_6 (vigoreDecreto dataAdempimento : DataCivile) : Bool :=
+  dataAdempimento.num ≥ vigoreDecreto.num
+
+/-- @fonte tu_versamenti 214 6
+The creditor may (must, on pain of decadence) serve a contestation when: for
+quotas from 1 January 2025, a failure of art. 226 c. 1 a) or b) caused the
+decadence or prescription of the claim; for quotas up to 31 December 2024, a
+failure of art. 226 c. 1 b), in duties performed from the decree's entry
+into force, caused its prescription. -/
+def contestabile214 (q : Quota) (violato : Adempimento226) (perdita : PerditaCredito214)
+    (vigoreDecreto dataAdempimento : DataCivile) : Bool :=
+  if dal2025 q then violato == .a || violato == .b
+  else violato == .b && perdita == .prescrizione
+    && adempimentoRilevante214_6 vigoreDecreto dataAdempimento
 
 /-- @fonte tu_versamenti 214 7
 The contestation must set out the circumstances analytically «a pena di
@@ -354,10 +374,17 @@ a), b) causing decadence or prescription (quotas from 2025), b) art. 226 c. 1
 b) for acts from 8 August 2024 causing prescription (quotas to 2024). -/
 def giudizioContabileAmmesso214 (q : Quota) (dolo colpaGrave violazioneAoB violazioneB
     decadenzaOPrescrizione prescrizione attoDopo8Agosto2024 : Bool) : Bool :=
+  -- `attoDopo8Agosto2024` is `adempimentoRilevante214_10 dataAdempimento`
   dolo ||
   (colpaGrave &&
     if dal2025 q then violazioneAoB && decadenzaOPrescrizione
     else violazioneB && prescrizione && attoDopo8Agosto2024)
+
+/-- @fonte tu_versamenti 214 10
+For quotas up to 2024, only duties «posti in essere a decorrere dalla data
+dell'8 agosto 2024» count (same date as c. 2 b)). -/
+def adempimentoRilevante214_10 (dataAdempimento : DataCivile) : Bool :=
+  dataAdempimento.num ≥ (DataCivile.mk 2024 8 8).num
 
 /-- @fonte tu_versamenti 214 11
 Comma 10 also applies to re-entrustment under art. 213 c. 1 c) and c. 5. -/
