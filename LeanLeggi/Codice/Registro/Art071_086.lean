@@ -148,6 +148,9 @@ structure FattiVoltura where
   /-- act not transferring immovables nor creating/transferring real rights on them -/
   nonTraslativo : Bool := false
   soggettoIva : Bool := false
+  /-- c. 1: business immovables (TU IVA art. 37 c. 1 l)): proportional tax
+  «ancorche' soggetti all'imposta sul valore aggiunto» -/
+  immobileStrumentale : Bool := false
   fusioneScissioneConferimentoAzienda : Bool := false
   /-- regularization of a de facto company from inherited business, registered
   within one year of the opening of succession -/
@@ -170,11 +173,16 @@ No tax on transfers in the State's interest or for art. 89 transfers (save its
 c. 3). -/
 def impostaCatastale (f : FattiVoltura) (valore : Euro) : Euro :=
   if f.interesseStato || (f.trasferimentoArt89 && !f.salvoArt89c3) then 0
-  else if f.nonTraslativo || f.soggettoIva || f.fusioneScissioneConferimentoAzienda
+  else if f.nonTraslativo || (f.soggettoIva && !f.immobileStrumentale)
+          || f.fusioneScissioneConferimentoAzienda
           || f.regolarizzazioneSocietaDiFattoEntroAnno then misuraFissaCatastale
   else applica valore aliquotaCatastale
 
 theorem catastale1pc : impostaCatastale {} 10000000 = 100000 := by decide
+
+/-- C. 1: a business immovable subject to IVA still bears the 10 per mille. -/
+theorem catastaleStrumentaleIva :
+    impostaCatastale { soggettoIva := true, immobileStrumentale := true } 10000000 = 100000 := by decide
 
 /-! ## Art. 80 — Obbligati -/
 
