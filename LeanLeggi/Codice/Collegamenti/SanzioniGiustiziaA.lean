@@ -4,6 +4,7 @@ import LeanLeggi.Codice.Versamenti.Art089_104
 import LeanLeggi.Codice.Versamenti.Art105_120
 import LeanLeggi.Codice.Adempimenti.Art291_294
 import LeanLeggi.Codice.Adempimenti.Art348_363
+import LeanLeggi.Codice.ImposteRedditi.Art081_093
 /-!
 # Links from the TU sanzioni and the TU giustizia tributaria to other testi unici
 
@@ -363,6 +364,29 @@ theorem incertezza_tre_norme (x : Bool) :
     GiustiziaTributaria.sanzioneApplicabile false x = !Sanzioni.nonPunibileIncertezza x false ∧
     Sanzioni.punibilePenalmente 76 x = !Sanzioni.nonPunibileIncertezza x false := by
   cases x <;> decide
+
+/-! ## TU sanzioni art. 10 c. 1 ← TU imposte sui redditi artt. 5 and 82 -/
+
+/-- @fonte tu_sanzioni 10 1
+@collega tu_imposte_redditi 82 1
+@collega tu_imposte_redditi 5 1
+«societa' o enti, con o senza personalita' giuridica di cui agli articoli 5 e
+82 del testo unico delle disposizioni legislative in materia di imposte sui
+redditi»: an IRES subject under art. 82 c. 1 (`A82.classifica`) or a
+partnership of art. 5. -/
+def caricoSanzioneEnteC (e : ImposteRedditi.ParteB.A82.Ente) (fittizioOInterposto : Bool) :
+    Option Sanzioni.CaricoSanzione :=
+  Sanzioni.caricoSanzioneEnte
+    ((ImposteRedditi.ParteB.A82.classifica e).isSome || e.forma == .societaPersone) fittizioOInterposto
+
+theorem caricoSanzioneEnteC_eq (e : ImposteRedditi.ParteB.A82.Ente) (b : Bool) :
+    caricoSanzioneEnteC e b = Sanzioni.caricoSanzioneEnte
+      ((ImposteRedditi.ParteB.A82.classifica e).isSome || e.forma == .societaPersone) b := rfl
+
+theorem carico_srl_e_snc :
+    caricoSanzioneEnteC ⟨.srl, true, true⟩ false = some .societaOEnte ∧
+    caricoSanzioneEnteC ⟨.societaPersone, true, true⟩ true = some .personaFisicaCheHaAgito ∧
+    caricoSanzioneEnteC ⟨.altro, true, false⟩ false = none := by decide
 
 /-! ## TU sanzioni art. 69-triciessemel ← TU adempimenti art. 294 cc. 1–2 -/
 
