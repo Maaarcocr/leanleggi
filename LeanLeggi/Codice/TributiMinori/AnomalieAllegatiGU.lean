@@ -39,20 +39,14 @@ theorem B1_vita_esente_C11 :
       { voceB := some .b1, voceC := some .c11 } = .esente ∧
     aliquotaAllegato1 { voceB := some .b1 } = some ⟨250, 40000⟩ := by decide
 
-/-- Tabella A art. 19 (L. 199/2025): «Assicurazioni dei rischi (compresi
-quelli di cui agli artt. 4, 5, 6, 7, 15, 17 e 24) inerenti al veicolo o al
-natante … anche nel caso in cui non siano assicurati con lo stesso contratto
-dell'assicurazione obbligatoria» — 12,50; art. 5 («disgrazie accidentali»)
-2,50; art. 24 («Assicurazioni assistenza») 10; art. 4 («responsabilita'
-civile generale») 21,25. The same risk is taxed five times as much (accident
-cover) or less (liability) according to whether it is linked to a vehicle,
-even under a separate contract. -/
-theorem A19_assorbe_rischi :
-    aliquotaA .a5 = 250 ∧ aliquotaA .a24 = 1000 ∧ aliquotaA .a4 = 2125 ∧ aliquotaA .a19 = 1250 ∧
-    impostaAllegato1 { ramo := .veicoliNaviAeromobili, immatricolatoInItalia := true } {}
-      { voceA := some .a19 } 100000 = 5 * impostaAllegato1
-        { ramo := .danniAltro, contraenteCollegatoItalia := true } {} { voceA := some .a5 } 100000 := by
-  decide
+/-! Withdrawn: `A19_assorbe_rischi` («the same risk is taxed five times as
+much … according to whether it is linked to a vehicle»). Tabella A art. 19, as
+substituted by L. 199/2025, expressly includes in the 12,50 % item the risks
+«di cui agli artt. 4, 5, 6, 7, 15, 17 e 24» inerenti al veicolo, «anche nel
+caso in cui non siano assicurati con lo stesso contratto», in line with art. 2
+c. 1 («ivi comprese le assicurazioni relative al rischio di infortunio del
+conducente e quelle relative al rischio di assistenza stradale»): a deliberate
+rate choice, not a defect of the text. -/
 
 /-- Every tabella A item but art. 24. -/
 def tutteVociA : List VoceA :=
