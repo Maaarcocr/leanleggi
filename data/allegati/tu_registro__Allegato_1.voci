@@ -1,0 +1,111 @@
+# tu_registro allegato 1 (imposta di registro): tariffa parte I, parte II, tabella. Tabella art. 15 is missing from the .txt (cut); taken from data/akn/tu_registro.xml.
+tu_registro	all.1	I.1.1	Atti traslativi a titolo oneroso della proprieta' di beni immobili
+tu_registro	all.1	I.1.2	Nei casi di cui al comma 1, l'imposta non puo' essere inferiore a 1.000 euro
+tu_registro	all.1	I.1.3	Gli atti assoggettati all'imposta di cui ai commi 1 e 2 ... esenti dall'imposta di bollo
+tu_registro	all.1	I.1.notaI.1	Ai fini dell'applicazione dell'aliquota del 2 per cento ... condizioni
+tu_registro	all.1	I.1.notaI.2	In caso di cessioni soggette ad imposta sul valore aggiunto le dichiarazioni
+tu_registro	all.1	I.1.notaI.3	Le agevolazioni di cui al comma 1 ... spettano per l'acquisto ... delle pertinenze
+tu_registro	all.1	I.1.notaI.4	In caso di dichiarazione mendace o di trasferimento ... prima del decorso del termine di cinque anni
+tu_registro	all.1	I.1.notaI.5	L'aliquota del 2 per cento si applica anche agli atti di acquisto per i quali l'acquirente non soddisfa il requisito di cui al comma 1, lettera c)
+tu_registro	all.1	I.1.notaI.6	Le dichiarazioni ... sono rese dall'interessato nella dichiarazione di successione o nell'atto di donazione
+tu_registro	all.1	I.1.notaI.7	Ai contribuenti che provvedono ad acquisire ... entro un anno ... credito d'imposta
+tu_registro	all.1	I.1.notaI.8	Il credito d'imposta di cui al comma 7 puo' essere portato in diminuzione
+tu_registro	all.1	I.1.notaI.9	personale in servizio permanente appartenente alle Forze armate ... non e' richiesta la condizione della residenza
+tu_registro	all.1	I.2.1	Atti di cui all'articolo 1, comma 1 relativi a beni diversi
+tu_registro	all.1	I.2.2	Contratti di associazione in partecipazione con apporto di beni diversi
+tu_registro	all.1	I.2.3	Trasferimenti coattivi di beni mobili non registrati
+tu_registro	all.1	I.3.1	Atti di natura dichiarativa relativi a beni o rapporti di qualsiasi natura
+tu_registro	all.1	I.4.1.a.1	costituzione e aumento del capitale ... con conferimento ... su beni immobili
+tu_registro	all.1	I.4.1.a.2	con conferimento ... su fabbricati destinati specificamente all'esercizio di attivita' commerciali
+tu_registro	all.1	I.4.1.a.3	con conferimento ... su aziende o su complessi aziendali
+tu_registro	all.1	I.4.1.a.4	con conferimento ... su unita' da diporto
+tu_registro	all.1	I.4.1.a.5	con conferimento di denaro, di beni mobili
+tu_registro	all.1	I.4.1.a.6	mediante conversione di obbligazioni in azioni o passaggio a capitale di riserve
+tu_registro	all.1	I.4.1.b	fusione tra societa', scissione delle stesse, conferimento di aziende
+tu_registro	all.1	I.4.1.c	altre modifiche statutarie, comprese le trasformazioni e le proroghe
+tu_registro	all.1	I.4.1.d.1	assegnazione ai soci ... se soggette all'imposta sul valore aggiunto o aventi per oggetto utili in denaro
+tu_registro	all.1	I.4.1.d.2	assegnazione ai soci ... in ogni altro caso
+tu_registro	all.1	I.4.1.e	regolarizzazione di societa' di fatto, derivanti da comunione ereditaria di azienda
+tu_registro	all.1	I.4.1.f	operazioni di societa' ed enti esteri di cui all'articolo 4 del testo unico
+tu_registro	all.1	I.4.1.g	atti propri dei gruppi europei di interesse economico
+tu_registro	all.1	I.4.1.h	fusioni effettuate tra i confidi
+tu_registro	all.1	I.4.notaI	La proprieta' e i diritti reali su immobili o unita' da diporto si intendono conferiti alla data dell'atto
+tu_registro	all.1	I.4.notaII	L'imposta di cui alla lettera e) si applica se l'atto di regolarizzazione e' registrato entro un anno
+tu_registro	all.1	I.4.notaIII	Per gli atti propri delle societa' ed enti diversi da quelli indicati ... si applica l'articolo 9 della tabella
+tu_registro	all.1	I.4.notaIV	Gli atti di cui alla lettera a) ... misura fissa ... se la societa' destinataria ... in altro Stato membro
+tu_registro	all.1	I.4.notaV	Per gli atti propri dei gruppi europei di interesse economico contemplati al comma 1, lettera a), numero 4)
+tu_registro	all.1	I.4.notaVI	Gli atti di trasferimento di proprieta' di beni immobili ... di cui al comma 1, lettera g), scontano l'imposta ipotecaria e l'imposta catastale in misura fissa
+tu_registro	all.1	I.5.1.a	Locazione e affitti di beni immobili: quando hanno per oggetto fondi rustici
+tu_registro	all.1	I.5.1.b	quando hanno per oggetto immobili strumentali
+tu_registro	all.1	I.5.1.c	in ogni altro caso
+tu_registro	all.1	I.5.2	Concessioni su beni demaniali, cessioni e surrogazioni relative
+tu_registro	all.1	I.5.3	Concessioni di diritti d'acqua a tempo determinato
+tu_registro	all.1	I.5.4	Contratti di comodato di beni immobili
+tu_registro	all.1	I.5.notaI	Per i contratti di locazione e sublocazione di immobili urbani di durata pluriennale
+tu_registro	all.1	I.5.notaII	In ogni caso, l'ammontare dell'imposta ... non puo' essere inferiore alla misura fissa di euro 67,00
+tu_registro	all.1	I.5.notaIII	Per i contratti di affitto di fondi rustici di cui all'articolo 21, comma 4
+tu_registro	all.1	I.6.1	Cessioni di crediti, compensazioni e remissioni di debiti, quietanze
+tu_registro	all.1	I.6.notaI	Le garanzie personali prestate in solido da piu' soggetti danno luogo all'applicazione di una sola imposta
+tu_registro	all.1	I.7.1.a.1.a	natanti: fino a sei metri di lunghezza fuori tutto
+tu_registro	all.1	I.7.1.a.1.b	natanti: oltre sei metri di lunghezza fuori tutto
+tu_registro	all.1	I.7.1.a.2.a	imbarcazioni: fino a otto metri di lunghezza fuori tutto
+tu_registro	all.1	I.7.1.a.2.b	imbarcazioni: fino a dodici metri di lunghezza fuori tutto
+tu_registro	all.1	I.7.1.a.2.c	imbarcazioni: fino a diciotto metri di lunghezza fuori tutto
+tu_registro	all.1	I.7.1.a.2.d	imbarcazioni: oltre diciotto metri di lunghezza fuori tutto
+tu_registro	all.1	I.7.1.a.3	navi
+tu_registro	all.1	I.8.1.a	Atti dell'autorita' giudiziaria ... recanti trasferimento o costituzione di diritti reali
+tu_registro	all.1	I.8.1.b	recanti condanna al pagamento di somme o valori
+tu_registro	all.1	I.8.1.c	di accertamento di diritti a contenuto patrimoniale
+tu_registro	all.1	I.8.1.d	non recanti trasferimento, condanna o accertamento di diritti a contenuto patrimoniale
+tu_registro	all.1	I.8.1.e	che dichiarano la nullita' o pronunciano l'annullamento di un atto
+tu_registro	all.1	I.8.1.f	di omologazione
+tu_registro	all.1	I.8.2	Atti del Consiglio di Stato e dei tribunali amministrativi regionali
+tu_registro	all.1	I.8.notaI	I decreti ingiuntivi emessi in sostituzione di quelli divenuti inefficaci
+tu_registro	all.1	I.8.notaII	Gli atti di cui al comma 1, lettera b), e al comma 2 non sono soggetti all'imposta proporzionale per la parte ... IVA
+tu_registro	all.1	I.8.notaIII	I provvedimenti che accertano l'acquisto per usucapione
+tu_registro	all.1	I.8.notaIV	I processi verbali di conciliazione di valore non superiore a euro 51.646
+tu_registro	all.1	I.8.notaV	I provvedimenti della Corte di Cassazione sono esenti dall'obbligo della registrazione
+tu_registro	all.1	I.8.notaVI	I provvedimenti emessi in attuazione dell'articolo 148 del codice civile
+tu_registro	all.1	I.8.notaVII	Le pronunce che definiscono i giudizi di opposizione allo stato passivo
+tu_registro	all.1	I.9.1	Atti relativi alle cessioni, da parte degli utilizzatori, di contratti di locazione finanziaria
+tu_registro	all.1	I.9.notaI	Per le cessioni di cui al comma 1, l'imposta si applica sul corrispettivo pattuito
+tu_registro	all.1	I.10.1	Atti diversi da quelli altrove indicati aventi per oggetto prestazioni a contenuto patrimoniale
+tu_registro	all.1	I.11.1	Contratti preliminari di ogni specie
+tu_registro	all.1	I.11.notaI	Se il contratto preliminare prevede la dazione di somme a titolo di caparra confirmatoria
+tu_registro	all.1	I.12.1	Atti pubblici e scritture private autenticate ... non aventi per oggetto prestazioni a contenuto patrimoniale
+tu_registro	all.1	I.13	ARTICOLO ABROGATO DAL D.LGS. 5 AGOSTO 2026, N. 141
+tu_registro	all.1	I.14.1	Atti costitutivi e modifiche statutarie concernenti le istituzioni riordinate
+tu_registro	all.1	II.1.1.a	Atti indicati nella presente tariffa, parte I ... formati mediante corrispondenza
+tu_registro	all.1	II.1.1.b	nell'articolo 5, comma 2, del testo unico quando riguardano cessioni di beni o prestazioni di servizi soggette all'IVA
+tu_registro	all.1	II.1.notaI	I contratti relativi alle operazioni e ai servizi bancari e finanziari
+tu_registro	all.1	II.2.1	Scritture private non autenticate ... quando l'ammontare dell'imposta risulti inferiore a euro 200,00
+tu_registro	all.1	II.2.2	Lodi arbitrali non dichiarati esecutivi
+tu_registro	all.1	II.3.1	Locazioni e affitti di immobili ... di durata non superiore a trenta giorni
+tu_registro	all.1	II.4.1	Scritture private non autenticate aventi per oggetto comodato di beni mobili
+tu_registro	all.1	II.5.1	Scritture private non autenticate non aventi per oggetto prestazioni a contenuto patrimoniale
+tu_registro	all.1	II.6.1	Quietanze rilasciate mediante scritture private non autenticate
+tu_registro	all.1	II.7.1	Procure, deleghe e simili rilasciate per il compimento di un solo atto
+tu_registro	all.1	II.8.1	Atti riguardanti l'espropriazione per pubblica utilita' diversi
+tu_registro	all.1	II.9.1	Mandati e ordini di pagamento sulle casse di pubbliche amministrazioni
+tu_registro	all.1	II.10.1	Libretti di conto corrente e di risparmio
+tu_registro	all.1	II.11.1	Contratti relativi a prestazioni di lavoro autonomo
+tu_registro	all.1	II.12.1.a	Atti formati all'estero ... che se formati nello Stato sarebbero soggetti all'imposta fissa
+tu_registro	all.1	II.12.1.b	Atti formati all'estero ... in ogni altro caso
+tu_registro	all.1	tabella.1	Atti del potere legislativo, atti relativi a referendum
+tu_registro	all.1	tabella.2	Atti ... dell'autorita' giudiziaria in sede civile e penale ... procure alle liti
+tu_registro	all.1	tabella.3.1.a	Atti ... formati per essere prodotti in procedimenti amministrativi, non giurisdizionali
+tu_registro	all.1	tabella.3.1.b	Atti ... formati per essere prodotti a enti di assistenza, beneficenza e previdenza
+tu_registro	all.1	tabella.3.notaI	Ai fini della lettera b) all'atto deve essere allegato il certificato
+tu_registro	all.1	tabella.4	Atti di ultima volonta'
+tu_registro	all.1	tabella.5	Atti e documenti formati per l'applicazione ... delle imposte e tasse
+tu_registro	all.1	tabella.6	Atti per la formazione del catasto dei terreni e dei fabbricati
+tu_registro	all.1	tabella.7	Contratti di assicurazione, di riassicurazione e di rendita vitalizia
+tu_registro	all.1	tabella.8.1	Azioni, obbligazioni, altri titoli in serie o di massa
+tu_registro	all.1	tabella.8.2	Per le sentenze, gli atti pubblici e le scritture private relative alla negoziazione dei titoli
+tu_registro	all.1	tabella.9	Atti propri delle societa' ed enti di cui alla tariffa, parte I, articolo 4, diversi
+tu_registro	all.1	tabella.10	Sentenze, decreti ingiuntivi e altri atti dei giudici di pace
+tu_registro	all.1	tabella.11	Cambiali, vaglia cambiari, assegni bancari e circolari
+tu_registro	all.1	tabella.12	Atti di natura traslativa o dichiarativa aventi ad oggetto veicoli iscritti nel PRA
+tu_registro	all.1	tabella.13	Verbali di gara o d'incanto ... redatti o ricevuti dai notai delegati
+tu_registro	all.1	tabella.14	Atti costitutivi, statuti ... dei movimenti o partiti politici
+tu_registro	all.1	tabella.15	Contratti di arruolamento, esenti dalle imposte di bollo e di registro
