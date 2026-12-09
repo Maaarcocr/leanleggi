@@ -57,4 +57,41 @@ def rapportoGE (a b n d : Int) : Bool := a * d ≥ n * b
 
 theorem giorno16_dicembre : giorno16MeseSuccessivo ⟨2026, 12, 5⟩ 2 = ⟨2027, 2, 16⟩ := by decide
 
+/-! ## Pillar Two vocabulary (artt. 308–360) -/
+
+/-- A jurisdiction. -/
+inductive Paese | italia | estero (id : Nat)
+  deriving DecidableEq, Repr
+
+/-- Location of an entity: `none` = entità apolide. -/
+abbrev Localizzazione := Option Paese
+
+/-- A ratio num/den (den > 0 expected). -/
+structure Rapporto where
+  num : Int
+  den : Int
+  deriving DecidableEq, Repr
+
+/-- Apply a ratio to an amount (truncated). -/
+def Rapporto.applica (r : Rapporto) (x : Euro) : Euro := if r.den = 0 then 0 else x * r.num / r.den
+
+/-- `a < b` between ratios with positive denominators. -/
+def Rapporto.lt (a b : Rapporto) : Bool := a.num * b.den < b.num * a.den
+
+/-- Aliquota minima d'imposta: 15 %. -/
+def aliquotaMinimaP2 : Rapporto := ⟨15, 100⟩
+
+/-- 750 million euro, in cents. -/
+def euro750Milioni : Euro := 75000000000
+
+/-- The three taxes of art. 309 c. 1. -/
+inductive ImpostaP2
+  /-- a) imposta minima integrativa (IIR) -/
+  | integrativa
+  /-- b) imposta minima suppletiva (UTPR) -/
+  | suppletiva
+  /-- c) imposta minima nazionale (QDMTT) -/
+  | nazionale
+  deriving DecidableEq, Repr
+
 end LeanLeggi.Codice.ImposteRedditi
