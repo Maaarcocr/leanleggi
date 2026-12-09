@@ -185,3 +185,4 @@ import LeanLeggi.Codice.Versamenti.Art209_222
 import LeanLeggi.Codice.Versamenti.Art223_243
 import LeanLeggi.Codice.Versamenti.VocabolarioA
 import LeanLeggi.Codice.Versamenti.VocabolarioB
+import LeanLeggi.Codice.Versamenti.AnomalieB

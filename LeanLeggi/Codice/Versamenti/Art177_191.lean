@@ -143,7 +143,7 @@ a)–m). -/
 def avvisoCompleto179 (a : AvvisoVendita179) : Bool :=
   a.generalita && a.descrizioneCatastaleConfini && a.destinazioneUrbanistica
     && intervalliIncanti179 a.incanti && a.creditoDistinto && a.prezzoBase > 0
-    && a.avvertenzaSpese && a.cauzioneETermine && a.terminePrezzo && a.ingiunzioneAstensione
+    && a.aumentoMinimo > 0 && a.avvertenzaSpese && a.cauzioneETermine && a.terminePrezzo && a.ingiunzioneAstensione
 
 /-- @fonte tu_versamenti 179 2
 «Entro cinque giorni dalla trascrizione l'avviso di vendita e' notificato
