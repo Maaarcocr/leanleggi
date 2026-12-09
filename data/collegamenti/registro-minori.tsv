@@ -141,3 +141,4 @@ LeanLeggi/Codice/TributiMinori/Allegato4.lean	soggettoArt14	stazioneArt160	D.Lgs
 LeanLeggi/Codice/TributiMinori/Allegato4.lean	Iscrizione15	alboArt31TUF	D.Lgs. 58/1998 art. 31	external	
 LeanLeggi/Codice/TributiMinori/Allegato4.lean	tassa15_9	(«presente legge»)	none	kept	«presente legge» has no referent in the testo unico
 LeanLeggi/Codice/TributiMinori/Allegato4.lean	termineForfait16	termineSaldoIva	IVA balance deadline	kept	no encoding of the annual IVA balance deadline in the TU versamenti/IVA files
+LeanLeggi/Codice/TributiMinori/Art001_023.lean	aliquotaProvinciale	(premium tax on RC)	tu_tributi_minori 2 1; 2 4; 2 8; 5 2	wired	TributiMinori.Collegamenti.aliquotaPremioVeicoloC, impostaPremioVeicoloC (provincial rate never applied to a premium before)

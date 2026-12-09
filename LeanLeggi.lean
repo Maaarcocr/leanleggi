@@ -219,8 +219,10 @@ import LeanLeggi.Codice.Sanzioni.Art086_102
 import LeanLeggi.Codice.Sanzioni.CollegamentiA
 import LeanLeggi.Codice.Sanzioni.VocabolarioA
 import LeanLeggi.Codice.Scenari.ImpreseAccertamento
+import LeanLeggi.Codice.Scenari.ImpreseAnomalie
 import LeanLeggi.Codice.Scenari.ImpreseIres
 import LeanLeggi.Codice.Scenari.ImpreseIva
+import LeanLeggi.Codice.Scenari.ImpreseMinori
 import LeanLeggi.Codice.Scenari.ImpreseUE
 import LeanLeggi.Codice.TributiMinori.Allegato1
 import LeanLeggi.Codice.TributiMinori.Allegato2
