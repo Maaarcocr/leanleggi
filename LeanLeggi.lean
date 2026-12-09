@@ -224,6 +224,13 @@ import LeanLeggi.Codice.Scenari.ImpreseIres
 import LeanLeggi.Codice.Scenari.ImpreseIva
 import LeanLeggi.Codice.Scenari.ImpreseMinori
 import LeanLeggi.Codice.Scenari.ImpreseUE
+import LeanLeggi.Codice.Scenari.PersoneAnomalie
+import LeanLeggi.Codice.Scenari.PersoneDipendente
+import LeanLeggi.Codice.Scenari.PersoneForfetario
+import LeanLeggi.Codice.Scenari.PersonePensionato
+import LeanLeggi.Codice.Scenari.PersonePrimaCasa
+import LeanLeggi.Codice.Scenari.PersoneRitardo
+import LeanLeggi.Codice.Scenari.PersoneSuccessione
 import LeanLeggi.Codice.TributiMinori.Allegato1
 import LeanLeggi.Codice.TributiMinori.Allegato2
 import LeanLeggi.Codice.TributiMinori.Allegato3

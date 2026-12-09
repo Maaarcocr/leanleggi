@@ -176,3 +176,14 @@ The links between provisions are now real (`@collega` tags; `Codice/*/Collegamen
 - **TU sanzioni 7 c.4 vs settlement floors**: definizione and conciliazione can cost more than a sanction reduced «fino alla metà del minimo».
 - **TU sanzioni art. 27**: a return filed ≤ 30 days late can be punished more than one within 120 days.
 - **TU giustizia 129 c.3 vs 63 cc.2, 4**: paper filing allowed, but the decision needs a «firma digitale» on pain of nullity; 128 c.11 «composizione monocratica» with no single judge provided; 22-ter c.7 qualifica order undetermined.
+
+## Found by end-to-end cases (`Codice/Scenari/`)
+
+Eleven worked cases (employee, pensioner, forfettario, first home, inheritance, late payment, SRL IRES, VAT trader, assessment routes, EU dividend/interest/royalties, minor taxes) run through the wired model; each step is a `decide` theorem against a hand computation from the text. Two encoding bugs were fixed (the employer withholding missed the art. 13 c.2 increase; the income used for credits ignored cedolare and forfetario income per artt. 206 c.1, 240 c.2) and about a dozen missing links added. Proved oddities:
+
+- **TU versamenti art. 33 cc.3 a), 4**: the employer applies art. 13 «commi 1 … 9» only, so the 1,000 € credit of art. 13 c.10 never enters withholding: the year-end adjustment exceeds the net tax by exactly 1,000 € and monthly withholding is 83.33 € too high.
+- **Forfettario at 100,000 €**: one more euro of fees costs 19,630.65 € (10,200 substitute tax becomes 29,610.43 IRPEF plus 220.22 VAT); the 85,000 threshold causes no jump.
+- **TU tributi minori art. 42**: one cent of average capitalisation over 500 M€ turns a free 1 M€ share purchase into one taxed 2,000 €; a small unlisted SpA pays 0.4 % while a larger listed one under 500 M€ pays nothing; art. 43 taxes options on small caps whose delivery art. 42 exempts.
+- **Allegato 1 A.19 «comprensiva di ogni addizionale»** vs art. 2 c.5 provincial rates of 9–16 %.
+- **Allegato 4 art. 16 nota 3**: one cent of capital over 516,456.90 € costs 206.60 € a year; an SRL owes 309.86 € with no book stamped (and 600,000 lire convert to 309.87).
+- **TU versamenti art. 38 c.4**: «parte imponibile» of royalties to non-residents is undefined (90,000 vs 67,500 € on the case's royalties).
