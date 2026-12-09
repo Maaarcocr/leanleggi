@@ -139,6 +139,8 @@ import LeanLeggi.Codice.Iva.Art169_171
 import LeanLeggi.Codice.Iva.VocabolarioA
 import LeanLeggi.Codice.Iva.VocabolarioB
 import LeanLeggi.Codice.NonNormativi
+import LeanLeggi.Codice.Registro.Allegato1
+import LeanLeggi.Codice.Registro.Allegato1Tabella
 import LeanLeggi.Codice.Registro.AnomalieA
 import LeanLeggi.Codice.Registro.Art001_020
 import LeanLeggi.Codice.Registro.Art021_043
