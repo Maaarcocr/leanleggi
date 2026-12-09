@@ -208,6 +208,14 @@ the art. 38 rate (percent). -/
 def sanzioneDecadenzaAdesione (residuoImposta : Euro) (aliquotaArt38 : Int) : Euro :=
   pct residuoImposta (aliquotaArt38 * 3) 200
 
+/-- @fonte tu_versamenti 96 2
+Forfeiture of adesione instalments: only a non-first instalment counts here
+(«una delle rate diverse dalla prima»), missed by the deadline of the next
+one; the first instalment is governed by c. 4 b). Minor failures (c. 3)
+excluded as in c. 1. -/
+def decadenzaRateazione353 (r : Rata) (scadenzaSuccessiva : Giorno) : Bool :=
+  decadenzaRateazione292 r false scadenzaSuccessiva
+
 /-- @fonte tu_versamenti 96 4
 The minor-failure rule also covers a) single payments under art. 292 cc. 2,
 6 and b) single payment or first instalment under art. 353 c. 1. -/

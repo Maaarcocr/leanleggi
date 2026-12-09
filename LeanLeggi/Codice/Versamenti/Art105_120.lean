@@ -407,7 +407,13 @@ liable for tax, penalties and interest. -/
 def solidaleCumulo (redditiCumulati cumuloSoloAliquota : Bool) : Bool := redditiCumulati || cumuloSoloAliquota
 
 /-- @fonte tu_versamenti 115 2
-Also when cumulation is only for the rate under TU redditi. -/
+«La responsabilita' solidale stabilita dal comma 1 opera anche nella ipotesi
+in cui non si fa luogo … al computo cumulativo dei redditi ai soli fini della
+determinazione dell'aliquota.» Encoded as: solidarity also where incomes are
+cumulated only for the rate (`cumuloSoloAliquota`).
+@parziale the «non si fa luogo» wording is ambiguous (it can also be read as
+the case where no cumulation is made at all, which would leave c. 3 almost
+empty); the cumulation facts are inputs -/
 theorem art115c2 : solidaleCumulo false true = true := rfl
 
 /-- @fonte tu_versamenti 115 3
