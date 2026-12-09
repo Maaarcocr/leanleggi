@@ -370,14 +370,26 @@ structure ImportiContratto where
   indennitaInfortuniMalattia : Euro   -- 2)
   rimborsoPremio : Euro               -- 3)
   dividendoAssicurato : Euro          -- 4)
-  premioAnticipato : Euro             -- 5) (if not above next annual premium)
+  premioAnticipato : Euro             -- 5)
+  /-- 5) applies only if the advance premium does not exceed the next annual premium,
+  for a contract whose premium is payable at least annually -/
+  premioAnticipatoEntroPremioAnnuale : Bool := true
 
 /-- @fonte tu_adempimenti 229 4 q
 Cash value: the greater of the surrender amount (without surrender charges
 or policy loans) and the borrowable amount; excludes amounts payable only
 on death, as indemnity, premium refunds, policyholder dividends, advance
-premiums (1)–5)). -/
-def valoreMaturato (i : ImportiContratto) : Euro := max i.riscatto i.prestitoPolizza
+premiums (1)–5)). The surrender amount `riscatto` is the gross amount
+payable on surrender; the excluded amounts included in it are taken out. -/
+def importiEsclusiValoreMaturato (i : ImportiContratto) : Euro :=
+  i.soloDecesso + i.indennitaInfortuniMalattia + i.rimborsoPremio + i.dividendoAssicurato +
+    (if i.premioAnticipatoEntroPremioAnnuale then i.premioAnticipato else 0)
+
+def valoreMaturato (i : ImportiContratto) : Euro :=
+  max (max 0 (i.riscatto - importiEsclusiValoreMaturato i)) i.prestitoPolizza
+
+theorem valoreMaturato_esclude_indennita :
+    valoreMaturato ⟨1000, 0, 0, 400, 0, 0, 0, true⟩ = 600 := by decide
 
 /-- @fonte tu_adempimenti 229 4 r
 @fonte tu_adempimenti 229 4 s

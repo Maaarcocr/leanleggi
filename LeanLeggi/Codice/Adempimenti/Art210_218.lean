@@ -177,14 +177,27 @@ inductive Entita | societaCapitali | societaPersone | trust | fondazione | altra
 
 /-- @fonte tu_adempimenti 211 1 s
 Related entities: one controls the other or both are under common control;
-control = more than 50% of votes and value, direct or indirect; indirect
-holdings multiply through the chain; > 50% of votes counts as 100%.
-Chain given as fractions per level, in percent. -/
+control = «possesso diretto o indiretto di piu' del 50 per cento dei diritti
+di voto e del valore» (both conditions, each direct or indirect). Indirect
+ownership is tested «moltiplicando le percentuali delle partecipazioni
+attraverso i livelli successivi»; a holder of more than 50% of the votes is
+treated as holding 100% of them. A chain is the list of percentages from the
+holder down to the target, a direct holding being a one-element chain. -/
 def quotaIndiretta (catena : List Nat) : Nat :=
+  catena.foldl (fun acc p => acc * p / 100) 100
+
+/-- Votes through a chain: at each tier a majority of votes counts as 100%. -/
+def votiIndiretti (catena : List Nat) : Nat :=
   catena.foldl (fun acc p => let p' := if p > 50 then 100 else p; acc * p' / 100) 100
 
-def controllo (votiDiretti valoreDiretto : Nat) (catenaValore : List Nat) : Bool :=
-  votiDiretti > 50 && (valoreDiretto > 50 || quotaIndiretta catenaValore > 50)
+def controllo (catenaVoti catenaValore : List Nat) : Bool :=
+  votiIndiretti catenaVoti > 50 && quotaIndiretta catenaValore > 50
+
+def entitaCollegate (aControllaB bControllaA controlloComune : Bool) : Bool :=
+  aControllaB || bControllaA || controlloComune
+
+theorem controllo_indiretto_voti : controllo [60, 60] [80, 70] = true := by decide
+theorem controllo_valore_moltiplicato : controllo [60, 60] [70, 70] = false := by decide
 
 /-- @fonte tu_adempimenti 211 1 t
 Governmental entity: a government, any political subdivision, or any
@@ -262,6 +275,8 @@ structure CircostanzeVenditore where
   statoNonConsenteNif : Bool
   partitaIvaDisponibile : Bool
   haNif : Bool
+  /-- c. 4 a): the State of residence issues no business registration number -/
+  statoNonRilasciaNumeroRegistrazione : Bool := false
 
 /-- @fonte tu_adempimenti 213 1 a
 @fonte tu_adempimenti 213 1 b
@@ -281,19 +296,20 @@ Information to collect for each non-excluded seller: natural persons a)–e)
 a)–f). With confirmation through an identification service only the name
 (c. 1 a) / c. 2 a)) is needed (c. 3); NIF and business registration number
 are not needed where the State does not issue them or (NIF) does not allow
-their collection (c. 4). -/
+their collection (c. 4); c. 4 lifts only the NIF, not the fallback of c. 1
+c): a natural person whose NIF is not collected gives the place of birth. -/
 def datiDaAcquisire (personaFisica : Bool) (c : CircostanzeVenditore) : List DatoVenditore :=
   let nifEsente := c.statoNonRilasciaNif || c.statoNonConsenteNif
   if personaFisica then
     if c.confermaServizioIdentificazione then [.nomeCognome] else
     [.nomeCognome, .indirizzoPrincipale] ++
-      (if nifEsente then [] else if c.haNif then [.nif] else [.luogoNascita]) ++
+      (if c.haNif && !nifEsente then [.nif] else [.luogoNascita]) ++
       (if c.partitaIvaDisponibile then [.partitaIva] else []) ++ [.dataNascita]
   else
     if c.confermaServizioIdentificazione then [.ragioneSociale] else
     [.ragioneSociale, .indirizzoPrincipale] ++ (if nifEsente then [] else [.nif]) ++
       (if c.partitaIvaDisponibile then [.partitaIva] else []) ++
-      (if c.statoNonRilasciaNif then [] else [.numeroRegistrazione]) ++ [.stabileOrgUE]
+      (if c.statoNonRilasciaNumeroRegistrazione then [] else [.numeroRegistrazione]) ++ [.stabileOrgUE]
 
 /-- How reliability of the data is checked (cc. 5–7). -/
 inductive MetodoAffidabilita

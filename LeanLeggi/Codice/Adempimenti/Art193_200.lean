@@ -78,11 +78,13 @@ def datiApertura (t : Titolare) : List Dato :=
 /-- @fonte tu_adempimenti 194 2
 @fonte tu_adempimenti 194 3
 Passive NFEs wherever resident: a) and c) for the entity plus a) and b)
-for each controlling person; from 1 Jan 2026 also the role(s) by which they
-control the entity. -/
+for each controlling person (lettera a) asks for the foreign tax code only
+«a condizione che il codice sia previsto» in the State of residence); from
+1 Jan 2026 also the role(s) by which they control the entity. -/
 def datiEntitaPassiva (apertura : Data) (t : Titolare) : List Dato :=
   if !t.entitaNonFinanziariaPassiva then [] else
-  [Dato.codiceFiscaleEstero, .attestazioneResidenza, .denominazione, .sedeLegale, .datiControllanti] ++
+  (if t.codicePrevistoStatoResidenza then [Dato.codiceFiscaleEstero] else []) ++
+  [Dato.attestazioneResidenza, .denominazione, .sedeLegale, .datiControllanti] ++
     (if Data.le ⟨2026, 1, 1⟩ apertura then [.ruoloControllanti] else [])
 
 /-- @fonte tu_adempimenti 194 4

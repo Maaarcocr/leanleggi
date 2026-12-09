@@ -160,6 +160,8 @@ structure FattiComunicazione where
   altroContribuenteHaConcordato : Bool
   /-- art. 204: proves reporting to another Member State -/
   provaComunicazioneAltroStatoUE : Bool
+  /-- c. 8: there are several relevant taxpayers for the arrangement -/
+  piuContribuenti : Bool := false
 
 /-- @fonte tu_adempimenti 203 1
 @fonte tu_adempimenti 203 2
@@ -182,7 +184,8 @@ def obbligoComunicazione (f : FattiComunicazione) : Bool :=
   | .intermediario => !f.provaComunicazioneAltri && !f.segretoProfessionale && !f.rischioPenale
   | .contribuente =>
     let tenuto := !f.esisteIntermediario || !f.documentazioneDaIntermediario
-    let designato := f.haConcordatoConIntermediario ||
+    -- c. 8 picks one taxpayer only «in presenza di piu' contribuenti»
+    let designato := !f.piuContribuenti || f.haConcordatoConIntermediario ||
       (!f.altroContribuenteHaConcordato && f.haGestitoAttuazione)
     tenuto && designato && !f.rischioPenale && !f.provaComunicazioneAltri
 
