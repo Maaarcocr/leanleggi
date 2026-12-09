@@ -1,6 +1,6 @@
 import LeanLeggi.Codice.Sanzioni.VocabolarioA
 /-!
-# TU sanzioni tributarie (D.Lgs. 173/2024), Titolo I: artt. 14–26
+# TU sanzioni tributarie (D.Lgs. 173/2024): artt. 14–26
 
 Ravvedimento, transfer of business and corporate reorganizations, the
 procedure for imposing sanctions, time limits, accessory sanctions,

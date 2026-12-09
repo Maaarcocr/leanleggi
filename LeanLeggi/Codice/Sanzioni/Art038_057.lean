@@ -1,6 +1,6 @@
 import LeanLeggi.Codice.Sanzioni.VocabolarioA
 /-!
-# TU sanzioni tributarie (D.Lgs. 173/2024), Titolo I: artt. 38–57
+# TU sanzioni tributarie (D.Lgs. 173/2024): artt. 38–57
 
 Payments and offsetting (art. 38 c. 1 is in `VocabolarioA`), withholdings,
 payment forms, registration tax, mortgage and cadastral taxes, inheritance

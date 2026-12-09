@@ -1,6 +1,6 @@
 import LeanLeggi.Codice.Sanzioni.VocabolarioA
 /-!
-# TU sanzioni tributarie (D.Lgs. 173/2024), Titolo I: artt. 32-bis–37
+# TU sanzioni tributarie (D.Lgs. 173/2024): artt. 32-bis–37
 
 Declarations of use of services, storage and communication duties, content
 of returns, accounting, financial operators, other violations on direct taxes

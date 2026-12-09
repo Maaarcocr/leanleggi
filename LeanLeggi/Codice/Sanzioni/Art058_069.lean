@@ -1,6 +1,6 @@
 import LeanLeggi.Codice.Sanzioni.VocabolarioA
 /-!
-# TU sanzioni tributarie (D.Lgs. 173/2024), Titolo I: artt. 58–69
+# TU sanzioni tributarie (D.Lgs. 173/2024): artt. 58–69
 
 Entertainment tax, RAI licence fee, government concession fees, tax
 register and fiscal code, transport documents, cross-border transfers,

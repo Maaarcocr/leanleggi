@@ -1,6 +1,6 @@
 import LeanLeggi.Codice.Sanzioni.VocabolarioA
 /-!
-# TU sanzioni tributarie (D.Lgs. 173/2024), Titolo I: artt. 1–13
+# TU sanzioni tributarie (D.Lgs. 173/2024): artt. 1–13
 
 Principles of the administrative tax sanctions: kinds of sanction, legality,
 imputability, culpability, non-punishability, sanctions for offences reported

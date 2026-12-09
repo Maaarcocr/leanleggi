@@ -1,6 +1,6 @@
 import LeanLeggi.Codice.Sanzioni.VocabolarioA
 /-!
-# TU sanzioni tributarie (D.Lgs. 173/2024), Titolo I: artt. 27–32
+# TU sanzioni tributarie (D.Lgs. 173/2024): artt. 27–32
 
 Sanctions for violations on income-tax and IRAP returns, withholding-agent
 returns, land-income variations, VAT returns and refunds, VAT documentation
