@@ -89,12 +89,14 @@ Target DTLs are treated as reversed and paid by the seller and booked by the
 acquirer in the acquisition year; the acquirer reduces covered taxes in the
 year of recapture (not the fifth preceding). Returns the year in which the
 acquirer's recapture reduces taxes. -/
-def annoRecuperoAcquirente (annoRecupero : Nat) : Nat := annoRecupero
+def recuperoDifferiteAcquirente (annoRecupero : Nat) (imposteAnnoRecupero recupero : Euro) : Nat × Euro :=
+  (annoRecupero, imposteAnnoRecupero - recupero)
 
 /-- @fonte tu_imposte_redditi 341 8
 A target parent in two or more groups in the acquisition year computes its
 IIR separately for each group. -/
-def iirTargetPerGruppo (iirPerGruppo : List Euro) : List Euro := iirPerGruppo
+def iirTargetPerGruppo (r : RuoloControllante) (p : PrecedenzaIIR) (impresePerGruppo : List (List ImpresaBassaImposizione)) : List Euro :=
+  impresePerGruppo.map (iirImpreseEstere r p)
 
 /-- @fonte tu_imposte_redditi 341 9
 A purchase or sale of a controlling interest is a transfer of assets and

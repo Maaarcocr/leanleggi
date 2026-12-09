@@ -321,7 +321,8 @@ def perimetroCalcolo (minoritaria membroSottogruppo entitaInvestimento perDeMini
 /-- @fonte tu_imposte_redditi 338 7
 Artt. 326 cc. 3–4 (flow-through minority parent) and 315 (POPE holdings)
 still apply; the minority-owning parent is not a UPE of the subgroup. -/
-def partecipanteMinoranzaECapogruppo (_partecipante : Bool) : Bool := false
+def controllanteCapogruppoDelSottogruppo (partecipanteMinoranza eCapogruppoAltrimenti : Bool) : Bool :=
+  eCapogruppoAltrimenti && !partecipanteMinoranza
 
 /-! ## Artt. 339–339-bis — Safe harbours -/
 

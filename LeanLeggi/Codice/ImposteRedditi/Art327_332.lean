@@ -243,8 +243,9 @@ inductive AllocazioneImposta
   | distribuzione               -- c. 5: to the distributing entity
   deriving DecidableEq, Repr
 
-/-- Receiving side of the allocation. -/
-inductive Destinatario | entitaCheContabilizza | altraEntita
+/-- Entity to which the covered tax is allocated. -/
+inductive Destinatario
+  | stabileOrganizzazione | impresaProprietaria | controllataCfc | entitaIbrida | entitaDistributrice
   deriving DecidableEq, Repr
 
 /-- @fonte tu_imposte_redditi 331 1
@@ -261,7 +262,17 @@ opaque where located, transparent in the owner's country).
 Taxes on distributions (and on remunerations of an interest that is equity
 in the accounts, and on deemed distributions if equity both locally and in
 the owner's accounts) go to the distributing entity. -/
-def destinatarioImposta (_a : AllocazioneImposta) : Destinatario := .altraEntita
+def destinatarioImposta : AllocazioneImposta → Destinatario
+  | .stabileOrganizzazione => .stabileOrganizzazione
+  | .entitaTrasparente => .impresaProprietaria
+  | .cfc => .controllataCfc
+  | .ibrida => .entitaIbrida
+  | .distribuzione => .entitaDistributrice
+
+/-- Amount allocated to the owner of a fiscally transparent entity (c. 2):
+taxes in proportion to the income allocated to it under art. 326 c. 4. -/
+def impostaAllocataProprietario (imposteEntita redditoEntita redditoAllocato : Euro) : Euro :=
+  if redditoEntita = 0 then 0 else imposteEntita * redditoAllocato / redditoEntita
 
 /-- @fonte tu_imposte_redditi 331 6
 CFC and hybrid taxes on passive income are pushed down only up to the
