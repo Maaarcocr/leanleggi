@@ -60,6 +60,7 @@ import LeanLeggi.Codice.GiustiziaTributaria.Art075_095
 import LeanLeggi.Codice.GiustiziaTributaria.Art096_102
 import LeanLeggi.Codice.GiustiziaTributaria.Art103_118
 import LeanLeggi.Codice.GiustiziaTributaria.Art119_131
+import LeanLeggi.Codice.GiustiziaTributaria.CollegamentiA
 import LeanLeggi.Codice.GiustiziaTributaria.TabelleAB
 import LeanLeggi.Codice.GiustiziaTributaria.TabelleCD
 import LeanLeggi.Codice.GiustiziaTributaria.VocabolarioA
@@ -196,6 +197,7 @@ import LeanLeggi.Codice.Sanzioni.Art058_069
 import LeanLeggi.Codice.Sanzioni.Art069bis_069triciester
 import LeanLeggi.Codice.Sanzioni.Art070_085
 import LeanLeggi.Codice.Sanzioni.Art086_102
+import LeanLeggi.Codice.Sanzioni.CollegamentiA
 import LeanLeggi.Codice.Sanzioni.VocabolarioA
 import LeanLeggi.Codice.TributiMinori.Allegato1
 import LeanLeggi.Codice.TributiMinori.Allegato2
