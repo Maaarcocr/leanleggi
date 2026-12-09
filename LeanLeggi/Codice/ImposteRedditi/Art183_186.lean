@@ -129,13 +129,28 @@ holds:
 @fonte tu_imposte_redditi 183 11 c
 «non detenga una partecipazione ai risultati economici … superiore al 25 per
 cento»
-@fonte tu_imposte_redditi 183 11 d
-@fonte tu_imposte_redditi 183 15
-Under c. 11, a resident firm's fixed place used with its own staff is not at
-the vehicle's disposal merely because its activity benefits it. -/
+@fonte tu_imposte_redditi 183 11 d -/
 def safeHarbour (v : Veicolo) : Bool :=
   v.a_listaBianca && v.b_indipendenza && v.c_nessunaCarica && v.c_partecipazioneRisultati ≤ 250000 &&
     v.d_remunerazioneDocumentata
+
+/-- @fonte tu_imposte_redditi 183 15
+«Al ricorrere delle condizioni di cui al comma 11, la sede fissa d'affari a
+disposizione di un'impresa residente che vi svolge la propria attivita',
+utilizzando il proprio personale, non si considera, ai fini del comma 1, a
+disposizione del veicolo … per il solo fatto che l'attivita' dell'impresa
+residente reca un beneficio al predetto veicolo.»
+Returns whether the fixed place counts as at the vehicle's disposal for c. 1:
+`aDisposizioneAltrimenti` is whether it is at its disposal on grounds other
+than the mere benefit. -/
+def sedeADisposizioneVeicolo (v : Veicolo) (attivitaPropriaConProprioPersonale beneficioPerVeicolo
+    aDisposizioneAltrimenti : Bool) : Bool :=
+  if safeHarbour v && attivitaPropriaConProprioPersonale then aDisposizioneAltrimenti
+  else aDisposizioneAltrimenti || beneficioPerVeicolo
+
+theorem beneficio_non_basta (v : Veicolo) (h : safeHarbour v = true) :
+    sedeADisposizioneVeicolo v true true false = false := by
+  simp [sedeADisposizioneVeicolo, h]
 
 /-- @fonte tu_imposte_redditi 183 14
 Control between a non-resident and a resident enterprise «non costituisce di
@@ -156,8 +171,6 @@ namespace A184
 /-- @fonte tu_imposte_redditi 184 1
 A resident enterprise may opt to exempt profits and losses of «tutte le
 proprie stabili organizzazioni all'estero».
-@fonte tu_imposte_redditi 184 2
-Irrevocable, made when the PE is set up, effective from that period.
 @fonte tu_imposte_redditi 184 3
 For PEs meeting art. 186 c. 4 the option requires the art. 186 c. 8 exemption;
 @fonte tu_imposte_redditi 184 4
@@ -168,15 +181,43 @@ def regimePE (opzione cfcCondizioni esimente186c8 : Bool) : Bool × Bool :=
   else if cfcCondizioni && !esimente186c8 then (false, true)
   else (true, false)
 
+/-- @fonte tu_imposte_redditi 184 2
+«L'opzione e' irrevocabile ed e' esercitata al momento di costituzione della
+stabile organizzazione, con effetto dal medesimo periodo d'imposta.»
+@fonte tu_imposte_redditi 184 6
+«Per le stabili organizzazioni gia' esistenti alla data del 7 ottobre 2015,
+l'opzione … viene esercitata entro il secondo periodo d'imposta successivo a
+quello in corso alla data del 7 ottobre 2015, con effetto dal periodo
+d'imposta in corso a quello di esercizio della stessa.»
+Periods are numbered consecutively; `periodo2015` is the one in progress at
+7.10.2015, `costituzione` is `none` for a PE already existing then. Returns
+the first period of effect, or `none` if the option is late. -/
+def decorrenzaOpzione (periodo2015 : Nat) (costituzione : Option Nat) (periodoEsercizio : Nat) :
+    Option Nat :=
+  match costituzione with
+  | some c => if periodoEsercizio == c then some c else none
+  | none => if periodoEsercizio ≤ periodo2015 + 2 then some periodoEsercizio else none
+
+/-- @fonte tu_imposte_redditi 184 2
+Irrevocability: once in effect the option stays for all later periods. -/
+def esenteNelPeriodo (decorrenza : Option Nat) (periodo : Nat) : Bool :=
+  match decorrenza with
+  | some d => d ≤ periodo
+  | none => false
+
+/-- @fonte tu_imposte_redditi 184 6
+«L'esercizio dell'opzione non determina in se' alcun realizzo di plusvalenze e
+minusvalenze.» -/
+def realizzoDaOpzione : Bool := false
+
+theorem opzione_tardiva : decorrenzaOpzione 2015 none 2018 = none := by decide
+
 /-- @fonte tu_imposte_redditi 184 5
 For exempt PEs in privileged regimes (art. 162 c. 1) not under art. 186,
 artt. 49 c. 4 and 98 c. 4 apply (as for dividends). -/
 def regimeDividendiParadiso (esente paradiso cfc : Bool) : Bool := esente && paradiso && !cfc
 
-/-- @fonte tu_imposte_redditi 184 6
-For PEs existing at 7.10.2015 the option was to be made by the second period
-after that one; the option is not a realisation.
-@fonte tu_imposte_redditi 184 7
+/-- @fonte tu_imposte_redditi 184 7
 Profits and losses of each PE in the five periods before the option are shown;
 a net loss is recaptured: later PE profits are taxable up to it; carried-
 forward foreign tax excess (art. 185 c. 6) is credited.
