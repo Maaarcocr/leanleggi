@@ -403,6 +403,10 @@ def ritenutaContributi (c : Contributo) : Euro :=
   if c.aImpresa && !c.perBeniStrumentali && !c.copreDisavanziTrasporto &&
       !c.interventoTrasportoConcessione && !c.coniADilettanti then pct c.importo 4 100 else 0
 
+/-- Target of the renvoi in art. 43 cc. 3 and 4, as written: «comma 2 e …
+articolo 44, comma 4» ((article, comma)). -/
+def rinvioArt43c3c4 : Nat × Nat := (44, 4)
+
 /-- @fonte tu_versamenti 43 3
 No 4% on contributions by public bodies to public transport firms
 (l. 151/1981) to cover deficits (applied in `ritenutaContributi`). -/
@@ -448,6 +452,14 @@ def ritenutaStatoArretrati (irpef : Euro → Euro) (arretrati redditoBiennio ded
 TFR: criteria of TU redditi «articolo 20» (sic; art. 33 c. 3 d) says 21),
 taken as parameter. -/
 def ritenutaStatoTFR (impostaArt20 : Euro → Euro) (parteImponibile : Euro) : Euro := impostaArt20 parteImponibile
+
+/-- Articles of TU imposte sui redditi cited for the criteria on TFR (art. 33
+c. 3 d) and art. 44 c. 1 d)) and on arrears (art. 33 c. 3 c) and art. 44 c. 1
+c)), exactly as the two provisions cite them. -/
+def rinvioTFR_33 : Nat := 21
+def rinvioTFR_44 : Nat := 20
+def rinvioArretrati_33 : List Nat := [12, 13]
+def rinvioArretrati_44 : List Nat := [11, 12]
 
 /-- @fonte tu_versamenti 44 1 e
 Sums to heirs: first-bracket rate. -/
