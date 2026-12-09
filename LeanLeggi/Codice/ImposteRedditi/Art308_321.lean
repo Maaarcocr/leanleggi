@@ -64,9 +64,15 @@ def gruppoInAmbito (precedenti : List EsercizioRicavi) : Bool :=
 /-- @fonte tu_imposte_redditi 310 3
 A newly formed group with no earlier consolidated accounts applies the
 title «a partire dal terzo esercizio se raggiunge la soglia … nei due
-esercizi precedenti». `n` = index of the year (1 = first). -/
-def gruppoNeocostituitoInAmbito (n : Nat) (primi : List EsercizioRicavi) : Bool :=
-  n ≥ 3 && gruppoInAmbito primi
+esercizi precedenti». `n` = index of the year (1 = first); `dueEserciziPrecedenti`
+are the two years before it: the threshold must be met in both (not two out
+of four as in c. 1). -/
+def gruppoNeocostituitoInAmbito (n : Nat) (dueEserciziPrecedenti : List EsercizioRicavi) : Bool :=
+  n ≥ 3 && dueEserciziPrecedenti.length == 2 &&
+    dueEserciziPrecedenti.all fun e => e.ricavi ≥ sogliaProporzionale e.mesi
+
+theorem neocostituito_serve_soglia_in_entrambi :
+    gruppoNeocostituitoInAmbito 3 [⟨euro750Milioni, 12⟩, ⟨0, 12⟩] = false := by decide
 
 theorem ambito_due_su_quattro :
     gruppoInAmbito [⟨euro750Milioni, 12⟩, ⟨0, 12⟩, ⟨euro750Milioni, 12⟩, ⟨0, 12⟩] = true := by decide

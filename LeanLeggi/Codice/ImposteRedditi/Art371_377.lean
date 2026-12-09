@@ -291,6 +291,33 @@ year `y` (first year `y0` = period after 2023). -/
 def quotaDivergenzeD38 (divergenze : Euro) (y0 y : Nat) : Euro :=
   if y0 ≤ y && y < y0 + 5 then divergenze / 5 else 0
 
+/-- The provisions that cease under c. 7 a)–d). -/
+inductive DisposizioneCessata374
+  /-- a) artt. 7-bis c. 3 and 13 D.Lgs. 38/2005 -/
+  | dlgs38_2005
+  /-- b) art. 15 cc. 1–12-bis DL 185/2008, other than cc. 10–12 -/
+  | dl185_2008
+  /-- b) art. 15 cc. 10–12 DL 185/2008 -/
+  | dl185_2008_c10a12
+  /-- c) art. 13-bis cc. 5–8 DL 244/2016 -/
+  | dl244_2016
+  /-- d) art. 1 c. 48 L. 244/2007 -/
+  | l244_2007
+  deriving DecidableEq, Repr
+
+/-- @fonte tu_imposte_redditi 374 7
+Whether a provision listed in c. 7 a)–d) still applies: none applies from
+the period after the one in progress at 31.12.2023 (`periodoDopo2023`),
+except that the c) valuation of derivatives under the old art. 13-bis c. 5
+third period continues until they are extinguished; b) cc. 10–12 apply in
+no case to operations from 1.1.2024, even within earlier periods. -/
+def disposizioneCessataApplicabile (d : DisposizioneCessata374) (periodoDopo2023 : Bool)
+    (dataOperazione : Data) (derivatoValutatoArt13bisC5Esistente : Bool) : Bool :=
+  match d with
+  | .dl185_2008_c10a12 => !periodoDopo2023 && Data.lt dataOperazione ⟨2024, 1, 1⟩
+  | .dl244_2016 => !periodoDopo2023 || derivatoValutatoArt13bisC5Esistente
+  | _ => !periodoDopo2023
+
 /-- @fonte tu_imposte_redditi 374 8
 For art. 97 c. 3 b) proceeds collected by the end of 2023, the pre-D.Lgs.
 192/2024 rules apply.

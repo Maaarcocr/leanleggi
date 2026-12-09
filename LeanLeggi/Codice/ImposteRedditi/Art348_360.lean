@@ -49,7 +49,8 @@ ETR = adjusted taxes / group's share of income; several in one country are
 aggregated.
 @fonte tu_imposte_redditi 348 4
 Top-up = (15 % − ETR, if positive) × (group's share − SBIE), aggregated per
-country.
+country. Unlike art. 334 c. 2, no rule sets a negative ETR to zero here, so
+with negative adjusted taxes the top-up rate exceeds 15 %.
 @fonte tu_imposte_redditi 348 7
 Also for insurance investment entities (allegato B n. 15). -/
 def imposizioneEntitaInvestimento (xs : List EntitaInvestimento) : Euro :=
@@ -57,8 +58,11 @@ def imposizioneEntitaInvestimento (xs : List EntitaInvestimento) : Euro :=
   let i := (xs.map imposteEntitaInvestimento).foldl (· + ·) 0
   let s := (xs.map riduzioneSostanzaInvestimento).foldl (· + ·) 0
   if r > 0 && 100 * i < 15 * r then
-    (15 * r - 100 * max 0 i) * max 0 (r - s) / (100 * r)
+    (15 * r - 100 * i) * max 0 (r - s) / (100 * r)
   else 0
+
+theorem investimento_imposte_negative :
+    imposizioneEntitaInvestimento [⟨1000, ⟨1, 1⟩, -50, 0, 0⟩] = 200 := by decide
 
 /-! ## Art. 349 — Investment entity as tax transparent -/
 
@@ -214,12 +218,41 @@ theorem termine_2024 : termineComunicazione ⟨2024, 12, 31⟩ true = (2026, 6) 
 inductive DurataOpzione | quinquennale | annuale
   deriving DecidableEq, Repr
 
+/-- An election, named as «articolo.comma[.lettera]» exactly as art. 352
+cites it (e.g. "323.13", "329.1.b"; "349" for a whole article). -/
+abbrev RifOpzione := String
+
+/-- @fonte tu_imposte_redditi 352 1
+The five-year elections as listed: «artt. 311, comma 3, 323, commi 3, 7, 13
+e 15, 349 e 350». -/
+def opzioniQuinquennali352c1 : List RifOpzione := ["311.3", "323.3", "323.7", "323.13", "323.15", "349", "350"]
+
+/-- @fonte tu_imposte_redditi 352 2
+The one-year elections as listed: «artt. 323, comma 9, 328, comma 6, 329,
+comma 1, lettera b), 332, commi 2 e 3, 335, comma 2, 337, comma 1 e 240,
+comma 2» (the last is literally art. 240 c. 2, a coordination rule with no
+election: see `AnomalieD`). -/
+def opzioniAnnuali352c2 : List RifOpzione :=
+  ["323.9", "328.6", "329.1.b", "332.2", "332.3", "335.2", "337.1", "240.2"]
+
+/-- Duration art. 352 gives to an election: `none` if neither c. 1 nor c. 2
+lists it. -/
+def durataOpzione (o : RifOpzione) : Option DurataOpzione :=
+  if opzioniQuinquennali352c1.contains o then some .quinquennale
+  else if opzioniAnnuali352c2.contains o then some .annuale else none
+
 /-- @fonte tu_imposte_redditi 352 1
 Elections of artt. 311 c. 3, 323 cc. 3, 7, 13, 15, 349, 350 last five
 consecutive years and renew automatically unless revoked; a revocation also
 lasts five years. Whether an election made in `anno0` (and not revoked) is
 locked in year `y`. -/
 def opzioneQuinquennaleVincolante (anno0 y : Nat) : Bool := anno0 ≤ y && y < anno0 + 5
+
+/-- @fonte tu_imposte_redditi 352 1
+Whether election `o`, first made in `anno0`, binds in year `y` (five-year
+elections only). -/
+def opzioneListataVincolante (o : RifOpzione) (anno0 y : Nat) : Bool :=
+  durataOpzione o == some .quinquennale && opzioneQuinquennaleVincolante anno0 y
 
 /-- @fonte tu_imposte_redditi 352 2
 Elections of artt. 323 c. 9, 328 c. 6, 329 c. 1 b), 332 cc. 2–3, 335 c. 2,
@@ -231,9 +264,11 @@ def opzioneAnnualeVigente (esercitata revocataEntroFineEsercizioPrecedente : Boo
 /-- @fonte tu_imposte_redditi 352 3
 The listed elections are notified to the tax authority of the filing
 entity's country. -/
-def opzioneDaComunicare (articolo : String) : Bool :=
-  articolo ∈ ["311.3", "323.3", "323.7", "323.9", "323.13", "323.15", "329.1.b", "332.2", "335.2",
-              "337.1", "347.2", "349", "350"]
+def opzioniComunicate352c3 : List RifOpzione :=
+  ["311.3", "323.3", "323.7", "323.9", "323.13", "323.15", "329.1.b", "332.2", "335.2",
+   "337.1", "347.2", "349", "350"]
+
+def opzioneDaComunicare (articolo : RifOpzione) : Bool := opzioniComunicate352c3.contains articolo
 
 /-! ## Art. 353 — Return, payment, assessment, sanctions -/
 
@@ -343,9 +378,10 @@ transition year keep the transferor's carrying value at transfer, adjusted
 for depreciation, impairment, revaluation and capitalization until the day
 before the transition (excluding extra fair-value depreciation); later gains
 use it, and DTAs/DTLs are recomputed on it. -/
-def valoreImmobilizzazioneTrasferita (dataTrasferimento : Data) (valoreTrasferente rettifiche
-    ammortamentiFairValue valoreContabile : Euro) : Euro :=
-  if Data.lt ⟨2021, 11, 30⟩ dataTrasferimento then valoreTrasferente + rettifiche + ammortamentiFairValue
+def valoreImmobilizzazioneTrasferita (dataTrasferimento inizioEsercizioTransitorio : Data)
+    (valoreTrasferente rettifiche ammortamentiFairValue valoreContabile : Euro) : Euro :=
+  if Data.lt ⟨2021, 11, 30⟩ dataTrasferimento && Data.lt dataTrasferimento inizioEsercizioTransitorio then
+    valoreTrasferente + rettifiche + ammortamentiFairValue
   else valoreContabile
 
 /-! ## Art. 355 — Transitional SBIE rates -/

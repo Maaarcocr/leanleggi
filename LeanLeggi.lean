@@ -102,6 +102,7 @@ import LeanLeggi.Codice.ImposteRedditi.Art340_347
 import LeanLeggi.Codice.ImposteRedditi.Art348_360
 import LeanLeggi.Codice.ImposteRedditi.Art361_370
 import LeanLeggi.Codice.ImposteRedditi.Art371_377
+import LeanLeggi.Codice.ImposteRedditi.AnomalieD
 import LeanLeggi.Codice.ImposteRedditi.VocabolarioA
 import LeanLeggi.Codice.ImposteRedditi.VocabolarioB
 import LeanLeggi.Codice.ImposteRedditi.VocabolarioC
