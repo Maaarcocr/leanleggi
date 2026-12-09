@@ -148,8 +148,9 @@ theorem importoIscrizioneRuoloC_eq (r i : Euro) :
     importoIscrizioneRuoloC r i =
       GiustiziaTributaria.importoIscrizioneRuolo r (Sanzioni.mancatoPagamentoDefinizione i) := rfl
 
-/-- 10,000 euro of tax, 500 of interest, minimum sanction 9,000: 13,600 euro
-in first degree (40 % of 9,000), 14,500 in cassation (60 %). -/
+/-- 10,000 euro of tax, 500 of interest, minimum sanction 9,000: 14,100 euro
+in first degree (sanction 40 % of 9,000 = 3,600), 15,900 in cassation (60 %
+= 5,400). (Docstring figures corrected in review; the theorem was right.) -/
 theorem conciliazione_per_grado :
     sommaDovutaConciliazioneC 1000000 50000 900000 .primo = 1410000 ∧
     sommaDovutaConciliazioneC 1000000 50000 900000 .cassazione = 1590000 ∧
