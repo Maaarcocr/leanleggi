@@ -123,14 +123,18 @@ def impostaScelta (l : Separato) (inImpresa opzioneOrdinaria : Bool) (impostaSep
   else impostaSeparata
 
 /-- @fonte tu_imposte_redditi 19 4
-The part of a) and c) termination indemnities above 1,000,000 euro is not
-separately taxed and joins the reddito complessivo; for directors of
-companies (società di capitali) for all their indemnities; for rights arisen
-from 1 Jan 2011. Returns (separate, ordinary). -/
-def ripartizioneMilione (indennita : Euro) (amministratoreSocietaCapitali dirittoDal2011 : Bool) : Euro × Euro :=
-  if !dirittoDal2011 then (indennita, 0)
-  else if amministratoreSocietaCapitali then (0, indennita)
-  else (min indennita 100000000, max 0 (indennita - 100000000))
+The part of a) and c) termination indemnities (in cash and in kind) above
+1,000,000 euro in total is not separately taxed under art. 21 and joins the
+reddito complessivo. «Le disposizioni del presente comma si applicano in
+ogni caso a tutti i compensi e indennita' a qualsiasi titolo erogati agli
+amministratori delle societa' di capitali»: for directors the same 1,000,000
+threshold is computed on all their compensation and indemnities (the rule
+widens the scope, it does not remove the threshold). Only for rights
+arisen from 1 Jan 2011. `importo` is the a)/c) indemnities, or for a
+director all compensation and indemnities. Returns (separate, ordinary). -/
+def ripartizioneMilione (importo : Euro) (letteraAoC amministratoreSocietaCapitali dirittoDal2011 : Bool) : Euro × Euro :=
+  if !dirittoDal2011 || !(letteraAoC || amministratoreSocietaCapitali) then (importo, 0)
+  else (min importo 100000000, max 0 (importo - 100000000))
 
 /-! ## Art. 20 — Redditi di capitale di fonte estera -/
 

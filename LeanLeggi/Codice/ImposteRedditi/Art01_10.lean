@@ -108,6 +108,22 @@ children. Returns the part excluded from the recipient's base. -/
 def quotaFigliAssegno (assegno : Euro) (quotaFigliDaProvvedimento : Option Euro) : Euro :=
   quotaFigliDaProvvedimento.getD (assegno / 2)
 
+/-- @fonte tu_imposte_redditi 3 3 f
+Seafarers: income from employment of seafarers resident in Italy is excluded
+when they were on board «per un periodo superiore a 183 giorni nell'arco di
+dodici mesi» of foreign-flag ships other than those of art. 6-ter c. 1 of
+D.L. 457/1997 entered in the list of its c. 2. -/
+def marittimoEscluso (residenteItalia : Bool) (giorniImbarcoDodiciMesi : Nat)
+    (bandieraEstera naveArt6terIscrittaElenco : Bool) : Bool :=
+  residenteItalia && giorniImbarcoDodiciMesi > 183 && bandieraEstera && !naveArt6terIscrittaElenco
+
+/-- @fonte tu_imposte_redditi 3 3 b
+Child-support allowances are excluded «nella misura in cui risultano da
+provvedimenti dell'autorita' giudiziaria»: the excluded amount, given the
+allowance received and whether a court order provides for it. -/
+def assegnoFigliEscluso (assegno : Euro) (daProvvedimento : Bool) (quotaFigliDaProvvedimento : Option Euro) : Euro :=
+  if daProvvedimento then quotaFigliAssegno assegno quotaFigliDaProvvedimento else 0
+
 /-- @fonte tu_imposte_redditi 3 2
 Items taxed separately (art. 19) stay out of the reddito complessivo. -/
 def concorreAlComplessivo (residente : Bool) (v : VoceReddito) : Bool :=
@@ -311,10 +327,19 @@ def perditaSocio (perdita capitale : Euro) (quota : Int × Int) (accomandatario 
 /-- @fonte tu_imposte_redditi 8 3
 Business losses are set against the income of the same kind in the same
 period and, for the rest, in later periods, up to 80% of that income
-(«in misura non superiore all'80 per cento dei relativi redditi»).
+(«in misura non superiore all'80 per cento dei relativi redditi»), or up to
+all of it for losses of the first three periods of a new activity (art. 93
+c. 2, recalled by the second period); for snc and sas only, no carry-forward
+when art. 93 c. 3 applies (majority of votes transferred and main activity
+changed: `snc_sasCambioControlloEAttivita`).
 Returns (loss used this period, loss carried forward). -/
-def riportoPerdite (perditaPregressa redditoPeriodo : Euro) : Euro × Euro :=
-  let usabile := min perditaPregressa (pct redditoPeriodo 80 100)
+def riportoPerdite (perditaPregressa redditoPeriodo : Euro)
+    (primiTrePeriodiNuovaAttivita : Bool := false)
+    (snc_sasCambioControlloEAttivita : Bool := false) : Euro × Euro :=
+  -- art. 93 c. 2 (recalled by the second period): losses of the first three
+  -- periods of a new productive activity are usable up to the whole income
+  let limite := if primiTrePeriodiNuovaAttivita then redditoPeriodo else pct redditoPeriodo 80 100
+  let usabile := if snc_sasCambioControlloEAttivita then 0 else min perditaPregressa (max 0 limite)
   (usabile, perditaPregressa - usabile)
 
 /-! ## Art. 9 — Determinazione dei redditi e delle perdite -/
@@ -432,9 +457,14 @@ def deducibilePerFamiliare (tipo : Onere) (familiare433 aCarico : Bool) : Bool :
   | _ => false
 
 /-- @fonte tu_imposte_redditi 10 2
-The repaid amount under c. 1 e), when withholding was applied, counts net of
-the withholding (the text numbered as part of c. 2; see E02). -/
-def sommaRestituitaDeducibile (lordo ritenuta : Euro) : Euro := lordo - ritenuta
+Unnumbered «3» printed inside c. 2 (see E02): «Le somme di cui al comma 1,
+lettera e), se assoggettate a ritenuta, sono restituite al netto della
+ritenuta subita e non costituiscono oneri deducibili.» Returns (amount to be
+repaid, deductible amount): when withholding was applied, the repayment is
+net of it and nothing is deductible; otherwise the gross is repaid and
+deductible under c. 1 e). -/
+def sommaRestituitaDeducibile (lordo ritenuta : Euro) : Euro × Euro :=
+  if ritenuta > 0 then (lordo - ritenuta, 0) else (lordo, lordo)
 
 /-- @fonte tu_imposte_redditi 10 4
 Charges l), m), n) borne by a società semplice are deducted by the partners

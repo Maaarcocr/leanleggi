@@ -791,12 +791,18 @@ def speseAmmesse (opere progettazioneProfessionali : Euro) : Euro := opere + pro
 /-- @fonte tu_imposte_redditi 17 3
 Buyers of units in whole buildings restored by firms or cooperatives that
 sell within 18 months of completion: 36% of a value equal to 25% of the
-deed price, «entro l'importo massimo di euro 48.000». -/
-def detrazioneAcquirente (prezzoAtto : Euro) (mesiDaFineLavori : Nat) : Euro :=
-  if mesiDaFineLavori ≤ 18 then pct (min (pct prezzoAtto 25 100) 4800000) 36 100 else 0
+deed price, «entro l'importo massimo di euro 48.000». The rate is the one
+of c. 5 for the year of the expense (the purchase): 30% from 2025 to 2033. -/
+def detrazioneAcquirente (prezzoAtto : Euro) (mesiDaFineLavori : Nat) (annoSpesa : Nat) : Euro :=
+  if mesiDaFineLavori ≤ 18 then
+    pct (min (pct prezzoAtto 25 100) 4800000)
+      (if 2025 ≤ annoSpesa && annoSpesa ≤ 2033 then 30 else 36) 100
+  else 0
 
 /-- @fonte tu_imposte_redditi 17 5
-For expenses from 1 Jan 2025 to 31 Dec 2033, except c. 4, the rate is 30%. -/
+For expenses from 1 Jan 2025 to 31 Dec 2033, except c. 4, the rate is 30%
+(this applies to every «spesa agevolata ai sensi del presente articolo»,
+the buyer's relief of c. 3 included: see `detrazioneAcquirente`). -/
 def aliquotaRecupero (i : Intervento17) (annoSpesa : Nat) : Int :=
   if i = .gruppoElettrogeno then 50
   else if 2025 ≤ annoSpesa && annoSpesa ≤ 2033 then 30 else 36
