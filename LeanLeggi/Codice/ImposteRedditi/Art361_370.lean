@@ -181,8 +181,8 @@ def deduzioneIfrs9Con362 (ammontare : Euro) (p0 y : Nat) : Euro :=
 Losses (art. 93) and ACE excess (art. 5 D.Lgs. 216/2023) may offset income
 of a) 2026 only up to 35 % of the higher income due to cc. 10–11, art. 112
 c. 7 and art. 285 c. 5; b) 2027 up to 42 % of the higher income due to cc.
-12–14 — within the ordinary limits for the rest.
-@parziale the ordinary art. 93 limits on the remaining income are taken as a parameter -/
+12–14 — within the ordinary limits for the rest (the art. 93 use is wired in
+`Collegamenti.perditeUtilizzabili362C`). -/
 def perditeUtilizzabili362 (y : Nat) (maggiorReddito perditeOrdinarieUtilizzabili : Euro) : Euro :=
   if y == 2026 then min perditeOrdinarieUtilizzabili (pct maggiorReddito 35 100)
   else if y == 2027 then min perditeOrdinarieUtilizzabili (pct maggiorReddito 42 100)

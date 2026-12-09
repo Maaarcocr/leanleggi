@@ -126,6 +126,7 @@ import LeanLeggi.Codice.ImposteRedditi.Art361_370
 import LeanLeggi.Codice.ImposteRedditi.Art371_377
 import LeanLeggi.Codice.ImposteRedditi.CollegamentiA
 import LeanLeggi.Codice.ImposteRedditi.CollegamentiB
+import LeanLeggi.Codice.ImposteRedditi.CollegamentiC
 import LeanLeggi.Codice.ImposteRedditi.VocabolarioA
 import LeanLeggi.Codice.ImposteRedditi.VocabolarioB
 import LeanLeggi.Codice.ImposteRedditi.VocabolarioC

@@ -129,8 +129,8 @@ def obbligoContabilitaSeparata (attivitaCommerciale contabilitaPubblicaOsservata
   attivitaCommerciale && !contabilitaPubblicaOsservata
 
 /-- @fonte tu_imposte_redditi 152 3
-Business assets are identified under art. 74 cc. 1 and 4.
-@parziale pure cross-reference to art. 74 -/
+Business assets are identified under art. 74 cc. 1 and 4 (wired in
+`Collegamenti.beniRelativiImpresaC`). -/
 def beniRelativiImpresa (relativoSecondoArt74 : Bool) : Bool := relativoSecondoArt74
 
 /-- @fonte tu_imposte_redditi 152 4
