@@ -258,8 +258,7 @@ def attoRecuperoApplicabile (escluseDL36_282 : Bool) : Bool := !escluseDL36_282
 
 /-- @fonte tu_adempimenti 247 1 b
 Artt. 18 c. 3 and 20 c. 3 TU sanzioni apply (immediate imposition of
-penalties with the act).
-@parziale only the renvoi is recorded; the content is in TU sanzioni -/
+penalties with the act); wired in `Collegamenti.AdempimentiSanzioni`. -/
 def norme_sanzioni_applicabili : List (Nat × Nat) := [(18, 3), (20, 3)]
 
 /-- @fonte tu_adempimenti 247 1 d

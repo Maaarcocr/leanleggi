@@ -104,8 +104,8 @@ def termineComunicazioneEsiti (annoPresentazione : Int) : Data := ⟨annoPresent
 def rataSpontaneaSufficiente (dovuto rata : Euro) : Bool := 20 * rata ≥ dovuto
 
 /-- @fonte tu_adempimenti 292 10
-On default in instalments, art. 96 TU versamenti applies.
-@parziale renvoi only; the default rules are in TU versamenti -/
+On default in instalments, art. 96 TU versamenti applies (wired in
+`Collegamenti.AdempimentiVersamenti`). -/
 def regolaDecadenzaRateale : Nat := 96
 
 /-! ## Art. 293 — Termini di accertamento -/
