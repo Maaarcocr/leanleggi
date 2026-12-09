@@ -72,6 +72,8 @@ A theorem proves that *the model* has the fault. Whether the model matches the l
 
 *Fix:* Replace "149, comma 2-quinquies" with "149, comma 2-quater".
 
+*Origin (Gazzetta Ufficiale):* art. 69-triciester was inserted by D.Lgs. 7 agosto 2026, n. 148, art. 34 (GU n. 185 of 11 August 2026). The same decree's art. 16 added only commi 2-bis, 2-ter and 2-quater to art. 149. The error is in the published original and has not been corrected. A corrective decree (Atto del Governo n. 451, approved 3 December 2026, not yet published) may still change this.
+
 ### E02. TU imposte sui redditi, art. 10: commi numbered 1, 2, 4, 5, 6 (no comma 3)
 
 **Applies from 1 January 2027.** In the Normattiva text the sentence that follows comma 2 ("Le somme di cui al comma 1, lettera e), se assoggettate a ritenuta, sono restituite al netto della ritenuta subita e non costituiscono oneri deducibili.") carries no number, and the next comma is numbered 4. Either the "3." label was lost, or two commi were merged. To check against the Gazzetta Ufficiale text.
@@ -97,6 +99,8 @@ A theorem proves that *the model* has the fault. Whether the model matches the l
   > ((In caso di perfezionamento della conciliazione, ferma restando la riduzione delle sanzioni prevista dall'articolo 69-trices del testo unico delle sanzioni tributarie amministrative e penali, di cui al decreto legislativo 5 novembre 2024, n. 173, il versamento delle somme dovute ovvero, in caso di rateizzazione, della prima rata, deve essere effettuato entro venti giorni dalla data di sottoscrizione dell'accordo conciliativo di cui all'articolo 99 o di redazione del processo verbale di cui agli articoli 100 e 101.))
 
 *Fix:* Read "69-tricies".
+
+*Origin (Gazzetta Ufficiale):* the typo is in the GU original of D.Lgs. 141/2026, art. 7, c. 1, lett. f), n. 2, which wrote this text into art. 102. It has not been corrected.
 
 ### E05. TUIR art. 7, comma 3: "comma 3 dell'articolo 16" points to the rent-deduction article
 
