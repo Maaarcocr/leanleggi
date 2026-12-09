@@ -212,6 +212,7 @@ import LeanLeggi.Codice.TributiMinori.Art038_050
 import LeanLeggi.Codice.TributiMinori.Art051_061
 import LeanLeggi.Codice.TributiMinori.Art062_082
 import LeanLeggi.Codice.TributiMinori.Art083_100
+import LeanLeggi.Codice.TributiMinori.CollegamentiA
 import LeanLeggi.Codice.TributiMinori.VocabolarioA
 import LeanLeggi.Codice.Versamenti.AllegatiAB
 import LeanLeggi.Codice.Versamenti.AnomalieA
