@@ -123,14 +123,24 @@ def rolSenzaProgetto (rolTotale valoreProgetto costiProgetto : Euro) : Euro :=
   rolTotale - (valoreProgetto - costiProgetto)
 
 /-- Sector for cc. 12–18. -/
-inductive Settore | intermediario | assicurazione | sgrOSim | altro
+inductive Settore
+  /-- financial intermediaries other than SGR and SIM -/
+  | intermediario
+  /-- insurers and parents of insurance groups -/
+  | assicurazione
+  /-- SGR of common funds and SIM (d.lgs. 58/1998): financial intermediaries
+  too, with the 96 % cap of c. 13 -/
+  | sgrOSim
+  | altro
   deriving DecidableEq
 
 /-- @fonte tu_imposte_redditi 105 12
 «Le disposizioni dei commi da 1 a 7 non si applicano agli intermediari
 finanziari, alle imprese di assicurazione nonche' alle societa' capogruppo di
-gruppi assicurativi.» -/
-def applicaRol (s : Settore) : Bool := s == .altro || s == .sgrOSim
+gruppi assicurativi.» SGR and SIM are financial intermediaries (c. 16 «a
+eccezione di quelli indicati nel comma 13, primo periodo» confirms they are
+among them), so they too are outside cc. 1–7 and fall under c. 13. -/
+def applicaRol (s : Settore) : Bool := s == .altro
 
 /-- @fonte tu_imposte_redditi 105 13
 Insurers, insurance-group parents, SGR and SIM deduct interest «nei limiti del
