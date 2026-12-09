@@ -37,14 +37,22 @@ def depositoIntegrale153 (ricavato : Euro) : EsitoRicavato153 := ⟨0, ricavato,
 If no other creditor with priority or concurrent rank intervened, or the
 proceeds satisfy them in full, the judge authorizes the agent to keep its
 credit, «depositando in cancelleria l'eventuale eccedenza, ovvero, se non
-sono intervenuti altri creditori, restituendola al debitore». -/
-def esitoRicavato153 (ricavato creditoAgente : Euro) (altriConcorrenti : Bool) (pretesaAltri : Euro) :
-    EsitoRicavato153 :=
-  if !altriConcorrenti then
-    ⟨min ricavato creditoAgente, 0, max 0 (ricavato - creditoAgente)⟩
-  else if ricavato ≥ creditoAgente + pretesaAltri then
-    ⟨creditoAgente, ricavato - creditoAgente, 0⟩
+sono intervenuti altri creditori, restituendola al debitore». Two distinct
+facts: `altriConcorrenti` = some intervening creditor ranks before or
+equally with the agent; `altriIntervenuti` = any other creditor intervened
+at all (e.g. a late unsecured one, art. 151 c. 3). The excess goes back to
+the debtor only if nobody else intervened; otherwise it is deposited. -/
+def esitoRicavato153 (ricavato creditoAgente : Euro) (altriConcorrenti altriIntervenuti : Bool)
+    (pretesaAltri : Euro) : EsitoRicavato153 :=
+  let eccedenza := max 0 (ricavato - creditoAgente)
+  if !altriConcorrenti || ricavato ≥ creditoAgente + pretesaAltri then
+    if altriIntervenuti then ⟨min ricavato creditoAgente, eccedenza, 0⟩
+    else ⟨min ricavato creditoAgente, 0, eccedenza⟩
   else depositoIntegrale153 ricavato
+
+/-- A late unsecured creditor intervened (no priority, no concurrence): the
+agent keeps its credit but the excess is deposited, not returned. -/
+theorem esempio153 : esitoRicavato153 1000 600 false true 0 = ⟨600, 400, 0⟩ := by decide
 
 /-! ## Art. 154 — Opposizione all'esecuzione o agli atti esecutivi -/
 
@@ -110,13 +118,17 @@ def dataRiferimento155 (dichiarazionePrevista : Bool) (dichiarazione violazione 
   | _, _, none => presupposto
 
 /-- @fonte tu_versamenti 155 3
-Spouse, relatives and in-laws up to the third degree, for movables seized in
-the debtor's places, «possono dimostrare la proprieta' del bene
+Spouse, relatives and in-laws up to the third degree of the debtor or of the
+co-obliged, «per quanto riguarda i beni mobili pignorati nella casa di
+abitazione o nell'azienda del debitore o del coobbligato, o in altri luoghi a
+loro appartenenti» (`mobilePignoratoPressoDebitore`; elsewhere the ordinary
+rules of proof apply), «possono dimostrare la proprieta' del bene
 esclusivamente con atti pubblici o scritture private di data certa
 anteriore» to the reference date. -/
 def provaProprietaFamiliare155 (familiareEntroTerzoGrado : Bool)
-    (attoPubblicoODataCerta : Option Giorno) (riferimento : Giorno) : Bool :=
-  if familiareEntroTerzoGrado then
+    (attoPubblicoODataCerta : Option Giorno) (riferimento : Giorno)
+    (mobilePignoratoPressoDebitore : Bool := true) : Bool :=
+  if familiareEntroTerzoGrado && mobilePignoratoPressoDebitore then
     match attoPubblicoODataCerta with
     | some d => d < riferimento
     | none => false
