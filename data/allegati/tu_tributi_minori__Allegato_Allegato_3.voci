@@ -1,1 +1,4 @@
-tu_tributi_minori	all.3	tabella	Tabella: imposta sulle transazioni finanziarie per strumenti finanziari (valori in euro per ciascuna controparte) (in formato grafico)
+tu_tributi_minori	all.3	tabella	Tabella: imposta sulle transazioni finanziarie per strumenti finanziari (valori in euro per ciascuna controparte); scaglioni di valore nozionale
+tu_tributi_minori	all.3	tabella.1	Contratti futures, certificates, covered warrants e contratti di opzione su rendimenti, misure o indici relativi ad azioni 0,01875 ... 15
+tu_tributi_minori	all.3	tabella.2	Contratti futures, warrants, certificates, covered warrants e contratti di opzione su azioni 0,125 ... 100
+tu_tributi_minori	all.3	tabella.3	Contratti di scambio (swaps), a termine, differenziali, altri titoli con regolamento in contanti, combinazioni 0,25 ... 200
