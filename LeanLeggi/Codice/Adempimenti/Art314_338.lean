@@ -334,4 +334,8 @@ send a)–d); artt. 339 and 340 remain. -/
 def invioSospeso (i : InvioSospeso) (oggi : Data) (urgente : Bool) : Bool :=
   i != .altro && !urgente && (oggi.mese == 8 || oggi.mese == 12)
 
+/-!
+@nonnormativo tu_adempimenti 322 3 Director's measure on how automated controls are run
+-/
+
 end LeanLeggi.Codice.Adempimenti
