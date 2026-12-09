@@ -121,6 +121,16 @@ Returns (deadline, reference month, registers). -/
 def registrazioneAcquistoUE (ricezione : Data) : Data × Mese × List Registro :=
   (giornoDelMeseSuccessivo ricezione 15, ricezione.meseDi, [.fatture86, .acquisti88])
 
+/-- @fonte tu_iva 98 1
+«Le fatture di cui all'articolo 97, comma 5, sono annotate entro il termine di
+emissione e con riferimento al mese precedente»: the self-invoice (deadline the
+15th of the 3rd month after the operation) is entered by that same day,
+referred to the month before it; the supplementary invoice (15th of the month
+after registration of the original) likewise. Returns (deadline, month). -/
+def registrazioneAutofatturaUE (termineEmissione : Data) : Data × Mese :=
+  let t : Int := termineEmissione.anno * 12 + (termineEmissione.mese - 1 : Int) - 1
+  (termineEmissione, ⟨t / 12, (t % 12).toNat + 1⟩)
+
 /-- @fonte tu_iva 98 2
 Art. 81 taxpayers may use the art. 87 register instead of art. 86, same terms. -/
 def registroAcquistoUEArt81 (soggettoArt81 : Bool) : Registro :=
@@ -129,7 +139,10 @@ def registroAcquistoUEArt81 (soggettoArt81 : Bool) : Registro :=
 /-- @fonte tu_iva 98 3
 Non-taxable bodies of art. 3 c. 4 number the invoices and enter them within
 the same terms in a separate register kept under art. 95. -/
-def registroEntiNonSoggetti (enteArt3c4NonSoggetto : Bool) : Bool := enteArt3c4NonSoggetto
+def registroEntiNonSoggetti (enteArt3c4NonSoggetto : Bool) (ricezione : Data) :
+    Option (Data × Mese) :=
+  if enteArt3c4NonSoggetto then some (giornoDelMeseSuccessivo ricezione 15, ricezione.meseDi)
+  else none
 
 /-- @fonte tu_iva 98 4
 Intra-EU supply invoices are entered separately in the art. 86 register in
@@ -399,6 +412,9 @@ def recordCompleto (senzaContoPagamento idDisponibile indirizzoDisponibile : Boo
 -/
 
 theorem es97 : termineAutofatturaUE ⟨2026, 3, 10⟩ none = some ⟨2026, 6, 15⟩ := by decide
+theorem es98c1_autofattura :
+    registrazioneAutofatturaUE (termineAutofatturaUE ⟨2026, 11, 10⟩ none |>.getD ⟨0, 1, 1⟩) =
+      (⟨2027, 2, 15⟩, ⟨2027, 1⟩) := by decide
 theorem es103 : fineConservazionePagamenti ⟨2026, 5, 2⟩ = ⟨2029, 12, 31⟩ := by decide
 
 end LeanLeggi.Codice.Iva.ParteB
