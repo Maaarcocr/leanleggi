@@ -1,0 +1,62 @@
+tu_imposte_redditi	all.B	1	«aliquota minima d'imposta»
+tu_imposte_redditi	all.B	2	«altri crediti d'imposta»
+tu_imposte_redditi	all.B	3	«bilancio consolidato»
+tu_imposte_redditi	all.B	4	«casa madre»
+tu_imposte_redditi	all.B	5	«controllante»
+tu_imposte_redditi	all.B	6	«controllante capogruppo»
+tu_imposte_redditi	all.B	7	«credito d'imposta negoziabile»
+tu_imposte_redditi	all.B	8	«credito d'imposta non negoziabile»
+tu_imposte_redditi	all.B	9	«credito d'imposta rimborsabile non qualificato»
+tu_imposte_redditi	all.B	10	«credito d'imposta rimborsabile qualificato»
+tu_imposte_redditi	all.B	11	«credito d'imposta trasferibile»
+tu_imposte_redditi	all.B	12	«distorsione competitiva rilevante»
+tu_imposte_redditi	all.B	13	«entita'»
+tu_imposte_redditi	all.B	14	«entita' a controllo congiunto»
+tu_imposte_redditi	all.B	15	«entita' assicurativa di investimento»
+tu_imposte_redditi	all.B	16	«entita' designata»
+tu_imposte_redditi	all.B	17	«entita' d'investimento»
+tu_imposte_redditi	all.B	18	«entita' di servizi pensionistici»
+tu_imposte_redditi	all.B	19	«entita' statale»
+tu_imposte_redditi	all.B	20	«entita' sussidiaria a controllo congiunto»
+tu_imposte_redditi	all.B	21	«entita' trasparente»
+tu_imposte_redditi	all.B	22	«esercizio»
+tu_imposte_redditi	all.B	23	«fondo d'investimento»
+tu_imposte_redditi	all.B	24	«fondo pensione»
+tu_imposte_redditi	all.B	25	«gruppo»
+tu_imposte_redditi	all.B	26	«gruppo a controllo congiunto»
+tu_imposte_redditi	all.B	27	«gruppo multinazionale»
+tu_imposte_redditi	all.B	28	«gruppo nazionale»
+tu_imposte_redditi	all.B	29	«imposizione integrativa»
+tu_imposte_redditi	all.B	30	«imposta accreditabile non rilevante»
+tu_imposte_redditi	all.B	31	«imposta minima integrativa equivalente»
+tu_imposte_redditi	all.B	32	«imposta minima nazionale equivalente»
+tu_imposte_redditi	all.B	33	«imposta minima suppletiva equivalente»
+tu_imposte_redditi	all.B	34	«imposte rilevanti semplificate»
+tu_imposte_redditi	all.B	35	«impresa»
+tu_imposte_redditi	all.B	36	«impresa a bassa imposizione»
+tu_imposte_redditi	all.B	37	«impresa dichiarante»
+tu_imposte_redditi	all.B	37-bis	«incentivo fiscale qualificato»
+tu_imposte_redditi	all.B	37-ter	«limite massimo basato sulla sostanza»
+tu_imposte_redditi	all.B	38	«impresa proprietaria»
+tu_imposte_redditi	all.B	39	«organizzazione internazionale»
+tu_imposte_redditi	all.B	40	«organizzazione senza scopo di lucro»
+tu_imposte_redditi	all.B	41	«Paese»
+tu_imposte_redditi	all.B	42	«Paese a bassa imposizione»
+tu_imposte_redditi	all.B	43	«partecipazione»
+tu_imposte_redditi	all.B	44	«partecipazione di controllo»
+tu_imposte_redditi	all.B	45	«partecipante intermedia»
+tu_imposte_redditi	all.B	46	«partecipante parzialmente posseduta»
+tu_imposte_redditi	all.B	47	«principio contabile autorizzato»
+tu_imposte_redditi	all.B	48	«principio contabile conforme»
+tu_imposte_redditi	all.B	49	«redditi passivi»
+tu_imposte_redditi	all.B	49-bis	«regime coesistente qualificato»
+tu_imposte_redditi	all.B	50	«reddito o perdita rilevante»
+tu_imposte_redditi	all.B	51	«regime di imposizione sull'utile distribuito»
+tu_imposte_redditi	all.B	51-bis	«regime qualificato della controllante capogruppo»
+tu_imposte_redditi	all.B	52	«regime fiscale delle societa' controllate estere»
+tu_imposte_redditi	all.B	53	«stabile organizzazione»
+tu_imposte_redditi	all.B	54	«l'utile da attivita' accessorie al trasporto marittimo internazionale»
+tu_imposte_redditi	all.B	55	«utile da trasporto marittimo internazionale»
+tu_imposte_redditi	all.B	56	«valore contabile netto dei beni tangibili»
+tu_imposte_redditi	all.B	57	«veicolo di cartolarizzazione»
+tu_imposte_redditi	all.B	58	«veicolo di investimento immobiliare»
