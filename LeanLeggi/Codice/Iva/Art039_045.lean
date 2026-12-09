@@ -232,8 +232,11 @@ inductive ImportazioneNonSoggetta
   | c_esenteOArt52 (oroDaInvestimento attestazione : Bool)
   /-- d) re-importation in the original state by the exporter, under customs relief -/
   | d_reintroduzione (franchigiaDoganale : Bool)
-  /-- e) goods donated to public bodies, charitable foundations, or disaster victims -/
-  | e_donazioni
+  /-- e) goods donated to public bodies or to recognised associations or
+  foundations with exclusively welfare, charity, education, instruction, study
+  or research aims (`destinatarioQualificato`), or donated to populations hit
+  by disasters declared under l. 996/1970 (`calamitaDichiarata`) -/
+  | e_donazioni (destinatarioQualificato calamitaDichiarata : Bool)
   /-- f) gas, electricity, heat, cold via networks (and LNG ships into networks) -/
   | f_gasEnergia
   /-- g) imports declared under the art. 151 IOSS scheme, with the IOSS number
@@ -244,7 +247,8 @@ inductive ImportazioneNonSoggetta
 «Non sono soggette all'imposta» the imports a)–g), with their conditions. -/
 def importazioneNonSoggetta : ImportazioneNonSoggetta → Bool
   | .a_plafondEAssimilate c => c
-  | .b_campioni | .e_donazioni | .f_gasEnergia => true
+  | .b_campioni | .f_gasEnergia => true
+  | .e_donazioni d c => d || c
   | .c_esenteOArt52 oro att => !oro || att
   | .d_reintroduzione fr => fr
   | .g_ioss n => n
