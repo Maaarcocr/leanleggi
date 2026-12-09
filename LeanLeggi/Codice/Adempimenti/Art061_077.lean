@@ -3,7 +3,6 @@ import LeanLeggi.Codice.Adempimenti.VocabolarioA
 # TU adempimenti e accertamento, artt. 61–77: trattamento dati, crediti RU,
 invio telematico, sostituti, precompilata, compensazione rimborsi
 
-@nonnormativo tu_adempimenti 62 1 programme for the Agency to simplify return models; no rule binding taxpayers
 @nonnormativo tu_adempimenti 65 7 delegation: further data, modalities and terms set by provvedimento
 @nonnormativo tu_adempimenti 66 3 organizational: monitoring unit within the Agency
 @nonnormativo tu_adempimenti 67 6 delegation: technical modalities of data use set by provvedimento
@@ -22,6 +21,17 @@ sole finalita' di prestazione del servizio e per il tempo a cio' necessario»,
 with the security measures of the conventions. -/
 def trattamentoDatiAmmesso (finalitaServizio entroTempoNecessario misureConvenzione : Bool) : Bool :=
   finalitaServizio && entroTempoNecessario && misureConvenzione
+
+/-- @fonte tu_adempimenti 62 1
+From the tax period in progress at 31 December 2023 the provvedimenti that
+approve the return models «progressivamente» eliminate the information «che
+non sono rilevanti ai fini della liquidazione dell'imposta o che l'Agenzia
+delle entrate puo' acquisire tramite sistemi di interoperabilita'» of its own
+or other administrations' databases, and reduce the information on tax
+credits from incentives. Whether an item is one the models must drop.
+@parziale «progressivamente»: the text sets the criterion, not the pace. -/
+def informazioneDaEliminare (periodo : Nat) (rilevanteLiquidazione acquisibileInteroperabilita : Bool) : Bool :=
+  periodo ≥ 2023 && (!rilevanteLiquidazione || acquisibileInteroperabilita)
 
 /-! ## Art. 63 — Crediti d'imposta del quadro RU -/
 
