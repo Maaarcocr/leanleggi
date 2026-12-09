@@ -273,8 +273,8 @@ inductive InvestimentoIper
   deriving DecidableEq, Repr
 
 /-- @fonte tu_imposte_redditi 364 3
-Eligible investments.
-@parziale membership of allegati E and F (not in the source) is an input -/
+Eligible investments. Membership of allegati E and F is an input here;
+`Allegati.investimentoEFAmmesso` (AllegatoE.lean) computes it from the good. -/
 def investimentoIperAmmesso : InvestimentoIper → Bool
   | .beniAllegatiEF i => i
   | .autoproduzioneRinnovabile solare moduli => !solare || moduli
