@@ -225,11 +225,14 @@ def impresaVersoSociC3 (f : FattiImpresa) (versoSoci : Bool) : Bool :=
 /-- @fonte tu_iva 3 4
 First period: for c. 2 b) entities without a commercial main object, only
 supplies made in a commercial or agricultural activity are business.
-Combined test of cc. 2–4 for a single supply. -/
+Combined test of cc. 1–4 for a single supply: for such entities «soltanto»
+the supplies made in a commercial or agricultural activity (or the c. 4 second
+period supplies to members) count, even if the entity habitually carries on
+some commercial activity. -/
 def operazioneDiImpresa (f : FattiImpresa) (s : FattiSoci) : Bool :=
-  esercizioImpresaDef f || societaCommerciale f.soggetto || enteCommerciale f ||
-    (f.soggetto == .altroEnte && !f.oggettoCommerciale &&
-      (f.operazioneCommerciale || commercialeVersoSoci s))
+  if f.soggetto == .altroEnte && !f.oggettoCommerciale then
+    f.operazioneCommerciale || commercialeVersoSoci s
+  else esercizioImpresaDef f || societaCommerciale f.soggetto || enteCommerciale f
 
 /-- Activities of art. 3 c. 5, always commercial. -/
 inductive AttivitaSempreCommerciale
