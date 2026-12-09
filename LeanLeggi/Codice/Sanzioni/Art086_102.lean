@@ -449,6 +449,17 @@ correspondence is the table in the article headings, input). -/
 def rinvioAbrogate (corrispondenza : Nat → Option Nat) (abrogataC1 : Bool) (disposizione : Nat) : Option Nat :=
   if abrogataC1 then corrispondenza disposizione else none
 
+/-! ## Art. 102 — Decorrenza degli effetti -/
+
+/-- @fonte tu_sanzioni 102 1
+«Le disposizioni del presente testo unico si applicano a decorrere dal 1°
+gennaio 2027.» Whether the TU applies on date `d`. (Art. 101 c. 1 ties the
+repeals to the same date.) -/
+def tuSanzioniApplicabile (d : Data) : Bool := Data.le ⟨2027, 1, 1⟩ d
+
+theorem tu_sanzioni_non_applicabile_2026 : tuSanzioniApplicabile ⟨2026, 12, 31⟩ = false := by decide
+theorem tu_sanzioni_applicabile_2027 : tuSanzioniApplicabile ⟨2027, 1, 1⟩ = true := by decide
+
 /-!
 Commi with no rule content of their own:
 
@@ -456,7 +467,6 @@ Commi with no rule content of their own:
 @nonnormativo tu_sanzioni 99 1 delegation to a ministerial decree on how to document payment of the debts
 @nonnormativo tu_sanzioni 101 1 list of repealed provisions
 @nonnormativo tu_sanzioni 101 2 list of provisions that remain repealed
-@nonnormativo tu_sanzioni 102 1 entry into force: the TU applies from 1 January 2027
 -/
 
 end LeanLeggi.Codice.Sanzioni
