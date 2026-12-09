@@ -54,7 +54,7 @@ inductive BeneTabellaB
 
 /-- Whether a good falls in tabella B (with each letter's conditions). -/
 def inTabellaB : BeneTabellaB → Bool
-  | .a_platino parti uso prev => !uso && (!parti || prev)
+  | .a_platino parti uso prev => if parti then prev else !uso
   | .b_pelliccia s c => s != .altra && c
   | .c_spumante d f => d && f
   | .d_motociclo u cc => u && cc > 350

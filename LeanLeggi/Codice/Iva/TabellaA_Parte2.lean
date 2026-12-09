@@ -403,7 +403,8 @@ importazioni successivi di un veicolo del medesimo tipo ... a condizione che
 siano trascorsi almeno quattro anni ... La condizione non opera nel caso in cui
 dal Pubblico registro automobilistico risulti che il veicolo ... e' stato
 cancellato». `anniDaPrecedente = none`: no previous reduced-rate purchase of a
-vehicle of the same type. -/
+vehicle of the same type.
+@parziale criteria, modalities and procedures of the third and fourth periods are by ministerial decree (art. 35 c. 5) -/
 def quadriennioII24 (anniDaPrecedente : Option Nat) (precedenteCancellatoPRA : Bool) : Bool :=
   match anniDaPrecedente with
   | none => true
@@ -414,7 +415,8 @@ def quadriennioII24 (anniDaPrecedente : Option Nat) (precedenteCancellatoPRA : B
 conseguito la patente di guida delle categorie A, B o C speciali, entro un anno
 dalla data dell'acquisto del veicolo. Entro i successivi tre mesi l'invalido
 provvede al versamento della differenza». Returns the difference due (tax at the
-rate in force for the vehicle minus the tax paid at 4 %). -/
+rate in force for the vehicle minus the tax paid at 4 %).
+@parziale criteria, modalities and procedures of the third and fourth periods are by ministerial decree (art. 35 c. 5) -/
 def differenzaDecadenzaII24 (imponibile : Euro) (aliquotaInVigore : Int) (patenteEntroAnno : Bool) : Euro :=
   if patenteEntroAnno then 0 else pct imponibile aliquotaInVigore 100 - pct imponibile 4 100
 
