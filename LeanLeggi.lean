@@ -5,3 +5,5 @@ import LeanLeggi.Findings
 import LeanLeggi.Sistema.IrpefTeoremi
 import LeanLeggi.Sistema.Ravvedimento
 import LeanLeggi.Sistema.Stranezze
+import LeanLeggi.Codice.Base
+import LeanLeggi.Codice.ImposteRedditi.Art01_10
