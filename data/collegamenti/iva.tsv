@@ -41,7 +41,7 @@ LeanLeggi/Codice/Iva/Art046_052.lean	ServizioInternazionale	b_trasportoBeni comm
 LeanLeggi/Codice/Iva/Art053_055.lean	impostaEstrazione	aliquotaPct	tu_iva 34 2; 47 1	wired
 LeanLeggi/Codice/Iva/Art053_055.lean	dichiarazioneIntentoCarburantiAmmessa	casoC7	tu_iva 54 7	wired
 LeanLeggi/Codice/Iva/Art053_055.lean	rivalsa	aliquotaPct	tu_iva 34 2	wired
-LeanLeggi/Codice/Iva/Art053_055.lean	scorporo	percentualeArt109	tu_iva 109 2	wired
+LeanLeggi/Codice/Iva/Art053_055.lean	scorporo	percentualeArt109	tu_iva 109 2	wired	scorporoC: art. 109 c. 2 taxable share (rounded to the cent) for the rates 4, 5, 10, 22
 LeanLeggi/Codice/Iva/Art053_055.lean	rivalsaObbligatoria	autoconsumoOGratuita	tu_iva 5 2 d; 5 2 e; 10 3	wired
 LeanLeggi/Codice/Iva/Art056_063.lean	detrazioneProRata	percentualeProvvisoria / percentualeDefinitiva	tu_iva 57 1; 57 2	wired
 LeanLeggi/Codice/Iva/Art056_063.lean	BeneArt58	d_carburantiGestione percentuale del mezzo	tu_iva 58 1 c	wired
@@ -179,7 +179,7 @@ LeanLeggi/Codice/Iva/Art158_168.lean	OperazioneFranchigia	esenteArt37	tu_iva 37 
 LeanLeggi/Codice/Iva/Art169_171.lean	impostaDefinitivamenteAssolta	estrazioneConformeArt53c7	tu_iva 53 7	kept	compliance of a past extraction is a fact
 LeanLeggi/Codice/Iva/Art169_171.lean	tabellaAIII6Applicabile / aliquotaCorsiSportivi	rientraArt3c4	tu_iva 3 4	kept	art. 3 c. 4 lists activities; whether the courses fall within it is a classification fact
 LeanLeggi/Codice/Iva/Art169_171.lean	EffettiPregressi	variazioneArt92Ammessa	tu_iva 92	kept	output of 169, not an input
-LeanLeggi/Codice/Iva/Art169_171.lean	aliquotaDiporto	aliquotaOrdinaria	tu_iva 34 1	kept	could be wired to Iva.aliquotaOrdinaria but ParteB file must not import Part A; same constant 22, checked by aliquotaImportazioneSpecialeC_es
+LeanLeggi/Codice/Iva/Art169_171.lean	aliquotaDiporto	aliquotaOrdinaria	tu_iva 34 1	wired	aliquotaDiportoC in Iva/CollegamentiB.lean
 LeanLeggi/Codice/Iva/TabellaA_Parte1.lean	vociDoganaliI	produttoreArt133	tu_iva 133	kept	producer status is wired in agricoltura133C; here the table entry takes it as given
 LeanLeggi/Codice/Iva/TabellaA_Parte2.lean	veicoloII24Ammesso / differenzaDecadenzaII24	aliquotaSenzaAgevolazione / aliquotaInVigore	tu_iva 34	kept	rate in force at a past date is data
 LeanLeggi/Codice/Iva/TabellaA_Parte2.lean	VoceParteII.n19_caseAbitazione	condizioniNotaI	tu_registro all.1 I.1.notaI.1	wired	Collegamenti.Iva.aliquotaCasaC (added by the PersonePrimaCasa scenario)

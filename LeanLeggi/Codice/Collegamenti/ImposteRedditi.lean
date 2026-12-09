@@ -200,24 +200,51 @@ theorem naveAmmissibileC_esempio :
 
 /-- @fonte tu_imposte_redditi 303 1
 The rates «di cui all'articolo 55» TU versamenti, in basis points, read off
-its c. 1 (residents: 26 %) and c. 5 (EU/EEA white-list companies: 1.20 %).
+its c. 1 (residents: 26 %), c. 4 (non-residents: 26 %, 20 % for EU/EEA
+pension funds and PEPP, nil for EU/EEA supervised UCITS and AIFs) and c. 5
+(EU/EEA white-list companies: 1.20 %).
 @collega tu_versamenti 55 1
 @collega tu_versamenti 55 5 -/
 def aliquota55 : Int := Versamenti.ritenutaDividendi 10000 false
 def aliquota55c5 : Int := (Versamenti.ritenutaDividendiNonResidenti .societaUEseeWhiteList 10000 0).1
 
+/-- @fonte tu_imposte_redditi 303 1 e
+«una ritenuta nella misura prevista dal medesimo articolo 55»: for
+non-residents that is the measure of art. 55 c. 4, which depends on the
+recipient.
+@collega tu_versamenti 55 4 -/
+def aliquota55NR (n : Versamenti.NonResidente55) : Int :=
+  (Versamenti.ritenutaDividendiNonResidenti n 10000 0).1
+
 theorem aliquote55_eq : aliquota55 = 2600 ∧ aliquota55c5 = 120 := by decide
 
+theorem aliquota55NR_eq :
+    aliquota55NR .altro = 2600 ∧ aliquota55NR .fondoPensioneUEseeOPEPP = 2000 ∧
+    aliquota55NR .oicrUEseeVigilato = 0 := by decide
+
 /-- @fonte tu_imposte_redditi 303 1
+Letter c) takes the art. 55 c. 1 rate; letter e) the art. 55 c. 4 rate of the
+non-resident partner `nr` (default: the ordinary 26 %), or the c. 5 rate for
+the companies of that comma.
 @collega tu_versamenti 55 1
+@collega tu_versamenti 55 4
 @collega tu_versamenti 55 5 -/
-def trattamentoDividendoSSC (s : ImposteRedditi.ParteD.SocioSS) (quota : Euro) :
-    ImposteRedditi.ParteD.TrattamentoDividendo :=
-  ImposteRedditi.ParteD.trattamentoDividendoSS s quota aliquota55 aliquota55c5
+def trattamentoDividendoSSC (s : ImposteRedditi.ParteD.SocioSS) (quota : Euro)
+    (nr : Versamenti.NonResidente55 := .altro) : ImposteRedditi.ParteD.TrattamentoDividendo :=
+  ImposteRedditi.ParteD.trattamentoDividendoSS s quota
+    (match s with
+     | .nonResidente _ => aliquota55NR nr
+     | _ => aliquota55)
+    aliquota55c5
 
 theorem trattamentoDividendoSSC_eq (s : ImposteRedditi.ParteD.SocioSS) (q : Euro) :
     trattamentoDividendoSSC s q = ImposteRedditi.ParteD.trattamentoDividendoSS s q 2600 120 := by
-  simp [trattamentoDividendoSSC, aliquote55_eq.1, aliquote55_eq.2]
+  cases s <;> rfl
+
+/-- A non-resident EU pension fund partner bears the 20 % of art. 55 c. 4, not
+the 26 % of c. 1. -/
+theorem trattamentoDividendoSSC_fondoPensione (q : Euro) :
+    trattamentoDividendoSSC (.nonResidente false) q .fondoPensioneUEseeOPEPP = .ritenuta 2000 := rfl
 
 /-! ## Art. 304 c. 4 ← TU versamenti art. 67 c. 1 -/
 

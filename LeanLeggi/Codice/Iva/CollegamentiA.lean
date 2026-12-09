@@ -559,17 +559,29 @@ def rivalsaC (base : Euro) (voce : Option Allegati.VoceTabellaA) (beneTabellaB :
 /-- @fonte tu_iva 55 2
 @collega tu_iva 109 2
 «diminuito della percentuale indicata nell'articolo 109, comma 2»: art. 109
-divides by 100 + rate; the percentage taken off is rate/(100 + rate). -/
+c. 2 divides the takings by 100 + rate, multiplies by 100 and rounds «per
+difetto o per eccesso, al centesimo di euro». For the four rates it lists
+(4, 5, 10, 22) the base is that of `ParteB.scorporo`; for any other rate
+art. 109 c. 2 gives no divisor and the same fraction rate/(100 + rate) is
+applied with the rounding of `scorporo` (art. 55). -/
 def scorporoC (prezzo : Euro) (aliquota : Int) : Euro :=
-  scorporo prezzo (aliquota, 100 + aliquota)
+  match ParteB.scorporo prezzo aliquota with
+  | some (imponibile, _) => imponibile
+  | none => scorporo prezzo (aliquota, 100 + aliquota)
 
-/-- The two scorporo encodings agree on 122 euro at 22 % but art. 55 truncates
-the tax while art. 109 rounds the base: on 3 cents at 22 % they differ by one
-cent (art. 55 says nothing on rounding). -/
-theorem scorporo_55_109 :
-    scorporoC 12200 22 = 10000 ∧ (ParteB.scorporo 12200 22).map (·.1) = some 10000 ∧
-    scorporoC 1 22 = 1 ∧ (ParteB.scorporo 1 22).map (·.1) = some 1 ∧
-    scorporoC 3 22 = 3 ∧ (ParteB.scorporo 3 22).map (·.1) = some 2 := by decide
+/-- For the rates of art. 109 c. 2 the art. 55 c. 2 base is the art. 109 c. 2
+taxable share, rounding included: 3 cents at 22 % give a base of 2 cents
+(3 / 1.22 = 2.46). The anomaly once stated here (a one-cent gap between
+artt. 55 and 109) came from the truncation chosen by the encoding, not from
+the text, which sends art. 55 to the art. 109 c. 2 computation. -/
+theorem scorporoC_art109 (p : Euro) (a : Int) (h : [4, 5, 10, 22].contains a = true) :
+    some (scorporoC p a) = (ParteB.scorporo p a).map (·.1) := by
+  unfold scorporoC ParteB.scorporo
+  rw [if_pos h]
+  rfl
+
+theorem scorporoC_esempio : scorporoC 12200 22 = 10000 ∧ scorporoC 3 22 = 2 ∧ scorporoC 1 22 = 1 := by
+  decide
 
 /-- @fonte tu_iva 55 3
 @collega tu_iva 5 2 d

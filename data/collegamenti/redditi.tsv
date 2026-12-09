@@ -157,7 +157,7 @@ Art301_307.lean	FattiMaggiorazione	redditoImputatoDaPartecipataArt124	tu_imposte
 Art301_307.lean	FattiMaggiorazione	redditoImputatoDaComodoArt5	tu_imposte_redditi 5 1 + 301 (another company's result)	kept	needs the partnership's own art. 301-302 computation; it is that company's output, an input here
 Art301_307.lean	versanti302	partecipataArt124o125	tu_imposte_redditi 124, 125 (option exercised: fact)	external	
 Art301_307.lean	SocioSS.nonResidente	art55c5	tu_versamenti 55 5 (kind of partner: fact)	external	
-Art301_307.lean	trattamentoDividendoSS	aliquota55, aliquota55c5	tu_versamenti 55 1, 55 5	wired	
+Art301_307.lean	trattamentoDividendoSS	aliquota55, aliquota55c5	tu_versamenti 55 1, 55 4, 55 5	wired	
 Art301_307.lean	obbligoDichiarazione304	opzioneArt306	tu_imposte_redditi 306 (option exercised: fact)	external	
 Art301_307.lean	esenteNonResidente	soggettoArt67c1	tu_versamenti 67 1	wired	
 Art301_307.lean	opzioneAmministratoAmmessa	operatoreVaspArt3	D.Lgs. 231/2007 art. 3	external	
