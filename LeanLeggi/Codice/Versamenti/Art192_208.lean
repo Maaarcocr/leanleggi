@@ -158,8 +158,13 @@ def uffici194 : List UfficioCollegamento194 := [.agenziaEntrate, .agenziaDogane,
 /-- @fonte tu_versamenti 194 4
 The DG finanze designates by measure the central liaison office and the
 liaison office of c. 3 c). -/
-def designatoDaDg194 (u : Option UfficioCollegamento194) : Bool :=
-  u.isNone || u == some .dipartimentoFinanze
+inductive UfficioDesignato194 | centraleDiCollegamento | collegamentoDipartimentoFinanze | altro
+  deriving DecidableEq, Repr
+
+/-- @fonte tu_versamenti 194 4 -/
+def designatoDa194 : UfficioDesignato194 → Option Attore
+  | .altro => none
+  | _ => some .direttoreGeneraleFinanze
 
 /-! ## Art. 195 — Informazioni -/
 

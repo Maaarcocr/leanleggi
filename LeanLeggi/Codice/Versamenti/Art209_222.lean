@@ -319,8 +319,9 @@ def termineOsservazioni214 (notificaContestazione : Giorno) : Giorno := notifica
 
 /-- @fonte tu_versamenti 214 8
 «L'ente, a pena di decadenza, entro sessanta giorni, notifica … un
-provvedimento a carattere definitivo». The start of the sixty days is not
-stated; taken here from the end of the time for observations. -/
+provvedimento a carattere definitivo». @parziale the start of the sixty days
+is not stated in the text; taken here from the end of the ninety days for
+observations. -/
 def termineProvvedimento214 (notificaContestazione : Giorno) : Giorno :=
   termineOsservazioni214 notificaContestazione + 60
 
