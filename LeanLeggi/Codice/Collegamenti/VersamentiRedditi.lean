@@ -3,6 +3,7 @@ import LeanLeggi.Codice.ImposteRedditi.Art011_018
 import LeanLeggi.Codice.ImposteRedditi.Art019_026
 import LeanLeggi.Codice.ImposteRedditi.Art256_268
 import LeanLeggi.Codice.ImposteRedditi.Art301_307
+import LeanLeggi.Codice.ImposteRedditi.CollegamentiB
 /-!
 # Collegamenti: TU versamenti → TU imposte sui redditi
 
@@ -392,5 +393,57 @@ def eccedenzaAccontoC (accontoVersato : Euro) (anno : FattiIrpef) : Euro :=
 
 theorem eccedenzaAccontoC_eq (a : Euro) (f : FattiIrpef) :
     eccedenzaAccontoC a f = Versamenti.eccedenzaAcconto a (impostaNettaPerAcconto f) := rfl
+
+/-! ## Art. 72 c. 1 for IRES taxpayers ← TU redditi artt. 86, 87 -/
+
+/-- Facts of a year's IRES return, for the acconto. -/
+structure FattiIres where
+  /-- reddito complessivo netto (TU redditi art. 84 c. 1), after losses -/
+  imponibile : Euro
+  /-- charges of TU redditi art. 14 c. 1 u) and dd), for the art. 87
+  detrazione -/
+  erogazioniSportive : Euro := 0
+  erogazioniFondoTitoli : Euro := 0
+  /-- tax credits -/
+  crediti : Euro := 0
+  /-- withholdings on account -/
+  ritenute : Euro := 0
+
+/-- @fonte tu_versamenti 72 1
+@collega tu_imposte_redditi 86 1
+@collega tu_imposte_redditi 87 1
+«i contribuenti soggetti all'imposta sul reddito delle societa' … un importo
+pari al 100 per cento dell'imposta relativa al periodo precedente … al netto
+delle detrazioni e dei crediti d'imposta e delle ritenute d'acconto»: the
+art. 86 c. 1 tax (24 %), less the art. 87 detrazione, credits and
+withholdings. -/
+def impostaNettaIresPerAcconto (f : FattiIres) : Euro :=
+  ImposteRedditi.Collegamenti.detrazioneIresC (ImposteRedditi.ParteB.A86.imposta f.imponibile)
+    f.erogazioniSportive f.erogazioniFondoTitoli - f.crediti - f.ritenute
+
+/-- @fonte tu_versamenti 72 1
+@collega tu_imposte_redditi 86 1
+IRES acconto from the declared year (if any) or from the income that should
+have been declared. -/
+def accontoIresC (dichiarata : Option FattiIres) (dovutaSeOmessa : FattiIres) : Euro :=
+  Versamenti.accontoStorico (dichiarata.map impostaNettaIresPerAcconto) (impostaNettaIresPerAcconto dovutaSeOmessa)
+
+theorem accontoIresC_eq (d : Option FattiIres) (o : FattiIres) :
+    accontoIresC d o = Versamenti.accontoStorico (d.map impostaNettaIresPerAcconto)
+      (impostaNettaIresPerAcconto o) := rfl
+
+/-- 100,000 euro of IRES income, 1,000 euro withheld: 24,000 − 1,000. -/
+theorem accontoIresC_esempio :
+    accontoIresC (some { imponibile := 10000000, ritenute := 100000 }) { imponibile := 0 } = 2300000 := by
+  decide
+
+/-- @fonte tu_versamenti 74 1
+@collega tu_imposte_redditi 86 1
+Excess IRES acconto over the year's net tax. -/
+def eccedenzaAccontoIresC (accontoVersato : Euro) (anno : FattiIres) : Euro :=
+  Versamenti.eccedenzaAcconto accontoVersato (impostaNettaIresPerAcconto anno)
+
+theorem eccedenzaAccontoIresC_eq (a : Euro) (f : FattiIres) :
+    eccedenzaAccontoIresC a f = Versamenti.eccedenzaAcconto a (impostaNettaIresPerAcconto f) := rfl
 
 end LeanLeggi.Codice.Collegamenti.VersamentiRedditi
