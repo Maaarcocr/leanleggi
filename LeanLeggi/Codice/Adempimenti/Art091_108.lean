@@ -126,6 +126,10 @@ structure FattiEsclusioneCpb where
   associazioneAderisce : Bool
   /-- g) association/STP not joined by all its professional partners -/
   associazioneSenzaTuttiSoci : Bool
+  /-- g) from 2026-2027 (D.Lgs. 148/2026 art. 28): the non-adhering partners'
+  self-employment income derives from activities under the same ISA applied
+  by the association -/
+  sociNonAderentiStessoIsa : Bool := true
 
 /-- @fonte tu_adempimenti 94 1 a
 Return not filed for at least one of the three prior periods, when due. -/
@@ -154,8 +158,13 @@ with the same ISA), unless the entity adheres for the same periods. -/
 def escl94f (f : FattiEsclusioneCpb) (b : Biennio) : Bool :=
   f.professionistaInAssociazione && (b < 2026 || f.stessoIsa) && !f.associazioneAderisce
 /-- @fonte tu_adempimenti 94 1 g
-Association/STP/STA when not all professional partners adhere. -/
-def escl94g (f : FattiEsclusioneCpb) : Bool := f.associazioneSenzaTuttiSoci
+Association/STP/STA when not all professional partners adhere; from biennium
+2026-2027 only if the non-adhering partners' income derives «dall'esercizio
+di attivita' economiche riconducibili al medesimo indice sintetico di
+affidabilita' fiscale applicato dalle predette societa' o associazioni»
+(amendment recorded in the note to the article). -/
+def escl94g (f : FattiEsclusioneCpb) (b : Biennio := 2025) : Bool :=
+  f.associazioneSenzaTuttiSoci && (b < 2026 || f.sociNonAderentiStessoIsa)
 
 /-- @fonte tu_adempimenti 94 2
 f) and g) apply from options for 2025-2026, if not exercised before
@@ -167,7 +176,7 @@ def fgApplicabili (b : Biennio) (opzione : Data) : Bool :=
 Excluded if «anche solo una» cause applies. -/
 def esclusoCpb (f : FattiEsclusioneCpb) (b : Biennio) (opzione : Data) : Bool :=
   escl94a f || escl94b f || escl94c f || escl94d f || escl94e f b ||
-  (fgApplicabili b opzione && (escl94f f b || escl94g f))
+  (fgApplicabili b opzione && (escl94f f b || escl94g f b))
 
 /-- @fonte tu_adempimenti 94 1-bis
 Adhesion despite an exclusion cause «e' priva di effetti» (from 2026-2027). -/

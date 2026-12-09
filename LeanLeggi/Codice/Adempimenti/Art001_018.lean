@@ -182,6 +182,22 @@ theorem codiceDaUsare_esempio :
 
 /-! ## Art. 6 — Atti nei quali va indicato il codice fiscale -/
 
+/-- Persons named in a d)-document. -/
+structure SoggettoInDichiarazione where
+  /-- the document is a withholding agent's return or certificate -/
+  inDichiarazioneSostituto : Bool := false
+  ritenutaOperata : Bool := false
+  /-- a dependent family member in an IRPEF return -/
+  personaACarico : Bool := false
+  haRedditiPropri : Bool := false
+  /-- relationship with the declarant ended before 1 Jan 1978 -/
+  rapportoCessatoAnte1978 : Bool := false
+  /-- successions: decedent died before 1 Jan 1978 -/
+  danteCausaDecedutoAnte1978 : Bool := false
+  /-- volture: deed formed before 1 Jan 1978 -/
+  volturaAttoAnte1978 : Bool := false
+  deriving DecidableEq, Repr
+
 /-- Acts listed in art. 6 c. 1 a)–n). Each constructor carries the facts that
 trigger the exemptions written in the lettera. -/
 inductive AttoArt6
@@ -195,8 +211,9 @@ inductive AttoArt6
   dividends or operations before 1 Jan 1978 -/
   | schedarioTitoli (anteriore1978 : Bool)
   /-- d) tax returns, withholding certificates, payment slips, delegations,
-  cadastral transfers, successions, conservatoria notes and the like -/
-  | dichiarazioneOVersamento
+  cadastral transfers, successions, conservatoria notes and the like; the
+  person named, with the facts that trigger the d)-limitations -/
+  | dichiarazioneOVersamento (s : SoggettoInDichiarazione)
   /-- e) applications for the listed authorizations/licences/concessions,
   vehicle registrations -/
   | domandaLicenza
@@ -216,7 +233,7 @@ inductive AttoArt6
   | ricorsoTributario
   /-- n) opening or closing of continuing relationships by financial operators -/
   | rapportoContinuativo
-  deriving DecidableEq, Repr
+  deriving Repr
 
 /-- @fonte tu_adempimenti 6 1 a
 Invoices: code of the issuer. -/
@@ -230,21 +247,6 @@ def obbligoCodiceRegistrazione (allegato1 anteriore1978 : Bool) : Bool :=
 /-- @fonte tu_adempimenti 6 1 c
 Schedario titoli azionari, except operations before 1 Jan 1978. -/
 def obbligoCodiceSchedario (anteriore1978 : Bool) : Bool := !anteriore1978
-
-/-- Persons named in a d)-document. -/
-structure SoggettoInDichiarazione where
-  /-- the document is a withholding agent's return or certificate -/
-  inDichiarazioneSostituto : Bool := false
-  ritenutaOperata : Bool := false
-  /-- a dependent family member in an IRPEF return -/
-  personaACarico : Bool := false
-  haRedditiPropri : Bool := false
-  /-- relationship with the declarant ended before 1 Jan 1978 -/
-  rapportoCessatoAnte1978 : Bool := false
-  /-- successions: decedent died before 1 Jan 1978 -/
-  danteCausaDecedutoAnte1978 : Bool := false
-  /-- volture: deed formed before 1 Jan 1978 -/
-  volturaAttoAnte1978 : Bool := false
 
 /-- @fonte tu_adempimenti 6 1 d
 Returns and related documents: code required, limited for withholding
@@ -306,7 +308,7 @@ def obbligoCodice : AttoArt6 → Bool
   | .fattura => !soggettiCodiceFattura.isEmpty
   | .richiestaRegistrazione a b => obbligoCodiceRegistrazione a b
   | .schedarioTitoli a => obbligoCodiceSchedario a
-  | .dichiarazioneOVersamento => true
+  | .dichiarazioneOVersamento s => obbligoCodiceDichiarazione s
   | .domandaLicenza => true
   | .attoEdilizio => true
   | .iscrizioneRegistro => !soggettiCodiceRegistri.isEmpty
@@ -347,10 +349,17 @@ def puoSospenderePrestazione (comunicazioneSchedarioLetteraC codiceRicevuto : Bo
 
 /-- @fonte tu_adempimenti 6 3
 Registration of acts other than court acts «deve essere richiesta
-separatamente per ogni singolo atto», on the approved models. Number of
-requests required for a batch of `n` acts. -/
-def richiesteRegistrazioneNecessarie (n : Nat) (attiGiurisdizionali : Bool) : Nat :=
-  if attiGiurisdizionali then (if n = 0 then 0 else 1) else n
+separatamente per ogni singolo atto», on the approved models («deve
+contenere le indicazioni prescritte nei modelli stessi»). Number of requests
+required for a batch of `n` acts; `none` for court acts, for which the comma
+fixes no number. -/
+def richiesteRegistrazioneNecessarie (n : Nat) (attiGiurisdizionali : Bool) : Option Nat :=
+  if attiGiurisdizionali then none else some n
+
+/-- A registration request (c. 3, second period) is regular when drawn on the
+approved model with all the indications it prescribes. -/
+def richiestaRegistrazioneConforme (modelloApprovato indicazioniModello : Bool) : Bool :=
+  modelloApprovato && indicazioniModello
 
 /-- @fonte tu_adempimenti 6 4
 Further acts may be added by ministerial decree, published in the Gazzetta
@@ -435,12 +444,33 @@ def onereC : OnereC7 := .contributiPrevidenziali
 Contributions of TU redditi art. 10 c. 1 h). -/
 def onereD : OnereC7 := .contributiArt10h
 
+/-- Subjects bound by art. 7 c. 8. -/
+inductive SoggettoC8
+  /-- enti, casse e societa' di mutuo soccorso aventi esclusivamente fine assistenziale -/
+  | enteCassaMutuoSoccorso (esclusivamenteAssistenziale : Bool)
+  /-- fondi integrativi del SSN: bound if they obtained the registration
+  certificate in the anagrafe dei fondi in the previous year -/
+  | fondoIntegrativoSSN (iscrittoAnnoPrecedente : Bool)
+  /-- «gli altri fondi comunque denominati» -/
+  | altroFondo
+  deriving DecidableEq, Repr
+
 /-- @fonte tu_adempimenti 7 8
-Health funds and mutual societies (registered in the anagrafe dei fondi
-integrativi in the previous year) transmit by 16 March, from tax year 2015,
-the reimbursed health expenses. -/
-def obbligoFondiSanitari (annoImposta : Nat) (iscrittoAnnoPrecedente : Bool) : Bool :=
-  annoImposta ≥ 2015 && iscrittoAnnoPrecedente
+Mutual bodies with an exclusively welfare purpose, SSN supplementary funds
+registered in the anagrafe dei fondi in the previous year, and «gli altri fondi
+comunque denominati» transmit by 16 March, from tax year 2015, the reimbursed
+health expenses (TU redditi art. 56 c. 2 a), art. 10 c. 1 i), b) and
+art. 14 c. 1 d)). The registration condition applies only to the SSN funds. -/
+def obbligoFondiSanitari (annoImposta : Nat) (s : SoggettoC8) : Bool :=
+  annoImposta ≥ 2015 &&
+    match s with
+    | .enteCassaMutuoSoccorso a => a
+    | .fondoIntegrativoSSN i => i
+    | .altroFondo => true
+
+theorem fondo_non_iscritto_altro_obbligato :
+    obbligoFondiSanitari 2026 .altroFondo = true ∧
+    obbligoFondiSanitari 2026 (.fondoIntegrativoSSN false) = false := by decide
 
 def scadenzaFondiSanitari (annoSpese : Nat) : Data := ⟨annoSpese + 1, 3, 16⟩
 
@@ -547,6 +577,18 @@ of TU redditi artt. 306/307 is exercised; not for operations generating
 non-taxable gains for non-residents. -/
 def obbligoCertificazioneIntermediario (opzione306o307 redditoArt76dI nonImponibileNonResidente : Bool) : Bool :=
   !opzione306o307 && redditoArt76dI && !nonImponibileNonResidente
+
+/-- @fonte tu_adempimenti 11 1
+Second period of c. 1: the same subjects communicate the data of each
+operation «effettuate nell'anno precedente»; for issuers also on annotation of
+the transfer of shares or quotas. Same exclusions as the certificate. -/
+def obbligoComunicazioneOperazioniArt11 (opzione306o307 redditoArt76dI nonImponibileNonResidente
+    emittente annotazioneTrasferimento : Bool) : Bool :=
+  !opzione306o307 && !nonImponibileNonResidente &&
+    (redditoArt76dI || (emittente && annotazioneTrasferimento))
+
+/-- Year whose operations are communicated in year `anno`. -/
+def annoOperazioniComunicate (anno : Nat) : Nat := anno - 1
 
 /-- @fonte tu_adempimenti 11 2
 They also report capital income not taxable or taxed at a reduced rate

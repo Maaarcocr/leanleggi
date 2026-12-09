@@ -198,16 +198,36 @@ artt. 19–22 apply also to those not bound under the civil code; but 19.1 c)
 and d) subjects whose revenues in a full year did not exceed 500,000 euro
 (services) or 800,000 euro (other activities) are exempted for the following
 year. Mixed activities: the threshold of the prevailing activity; without
-separate recording, non-service activities are deemed prevailing. -/
+separate recording, non-service activities are deemed prevailing.
+`ricaviServizi`/`ricaviAltre` are the separately recorded revenues: `none` on
+either side of a mixed business means no separate recording. A business that
+carries on only one kind passes `some 0` for the other. -/
 def attivitaPrevalente (ricaviServizi ricaviAltre : Option Euro) : TipoAttivita :=
   match ricaviServizi, ricaviAltre with
   | some s, some a => if s > a then .servizi else .altre
-  | some _, none => .servizi
-  | none, some _ => .altre
-  | none, none => .altre
+  | _, _ => .altre
 
+/-- Revenues relevant for the threshold: those of the prevailing activity
+(«si fa riferimento all'ammontare dei ricavi relativi all'attivita'
+prevalente»); with no separate recording, the total. -/
+def ricaviRilevantiSoglia (ricaviServizi ricaviAltre : Option Euro) (totale : Euro) : Euro :=
+  match ricaviServizi, ricaviAltre with
+  | some s, some a => if s > a then s else a
+  | _, _ => totale
+
+/-- The exemption needs revenues of a full year («percepiti in un anno
+intero») or of the last year under TU redditi art. 118 c. 2. -/
 def esoneroOrdinaria (s : SoggettoContabile) (ricavi : Euro) (t : TipoAttivita) : Bool :=
   (s == .societaPersone || s == .imprenditoreIndividuale) && ricavi ≤ sogliaSemplificata t
+
+def esoneroOrdinariaMista (s : SoggettoContabile) (annoIntero : Bool)
+    (ricaviServizi ricaviAltre : Option Euro) (totale : Euro) : Bool :=
+  annoIntero && esoneroOrdinaria s (ricaviRilevantiSoglia ricaviServizi ricaviAltre totale)
+    (attivitaPrevalente ricaviServizi ricaviAltre)
+
+theorem mista_senza_annotazione_altre :
+    esoneroOrdinariaMista .imprenditoreIndividuale true none none 70000000 = true ∧
+    esoneroOrdinariaMista .imprenditoreIndividuale true (some 0) none 70000000 = true := by decide
 
 theorem semplificata_servizi : esoneroOrdinaria .imprenditoreIndividuale 50000000 .servizi = true := by decide
 theorem semplificata_servizi_oltre : esoneroOrdinaria .imprenditoreIndividuale 50000001 .servizi = false := by decide
@@ -496,5 +516,20 @@ inventory value (art. 34) in the art. 23 register; failing that, art. 254 c. 3
 applies and the sanction of TU sanzioni art. 34 c. 1-bis. -/
 def esoneroProspetto (soggetto30ab enteCommercialePrincipale nonResidentePF : Bool) (ricavi : Euro) : Bool :=
   ((soggetto30ab && !enteCommercialePrincipale) || nonResidentePF) && ricavi ≤ 9296224
+
+/-- Consequences for an exempt subject (c. 1, second and third periods): the
+1 January inventory value must be entered in the art. 23 register by the
+D.P.R. 126/2003 art. 1 deadline; failing that, art. 254 c. 3 applies and the
+sanction of TU sanzioni art. 34 c. 1-bis is imposed. -/
+inductive EsitoArt31
+  | nonEsonerato | regolare | art254c3ESanzione
+  deriving DecidableEq, Repr
+
+/-- @fonte tu_adempimenti 31 1 -/
+def esitoArt31 (soggetto30ab enteCommercialePrincipale nonResidentePF : Bool) (ricavi : Euro)
+    (annotazioneRimanenze : Option Data) (termineDPR126 : Data) : EsitoArt31 :=
+  if !esoneroProspetto soggetto30ab enteCommercialePrincipale nonResidentePF ricavi then .nonEsonerato
+  else if annotazioneRimanenze.any (fun d => entro d termineDPR126) then .regolare
+  else .art254c3ESanzione
 
 end LeanLeggi.Codice.Adempimenti

@@ -67,6 +67,10 @@ structure AutorizzazioniAccesso where
   orarioFuoriSportello : Bool
   presenzaTitolareStudio : Bool   -- professional premises
   professionale : Bool
+  /-- c. 1 second period, financial operators: the l)-data were not sent within
+  the art. 159 c. 3 term, or the office has «fondati sospetti» on the
+  completeness or accuracy of the answers -/
+  datiNonTrasmessiOSospetti : Bool := false
 
 /-- @fonte tu_adempimenti 161 1
 Access by Agency staff with a written authorisation of the head of office;
@@ -77,7 +81,15 @@ def accessoAttivitaRegolare (a : AutorizzazioniAccesso) (l : Locale) : Bool :=
   match l with
   | .attivita => a.capoUfficio && (!a.professionale || a.presenzaTitolareStudio)
   | .attivitaEAbitazione => a.capoUfficio && a.procuratore && (!a.professionale || a.presenzaTitolareStudio)
-  | _ => false
+  -- second period: PAs and bodies of art. 159 c. 2 g), to gather the data directly
+  | .pubblicaAmministrazione => a.capoUfficio
+  -- second period and cc. 12, 16: financial operators, only for l)-data not sent
+  -- in time or doubtful, with the c. 16 conditions
+  | .operatoreFinanziario =>
+      a.capoUfficio && a.datiNonTrasmessiOSospetti &&
+      a.centraleORegionale && a.qualificaAdeguata && a.orarioFuoriSportello
+  -- other premises: c. 2 (`accessoAltriLocaliRegolare`)
+  | .abitazioneOAltro => false
 
 /-- @fonte tu_adempimenti 161 2
 Other premises only with the prosecutor's authorisation and «gravi indizi di

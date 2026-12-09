@@ -392,9 +392,14 @@ def obbligoBilancioEnc (attivitaCommerciale semplificatoNonOptante : Bool) : Boo
 /-- @fonte tu_adempimenti 56 3
 Non-residents (art. 82 c. 1 d)) keep the balance of Italian permanent
 establishments; not società semplici and assimilated, nor non-commercial
-entities without Italian commercial activity or simplified and not opted. -/
-def obbligoBilancioNonResidente (societaSempliceOEquiparata enteNonCommerciale attivitaCommercialeItalia semplificatoNonOptante : Bool) : Bool :=
-  !societaSempliceOEquiparata && !(enteNonCommerciale && (!attivitaCommercialeItalia || semplificatoNonOptante))
+entities without Italian commercial activity or simplified and not opted.
+The duty concerns «il bilancio relativo alle attivita' esercitate nel
+territorio dello Stato mediante stabili organizzazioni»: without an Italian
+permanent establishment there is no such balance sheet to keep. -/
+def obbligoBilancioNonResidente (stabileOrganizzazioneItalia societaSempliceOEquiparata enteNonCommerciale
+    attivitaCommercialeItalia semplificatoNonOptante : Bool) : Bool :=
+  stabileOrganizzazioneItalia && !societaSempliceOEquiparata &&
+    !(enteNonCommerciale && (!attivitaCommercialeItalia || semplificatoNonOptante))
 
 /-- @fonte tu_adempimenti 56 4
 Certificates and proofs of payments and of charges under TU redditi artt. 150,
