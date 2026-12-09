@@ -113,10 +113,33 @@ theorem sanzioneDecadenzaAdesioneC_esempio :
 
 /-- @fonte tu_versamenti 96 5
 @collega tu_sanzioni 38 1
-«la sanzione di cui all'articolo 38 … applicata sull'importo non pagato o
-pagato in ritardo». -/
+«la sanzione di cui all'articolo 38 … commisurata all'importo non pagato o
+pagato in ritardo»: the full art. 38 c. 1 rate on the part never paid, and on
+the part paid late the rate of art. 38 c. 1 for the days of delay (halved up
+to ninety days, one fifteenth a day up to fifteen).
+
+Fixed (review): the wired variant applied the full 25 % to the whole
+`Versamenti.baseSanzioneLieve` base, ignoring the reductions for late
+payments in art. 38 c. 1, second and third periods. -/
 def sanzioneInadempimentoLieve (r : Versamenti.Rata) : Euro :=
-  Sanzioni.sanzioneArt38c1 (Versamenti.baseSanzioneLieve r)
+  let nonPagato := max 0 (r.dovuto - r.versato)
+  match r.pagamento with
+  | some p =>
+    if p > r.scadenza then
+      Sanzioni.sanzioneArt38c1 nonPagato
+        + Sanzioni.sanzioneArt38c1 (max 0 (min r.versato r.dovuto)) (some (p - r.scadenza).toNat)
+    else Sanzioni.sanzioneArt38c1 nonPagato
+  | none => Sanzioni.sanzioneArt38c1 r.dovuto
+
+/-- A 1,000 euro instalment paid in full ten days late: 1,000 × 25 % / 2 ×
+10/15 = 83.33 euro (250 euro before the fix). -/
+theorem sanzioneInadempimentoLieve_esempio :
+    sanzioneInadempimentoLieve ⟨100000, 100000, 100, some 110⟩ = 8333 := by decide
+
+/-- 900 of 1,000 euro paid sixty days late: 25 euro on the 100 never paid
+plus 112.50 euro on the 900 paid late. -/
+theorem sanzioneInadempimentoLieve_esempio2 :
+    sanzioneInadempimentoLieve ⟨100000, 90000, 100, some 160⟩ = 2500 + 11250 := by decide
 
 /-- @fonte tu_versamenti 96 6
 @collega tu_sanzioni 14 1
