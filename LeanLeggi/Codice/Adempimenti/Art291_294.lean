@@ -125,6 +125,10 @@ structure FattiTermine where
   /-- c. 1-bis: multi-year negative component first deducted in the return
   of this year (not for non-existent operations) -/
   annoPrimaDeduzione : Option Int := none
+  /-- c. 1-bis, second period: a notice has been notified and this period is the one
+  running at notification, the previous one or a later one; the ordinary c. 1 term
+  then applies again -/
+  periodoInteressatoDaNotifica : Bool := false
   /-- c. 6: supplementary return for the elements concerned -/
   annoIntegrativa : Option Int := none
   /-- c. 7: VAT subject tracing all payments above 500 euro (DM) -/
@@ -143,7 +147,8 @@ structure FattiTermine where
 @fonte tu_adempimenti 293 7
 Notices «a pena di decadenza» by 31 Dec of: the fifth year after filing
 (c. 1), counted from the return of first deduction for multi-year negative
-components (c. 1-bis) or from a supplementary return for its elements (c.
+components (c. 1-bis; once a notice is notified, c. 1 applies again for
+the period running at notification, the previous and the later ones) or from a supplementary return for its elements (c.
 6); the seventh year after the due year for omitted or null returns (c.
 2); the eighth year for State aid (c. 3). The c. 1 term is cut by two years
 for VAT subjects tracing payments above 500 euro (c. 7); terms of cc. 1–2
@@ -157,7 +162,9 @@ def termineAccertamento (f : FattiTermine) : Data :=
     | .aiutiDiStato => 8
   let anni := if f.paradisoFiscale && f.caso != .aiutiDiStato then 2 * anni else anni
   let base := match f.caso with
-    | .ordinario => (f.annoIntegrativa <|> f.annoPrimaDeduzione).getD f.annoDichiarazione
+    | .ordinario =>
+      let primaDeduzione := if f.periodoInteressatoDaNotifica then none else f.annoPrimaDeduzione
+      (f.annoIntegrativa <|> primaDeduzione).getD f.annoDichiarazione
     | _ => f.annoDichiarazione
   (Data.fineAnno (base + anni)).addGiorni f.ritardoDocumentiRimborsoIva
 

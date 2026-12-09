@@ -129,10 +129,14 @@ def valoreCatastale (c : ClasseCatastale) (renditaRivalutata : Euro) : Euro :=
 No rectification for properties with cadastral income declared at not less
 than the cadastral value (c. 5) — and for bare ownership and rights of
 enjoyment on that basis under artt. 51–52 TU registro (c. 6) — except
-building land (c. 7); cc. 5–8 apply only to the transfers of c. 10 (c. 9). -/
+building land (c. 7). By c. 9 cc. 5–8 do not apply to «cessioni di immobili
+… diverse da quelle disciplinate dal comma 10»: among transfers only the
+c. 10 ones (dwellings sold to private natural persons) keep the safe
+harbour, while deeds that are not «cessioni» (e.g. divisions, constitution
+of real rights) are untouched by c. 9 and keep it. -/
 def esenteDaRettifica (c : ClasseCatastale) (renditaRivalutata dichiarato : Euro)
-    (edificabile cessioneComma10 : Bool) : Bool :=
-  cessioneComma10 && !edificabile && dichiarato ≥ valoreCatastale c renditaRivalutata
+    (edificabile cessioneComma10 : Bool) (cessione : Bool := true) : Bool :=
+  (!cessione || cessioneComma10) && !edificabile && dichiarato ≥ valoreCatastale c renditaRivalutata
 
 theorem prima_casa_valore : valoreCatastale .primaCasa 100000 = 11000000 := by decide
 
