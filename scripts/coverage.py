@@ -44,10 +44,27 @@ out = ["# Coverage of the tax code formalization", "",
 for act, n, nf, npz, nn in rows:
     out.append(f"| {act} | {n} | {nf} | {npz} | {nn} | {pc(nf+npz+nn, n)} |")
 out.append(f"| **total** | {tot[0]} | {tot[1]} | {tot[2]} | {tot[3]} | {pc(tot[1]+tot[2]+tot[3], tot[0])} |")
+# Annexes (tariffs, tables): inventories in data/allegati/*.voci, lines "<act>\t<all.X>\t<voce>\t<first words>".
+arows, atot = [], [0, 0, 0, 0]
+for inv in sorted((ROOT / "data/allegati").glob("*.voci")):
+    voci = [tuple(l.split("\t")[:3]) for l in inv.read_text().splitlines() if l.strip() and not l.startswith("#")]
+    n = len(voci); nf = sum(1 for k in voci if k in full)
+    npz = sum(1 for k in voci if k in part and k not in full)
+    nn = sum(1 for k in voci if k in nonn and k not in full and k not in part)
+    arows.append((inv.stem, n, nf, npz, nn))
+    for i, v in enumerate((n, nf, npz, nn)): atot[i] += v
+    unknown = [k for k in unknown if k not in set(voci)]
+    missing[inv.stem] = [k for k in voci if k not in full and k not in part and k not in nonn]
+if arows:
+    out += ["", "## Annexes (tariffs and tables)", "", "Each annex item (a tariff article, a table entry, a list item) is listed in `data/allegati/<annex>.voci` and tagged `@fonte <act> all.<X> <item>`.", "",
+            "| annex | items | formalized | partial | non-normative | covered |", "|---|---|---|---|---|---|"]
+    for a, n, nf, npz, nn in arows:
+        out.append(f"| {a} | {n} | {nf} | {npz} | {nn} | {pc(nf+npz+nn, n)} |")
+    out.append(f"| **total** | {atot[0]} | {atot[1]} | {atot[2]} | {atot[3]} | {pc(atot[1]+atot[2]+atot[3], atot[0])} |")
 if unknown:
     out += ["", "Tags that match no comma in force (check the numbering):", ""] + [f"- {' '.join(k)}" for k in unknown]
 (ROOT / "COVERAGE.md").write_text("\n".join(out) + "\n")
 print("\n".join(out[4:]))
 if "--missing" in sys.argv:
-    for act in ACTS:
+    for act in missing:
         print(act, " ".join(f"{a}.{c}" for _, a, c in missing[act][:400]))
