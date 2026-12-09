@@ -346,12 +346,15 @@ adempimenti): «da euro 258 ad euro 2.582»; for the 730 return (art. 13 DM
 164/1999) instead the CAF or professional pays «una somma pari al 30 per
 cento della maggiore imposta riscontrata», unless induced by the taxpayer's
 wilful or grossly negligent conduct; reduced per art. 14 if a rectifying
-return or communication is sent before the contestation; punishable only on
-liquidation or formal control and if art. 123 c. 1 TU versamenti does not
-apply; not increased under art. 7 c. 3. -/
+return or communication is sent before the contestation; «punibile» only
+when it emerges «in caso di liquidazione … e in caso di controllo» (artt. 243,
+245 ff., 283 ff. TU adempimenti: `emersaInLiquidazioneOControllo`) and «a
+condizione che non trovi applicazione l'articolo 123, comma 1» TU versamenti;
+not increased under art. 7 c. 3. -/
 def vistoInfedele (dichiarazione730 indottoDalContribuente : Bool) (maggiorImposta : Euro)
-    (art123Applicabile reato : Bool) : Option EsitoVisto :=
-  if reato || art123Applicabile then none
+    (art123Applicabile reato : Bool) (emersaInLiquidazioneOControllo : Bool := true) :
+    Option EsitoVisto :=
+  if reato || art123Applicabile || !emersaInLiquidazioneOControllo then none
   else if dichiarazione730 then
     if indottoDalContribuente then none else some ⟨Forbice.fissa 0, pct maggiorImposta 30 100⟩
   else some ⟨Forbice.euri 258 2582, 0⟩
