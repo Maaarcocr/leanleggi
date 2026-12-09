@@ -84,7 +84,9 @@ end A191
 /-! ## Art. 192 — Valori fiscali in ingresso -/
 namespace A192
 
-/-- The inbound cases of c. 1. -/
+/-- @fonte tu_imposte_redditi 192 1
+«Le disposizioni del presente articolo si applicano alle seguenti ipotesi»
+a)–e): the scope is exactly the constructors below. -/
 inductive Ipotesi
   /-- a) a business transfers its tax residence to Italy -/
   | a_trasferimentoResidenza
@@ -97,11 +99,6 @@ inductive Ipotesi
   /-- e) inbound merger, demerger to residents, contribution of a foreign PE to a resident -/
   | e_operazioneStraordinaria
   deriving DecidableEq, Repr
-
-/-- @fonte tu_imposte_redditi 192 1
-«Le disposizioni del presente articolo si applicano alle seguenti ipotesi»
-a)–e): the scope is exactly the constructors of `Ipotesi`. -/
-def ambito (_ : Ipotesi) : Bool := true
 
 /-- @fonte tu_imposte_redditi 192 2
 For b) and d), assets are transferred to or from a PE when, under OECD

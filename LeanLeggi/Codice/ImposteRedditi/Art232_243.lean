@@ -233,10 +233,11 @@ def ultimaLiquidazione (debitoOrdinario impostaNonEsigibile detrazioneAcquistiNo
   debitoOrdinario + impostaNonEsigibile - detrazioneAcquistiNonPagati
 
 /-- @fonte tu_imposte_redditi 234 6
-The deductible surplus of the last ordinary year may be refunded or set off
-(art. 3 TU versamenti). -/
+The deductible surplus of the last ordinary year «puo' essere chiesta a
+rimborso ovvero puo' essere utilizzata in compensazione» (art. 3 TU
+versamenti): either use, at the taxpayer's choice. -/
 inductive UsoEccedenza | rimborso | compensazione
-def usoAmmesso (_ : UsoEccedenza) : Bool := true
+  deriving DecidableEq, Repr
 
 /-! ## Art. 235 — Reddito e imposta -/
 
