@@ -28,4 +28,31 @@ tu_imposte_redditi	all.A	1.a-bis	le societa' di diritto svedese denominate «akt
 tu_imposte_redditi	all.A	1.a-ter	le societa' costituite conformemente al diritto del Regno
 tu_imposte_redditi	all.A	1.k-bis	le societa' di diritto croato denominate
 tu_imposte_redditi	all.A	1.nota1	Da considerare automaticamente aggiornata in conformita'
-tu_imposte_redditi	all.A	2	TABELLA 2 ELENCO DELLE IMPOSTE (formato grafico)
+tu_imposte_redditi	all.A	2.1	— impôt des sociétés/vennootschapsbelasting in Belgio
+tu_imposte_redditi	all.A	2.2	— корпоративен данък in Bulgaria
+tu_imposte_redditi	all.A	2.3	— daň z příjmů právnických osob nella Repubblica ceca
+tu_imposte_redditi	all.A	2.4	— selskabsskat in Danimarca
+tu_imposte_redditi	all.A	2.5	— Körperschaftssteuer in Germania
+tu_imposte_redditi	all.A	2.6	— tulumaks in Estonia
+tu_imposte_redditi	all.A	2.7	— corporation tax in Irlanda
+tu_imposte_redditi	all.A	2.8	— φόρος εισοδήματος νομικών προσώπων κερδοσκοπικού χαρακτήρα in Grecia
+tu_imposte_redditi	all.A	2.9	— impuesto sobre sociedades in Spagna
+tu_imposte_redditi	all.A	2.10	— impôt sur les sociétés in Francia
+tu_imposte_redditi	all.A	2.11	— porez na dobit in Croazia
+tu_imposte_redditi	all.A	2.12	— imposta sul reddito delle società in Italia
+tu_imposte_redditi	all.A	2.13	— φόρος εισοδήματος a Cipro
+tu_imposte_redditi	all.A	2.14	— uzņēmumu ienākuma nodoklis in Lettonia
+tu_imposte_redditi	all.A	2.15	— pelno mokestis in Lituania
+tu_imposte_redditi	all.A	2.16	— impôt sur le revenu des collectivités in Lussemburgo
+tu_imposte_redditi	all.A	2.17	— társasági adó in Ungheria
+tu_imposte_redditi	all.A	2.18	— taxxa fuq l-income a Malta
+tu_imposte_redditi	all.A	2.19	— vennootschapsbelasting nei Paesi Bassi
+tu_imposte_redditi	all.A	2.20	— Körperschaftssteuer in Austria
+tu_imposte_redditi	all.A	2.21	— podatek dochodowy od osób prawnych in Polonia
+tu_imposte_redditi	all.A	2.22	— imposto sobre o rendimento das pessoas colectivas in Portogallo
+tu_imposte_redditi	all.A	2.23	— impozit pe profit in Romania
+tu_imposte_redditi	all.A	2.24	— davek od dobička pravnih oseb in Slovenia
+tu_imposte_redditi	all.A	2.25	— daň z príjmov právnických osôb in Slovacchia
+tu_imposte_redditi	all.A	2.26	— yhteisöjen tulovero/inkomstskatten för samfund in Finlandia
+tu_imposte_redditi	all.A	2.27	— statlig inkomstskatt in Svezia
+tu_imposte_redditi	all.A	2.28	— corporation tax nel Regno Unito
