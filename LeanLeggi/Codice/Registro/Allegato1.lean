@@ -742,8 +742,9 @@ def voceLodo (corrispondenteArt8 : VoceTariffa1) : VoceTariffa1 := .II_2_2 corri
 /-- @fonte tu_registro all.1 II.3.1
 «Locazioni e affitti di immobili, non formati per atto pubblico o scrittura
 privata autenticata di durata non superiore a trenta giorni complessivi
-nell'anno.» Registration only in case of use; the tariff states no measure.
-@parziale the text gives no measure for this entry -/
+nell'anno.» Registration only in case of use; the tariff states no measure
+(`misura? .II_3 = none`: the gap is in the text, see `AnomalieAllegati`), so
+nothing of the entry is left unencoded. -/
 def voceLocazioneBreve (attoPubblicoOAutenticato : Bool) (giorniNellAnno : Nat) : Option VoceTariffa1 :=
   if !attoPubblicoOAutenticato && giorniNellAnno ≤ 30 then some .II_3 else none
 
