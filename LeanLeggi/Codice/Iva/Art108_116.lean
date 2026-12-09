@@ -96,8 +96,8 @@ def accontoDovuto (acconto : Euro) : Euro := if acconto < 10329 then 0 else acco
 
 /-- @fonte tu_iva 111 5
 Non-payment of the acconto in whole or part is punished under art. 38 c. 1 TU
-sanzioni. Returns the unpaid base on which that penalty is computed.
-@parziale the penalty rate is in TU sanzioni -/
+sanzioni. Returns the unpaid base on which that penalty is computed; the
+penalty itself is computed in `Collegamenti.Iva.sanzioneAccontoIva`. -/
 def accontoNonVersato (dovuto versato : Euro) : Euro := max 0 (dovuto - versato)
 
 /-- @fonte tu_iva 111 6

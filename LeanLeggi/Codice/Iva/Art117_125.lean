@@ -532,7 +532,8 @@ def titolareObblighi (g : Nat) : ParteOperazione := .membro g
 
 /-- @fonte tu_iva 124 11
 Base of cc. 7–10 operations, when there is consideration: art. 27 cc. 1, 3
-(the consideration). @parziale art. 27 amount taken as input -/
+(the consideration); the art. 27 amount is computed in
+`Collegamenti.baseImponibileSediC`. -/
 def baseImponibileSedi (corrispettivo : Option Euro) (baseArt27 : Euro) : Option Euro :=
   corrispettivo.map fun _ => baseArt27
 

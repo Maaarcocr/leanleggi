@@ -510,7 +510,8 @@ def registroUnicoAmmesso (ogniAnnotazioneRiportaPaginaERiga : Bool) : Bool := og
 /-- @fonte tu_iva 95 3
 Electronic storage may be abroad only in a State with a mutual-assistance
 instrument; the established subject ensures automated access and printability.
-@parziale conservation terms are in TU adempimenti art. 29 -/
+The art. 29 TU adempimenti terms are computed in
+`Collegamenti.Iva.conservazioneArt95c3`. -/
 def conservazioneEsteroAmmessa (inItalia strumentoAssistenzaReciproca accessoAutomatizzato : Bool) : Bool :=
   (inItalia || strumentoAssistenzaReciproca) && accessoAutomatizzato
 
