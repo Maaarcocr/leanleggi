@@ -70,12 +70,18 @@ def ritenutaPronticontro (proventi : Euro) (aliquotaSottostante : Option Int) : 
 cc. 1–4 withholdings are on account for a) entrepreneurs (business assets),
 b) partnerships, c) IRES companies and PEs; for c. 4, on account if the
 underlying proceeds would not bear final withholding; final for IRES-exempt
-and every other case; no withholding on cc. 3–4 proceeds paid to b) and c). -/
-def titoloRitenutaInteressi (p : Percipiente) (proventiComma3o4 : Bool) : Titolo :=
+and every other case; no withholding on cc. 3–4 proceeds paid to b) and c).
+Second period: the c. 4 withholding is on account «qualora i proventi
+derivanti dai titoli sottostanti non sarebbero assoggettabili a ritenuta a
+titolo di imposta» towards the persons to whom the proceeds are imputable
+(`comma4SottostanteNonAImposta`). -/
+def titoloRitenutaInteressi (p : Percipiente) (proventiComma3o4 : Bool)
+    (comma4SottostanteNonAImposta : Bool := false) : Titolo :=
   match p with
   | .societaPersone | .societaIres => if proventiComma3o4 then .nessuna else .acconto
   | .imprenditoreBeneImpresa => .acconto
-  | .esenteIres | .altro => .imposta
+  | .esenteIres => .imposta
+  | .altro => if proventiComma3o4 && comma4SottostanteNonAImposta then .acconto else .imposta
 
 /-- @fonte tu_versamenti 48 6
 Other capital income paid by art. 33 agents: 26% on account; final for
@@ -341,13 +347,22 @@ def obbligoConservazione (terminiAccertamentoDecorsi accertamentiDefiniti : Bool
   !terminiAccertamentoDecorsi || !accertamentiDefiniti
 
 /-- @fonte tu_versamenti 53 9
-Lacking beneficial ownership (c. 4 c), interest paid to non-residents to fund
-bonds that are a) listed on EU/EEA white-list markets or b) guaranteed by the
-payer or its group bears a 5% withholding; the guarantee bears 0.25%
-registration tax. Returns (withholding, registration tax on guarantee). -/
-def ritenutaEurobond (interessi valoreGaranzia : Euro) (quotati garantiti : Bool) : Euro × Euro :=
-  if quotati || garantiti then (pct interessi 5 100, if garantiti then pct valoreGaranzia 25 10000 else 0)
-  else (0, 0)
+«In difetto dei requisiti indicati nel comma 4, lettera c)» (beneficial
+ownership), art. 33 agents withhold 5% on interest paid to non-residents «a
+condizione che gli interessi siano destinati a finanziare il pagamento di
+interessi … su prestiti obbligazionari emessi dai percettori: a) negoziati»
+on EU/EEA white-list regulated markets «; b) garantiti» by the payer, its
+controlling parent or a sister company. The two letters describe the same
+bonds and are cumulative. «L'atto di garanzia e' in ogni caso soggetto a
+imposta di registro con aliquota dello 0,25 per cento.»
+Returns (withholding, registration tax on the guarantee); `none` when the
+regime does not apply (ordinary withholding rules govern). -/
+def ritenutaEurobond (interessi valoreGaranzia : Euro)
+    (mancaBeneficiarioEffettivo destinatiAInteressiObbligazionari quotati garantiti : Bool) :
+    Option (Euro × Euro) :=
+  if mancaBeneficiarioEffettivo && destinatiAInteressiObbligazionari && quotati && garantiti then
+    some (pct interessi 5 100, pct valoreGaranzia 25 10000)
+  else none
 
 /-! ## Art. 54 — Titoli atipici -/
 
@@ -485,10 +500,14 @@ Remunerations from non-resident issuers on holdings and art. 46 c. 2 a)
 second-period instruments paid to resident natural persons: 26% final by
 the collecting art. 33 agent; on account and on the whole amount if the
 issuer is in a privileged-tax state (art. 162 c. 1) unless the c. 2 b)
-condition is proved; not for listed issuers; on the whole amount for
-contracts with non-resident associanti not meeting art. 46 c. 2 a). -/
+condition is proved (second period); «La disposizione del primo periodo non
+si applica» to holdings and instruments issued by listed companies (third
+period: no final withholding here, the second period is unaffected); on the
+whole amount for contracts with non-resident associanti not meeting art. 46
+c. 2 a). -/
 def ritenutaDividendiEsteri (remunerazione : Euro) (paradisoFiscale dimostrazione162 quotato : Bool) : Euro × Titolo :=
-  if paradisoFiscale && !dimostrazione162 && !quotato then (pct remunerazione 26 100, .acconto)
+  if paradisoFiscale && !dimostrazione162 then (pct remunerazione 26 100, .acconto)
+  else if quotato then (0, .nessuna)
   else (pct remunerazione 26 100, .imposta)
 
 /-- @fonte tu_versamenti 55 7

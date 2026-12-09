@@ -114,6 +114,11 @@ art. 56 c. 1 is meant). -/
 def esenzioneMadreFigliaMonteTitoli (condizioni56 documentazione certificazioneEstera : Bool) : Bool :=
   condizioni56 && documentazione && certificazioneEstera
 
+/-- What the foreign certificate of art. 57 c. 6 b) must attest, read
+literally: «i requisiti di cui all'articolo 55, comma 1», i.e. a natural
+person resident in Italy (art. 55 c. 1 «persone fisiche residenti»). -/
+def requisitiArt55c1 (personaFisica residenteItalia : Bool) : Bool := personaFisica && residenteItalia
+
 /-- @fonte tu_versamenti 57 7
 Documents of cc. 4 and 6 are kept until assessment terms lapse and
 assessments are settled. -/
@@ -489,6 +494,11 @@ jointly liable for tax and DM interest, penalties on the intermediary under
 def obbligatiSolidali65 (nonApplicata : Bool) : List String :=
   if nonApplicata then ["intermediario", "contribuente"] else []
 
+/-- Commi of art. 65 in force (c. 4 was repealed by D.Lgs. 141/2026) and the
+comma that c. 5 cites for the intermediaries' sanctions. -/
+def commiInVigoreArt65 : List Nat := [1, 2, 3, 5]
+def rinvioSanzioniArt65c5 : Nat := 4
+
 /-! ## Art. 66 — Casi particolari -/
 
 /-- @fonte tu_versamenti 66 1
@@ -516,10 +526,15 @@ inductive NonResidente67
   deriving DecidableEq, Repr
 
 /-- @fonte tu_versamenti 67 1
-Not taxed: art. 63 c. 1 bond interest received by white-list residents;
-also any bond interest received by a) international bodies, b) white-list
-institutional investors, c) central banks and reserve managers. -/
-def esente67 (n : NonResidente67) : Bool := n != .altro
+Not taxed: interest on the bonds «di cui all'articolo 63, comma 1» received
+by white-list residents (first period, `titoloArt63c1`); interest on any
+bonds received by a) international bodies, b) white-list institutional
+investors, c) central banks and reserve managers (second period). -/
+def esente67 (n : NonResidente67) (titoloArt63c1 : Bool := true) : Bool :=
+  match n with
+  | .residenteWhiteList => titoloArt63c1
+  | .altro => false
+  | _ => true
 
 /-! ## Art. 68 — Procedura per i non residenti -/
 

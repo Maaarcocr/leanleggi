@@ -353,6 +353,26 @@ Returns the amount to withhold from payment.
 def sospensionePagamento (valoreOpera ritenuteNonVersate : Euro) (documentiMancanti : Bool) : Euro :=
   if documentiMancanti then pct valoreOpera 20 100 else ritenuteNonVersate
 
+/-- @fonte tu_versamenti 7 3
+Full rule: the duty arises only if, on the c. 2 date, the right to fees has
+accrued («sia maturato il diritto a ricevere corrispettivi») and either the
+documents are missing or the documents show omitted/short withholdings; what
+is suspended is «il pagamento dei corrispettivi maturati», so never more
+than the accrued fees.
+@parziale the «ovvero» between the two caps is read as in `sospensionePagamento` -/
+def sospensioneCorrispettivi (corrispettiviMaturati valoreOpera ritenuteDovuteDaDocumenti
+    ritenuteVersate : Euro) (documentiMancanti : Bool) : Euro :=
+  let shortfall := max 0 (ritenuteDovuteDaDocumenti - ritenuteVersate)
+  if corrispettiviMaturati ≤ 0 then 0
+  else if documentiMancanti then min corrispettiviMaturati (pct valoreOpera 20 100)
+  else if shortfall > 0 then min corrispettiviMaturati shortfall
+  else 0
+
+/-- «e' preclusa all'impresa appaltatrice … ogni azione esecutiva … fino a
+quando non sia stato eseguito il versamento delle ritenute». -/
+def azioneEsecutivaPreclusa (pagamentoSospeso ritenuteVersate : Bool) : Bool :=
+  pagamentoSospeso && !ritenuteVersate
+
 def comunicazioneSospensioneTempestiva (inizioSospensione comunicazione : Giorno) : Bool :=
   comunicazione ≤ inizioSospensione + 90
 

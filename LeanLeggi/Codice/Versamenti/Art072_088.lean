@@ -107,10 +107,12 @@ inductive Carenza | entrambe | prima | seconda
 No penalty: a) net tax for the year not above 51.65 euro (IRPEF) or 20.66
 (IRES, IRAP); b) first instalment short but at least 40% of the acconto due
 on the current year; c) second instalment short but first or total at least
-the acconto due on the current year; d) spouses' case. -/
-def sanzioneAccontoEsclusa (a : AccontoVersato) (c : Carenza) : Bool :=
+the acconto due on the current year; d) spouses' case.
+Letter a) covers only «omesso versamento di una o di entrambe le rate»
+(`omesso`), not a short payment. -/
+def sanzioneAccontoEsclusa (a : AccontoVersato) (c : Carenza) (omesso : Bool := true) : Bool :=
   let sogliaA : Euro := if a.irpef then 5165 else 2066
-  a.impostaNettaAnno ≤ sogliaA ||
+  (omesso && a.impostaNettaAnno ≤ sogliaA) ||
   (c == .prima && 100 * a.primaRata ≥ 40 * a.accontoDovutoAnno) ||
   (c == .seconda && (a.primaRata ≥ a.accontoDovutoAnno || a.totaleVersato ≥ a.accontoDovutoAnno)) ||
   a.casoConiugi

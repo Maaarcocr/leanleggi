@@ -175,6 +175,7 @@ import LeanLeggi.Codice.Versamenti.Art056_071
 import LeanLeggi.Codice.Versamenti.Art072_088
 import LeanLeggi.Codice.Versamenti.Art089_104
 import LeanLeggi.Codice.Versamenti.Art105_120
+import LeanLeggi.Codice.Versamenti.AnomalieA
 import LeanLeggi.Codice.Versamenti.Art121_135
 import LeanLeggi.Codice.Versamenti.Art136_152
 import LeanLeggi.Codice.Versamenti.Art153_176
