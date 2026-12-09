@@ -472,6 +472,10 @@ def attivitaCommercialeAiFiniFiscaliC (abituale attivita2195 agricolaOltreLimiti
     (impresaCommerciale abituale attivita2195 agricolaOltreLimiti
       || impresaComma2 serviziOrganizzati miniere t agricolaSO terreniAgricoli)
 
+theorem attivitaCommercialeAiFiniFiscaliC_eq (a b c d e : Bool) (t : TipoSoggetto) (f g : Bool) :
+    attivitaCommercialeAiFiniFiscaliC a b c d e t f g =
+      attivitaCommercialeAiFiniFiscali (impresaCommerciale a b c || impresaComma2 d e t f g) := rfl
+
 /-! ## Art. 65 c. 4 ← art. 69 c. 2 -/
 
 /-- @fonte tu_imposte_redditi 65 4
@@ -540,6 +544,14 @@ def beneRelativoImpresaIndividualeC (v : Option ParteB.A94.Voce) (strumentale cr
      | some (u, n, s, a) => immobileStrumentaleC u n s a
      | none => false)
 
+theorem beneRelativoImpresaIndividualeC_eq (v : Option ParteB.A94.Voce) (s c i : Bool)
+    (im : Option (Bool × Bool × ParteB.A104.Struttura × Option Nat)) :
+    beneRelativoImpresaIndividualeC v s c i im =
+      beneRelativoImpresaIndividuale (merceArt94 v) s c i
+        (match im with
+         | some (u, n, st, a) => immobileStrumentaleC u n st a
+         | none => false) := rfl
+
 /-! ## Art. 77 c. 3 ← art. 96 c. 1 a)–d) -/
 
 /-- @fonte tu_imposte_redditi 77 3
@@ -549,12 +561,17 @@ def requisitiArt96abcd (p : ParteB.A96.Partecipazione) : Bool :=
   ParteB.A96.requisitoA p && ParteB.A96.requisitoB p && ParteB.A96.requisitoC p && ParteB.A96.requisitoD p
 
 /-- @fonte tu_imposte_redditi 77 3
-@collega tu_imposte_redditi 96 1
-@collega tu_imposte_redditi 82 1 d -/
+Only the art. 96 c. 1 a)–d) requirements are computed; whether the holder is
+an art. 82 c. 1 d) entity stays the input `enteArt82d`.
+@collega tu_imposte_redditi 96 1 -/
 def soggettoUEConPlusQualificate5C (enteArt82d senzaSO residenteUEoSEEConScambio soggettoImpostaSocieta : Bool)
     (p : ParteB.A96.Partecipazione) : Bool :=
   soggettoUEConPlusQualificate5 enteArt82d senzaSO residenteUEoSEEConScambio soggettoImpostaSocieta
     (requisitiArt96abcd p)
+
+theorem soggettoUEConPlusQualificate5C_eq (a b c d : Bool) (p : ParteB.A96.Partecipazione) :
+    soggettoUEConPlusQualificate5C a b c d p =
+      soggettoUEConPlusQualificate5 a b c d (requisitiArt96abcd p) := rfl
 
 /-- Whenever art. 77 c. 3 applies the 5 % rule because the art. 96 a)–d)
 requirements hold, the same holding would be exempt for 95 % under art. 96

@@ -141,18 +141,26 @@ theorem soggettaC_esempio :
     soggettaC true false ⟨60, 100, 0, 100, 0, 100⟩ 1000 4000 0 = true ∧
     soggettaC true false ⟨10, 100, 0, 100, 0, 100⟩ 1000 4000 0 = false := by decide
 
-/-- Art. 161 c. 1 b) («società di partecipazione finanziaria») can never be the
-outcome of the art. 161 classification, because a) 4) («società di
-partecipazione … in intermediari finanziari») is tested first on the same
-facts: the art. 224 reference to «lettere a) e b)» reaches b) only through a). -/
-theorem art161b_mai_raggiunta (s : Bool) (b : ParteB.A161.Bilancio) :
-    ParteB.A161.qualifica s b ≠ .partecipazioneFinanziaria := by
+/-- Art. 161 c. 1 b) defines «societa' di partecipazione finanziaria» as «i
+soggetti che esercitano in via esclusiva o prevalente l'attivita' di
+assunzione di partecipazioni in intermediari finanziari», and a) 4) defines
+as intermediaries the same subjects «diversi da quelli di cui al numero 1)».
+So every b) subject is already an a) subject (a) 4), or a) 1) if it is one):
+whatever the order of the tests, the facts of c. 2 (holdings in
+intermediaries over 50 % of the assets) always make the subject an a)
+intermediary, and the reference of art. 224 to «lettere a) e b)» gets nothing
+from b). -/
+theorem art161b_contenuta_in_a (s : Bool) (b : ParteB.A161.Bilancio)
+    (h : ParteB.A161.prevalenzaFinanziaria b = true) :
+    ParteB.A161.qualifica s b = .intermediario := by
   unfold ParteB.A161.qualifica
-  split
-  · simp
-  · split
-    · simp
-    · split <;> simp
+  cases s <;> simp [h]
+
+/-- Consequence for art. 224: the a)-or-b) test equals the a) test alone. -/
+theorem erogatoreArt161ab_solo_a (s : Bool) (b : ParteB.A161.Bilancio) :
+    erogatoreArt161ab s b = (ParteB.A161.qualifica s b == .intermediario) := by
+  unfold erogatoreArt161ab ParteB.A161.qualifica
+  split <;> (try split) <;> (try split) <;> rfl
 
 /-! ## Art. 235 c. 5 ← art. 8 c. 3; art. 235 c. 1 ← c. 2 -/
 
@@ -169,6 +177,7 @@ def limiteOrdinarioArt8 (primiTrePeriodi : Bool) (reddito : Euro) : Euro :=
 @fonte tu_imposte_redditi 235 5
 The flat-rate tax with the rate of c. 2 and the losses of c. 5 under art. 8
 c. 3.
+@collega tu_imposte_redditi 235 2
 @collega tu_imposte_redditi 8 3 -/
 def impostaForfetariaC (c : ParteC.Forfetario.Calcolo) (annoInizio anno : Nat)
     (nessunaAttivita3Anni nonProsecuzione ricaviCedenteEntroLimite primiTrePeriodi : Bool) : Euro :=
@@ -329,5 +338,37 @@ def redditoPerRequisitiC (reddito : Euro) (ms : List RedditoMarittimo) : Euro :=
 theorem redditoPerRequisitiC_esempio :
     redditoPerRequisitiC 500000 [⟨2000000, true, 200, true, false⟩, ⟨300000, true, 100, true, false⟩] =
       2500000 := by decide
+
+/-! ## Equations of the wired variants above -/
+
+theorem cedolareC_eq (k : Euro) (c a : Bool) (d : Option (Nat × Nat × Nat)) (z o : Bool) :
+    cedolareC k c a d z o = ParteC.A203.cedolare ⟨k, c, a, estensioneArt205 d z o⟩ := rfl
+
+theorem soggettaC_eq (d s : Bool) (b : ParteB.A161.Bilancio) (f v t : Euro) :
+    soggettaC d s b f v t = ParteC.A224.soggetta ⟨d, erogatoreArt161ab s b, f, v, t⟩ := rfl
+
+theorem impostaForfetariaC_eq (c : ParteC.Forfetario.Calcolo) (ai a : Nat) (n p r t : Bool) :
+    impostaForfetariaC c ai a n p r t =
+      ParteC.Forfetario.imposta c (ParteC.Forfetario.aliquota ai a n p r) (limiteOrdinarioArt8 t) := rfl
+
+theorem maggiorazioneComodoC_eq (n : Bool) (rp rpa ri : Euro) (u : Nat) (q rc : Euro) :
+    maggiorazioneComodoC n rp rpa ri u q rc =
+      ParteD.maggiorazioneComodo ⟨n, rp, (ParteB.A124.imputazione rpa ri u q).1, rc⟩ := rfl
+
+theorem riduzioneSalariC_eq (a c d i rt rtot : Euro) :
+    riduzioneSalariC a c d i rt rtot =
+      ParteD.riduzioneSalari a c (ParteD.costiAttivita d i rt rtot) := rfl
+
+theorem deduzioneInteressiGrandfatheringC_eq (i r : Euro) (p : ParteB.A105.Periodo) (b : Bool) :
+    deduzioneInteressiGrandfatheringC i r p b =
+      ParteD.deduzioneInteressiGrandfathering i r (ParteB.A105.deducibile p) b := rfl
+
+theorem scomputoSostitutivaRiallineamentoC_eq (v s : Euro) (a : ImposteRedditi.VocC.Frazione) (d : Nat)
+    (o : Bool) :
+    scomputoSostitutivaRiallineamentoC v s a d o =
+      ParteD.scomputoSostitutivaRiallineamento v (ParteC.A277.globale s a d).1 o := rfl
+
+theorem redditoPerRequisitiC_eq (r : Euro) (ms : List RedditoMarittimo) :
+    redditoPerRequisitiC r ms = ParteD.redditoPerRequisiti r (redditiArt3c3f ms) := rfl
 
 end LeanLeggi.Codice.ImposteRedditi.Collegamenti

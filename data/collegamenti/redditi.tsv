@@ -89,7 +89,7 @@ Art137_148.lean	A139	Agenzia conditions	Agenzia delle entrate	discretion
 Art137_148.lean	A141.rimanenzeRiconosciute	valoreNormaleArt101c5	tu_imposte_redditi 101 5	wired	
 Art137_148.lean	A148.altaInflazione	criteria	ministerial decree	external	
 Art149_156.lean	A149.Voce	prodottoInItaliaArt25	tu_imposte_redditi 25 1	wired	
-Art149_156.lean	A152.beniRelativiImpresa	relativoSecondoArt74	tu_imposte_redditi 74 1, 74 4	wired	
+Art149_156.lean	A152.beniRelativiImpresa	relativoSecondoArt74	tu_imposte_redditi 74 1	wired	art. 74 c. 4 (cost of goods from the personal estate) not computed by the Boolean test
 Art149_156.lean	A152.speseMembriReligiosi	importoCriteriL222	L. 222/1985	external	
 Art149_156.lean	A153.utiliImponibili	quotaDecreto	ministerial decree	external	
 Art157_163.lean	A158.perdeQualifica	prevalenzaCommercialeIntero	tu_imposte_redditi 158 2 (indices to be weighed)	discretion	
