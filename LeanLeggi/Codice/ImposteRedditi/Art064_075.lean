@@ -135,6 +135,21 @@ the business. -/
 def realizzoTrasferimentoAzienda (mortisCausaOGratuito sciogliementoEntro5AnniUnicoErede : Bool) (oneroso : Bool) : Bool :=
   oneroso && !mortisCausaOGratuito && !sciogliementoEntro5AnniUnicoErede
 
+/-- @fonte tu_imposte_redditi 69 1
+First period: «Per le plusvalenze derivanti da cessione delle aziende, le
+disposizioni dell'articolo 95, comma 4, non si applicano quando e' richiesta
+la tassazione separata a norma dell'articolo 19, comma 2»: the option of
+art. 95 c. 4 to spread the gain of a business held at least three years in
+equal parts over up to five periods is unavailable when separate taxation
+is requested. Returns the yearly parts to be taxed as business income
+(`[]` when the gain is taxed separately). -/
+def plusvalenzaCessioneAzienda (plusvalenza : Euro) (separataRichiesta : Bool) (anniPossesso : Nat)
+    (quoteScelte : Nat) : List Euro :=
+  if separataRichiesta then []
+  else if anniPossesso ≥ 3 && 1 ≤ quoteScelte && quoteScelte ≤ 5 then
+    List.replicate quoteScelte (plusvalenza / quoteScelte)
+  else [plusvalenza]
+
 /-- @fonte tu_imposte_redditi 69 2
 Gains of art. 96 are exempt for 41.86%. Returns the taxable part. -/
 def plusvalenzaPexImponibile (plusvalenza : Euro) : Euro := plusvalenza - pct plusvalenza 4186 10000

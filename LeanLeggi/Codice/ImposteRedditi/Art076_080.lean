@@ -220,25 +220,79 @@ def costoTerreno (a : AcquistoTerreno) (edificabileB : Bool) (rivalutazioneISTAT
   | .successione v i => v + i + altriCosti
   | .donazione c i => c + i + altriCosti
 
+/-- Losses carried forward under art. 77, each with the period in which it
+was realised. -/
+abbrev RiportiMinus := List (Anno × Euro)
+
+/-- Shared rule of art. 77 cc. 3, 4, 6, 11: an excess of losses «e' riportata
+in deduzione … dall'ammontare delle plusvalenze dei periodi successivi, ma
+non oltre il quarto, a condizione che sia indicata nella dichiarazione dei
+redditi relativa al periodo d'imposta nel quale le minusvalenze sono state
+realizzate». Given the period `anno`, the period's net balance and the
+losses carried, returns (taxable amount, losses carried to the next
+period): a positive balance absorbs the losses of the four previous periods,
+oldest first (older ones have expired); a negative balance is carried only
+if stated in the return. -/
+def compensaConRiporto (anno : Anno) (saldo : Euro) (riporti : RiportiMinus)
+    (indicataInDichiarazione : Bool) : Euro × RiportiMinus :=
+  let validi := riporti.filter fun r => anno ≤ r.1 + 4
+  if saldo ≥ 0 then
+    validi.foldl (fun (acc : Euro × RiportiMinus) r =>
+      let usato := min acc.1 r.2
+      (acc.1 - usato, if r.2 - usato > 0 then acc.2 ++ [(r.1, r.2 - usato)] else acc.2))
+      (saldo, [])
+  else (0, validi ++ (if indicataInDichiarazione then [(anno, -saldo)] else []))
+
+/-- A loss of 2020 is still usable in 2024 (the fourth following period)
+but not in 2025. -/
+theorem riporto_quarto_periodo :
+    (compensaConRiporto 2024 1000 [(2020, 600)] true).1 = 400 ∧
+    (compensaConRiporto 2025 1000 [(2020, 600)] true).1 = 1000 := by decide
+
 /-- @fonte tu_imposte_redditi 77 3
 Qualified gains (other than from società semplici and c. 4 items) count for
 5%, netted against 5% of related losses; excess losses carried forward
-against 5% of later gains for four periods if declared. The same applies to
-EU/EEA companies without PE selling qualified holdings meeting art. 96 c. 1.
-Returns (taxable, loss carried forward, in 5% units).
-@parziale the four-period expiry of carried losses is not tracked -/
-def plusQualificate (plus minus riporto : Euro) : Euro × Euro :=
-  let saldo := pct plus 5 100 - pct minus 5 100
-  if saldo ≥ 0 then (max 0 (saldo - min saldo riporto), max 0 (riporto - saldo))
-  else (0, riporto - saldo)
+against 5% of later gains, not beyond the fourth period, if stated in the
+return (`compensaConRiporto`, amounts in 5% units). The same applies to
+EU/EEA companies without PE, subject to corporate tax there, selling
+qualified holdings meeting art. 96 c. 1 a)–d).
+Returns (taxable, losses carried forward). -/
+def plusQualificate (anno : Anno) (plus minus : Euro) (riporti : RiportiMinus)
+    (indicataInDichiarazione : Bool) : Euro × RiportiMinus :=
+  compensaConRiporto anno (pct plus 5 100 - pct minus 5 100) riporti indicataInDichiarazione
+
+/-- Second period of c. 3: who else gets the 5% rule. -/
+def soggettoUEConPlusQualificate5 (enteArt82d senzaSO residenteUEoSEEConScambio soggettoImpostaSocieta
+    requisitiArt96abcd : Bool) : Bool :=
+  enteArt82d && senzaSO && residenteUEoSEEConScambio && soggettoImpostaSocieta && requisitiArt96abcd
 
 /-- @fonte tu_imposte_redditi 77 4
 Gains on holdings in privileged-tax entities (and non-compliant foreign
 association contracts) count in full unless the art. 162 c. 2 b) condition
-is proved (for five periods before the sale for long holdings sold outside
-the group); listed securities excluded; netted with losses, carried forward
-for four periods; failing a ruling, report in the return. -/
+is proved (uninterruptedly from the first period of holding; for holdings
+of more than five periods sold outside the group, for the five periods
+before the sale); listed securities excluded; failing a ruling, report in
+the return. -/
 def plusParadisoIntegrale (paradiso negoziata esimente : Bool) : Bool := paradiso && !negoziata && !esimente
+
+/-- @fonte tu_imposte_redditi 77 4
+Fifth period: the art. 162 c. 2 b) condition must hold «ininterrottamente,
+sin dal primo periodo di possesso»; for holdings of more than five periods
+realised with counterparties outside the seller's group, the five periods
+before the realisation suffice. `condizionePerPeriodo` lists the periods of
+holding, oldest first. -/
+def esimente162c2bProvata (condizionePerPeriodo : List Bool) (controparteStessoGruppo : Bool) : Bool :=
+  if condizionePerPeriodo.length > 5 && !controparteStessoGruppo then
+    (condizionePerPeriodo.drop (condizionePerPeriodo.length - 5)).all id
+  else condizionePerPeriodo.all id
+
+/-- @fonte tu_imposte_redditi 77 4
+Third period: these gains are netted with the related losses in full; an
+excess of losses is carried forward in full against later such gains, not
+beyond the fourth period, if stated in the return. -/
+def compensazioneParadiso (anno : Anno) (plus minus : Euro) (riporti : RiportiMinus)
+    (indicataInDichiarazione : Bool) : Euro × RiportiMinus :=
+  compensaConRiporto anno (plus - minus) riporti indicataInDichiarazione
 
 /-- @fonte tu_imposte_redditi 77 5
 For holdings in privileged entities meeting art. 162 c. 2 a), the resident
@@ -250,14 +304,12 @@ def creditoCessioneParadiso (impostePartecipata impostaItaliana usatoArt49 : Eur
 
 /-- @fonte tu_imposte_redditi 77 6
 Non-qualified gains (d), e) other than cc. 3–4 and f)) are netted with
-losses and with g) and h) income; excess losses carried forward against
-later gains and income for four periods if declared. Returns (taxable,
-carry-forward).
-@parziale the four-period expiry of carried losses is not tracked -/
-def compensazioneDiversi (plusEProventi minusEPerdite riporto : Euro) : Euro × Euro :=
-  let saldo := plusEProventi - minusEPerdite
-  if saldo ≥ 0 then (saldo - min saldo riporto, max 0 (riporto - saldo))
-  else (0, riporto - saldo)
+losses and with g) and h) income and losses; an excess of losses is carried
+forward against later gains and income, not beyond the fourth period, if
+stated in the return. Returns (taxable, losses carried forward). -/
+def compensazioneDiversi (anno : Anno) (plusEProventi minusEPerdite : Euro) (riporti : RiportiMinus)
+    (indicataInDichiarazione : Bool) : Euro × RiportiMinus :=
+  compensaConRiporto anno (plusEProventi - minusEPerdite) riporti indicataInDichiarazione
 
 /-- Acquisition title for art. 77 c. 7. -/
 inductive TitoloAcquisto
@@ -331,6 +383,16 @@ value; gift: donor's cost; undocumented cost = zero; holding income taxed
 without deduction. -/
 def plusvalenzaCripto (corrispettivo : Euro) (costoDocumentato : Option Euro) : Euro :=
   corrispettivo - costoDocumentato.getD 0
+
+/-- @fonte tu_imposte_redditi 77 11
+Second period: crypto gains are netted with the related losses; an excess
+of losses is carried forward in full against later crypto gains, not beyond
+the fourth period, if stated in the return. Holding income (last period) is
+added without any deduction. Returns (taxable, losses carried forward). -/
+def redditoCripto (anno : Anno) (plus minus proventiDetenzione : Euro) (riporti : RiportiMinus)
+    (indicataInDichiarazione : Bool) : Euro × RiportiMinus :=
+  let r := compensaConRiporto anno (plus - minus) riporti indicataInDichiarazione
+  (r.1 + proventiDetenzione, r.2)
 
 /-- @fonte tu_imposte_redditi 77 12
 Costs of business assets given in use to partners or family for less than
@@ -420,8 +482,9 @@ def redditoDiversoNetto (percepito speseInerenti : Euro) : Euro := percepito - s
 
 /-- @fonte tu_imposte_redditi 80 3
 Occasional commercial operations (s)) of farmers beyond the limits «di cui
-al comma 2, lettera c» of art. 34: the art. 66 cc. 2–3 profitability rates
-(15% / 25%) apply. -/
+al comma 2, lettera c» of art. 34 (sic: c) is plant production in buildings;
+the handling and processing limits are in letter e), see `AnomalieA`): the
+art. 66 cc. 2–3 profitability rates (15% / 25%) apply. -/
 def redditoOccasionaleAgricoltore (corrispettiviManipolazione corrispettiviServizi : Euro) : Euro :=
   redditoManipolazioneAltri corrispettiviManipolazione + redditoServiziAgricoli corrispettiviServizi
 
