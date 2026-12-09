@@ -219,6 +219,7 @@ import LeanLeggi.Codice.Sanzioni.Art086_102
 import LeanLeggi.Codice.Sanzioni.CollegamentiA
 import LeanLeggi.Codice.Sanzioni.VocabolarioA
 import LeanLeggi.Codice.Scenari.PersoneDipendente
+import LeanLeggi.Codice.Scenari.PersonePensionato
 import LeanLeggi.Codice.TributiMinori.Allegato1
 import LeanLeggi.Codice.TributiMinori.Allegato2
 import LeanLeggi.Codice.TributiMinori.Allegato3

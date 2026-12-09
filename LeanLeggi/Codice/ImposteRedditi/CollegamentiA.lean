@@ -2,6 +2,8 @@ import LeanLeggi.Codice.ImposteRedditi.Art076_080
 import LeanLeggi.Codice.ImposteRedditi.Art094_100
 import LeanLeggi.Codice.ImposteRedditi.Art101_104
 import LeanLeggi.Codice.ImposteRedditi.Art183_186
+import LeanLeggi.Codice.ImposteRedditi.Art201_215
+import LeanLeggi.Codice.ImposteRedditi.Art232_243
 /-!
 # TU imposte sui redditi: links inside the act, artt. 1–80
 
@@ -150,6 +152,12 @@ structure FattiIrpef where
   /-- art. 14 c. 1: the eligible amount of each charge, as its letter computes
   it (`onereA` … `onereGG`) -/
   oneri14 : List (Lettera14 × Euro) := []
+  /-- income taxed under the cedolare secca of art. 203 (outside the reddito
+  complessivo, but counted for income-based requirements by art. 206 c. 1) -/
+  redditoCedolare : Euro := 0
+  /-- income taxed under the regime forfetario of artt. 232 ff. (likewise,
+  art. 240 c. 2) -/
+  redditoForfetario : Euro := 0
 
 /-- @fonte tu_imposte_redditi 8 1
 @collega tu_imposte_redditi 71 1 -/
@@ -177,9 +185,21 @@ theorem impostaLordaC_eq (f : FattiIrpef) :
     impostaLordaC f = impostaLorda f.complessivo (oneriDeducibiliArt10 f) := rfl
 
 /-- Reddito complessivo for the detrazioni: net of the main home (artt. 12
-c. 6, 13 c. 9, 14 c. 9, which say the same). -/
+c. 6, 13 c. 9, 14 c. 9, which say the same), and counting the income under
+the cedolare secca (art. 206 c. 1: «per … la determinazione di deduzioni,
+detrazioni … si tiene comunque conto anche del reddito assoggettato alla
+cedolare secca») and under the regime forfetario (art. 240 c. 2, same words).
+
+Fixed (scenario `PersonePensionato`): the two substitute-tax incomes were not
+counted, so a pensioner who opts for the cedolare got the art. 13 c. 3 credit
+on the pension alone.
+@collega tu_imposte_redditi 206 1
+@collega tu_imposte_redditi 240 2 -/
 def FattiIrpef.redditoDetrazioni (f : FattiIrpef) : Euro :=
-  redditoPerDetrazioni f.complessivo f.abitazionePrincipale
+  redditoPerDetrazioni
+    (ParteC.Forfetario.redditoRilevante (ParteC.A206.redditoRilevante f.complessivo f.redditoCedolare)
+      f.redditoForfetario)
+    f.abitazionePrincipale
 
 /-- @fonte tu_imposte_redditi 11 4
 The family detrazioni of art. 12 c. 1 a), b), c), d).

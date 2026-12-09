@@ -94,6 +94,26 @@ theorem ritenutaPeriodoPagaC_eq (i : Euro) (p : Nat) (g ga : Int) (t : Bool) (df
       Versamenti.ritenutaPeriodoPaga irpefArt11 i p (detrazioneLavoroRitenuta (i * (p : Int)) g ga t) df d := rfl
 
 /-- @fonte tu_versamenti 33 3 a
+@collega tu_imposte_redditi 11 1
+@collega tu_imposte_redditi 13 3
+@collega tu_imposte_redditi 13 4
+Pensions are employment income (TU redditi art. 51 c. 2 a)) paid under art. 53,
+so the pension payer withholds by the same c. 3 a); among «le detrazioni
+previste negli articoli 12 e 13, commi 1, 2, 3, 4, …» the ones that apply are
+the pension credit of art. 13 c. 3 and its c. 4 increase (not cumulable with
+c. 1), on the annualised pension. -/
+def ritenutaPensioneC (imponibilePeriodo : Euro) (periodiAnno : Nat) (giorni giorniAnno : Int)
+    (detrazioniFamiliariAnnue : Euro) (dichiarazioneFamiliari : Bool) : Euro :=
+  let r := imponibilePeriodo * (periodiAnno : Int)
+  Versamenti.ritenutaPeriodoPaga irpefArt11 imponibilePeriodo periodiAnno
+    (ImposteRedditi.ParteA.detrazionePensione r giorni giorniAnno + ImposteRedditi.ParteA.maggiorazionePensione r)
+    detrazioniFamiliariAnnue dichiarazioneFamiliari
+
+/-- 1,500 euro a month: gross 4,140 / 12 = 345.00; art. 13 c. 3 b) credit
+700 + 1,255 × 0.5128 = 1,343.56 / 12 = 111.96; withholding 233.04. -/
+theorem ritenutaPensioneC_esempio : ritenutaPensioneC 150000 12 365 365 0 false = 23304 := by decide
+
+/-- @fonte tu_versamenti 33 3 a
 @collega tu_imposte_redditi 12 1 a
 @collega tu_imposte_redditi 12 1 b
 @collega tu_imposte_redditi 12 1 c

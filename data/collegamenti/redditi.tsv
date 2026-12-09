@@ -8,6 +8,7 @@ Art01_10.lean	deducibile	contributiSanitariArt53	tu_imposte_redditi 53 2 a	wired
 Art01_10.lean	deducibile	h), p), q) caps	other laws (D.Lgs. 252/2005, L. 222/1985, L. 101/1989)	external	
 Art011_018.lean	impostaLorda	oneriDeducibili	tu_imposte_redditi 10 1, 10 5	wired	
 Art011_018.lean	impostaNetta	detrazioni	tu_imposte_redditi 12 1, 13 1, 13 10, 14 1	wired	
+Art011_018.lean	redditoPerDetrazioni	complessivo	tu_imposte_redditi 206 1, 240 2	wired	FattiIrpef.redditoDetrazioni adds the income under the cedolare secca and the regime forfetario (missing until the PersonePensionato scenario)
 Art011_018.lean	impostaNetta	detrazioni (artt. 15-17 and other laws)	tu_imposte_redditi 15-17	kept	each art. 15-17 relief needs its own facts (rent contracts, works); the wired list covers 12-14 and the others stay one input each
 Art011_018.lean	applicaCrediti	creditiArt185	tu_imposte_redditi 185 1	wired	
 Art011_018.lean	FonteC5.assimilato	assegnoConiugeArt10c	tu_imposte_redditi 10 1 c	kept	classification of the income received, not a result of art. 10
