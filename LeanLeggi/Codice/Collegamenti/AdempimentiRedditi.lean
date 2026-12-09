@@ -1,10 +1,14 @@
 import LeanLeggi.Codice.Adempimenti.Art001_018
 import LeanLeggi.Codice.Adempimenti.Art019_031
+import LeanLeggi.Codice.Adempimenti.Art032_048
+import LeanLeggi.Codice.Adempimenti.Art061_077
+import LeanLeggi.Codice.Adempimenti.Art109_119
 import LeanLeggi.Codice.Adempimenti.Art049_060
 import LeanLeggi.Codice.Adempimenti.Art091_108
 import LeanLeggi.Codice.Adempimenti.Art193_200
 import LeanLeggi.Codice.Adempimenti.Art253_258
 import LeanLeggi.Codice.Adempimenti.Art364_368
+import LeanLeggi.Codice.Adempimenti.Art348_363
 import LeanLeggi.Codice.ImposteRedditi.Art01_10
 import LeanLeggi.Codice.ImposteRedditi.Art011_018
 import LeanLeggi.Codice.ImposteRedditi.Art027_045
@@ -323,5 +327,93 @@ theorem art18_implica_art11 (v : Bool) (l : Option Lettera76) (i : Euro) (o : Or
   | some x =>
     cases x <;> simp_all [trasferimentoDaTrasmettereC, trasferimentoDaTrasmettere,
       obbligoCertificazioneIntermediarioC, obbligoCertificazioneIntermediario, letteraDaDaI]
+
+/-! ## Art. 64 c. 1 ← art. 57 ← TU redditi art. 5 -/
+
+/-- @fonte tu_adempimenti 64 1
+@collega tu_adempimenti 57 1
+@collega tu_imposte_redditi 5 3
+«Le persone fisiche nonche' le societa' o le associazioni di cui all'articolo
+57»: natural persons, or the partnerships of TU redditi art. 5 (as computed
+for art. 57). -/
+def obbligoTelematicoC (t : TipoSoggetto) (unanimita oggettoCommerciale senzaSostitutoPer730 : Bool) : Bool :=
+  obbligoTelematico (t == .personaFisica || soggettoArt5 t unanimita oggettoCommerciale) senzaSostitutoPer730
+
+theorem obbligoTelematicoC_eq (t : TipoSoggetto) (u o s : Bool) :
+    obbligoTelematicoC t u o s = obbligoTelematico (t == .personaFisica || soggettoArt5 t u o) s := rfl
+
+example : obbligoTelematicoC .societaDiFatto false true false = true := by decide
+
+/-! ## Art. 111 ← TU redditi artt. 5, 124, 125 -/
+
+/-- Entity whose income goes to its members: an art. 5 partnership, or an
+art. 82 c. 1 a) company under the art. 124/125 option (the option is an
+input). -/
+def entitaTrasparente (t : TipoSoggetto) (unanimita oggettoCommerciale : Bool)
+    (e : ImposteRedditi.ParteB.A82.Ente) (opzione124o125 : Bool) : Bool :=
+  soggettoArt5 t unanimita oggettoCommerciale || (ImposteRedditi.ParteB.A82.letteraA e && opzione124o125)
+
+/-- @fonte tu_adempimenti 111 1
+@collega tu_imposte_redditi 5 3
+@collega tu_imposte_redditi 82 1 a
+Art. 110 extends to partners «di soggetti di cui agli articoli 5, 124 e 125»:
+the entity's class is computed. -/
+def ammessoArt111C (isaOCausaEsclusione regimeArt27 forfetario socio : Bool) (t : TipoSoggetto)
+    (unanimita oggettoCommerciale : Bool) (e : ImposteRedditi.ParteB.A82.Ente) (opzione124o125 : Bool) : Bool :=
+  ammessoArt111 isaOCausaEsclusione regimeArt27 forfetario
+    (socio && entitaTrasparente t unanimita oggettoCommerciale e opzione124o125)
+
+theorem ammessoArt111C_eq (a b c s : Bool) (t : TipoSoggetto) (u o : Bool) (e : ImposteRedditi.ParteB.A82.Ente)
+    (p : Bool) :
+    ammessoArt111C a b c s t u o e p = ammessoArt111 a b c (s && entitaTrasparente t u o e p) := rfl
+
+/-! ## Art. 44 c. 1 a) ← TU redditi art. 75 ← art. 23 -/
+
+/-- @fonte tu_adempimenti 44 1 a
+@collega tu_imposte_redditi 75 1
+@collega tu_adempimenti 23 1
+«i soggetti indicati nell'articolo 75, commi da 1 a 3» TU redditi are those
+that «secondo le disposizioni del testo unico … in materia di adempimenti e
+accertamento, applicano il regime di contabilita' semplificata» (art. 75 c. 1):
+the renvoi goes back to this act, art. 23 c. 1 (partnerships and sole
+traders within 500,000 / 800,000 euro of revenues). -/
+def puoOptareOrdinariaC (s : SoggettoContabile) (ricavi : Euro) (t : TipoAttivita) : Bool :=
+  puoOptareOrdinaria (esoneroOrdinaria s ricavi t)
+
+theorem puoOptareOrdinariaC_eq (s : SoggettoContabile) (r : Euro) (t : TipoAttivita) :
+    puoOptareOrdinariaC s r t = puoOptareOrdinaria (esoneroOrdinaria s r t) := rfl
+
+example : puoOptareOrdinariaC .imprenditoreIndividuale 40000000 .servizi = true ∧
+    puoOptareOrdinariaC .societaIres 40000000 .servizi = false := by decide
+
+/-- @fonte tu_adempimenti 11 1
+@collega tu_imposte_redditi 76 1 d
+@collega tu_imposte_redditi 76 1 i
+Second period of c. 1 (yearly communication of the operations), with the
+d)–i) range of art. 76 c. 1 computed from the letter of the operation. -/
+def obbligoComunicazioneOperazioniArt11C (opzione306o307 : Bool) (lettere : List Lettera76)
+    (nonImponibileNonResidente emittente annotazioneTrasferimento : Bool) : Bool :=
+  obbligoComunicazioneOperazioniArt11 opzione306o307 (lettere.any letteraDaDaI) nonImponibileNonResidente
+    emittente annotazioneTrasferimento
+
+theorem obbligoComunicazioneOperazioniArt11C_eq (o : Bool) (l : List Lettera76) (n e a : Bool) :
+    obbligoComunicazioneOperazioniArt11C o l n e a =
+      obbligoComunicazioneOperazioniArt11 o (l.any letteraDaDaI) n e a := rfl
+
+/-! ## Art. 362 ← TU redditi art. 5 -/
+
+/-- @fonte tu_adempimenti 362 1
+@collega tu_imposte_redditi 5 3
+A copy of the return must be kept by those keeping accounts and by the
+members of the entities of TU redditi art. 5 (computed) or of spousal
+businesses. -/
+def obbligoCopiaDichiarazioneC (scrittureContabili socio : Bool) (t : TipoSoggetto)
+    (unanimita oggettoCommerciale coniugeAziendaConiugale : Bool) : Bool :=
+  ParteB.obbligoCopiaDichiarazione scrittureContabili
+    ((socio && soggettoArt5 t unanimita oggettoCommerciale) || coniugeAziendaConiugale)
+
+theorem obbligoCopiaDichiarazioneC_eq (s p : Bool) (t : TipoSoggetto) (u o c : Bool) :
+    obbligoCopiaDichiarazioneC s p t u o c =
+      ParteB.obbligoCopiaDichiarazione s ((p && soggettoArt5 t u o) || c) := rfl
 
 end LeanLeggi.Codice.Collegamenti.AdempimentiRedditi

@@ -270,4 +270,69 @@ theorem versamentoProrogato2024C_eq (a : Bool) (r l : Euro) (b c d e : Bool) (i 
 example : versamentoProrogato2024C false 0 0 false false true false 100000 ⟨2024, 8, 30⟩ = some 100400 := by
   decide
 
+/-! ## Art. 54 c. 1 ← artt. 23 c. 1, 44 -/
+
+/-- @fonte tu_adempimenti 54 1
+@fonte tu_adempimenti 54 2
+@collega tu_adempimenti 23 1
+@collega tu_adempimenti 44 1 a
+Sole traders draw up the balance sheet unless «ammessi a regimi contabili
+semplificati» (within the art. 23 c. 1 revenue limits) they «non hanno optato
+per il regime di contabilita' ordinaria» (art. 44). -/
+def obbligoBilancioImprenditoreC (ricavi : Euro) (t : TipoAttivita) (optatoOrdinaria : Bool) : Bool :=
+  obbligoBilancioImprenditore
+    (esclusoArt54c1 (esoneroOrdinaria .imprenditoreIndividuale ricavi t) optatoOrdinaria)
+
+theorem obbligoBilancioImprenditoreC_eq (r : Euro) (t : TipoAttivita) (o : Bool) :
+    obbligoBilancioImprenditoreC r t o =
+      obbligoBilancioImprenditore (esclusoArt54c1 (esoneroOrdinaria .imprenditoreIndividuale r t) o) := rfl
+
+example : obbligoBilancioImprenditoreC 40000000 .servizi false = false ∧
+    obbligoBilancioImprenditoreC 40000000 .servizi true = true ∧
+    obbligoBilancioImprenditoreC 60000000 .servizi false = true := by decide
+
+/-! ## Artt. 93 c. 2-bis, 94 c. 1-bis, 97 c. 1 ← artt. 93, 94 -/
+
+/-- Requirements of art. 93 cc. 1–2. -/
+def requisiti93 (applicaIsa : Bool) (debitoDefinitivoResiduo debitoSospesoORateizzato : Euro) : Bool :=
+  accessoSoggettiIsa applicaIsa && requisitoDebiti debitoDefinitivoResiduo debitoSospesoORateizzato
+
+/-- @fonte tu_adempimenti 97 1
+@collega tu_adempimenti 93 1
+@collega tu_adempimenti 93 2
+@collega tu_adempimenti 94 1
+A new proposal after the biennium if the art. 93 requirements persist and no
+art. 94 exclusion applies: both computed. -/
+def nuovaPropostaDovutaC (applicaIsa : Bool) (debito sospeso : Euro) (f : FattiEsclusioneCpb) (b : Biennio)
+    (opzione : Data) : Bool :=
+  nuovaPropostaDovuta (requisiti93 applicaIsa debito sospeso) (esclusoCpb f b opzione)
+
+theorem nuovaPropostaDovutaC_eq (a : Bool) (d s : Euro) (f : FattiEsclusioneCpb) (b : Biennio) (o : Data) :
+    nuovaPropostaDovutaC a d s f b o = nuovaPropostaDovuta (requisiti93 a d s) (esclusoCpb f b o) := rfl
+
+/-- @fonte tu_adempimenti 93 2-bis
+@collega tu_adempimenti 93 1
+@collega tu_adempimenti 93 2
+Adhesion without «i requisiti di cui ai commi 1 e 2» is void from 2026-2027. -/
+def adesioneEfficace93C (b : Biennio) (applicaIsa : Bool) (debito sospeso : Euro) : Bool :=
+  adesioneEfficace93 b (requisiti93 applicaIsa debito sospeso)
+
+theorem adesioneEfficace93C_eq (b : Biennio) (a : Bool) (d s : Euro) :
+    adesioneEfficace93C b a d s = adesioneEfficace93 b (requisiti93 a d s) := rfl
+
+/-- @fonte tu_adempimenti 94 1-bis
+@collega tu_adempimenti 94 1
+Adhesion despite «una delle cause di esclusione» of c. 1 is void from
+2026-2027. -/
+def adesioneEfficace94C (b : Biennio) (f : FattiEsclusioneCpb) (opzione : Data) : Bool :=
+  adesioneEfficace94 b (esclusoCpb f b opzione)
+
+theorem adesioneEfficace94C_eq (b : Biennio) (f : FattiEsclusioneCpb) (o : Data) :
+    adesioneEfficace94C b f o = adesioneEfficace94 b (esclusoCpb f b o) := rfl
+
+/-- 6,000 euro of residual final debts: no access from 2026 (5,000-euro
+threshold of art. 93 c. 2). -/
+example : adesioneEfficace93C 2026 true 600000 0 = false ∧ adesioneEfficace93C 2026 true 400000 0 = true := by
+  decide
+
 end LeanLeggi.Codice.Adempimenti.CollegamentiA
