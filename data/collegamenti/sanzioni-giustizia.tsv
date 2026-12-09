@@ -140,3 +140,5 @@ LeanLeggi/Codice/Sanzioni/Art086_102.lean	responsabilitaAmministrativaPermane	en
 LeanLeggi/Codice/GiustiziaTributaria/Art013_022.lean	ritardoIllecito	termineLegale	tu_giustizia_trib passim	kept	deadline depends on the act; several provisions
 LeanLeggi/Codice/GiustiziaTributaria/Art119_131.lean	ottemperanzaProponibile	termineLegale	tu_giustizia_trib 128 2	kept	deadline set by the judgment or by other law
 LeanLeggi/Codice/GiustiziaTributaria/Art024_044.lean	trattamentoCPGT	elettoDaiGiudici	tu_giustizia_trib 19 5	kept	constant; agreement with art. 19 proved (cpgt_giudici_tetto_art19)
+LeanLeggi/Codice/Sanzioni/VocabolarioA.lean	sanzioneArt38c1	giorniRitardo	tu_versamenti 8 1	wired	VersamentiSanzioni.sanzioneVersamentoArt8C (delay from the first working day; added by the scenari-imprese tests)
+LeanLeggi/Codice/Sanzioni/Art014_026.lean	versamentoRavvedimento	minimo, giorni	tu_sanzioni 38 1, tu_versamenti 8 1	wired	VersamentiSanzioni.ravvedimentoVersamentoC for late payments (added by the scenari-imprese tests)

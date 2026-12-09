@@ -85,9 +85,11 @@ LeanLeggi/Codice/Versamenti/Art056_071.lean	esente67	titoloArt63c1	tu_versamenti
 LeanLeggi/Codice/Versamenti/Art056_071.lean	sostitutivaImpresa	sostitutiva	tu_versamenti 63	external	facts: the tax actually applied by the intermediary
 LeanLeggi/Codice/Versamenti/Art056_071.lean	statoWhiteList	elenco	DM of art. 71 c. 4 c)	external	
 LeanLeggi/Codice/Versamenti/Art072_088.lean	accontoStorico	impostaNettaDichiarata, impostaNettaDovutaSeOmessa	tu_imposte_redditi 11 1, 4, 5	wired	VersamentiRedditi.accontoStoricoC (IRPEF)
+LeanLeggi/Codice/Versamenti/Art072_088.lean	accontoStorico	impostaNettaDichiarata, impostaNettaDovutaSeOmessa	tu_imposte_redditi 86 1, 87 1-2	wired	VersamentiRedditi.accontoIresC (IRES; added by the scenari-imprese tests)
 LeanLeggi/Codice/Versamenti/Art072_088.lean	soggettoISAPerPartecipazione	entitaArt5_124_125ConRequisiti	ISA requirements (DM)	external	
 LeanLeggi/Codice/Versamenti/Art072_088.lean	rettificaAccontoIntermediari	(recomputed tax)	tu_imposte_redditi 362	kept	needs the intermediary's IRES recomputed without the art. 362 negative items: no facts record for it
 LeanLeggi/Codice/Versamenti/Art072_088.lean	eccedenzaAcconto	impostaNetta	tu_imposte_redditi 11 4	wired	VersamentiRedditi.eccedenzaAccontoC
+LeanLeggi/Codice/Versamenti/Art072_088.lean	eccedenzaAcconto	impostaNetta	tu_imposte_redditi 86 1	wired	VersamentiRedditi.eccedenzaAccontoIresC (IRES)
 LeanLeggi/Codice/Versamenti/Art072_088.lean	carenzaAcconto	(penalty, art. 38)	tu_sanzioni 38 1	wired	VersamentiSanzioni.sanzioneCarenzaAcconto
 LeanLeggi/Codice/Versamenti/Art072_088.lean	carenzaAcconto	(«articolo 10, comma 2»)	tu_sanzioni 10 2	kept	the comma does not exist (VersamentiSanzioni.rinvio_art10c2_inesistente)
 LeanLeggi/Codice/Versamenti/Art072_088.lean	sanzioneAccontoEsclusa	AccontoVersato.impostaNettaAnno	tu_imposte_redditi 11 4	kept	the record also covers IRES and IRAP (irpef = false), whose net tax has no encoding in the facts here

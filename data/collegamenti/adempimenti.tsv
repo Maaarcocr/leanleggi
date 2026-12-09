@@ -131,3 +131,4 @@ LeanLeggi/Codice/Adempimenti/Art348_363.lean	obbligoCopiaDichiarazione	socioArt5
 LeanLeggi/Codice/Adempimenti/Art364_368.lean	puoVersareEnte	soggettoArt5OTrasparente	tu_imposte_redditi 5, 82 1 a, 124-125	wired	
 LeanLeggi/Codice/Adempimenti/Art364_368.lean	termineAccertamentoCPB	termine	tu_adempimenti 293 1	wired	
 LeanLeggi/Codice/Adempimenti/Art364_368.lean	importoRataRavv	tasso legale	c.c. art. 1284 / MEF decree	external	
+LeanLeggi/Codice/Adempimenti/Art259_263.lean	computoPerdite	perditePregresse	tu_imposte_redditi 93 1, 93 2	wired	AdempimentiRedditi.computoPerditeC: losses «utilizzabili … ai sensi degli articoli 8 e 93», 80 % of the assessed income (added by the scenari-imprese tests); the art. 8 (IRPEF) case stays an input

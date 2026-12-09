@@ -2,6 +2,7 @@ import LeanLeggi.Codice.TributiMinori.Art024_037
 import LeanLeggi.Codice.TributiMinori.Art038_050
 import LeanLeggi.Codice.TributiMinori.Art051_061
 import LeanLeggi.Codice.TributiMinori.Art062_082
+import LeanLeggi.Codice.TributiMinori.Allegato1
 import LeanLeggi.Codice.TributiMinori.Allegato2
 /-!
 # TU tributi erariali minori: links between its own provisions
@@ -172,5 +173,66 @@ euro. The advance is 900.000 euro and the balance 5.1 million euro. -/
 example : scadenzeDSTC 2027 [(.pubblicitaMirata, propEs, 100000000000)]
     [(.pubblicitaMirata, propEs, 200000000000)]
     = (⟨2027, 11, 30⟩, 90000000, ⟨2028, 5, 16⟩, 510000000, ⟨2028, 6, 30⟩) := by decide
+
+/-! ## Art. 2 cc. 4–5, 8 ← art. 2 c. 1 and art. 5 -/
+
+/-- @fonte tu_tributi_minori 2 5
+Rate on one payment of a motor-vehicle premium. Art. 2 c. 1 sets «12,5 per
+cento» for compulsory RC and for «altri rischi inerenti al veicolo»
+(`aliquotaVeicoli`, = tabella A art. 19 of allegato 1). For RC of a motor
+vehicle «esclusi i ciclomotori» the tax is a provincial tribute (c. 4), and
+the province may vary the rate «in misura non superiore a 3,5 punti
+percentuali» from «il primo giorno del secondo mese successivo» to
+publication (c. 5, `aliquotaProvinciale`). Cc. 4–7 do not apply in the Regione
+Siciliana (c. 8, `commi4_7Applicabili`). Before this link nothing applied
+the provincial rate to a premium: `impostaAllegato1` taxes every A.19
+contract at 12,5 %. `none` when the risk is not under c. 1 at that date or
+the variation exceeds 3,5 points.
+@collega tu_tributi_minori 2 1
+@collega tu_tributi_minori 2 4
+@collega tu_tributi_minori 2 8 -/
+def aliquotaPremioVeicoloC (r : RischioVeicolo) (stipulaORinnovo : Data)
+    (ciclomotore regioneSiciliana : Bool) (variazione : PuntiBase)
+    (mesePubblicazione mesePagamento : MeseAss) : Option PuntiBase :=
+  match aliquotaVeicoli r stipulaORinnovo with
+  | none => none
+  | some base =>
+    if tributoProvinciale (r == .rcObbligatoria) ciclomotore && commi4_7Applicabili regioneSiciliana
+    then aliquotaProvinciale variazione mesePubblicazione mesePagamento
+    else some base
+
+/-- @fonte tu_tributi_minori 5 1
+Tax on one premium payment of a motor policy: the art. 5 c. 2 base
+(`imponibilePremio`: premium «con l'aggiunta di tutti gli accessori», less
+the tax refunded by the contraente) at the rate of `aliquotaPremioVeicoloC`.
+@collega tu_tributi_minori 5 2
+@collega tu_tributi_minori 2 5 -/
+def impostaPremioVeicoloC (r : RischioVeicolo) (stipulaORinnovo : Data)
+    (ciclomotore regioneSiciliana : Bool) (variazione : PuntiBase)
+    (mesePubblicazione mesePagamento : MeseAss) (premio accessori altri rivalsa : Euro) :
+    Option Euro :=
+  (aliquotaPremioVeicoloC r stipulaORinnovo ciclomotore regioneSiciliana variazione
+    mesePubblicazione mesePagamento).map (applicaPB (imponibilePremio premio accessori altri rivalsa))
+
+theorem impostaPremioVeicoloC_eq (r : RischioVeicolo) (d : Data) (c s : Bool) (v : PuntiBase)
+    (mp m : MeseAss) (p a o rv : Euro) (al : PuntiBase)
+    (h : aliquotaPremioVeicoloC r d c s v mp m = some al) :
+    impostaPremioVeicoloC r d c s v mp m p a o rv = some (applicaPB (imponibilePremio p a o rv) al) := by
+  simp [impostaPremioVeicoloC, h]
+
+/-- Risks other than RC, mopeds and Sicily keep the 12,5 % of c. 1 and
+tabella A art. 19, whatever the province decides. -/
+theorem aliquotaPremioVeicoloC_A19 (v : PuntiBase) (mp m : MeseAss) :
+    aliquotaPremioVeicoloC .altroRischioVeicolo ⟨2027, 1, 1⟩ false false v mp m =
+      some Allegati.aliquotaA19 ∧
+    aliquotaPremioVeicoloC .rcObbligatoria ⟨2027, 1, 1⟩ true false v mp m = some Allegati.aliquotaA19 ∧
+    aliquotaPremioVeicoloC .rcObbligatoria ⟨2027, 1, 1⟩ false true v mp m = some Allegati.aliquotaA19 := by
+  simp [aliquotaPremioVeicoloC, aliquotaVeicoli, tributoProvinciale, commi4_7Applicabili,
+    Allegati.aliquotaA19, Allegati.aliquotaA]
+
+/-- RC premium of 1.000 € in a province at +3,5 points published in
+October 2026: 160 € in February 2027. -/
+example : impostaPremioVeicoloC .rcObbligatoria ⟨2027, 2, 1⟩ false false 350
+    (meseAss 2026 10) (meseAss 2027 2) 100000 0 0 0 = some 16000 := by decide
 
 end LeanLeggi.Codice.TributiMinori.Collegamenti

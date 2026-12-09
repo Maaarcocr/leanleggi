@@ -140,4 +140,46 @@ def sanzioneTerzo175 (ricezione termine adempimento : Giorno) : Option Sanzioni.
 theorem sanzioneTerzo175_termine_breve (r a : Giorno) : sanzioneTerzo175 r (r + 29) a = none := by
   simp [sanzioneTerzo175, Versamenti.ParteB.termineRichiestaValido175]
 
+/-! ## TU sanzioni art. 38 c. 1 ← art. 8 c. 1: the delay of a late payment -/
+
+/-- @fonte tu_versamenti 8 1
+@collega tu_sanzioni 38 1
+Days of delay for the art. 38 c. 1 reductions («con un ritardo non superiore
+a novanta … quindici giorni»). Under art. 8 c. 1, a deadline falling on a
+Saturday or holiday is met on «il primo giorno lavorativo successivo», so the
+delay is counted from that day: 0 when the payment is timely. -/
+def giorniRitardoArt8 (lavorativo : Giorno → Bool) (scadenza pagamento : Giorno) : Nat :=
+  (pagamento - Versamenti.primoLavorativoDal lavorativo scadenza).toNat
+
+/-- @fonte tu_versamenti 8 1
+@collega tu_sanzioni 38 1
+The art. 38 c. 1 sanction on a payment made on day `pagamento` against the
+art. 8 c. 1 deadline (`none`: never paid). -/
+def sanzioneVersamentoArt8C (lavorativo : Giorno → Bool) (scadenza : Giorno) (pagamento : Option Giorno)
+    (importo : Euro) : Euro :=
+  match pagamento with
+  | none => Sanzioni.sanzioneArt38c1 importo none
+  | some p =>
+    if Versamenti.tempestivo lavorativo scadenza p then 0
+    else Sanzioni.sanzioneArt38c1 importo (some (giorniRitardoArt8 lavorativo scadenza p))
+
+theorem sanzioneVersamentoArt8C_tempestivo (l : Giorno → Bool) (s p : Giorno) (i : Euro)
+    (h : Versamenti.tempestivo l s p = true) : sanzioneVersamentoArt8C l s (some p) i = 0 := by
+  simp [sanzioneVersamentoArt8C, h]
+
+/-- @fonte tu_sanzioni 14 4
+@collega tu_sanzioni 14 1
+@collega tu_sanzioni 38 1
+@collega tu_versamenti 8 1
+Ravvedimento of a late payment: the art. 14 c. 1 fraction (chosen by
+`riduzioneRavvedimento` from the facts) of the art. 38 c. 1 sanction for the
+actual delay, with the tax and the legal-rate interest for the days of delay
+(c. 4). `none` when ravvedimento is precluded. -/
+def ravvedimentoVersamentoC (f : Sanzioni.FattiRavvedimento) (lavorativo : Giorno → Bool)
+    (scadenza pagamento : Giorno) (importo : Euro) (tassoLegale : Sanzioni.Frazione) :
+    Option Sanzioni.VersamentoRavvedimento :=
+  (Sanzioni.riduzioneRavvedimento f).map fun r =>
+    Sanzioni.versamentoRavvedimento importo (sanzioneVersamentoArt8C lavorativo scadenza (some pagamento) importo)
+      r tassoLegale (giorniRitardoArt8 lavorativo scadenza pagamento)
+
 end LeanLeggi.Codice.Collegamenti.VersamentiSanzioni
