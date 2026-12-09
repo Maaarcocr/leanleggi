@@ -3,7 +3,9 @@ import LeanLeggi.Codice.TributiMinori.VocabolarioA
 # TU tributi erariali minori (D.Lgs. 174/2024), Titolo I: imposte sulle assicurazioni, artt. 1–23
 
 The rates of the tariffs (tabelle A, B, C of allegato 1) are not in the
-source text of the articles: they are inputs (`PuntiBase`, membership flags).
+source text of the articles: they are inputs (`PuntiBase`, membership flags),
+supplied as far as the text allows in `Allegati.regimeArt1Allegato1`
+(Allegato1.lean).
 
 Odd points found in the text (see the final report): art. 12 c. 2 still says
 «12,5 per cento» while c. 8 has raised the acconto to 100% from 2021;

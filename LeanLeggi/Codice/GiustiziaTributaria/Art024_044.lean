@@ -338,7 +338,8 @@ inductive MembroCPGT
 /-- @fonte tu_giustizia_trib 34 1-bis
 Pay, also if retired: a) elected by judges: the art. 19 c. 5 amount
 (€ 72,000); b) elected by Parliament: tabella D salary of a magistrato
-tributario after 28 years, +50% for the president. -/
+tributario after 28 years, +50% for the president (tabella D supplied in
+`Allegati.trattamentoCPGTTabellaD`, TabelleCD.lean). -/
 def trattamentoCPGT (stipendio28AnniTabellaD : Euro) : MembroCPGT → Euro
   | .elettoDaiGiudici => 7200000
   | .elettoDalParlamento false => stipendio28AnniTabellaD

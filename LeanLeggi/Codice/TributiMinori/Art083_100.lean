@@ -3,7 +3,7 @@ import LeanLeggi.Codice.TributiMinori.VocabolarioA
 # TU tributi erariali minori, Titoli VIII–X: tasse sulle concessioni governative (artt. 83–91), tributi speciali (artt. 92–98-bis), disposizioni finali (artt. 99–100)
 
 The amounts are in the tariff of allegato 4 and the tables of allegato 5:
-inputs.
+inputs here, supplied in `Allegati` (Allegato4.lean, Allegato5.lean).
 
 @nonnormativo tu_tributi_minori 85 3 mere authorization of a provvedimento to vary the payment method
 @nonnormativo tu_tributi_minori 87 2 mere delegation of the features of the marche to a ministerial decree
