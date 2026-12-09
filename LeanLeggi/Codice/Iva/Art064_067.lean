@@ -322,8 +322,9 @@ def importArt139ReverseCharge (beniArt139c7c8 soggettoPassivoItalia : Bool) : Bo
 
 /-- @fonte tu_iva 67 7
 Supplies and imports of silver bars or grains of purity ≥ 900/1000 follow c. 5
-and art. 64 c. 5 (reverse charge). -/
-def argentoReverseCharge (purezza : Nat) (lingottiOGrani : Bool) : Bool :=
-  lingottiOGrani && purezza ≥ 900
+and art. 64 c. 5 (reverse charge); both of those require the importer, or the
+buyer, to be a taxable person in Italy. -/
+def argentoReverseCharge (purezza : Nat) (lingottiOGrani soggettoPassivoItalia : Bool) : Bool :=
+  lingottiOGrani && purezza ≥ 900 && soggettoPassivoItalia
 
 end LeanLeggi.Codice.Iva
