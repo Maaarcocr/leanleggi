@@ -3,9 +3,9 @@ import LeanLeggi.Codice.ImposteRedditi.VocabolarioD
 # TU imposte sui redditi (D.Lgs. 117/2026), artt. 308–321
 Global minimum tax (Pillar Two): object, scope, excluded entities,
 location, IIR (imposta minima integrativa), QDMTT (imposta minima
-nazionale), UTPR (imposta minima suppletiva).
+nazionale), UTPR (imposta minima suppletiva). Art. 308 c. 1 (definitions of
+allegato B) is encoded in `AllegatoB.lean`.
 
-@nonnormativo tu_imposte_redditi 308 1 renvoi to the definitions of allegato B, whose text is not in the source
 @nonnormativo tu_imposte_redditi 309 3 interpretive canon (OECD Commentary and Administrative Guidance), plus delegation to a ministerial decree and to Department directives
 @nonnormativo tu_imposte_redditi 309 4 interpretive canon: accounting terms read consistently with accepted accounting standards
 @nonnormativo tu_imposte_redditi 318 9 pure delegation to a ministerial decree («disposizioni attuative»)
@@ -195,7 +195,8 @@ def localizzazioneTrasparente (controllanteCapogruppo controllanteItaliana : Boo
   else if controllanteCapogruppo then some paeseCostituzione
   else paeseIIR
 
-/-- Kinds of PE, allegato B n. 52 a)–d). -/
+/-- Kinds of PE, allegato B n. 53 a)–d) (cited by artt. 312 c. 3 and 325 as
+«numero 52»; the definition is `AllegatoB.tipoStabileOrganizzazione`). -/
 inductive TipoStabileOrganizzazione
   | convenzionale (paese : Paese)        -- a) recognized and taxed under a treaty
   | presenzaCommerciale (paese : Paese)  -- b) taxed on net income by presence

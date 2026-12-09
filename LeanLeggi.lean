@@ -57,7 +57,9 @@ import LeanLeggi.Codice.GiustiziaTributaria.Art096_102
 import LeanLeggi.Codice.GiustiziaTributaria.Art103_118
 import LeanLeggi.Codice.GiustiziaTributaria.Art119_131
 import LeanLeggi.Codice.GiustiziaTributaria.VocabolarioA
+import LeanLeggi.Codice.ImposteRedditi.AllegatoB
 import LeanLeggi.Codice.ImposteRedditi.AnomalieA
+import LeanLeggi.Codice.ImposteRedditi.AnomalieAllegati
 import LeanLeggi.Codice.ImposteRedditi.AnomalieB
 import LeanLeggi.Codice.ImposteRedditi.AnomalieC
 import LeanLeggi.Codice.ImposteRedditi.AnomalieD
