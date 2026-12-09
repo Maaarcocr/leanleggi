@@ -11,7 +11,8 @@ from collections import defaultdict
 
 ROOT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ".")
 ACTS = ["tu_imposte_redditi", "tu_iva", "tu_adempimenti", "tu_versamenti", "tu_sanzioni",
-        "tu_giustizia_trib", "tu_registro", "tu_tributi_minori"]
+        "tu_giustizia_trib", "tu_registro", "tu_tributi_minori",
+        "dpr_322_1998", "dpr_435_2001", "dl_3_2020"]
 full, part, nonn = set(), set(), set()
 for f in (ROOT / "LeanLeggi/Codice").rglob("*.lean"):
     src = f.read_text()

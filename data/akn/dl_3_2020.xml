@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="UTF-8"?><akomaNtoso xmlns="http://docs.oasis-open.org/legaldocml/ns/akn/3.0" xmlns:eli="http://data.europa.eu/eli/ontology#" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" xmlns:gu="http://www.gazzettaufficiale.it/eli/" xmlns:html="http://www.w3.org/1999/xhtml" xmlns:na="http://www.normattiva.it/eli/" xmlns:nakn="http://normattiva.it/akn/vocabulary" xmlns:nrdfa="http://www.normattiva.it/rdfa/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfa="http://www.w3.org/1999/xhtml#">
+    <act name="monovigente">
+        <meta>
+            <identification source="">
+                <FRBRWork>
+                    <FRBRthis value="/akn/it/act/decreto-legge/stato/2020-02-05/3/!main"/>
+                    <FRBRuri value="/akn/it/act/decreto-legge/stato/2020-02-05/3"/>
+                    <FRBRalias name="urn:nir" value="urn:nir:stato:decreto.legge:2020-02-05;3"/>
+                    <FRBRalias name="eli" value="eli/id/2020/02/05/20G00013/CONSOLIDATED/20250101"/>
+                    <FRBRdate date="2020-02-05" name=""/>
+                    <FRBRauthor as="#author" href=""/>
+                    <preservation>
+                        <nrdfa:eli about="na:id/2020/02/05/20G00013/CONSOLIDATED/20250101" aknrelname="eli/id/2020/02/05/20G00013/CONSOLIDATED/20250101">
+                            <nrdfa:span property="rdf:type" resource="eli:LegalResource"/>
+                            <nrdfa:span content="Misure urgenti per la riduzione della pressione fiscale sul lavoro dipendente. (20G00013)  " lang="it" property="eli:title" xml:lang="it"/>
+                            <nrdfa:span content="http://www.normattiva.it/eli/id/{yyyy}/{mm}/{dd}/{codiceRedazionale}/{tipoVersione}" property="eli:uri_schema"/>
+                            <nrdfa:span content="20G00013" property="eli:id_local"/>
+                            <nrdfa:span property="eli:type_document" resource="gu:tables/resource-type#DECRETO-LEGGE"/>
+                            <nrdfa:span content="2020-02-05" datatype="xsd:date" property="eli:date_document"/>
+                            <nrdfa:span property="eli:version" resource="gu:tables/versions#ORIGINAL"/>
+                        </nrdfa:eli>
+                    </preservation>
+                    <FRBRcountry value="it"/>
+                </FRBRWork>
+                <FRBRExpression>
+                    <FRBRthis value="/akn/it/act/decreto-legge/stato/2020-02-05/3/ita@2025-01-01/!main"/>
+                    <FRBRuri value="/akn/it/act/decreto-legge/stato/2020-02-05/3/ita@2025-01-01"/>
+                    <FRBRdate date="2025-01-01" name=""/>
+                    <FRBRauthor as="#author" href=""/>
+                    <preservation>
+                        <nrdfa:eli about="na:id/2020/02/05/20G00013/CONSOLIDATED/20250101/ita">
+                            <nrdfa:span property="rdf:type" resource="eli:LegalExpression"/>
+                            <nrdfa:span property="eli:realizes" resource="na:id/2020/02/05/20G00013/CONSOLIDATED/20250101"/>
+                            <nrdfa:span property="eli:is_embodied_by" resource="na:id/2020/02/05/20G00013/CONSOLIDATED/20250101/ita/akn"/>
+                            <nrdfa:span property="eli:language" resource="http://publications.europa.eu/resource/authority/language/ITA"/>
+                            <nrdfa:span property="eli:publisher_agent" resource="http://www.ipzs.it"/>
+                        </nrdfa:eli>
+                    </preservation>
+                    <FRBRlanguage language="ita"/>
+                </FRBRExpression>
+                <FRBRManifestation>
+                    <FRBRthis value="/akn/it/act/decreto-legge/stato/2020-02-05/3/ita@2025-01-01/!main.xml"/>
+                    <FRBRuri value="/akn/it/act/decreto-legge/stato/2020-02-05/3/ita@2025-01-01.xml"/>
+                    <FRBRdate date="2020-02-05" name=""/>
+                    <FRBRauthor as="#author" href=""/>
+                    <preservation>
+                        <nrdfa:eli about="na:id/2020/02/05/20G00013/CONSOLIDATED/20250101/ita/akn">
+                            <nrdfa:span property="rdf:type" resource="eli:Format"/>
+                            <nrdfa:span property="eli:format" resource="http://www.iana.org/assignments/media-types/xml"/>
+                        </nrdfa:eli>
+                    </preservation>
+                </FRBRManifestation>
+            </identification>
+            <publication date="2020-02-05" name="" number="29" showAs=""/>
+            <lifecycle source="">
+                <eventRef date="2020-02-05" eId="eventRef_0" source="ro1"/>
+                <eventRef date="2020-03-17" eId="eventRef_1" source="rp1"/>
+                <eventRef date="2020-04-04" eId="eventRef_2" source="rp2"/>
+                <eventRef date="2020-12-30" eId="eventRef_3" source="rp3"/>
+                <eventRef date="2020-12-31" eId="eventRef_4" source="rp4"/>
+                <eventRef date="2021-03-01" eId="eventRef_5" source="rp5"/>
+                <eventRef date="2021-12-31" eId="eventRef_6" source="rp6"/>
+                <eventRef date="2024-12-31" eId="eventRef_7" source="rp7"/>
+            </lifecycle>
+            <analysis source="">
+                <activeModifications>
+                    <textualMod eId="amod_0" type="insertion">
+                        <source href="urn:nir:stato:decreto.legge:2020-02-05;3#3"/>
+                        <destination href="urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917#13"/>
+                        <new>
+                            <nakn:text>ha disposto (con l'art. 3, comma 1) l'abrogazione del comma 1-bis dell'art. 13.</nakn:text>
+                        </new>
+                    </textualMod>
+                </activeModifications>
+                <passiveModifications>
+                    <textualMod eId="pmod_0" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_1"/>
+                        <new>
+                            <nakn:text>((diminuita dell'importo di 75 euro rapportato al periodo di lavoro nell'anno,))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_1" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_2"/>
+                        <new>
+                            <nakn:text>((ARTICOLO ABROGATO DALLA L. 30 DICEMBRE 2021, N. 234))</nakn:text>
+                        </new>
+                    </textualMod>
+                    <textualMod eId="pmod_2" type="insertion">
+                        <source href="#"/>
+                        <destination href="#ins_3"/>
+                        <new>
+                            <nakn:text>((1))</nakn:text>
+                        </new>
+                    </textualMod>
+                </passiveModifications>
+            </analysis>
+            <references source="">
+                <original eId="ro1" href="/akn/it/act/DECRETO-LEGGE/stato/2020-02-05/3/!main" showAs=""/>
+                <passiveRef eId="rp1" href="/akn/it/act/DECRETO-LEGGE/stato/2020-03-17/18/!main" showAs=""/>
+                <passiveRef eId="rp2" href="/akn/it/act/LEGGE/stato/2020-04-02/21/!main" showAs=""/>
+                <passiveRef eId="rp3" href="/akn/it/act/LEGGE/stato/2020-12-30/178/!main" showAs=""/>
+                <passiveRef eId="rp4" href="/akn/it/act/DECRETO-LEGGE/stato/2020-12-31/183/!main" showAs=""/>
+                <passiveRef eId="rp5" href="/akn/it/act/LEGGE/stato/2021-02-26/21/!main" showAs=""/>
+                <passiveRef eId="rp6" href="/akn/it/act/LEGGE/stato/2021-12-30/234/!main" showAs=""/>
+                <passiveRef eId="rp7" href="/akn/it/act/LEGGE/stato/2024-12-30/207/!main" showAs=""/>
+            </references>
+            <proprietary source="">
+                <rdf:RDF>
+                    <rdf:Description rdf:about="na:id/2020/02/05/20G00013/CONSOLIDATED/20250101">
+                        <rdf:type rdf:resource="eli:LegalResource"/>
+                        <eli:title xml:lang="it">Misure urgenti per la riduzione della pressione fiscale sul lavoro dipendente. (20G00013)  </eli:title>
+                        <eli:uri_schema>http://www.normattiva.it/eli/id/{yyyy}/{mm}/{dd}/{codiceRedazionale}/{tipoVersione}</eli:uri_schema>
+                        <eli:id_local>20G00013</eli:id_local>
+                        <eli:type_document rdf:resource="gu:tables/resource-type#DECRETO-LEGGE"/>
+                        <eli:date_document rdf:datatype="xsd:date">2020-02-05</eli:date_document>
+                        <eli:version rdf:resource="gu:tables/versions#ORIGINAL"/>
+                    </rdf:Description>
+                    <rdf:Description rdf:about="na:id/2020/02/05/20G00013/CONSOLIDATED/20250101/ita">
+                        <rdf:type rdf:resource="eli:LegalExpression"/>
+                        <eli:realizes rdf:resource="na:id/2020/02/05/20G00013/CONSOLIDATED/20250101"/>
+                        <eli:is_embodied_by rdf:resource="na:id/2020/02/05/20G00013/CONSOLIDATED/20250101/ita/akn"/>
+                        <eli:language rdf:resource="http://publications.europa.eu/resource/authority/language/ITA"/>
+                        <eli:publisher_agent rdf:resource="http://www.ipzs.it"/>
+                    </rdf:Description>
+                    <rdf:Description rdf:about="na:id/2020/02/05/20G00013/CONSOLIDATED/20250101/ita/akn">
+                        <rdf:type rdf:resource="eli:format"/>
+                        <eli:format rdf:resource="http://www.iana.org/assignments/media-types/xml"/>
+                    </rdf:Description>
+                </rdf:RDF>
+            </proprietary>
+        </meta>
+        <preface>
+            <p>
+                <docType>DECRETO-LEGGE</docType>
+                <docDate date="2020-02-05">05 febbraio 2020</docDate>
+                <docNumber>3</docNumber>
+                <docTitle>Misure urgenti per la riduzione della pressione fiscale sul lavoro dipendente. (20G00013) 
+</docTitle>
+            </p>
+            <p>
+                <authorialNote eId="atn1" placement="bottom">
+                    <p>Entrata in vigore del provvedimento: 06/02/2020
+Decreto-Legge convertito con modificazioni dalla <ref eId="content__ref_1" href="/akn/it/act/legge/stato/2020-04-02/21/!main">L. 2 aprile 2020, n. 21</ref> (in G.U. 04/04/2020, n. 90).</p>
+                </authorialNote>
+            </p>
+        </preface>
+        <preamble>
+            <formula name="formulaInizialePreambolo">
+                <p>IL PRESIDENTE DELLA REPUBBLICA</p>
+            </formula>
+            <citations eId="cits_1">
+                <citation eId="cits_1__cit_1">
+                    <p>Visti gli <ref eId="ref_2" href="/akn/it/act/costituzione/stato/1947-12-27/const/!main#art_77">articoli 77</ref> e <ref eId="ref_3" href="/akn/it/act/costituzione/stato/1947-12-27/const/!main#art_87">87 della Costituzione</ref>;</p>
+                </citation>
+            </citations>
+            <citations eId="cits_2">
+                <citation eId="cits_2__cit_1">
+                    <p>Visto l'<ref eId="ref_4" href="/akn/it/act/legge/stato/2019-12-27/160/!main#art_1-com7">articolo 1, comma 7, della legge 27 dicembre 2019, n. 160</ref>, che ha istituito, nello stato di previsione del Ministero dell'economia e delle finanze, il «Fondo per la riduzione del carico fiscale sui lavoratori dipendenti»;</p>
+                </citation>
+            </citations>
+            <p>Ritenuta la straordinaria necessita' ed urgenza di dare attuazione a interventi finalizzati alla riduzione del carico fiscale sui lavoratori dipendenti;</p>
+            <citations eId="cits_3">
+                <citation eId="cits_3__cit_1">
+                    <p>Vista la deliberazione del Consiglio dei ministri, adottata nella riunione del 23 gennaio 2020;</p>
+                </citation>
+            </citations>
+            <p>Sulla proposta del Presidente del Consiglio dei ministri e del Ministro dell'economia e delle finanze, di concerto con il Ministro del lavoro e delle politiche sociali;</p>
+            <formula name="formulaFinalePreambolo">
+                <p>Emana il seguente decreto-legge:</p>
+            </formula>
+        </preamble>
+        <body>
+            <article eId="art_1">
+                <num>Art. 1.</num>
+                <heading>Trattamento integrativo dei redditi di lavoro dipendente e assimilati</heading>
+                <paragraph eId="art_1__para_1">
+                    <num>1.</num>
+                    <content>
+                        <p>Nelle more di una revisione degli strumenti di sostegno al reddito, qualora l'imposta lorda determinata sui redditi di cui agli articoli 49, con esclusione di quelli indicati nel comma 2, lettera a), e 50, comma 1, lettere a), b), c), c-bis), d), h-bis) e l), del testo unico delle imposte sui redditi, di cui al <ref eId="content__ref_5" href="/akn/it/act/decretoDelPresidenteDellaRepubblica/stato/1986-12-22/917/!main">decreto del Presidente della Repubblica 22 dicembre 1986, n. 917</ref>, sia di importo superiore a quello della detrazione spettante ai sensi dell'articolo 13, comma 1, del citato testo unico, <ins eId="ins_1">((diminuita dell'importo di 75 euro rapportato al periodo di lavoro nell'anno,))</ins> e' riconosciuta una somma a titolo di trattamento integrativo, che non concorre alla formazione del reddito, di importo pari a 600 euro per l'anno 2020 e a 1.200 euro a decorrere dall'anno 2021, se il reddito complessivo non e' superiore a 15.000 euro. Il trattamento integrativo e' riconosciuto anche se il reddito complessivo e' superiore a 15.000 euro ma non a 28.000 euro, a condizione che la somma delle detrazioni di cui agli articoli 12 e 13, comma 1, del testo unico delle imposte sui redditi, di cui al <ref eId="content__ref_6" href="/akn/it/act/decretoDelPresidenteDellaRepubblica/stato/1986-12-22/917/!main">decreto del Presidente della Repubblica 22 dicembre 1986, n. 917</ref>, delle detrazioni di cui all'articolo 15, comma 1, lettere a) e b), e comma 1-ter, dello stesso testo unico, limitatamente agli oneri sostenuti in dipendenza di prestiti o mutui contratti fino al 31 dicembre 2021, e delle rate relative alle detrazioni di cui agli articoli 15, comma 1, lettera c), e 16-bis del citato testo unico nonche' di quelle relative alle detrazioni previste da altre disposizioni normative, per spese sostenute fino al 31 dicembre 2021, sia di ammontare superiore all'imposta lorda. Nel caso in cui ricorrano le condizioni previste dal secondo periodo, il trattamento integrativo e' riconosciuto per un ammontare, comunque non superiore a 1.200 euro, determinato in misura pari alla differenza tra la somma delle detrazioni ivi elencate e l'imposta lorda. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_1__para_2">
+                    <num>2.</num>
+                    <content>
+                        <p>Il trattamento integrativo di cui al comma 1 e' rapportato al periodo di lavoro e spetta per le prestazioni rese dal 1° luglio 2020. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_1__para_3">
+                    <num>3.</num>
+                    <content>
+                        <p>I sostituti d'imposta di cui agli <ref eId="content__ref_7" href="/akn/it/act/decretoDelPresidenteDellaRepubblica/stato/1973-09-29/600/!main#art_23">articoli 23</ref> e <ref eId="content__ref_8" href="/akn/it/act/decretoDelPresidenteDellaRepubblica/stato/1973-09-29/600/!main#art_29">29 del decreto del Presidente della Repubblica 29 settembre 1973, n. 600</ref>, riconoscono in via automatica il trattamento integrativo di cui al comma 1 ripartendolo fra le retribuzioni erogate a decorrere dal 1° luglio 2020 e verificano in sede di conguaglio la spettanza dello stesso. Qualora in tale sede il trattamento integrativo di cui al comma 1 si riveli non spettante, i medesimi sostituti d'imposta provvedono al recupero del relativo importo. Nel caso in cui il predetto importo superi 60 euro, il recupero dello stesso e' effettuato in otto rate di pari ammontare a partire dalla retribuzione che sconta gli effetti del conguaglio. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_1__para_4">
+                    <num>4.</num>
+                    <content>
+                        <p>I sostituti d'imposta compensano il credito maturato per effetto dell'erogazione del trattamento integrativo di cui al comma 1, mediante l'istituto della compensazione di cui all'<ref eId="content__ref_9" href="/akn/it/act/decretoLegislativo/stato/1997-07-09/241/!main#art_17">articolo 17 del decreto legislativo 9 luglio 1997, n. 241</ref>. 
+</p>
+                    </content>
+                </paragraph>
+            </article>
+            <article eId="art_2">
+                <num>Art. 2.</num>
+                <heading/>
+                <paragraph>
+                    <content>
+                        <p>
+                            <ins eId="ins_2">((ARTICOLO ABROGATO DALLA L. 30 DICEMBRE 2021, N. 234))</ins>
+                        </p>
+                    </content>
+                </paragraph>
+            </article>
+            <article eId="art_3">
+                <num>Art. 3.</num>
+                <heading> Disposizioni di coordinamento e finanziarie</heading>
+                <paragraph eId="art_3__para_1">
+                    <num>1.</num>
+                    <content>
+                        <p>Il comma 1-bis dell'articolo 13 del testo unico delle imposte sui redditi, di cui al <ref eId="content__ref_10" href="/akn/it/act/decretoDelPresidenteDellaRepubblica/stato/1986-12-22/917/!main">decreto del Presidente della Repubblica 22 dicembre 1986, n. 917</ref>, e' abrogato dal 1° luglio 2020. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_3__para_2">
+                    <num>2.</num>
+                    <content>
+                        <p>Ai fini della determinazione del reddito complessivo di cui agli articoli 1 e 2 del presente decreto-legge, rileva anche la quota esente dei redditi agevolati ai sensi dell'<ref eId="content__ref_11" href="/akn/it/act/decretoLegge/stato/2010-05-31/78/!main#art_44-com1">articolo 44, comma 1, del decreto-legge 31 maggio 2010, n. 78</ref>, convertito, con modificazioni, dalla <ref eId="content__ref_12" href="/akn/it/act/legge/stato/2010-07-30/122/!main#art_16">legge 30 luglio 2010, n. 122, e dell'articolo 16</ref> del <ref eId="content__ref_13" href="/akn/it/act/decretoLegislativo/stato/2015-09-14/147/!main">decreto legislativo 14 settembre 2015, n. 147</ref>. Il medesimo reddito complessivo e' assunto al netto del reddito dell'unita' immobiliare adibita ad abitazione principale e di quello delle relative pertinenze di cui all'articolo 10, comma 3-bis, del testo unico delle imposte sui redditi, di cui al <ref eId="content__ref_14" href="/akn/it/act/decretoDelPresidenteDellaRepubblica/stato/1986-12-22/917/!main">decreto del Presidente della Repubblica 22 dicembre 1986, n. 917</ref>. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_3__para_3">
+                    <num>3.</num>
+                    <content>
+                        <p>E' istituito il Fondo per esigenze indifferibili connesse ad interventi non aventi effetti sull'indebitamento netto delle PA, con una dotazione di 589 milioni di euro per l'anno 2020.<ins eId="ins_3">((1))</ins>
+                        </p>
+                    </content>
+                </paragraph>
+                <paragraph>
+                    <content>
+                        <p>------------------</p>
+                        <p>AGGIORNAMENTO (1)</p>
+                        <p>
+ Il <ref eId="15" href="/akn/it/act/decretoLegge/stato/2020-03-17/18/!main">D.L. 17 marzo 2020, n. 18</ref>, ha disposto (l'art. 126, comma 4) che "La dotazione del Fondo per esigenze indifferibili connesse ad interventi non aventi effetti sull'indebitamento netto delle PA di cui all'<ref eId="16" href="/akn/it/act/decretoLegge/stato/2020-02-05/3/!main#art_3-com3">articolo 3, comma 3 del decreto-legge 5 febbraio 2020, n. 3</ref>, e' incrementata di 2.000 milioni per l'anno 2020". </p>
+                    </content>
+                </paragraph>
+            </article>
+            <article eId="art_4">
+                <num>Art. 4.</num>
+                <heading> Norma di copertura</heading>
+                <paragraph eId="art_4__para_1">
+                    <num>1.</num>
+                    <list>
+                        <intro eId="art_4__para_1__intro_1">
+                            <p>Agli oneri derivanti dagli articoli 1, 2 e 3, comma 3, valutati in 7.458,03 milioni di euro per l'anno 2020, 13.532 milioni di euro per l'anno 2021 e 13.256 milioni di euro annui a decorrere dall'anno 2022, che aumentano, ai fini della compensazione degli effetti in termini di indebitamento netto e di fabbisogno a 8.242,8 milioni di euro per l'anno 2020, si provvede: 
+ </p>
+                        </intro>
+                        <point eId="art_4__para_1.__point_a">
+                            <num>a)</num>
+                            <content>
+                                <p>quanto a 3.000 milioni di euro per l'anno 2020, 3.850 milioni di euro per l'anno 2021 e 3.574 milioni di euro annui a decorrere dall'anno 2022, mediante corrispondente riduzione del fondo di cui all'<ref eId="content__ref_17" href="/akn/it/act/legge/stato/2019-12-27/160/!main#art_1-com7">articolo 1, comma 7, della legge 27 dicembre 2019, n. 160</ref>; 
+</p>
+                            </content>
+                        </point>
+                        <point eId="art_4__para_1.__point_b">
+                            <num>b)</num>
+                            <content>
+                                <p>quanto a 4.191,66 milioni di euro per l'anno 2020 e 9.682 milioni di euro annui a decorrere dall'anno 2021 e, in termini di fabbisogno e indebitamento netto, di 4.976 milioni di euro per l'anno 2020, mediante corrispondente utilizzo delle risorse, iscritte sui pertinenti capitoli del bilancio di previsione del Ministero dell'economia e delle finanze, derivanti dall'attuazione dell'articolo 3, comma 1; 
+</p>
+                            </content>
+                        </point>
+                        <point eId="art_4__para_1.__point_c">
+                            <num>c)</num>
+                            <content>
+                                <p>quanto a 267 milioni di euro per l'anno 2020, mediante utilizzo delle risorse di cui all'<ref eId="content__ref_18" href="/akn/it/act/decretoLegge/stato/2010-12-29/225/!main#art_2-com55">articolo 2, comma 55, del decreto-legge 29 dicembre 2010, n. 225</ref>, convertito, con modificazioni, dalla <ref eId="content__ref_19" href="/akn/it/act/legge/stato/2011-02-26/10/!main">legge 26 febbraio 2011, n. 10</ref>, come modificato dall'<ref eId="content__ref_20" href="/akn/it/act/legge/stato/2013-12-27/147/!main#art_1-com167">articolo 1, comma 167, della legge 27 dicembre 2013, n. 147</ref>. 
+</p>
+                            </content>
+                        </point>
+                    </list>
+                </paragraph>
+                <paragraph eId="art_4__para_2">
+                    <num>2.</num>
+                    <content>
+                        <p>Il Ministro dell'economia e delle finanze e' autorizzato ad apportare con propri decreti le occorrenti variazioni di bilancio. 
+</p>
+                    </content>
+                </paragraph>
+            </article>
+            <article eId="art_5">
+                <num>Art. 5.</num>
+                <heading> Entrata in vigore</heading>
+                <paragraph eId="art_5__para_1">
+                    <num>1.</num>
+                    <content>
+                        <p>Il presente decreto entra in vigore il giorno successivo a quello della sua pubblicazione nella Gazzetta Ufficiale della Repubblica italiana e sara' presentato alle Camere per la conversione in legge. 
+ </p>
+                    </content>
+                </paragraph>
+            </article>
+        </body>
+        <conclusions>
+            <formula name="formulaFinaleConclusioni">
+                <p>Il presente decreto, munito del sigillo dello Stato, sara' inserito nella Raccolta ufficiale degli atti normativi della Repubblica italiana. E' fatto obbligo a chiunque spetti di osservarlo e di farlo osservare. </p>
+            </formula>
+            <p> Dato a Roma, addi' 5 febbraio 2020 </p>
+            <p>MATTARELLA Conte, Presidente del Consiglio dei ministri Gualtieri, Ministro dell'economia e delle finanze Catalfo, Ministro del lavoro e delle politiche sociali Visto, il Guardasigilli: Bonafede</p>
+        </conclusions>
+    </act>
+</akomaNtoso>

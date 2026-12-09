@@ -16,3 +16,7 @@ tu_registro           urn:nir:stato:decreto.legislativo:2025-08-01;123
 tu_iva                urn:nir:stato:decreto.legislativo:2026-01-19;10
 tu_imposte_redditi    urn:nir:stato:decreto.legislativo:2026-06-19;117
 tu_adempimenti        urn:nir:stato:decreto.legislativo:2026-08-05;141
+# acts the testi unici rely on (added at Marco's request, 9 Dec 2026)
+dpr_322_1998          urn:nir:presidente.repubblica:decreto:1998-07-22;322
+dpr_435_2001          urn:nir:presidente.repubblica:decreto:2001-11-07;435
+dl_3_2020             urn:nir:stato:decreto.legge:2020-02-05;3
