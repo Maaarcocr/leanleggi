@@ -33,7 +33,7 @@ Each annex item (a tariff article, a table entry, a list item) is listed in `dat
 | tu_imposte_redditi__Testo_unico_imposte_sui_redditi_Allegato_H | 72 | 72 | 0 | 0 | 100.0% |
 | tu_imposte_redditi__Testo_unico_imposte_sui_redditi_Allegato_I | 85 | 85 | 0 | 0 | 100.0% |
 | tu_iva__Tabelle | 239 | 238 | 1 | 0 | 100.0% |
-| tu_registro__Allegato_1 | 110 | 108 | 1 | 1 | 100.0% |
+| tu_registro__Allegato_1 | 110 | 109 | 0 | 1 | 100.0% |
 | tu_registro__Allegato_2 | 34 | 34 | 0 | 0 | 100.0% |
 | tu_registro__Allegato_3 | 240 | 238 | 1 | 1 | 100.0% |
 | tu_registro__Allegato_4 | 19 | 18 | 0 | 1 | 100.0% |
@@ -44,4 +44,4 @@ Each annex item (a tariff article, a table entry, a list item) is listed in `dat
 | tu_tributi_minori__Allegato_Allegato_5 | 30 | 30 | 0 | 0 | 100.0% |
 | tu_versamenti__Allegato_A | 28 | 28 | 0 | 0 | 100.0% |
 | tu_versamenti__Allegato_B | 28 | 28 | 0 | 0 | 100.0% |
-| **total** | 1603 | 1589 | 5 | 9 | 100.0% |
+| **total** | 1603 | 1590 | 4 | 9 | 100.0% |

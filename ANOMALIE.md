@@ -187,3 +187,9 @@ Eleven worked cases (employee, pensioner, forfettario, first home, inheritance, 
 - **Allegato 1 A.19 «comprensiva di ogni addizionale»** vs art. 2 c.5 provincial rates of 9–16 %.
 - **Allegato 4 art. 16 nota 3**: one cent of capital over 516,456.90 € costs 206.60 € a year; an SRL owes 309.86 € with no book stamped (and 600,000 lire convert to 309.87).
 - **TU versamenti art. 38 c.4**: «parte imponibile» of royalties to non-residents is undefined (90,000 vs 67,500 € on the case's royalties).
+
+## Second review (annexes and links)
+
+Four reviewers re-checked the annex encodings and the wired links: about 1,200 items, 15 wrong fixed (e.g. tabella A I.7–8 limited to freshwater fish and farming; IV.117 excludes luxury houses; registro conferimento 4 % only if the buildings are finished within five years; withholding for art. 52 income applies the art. 13 credit only to the letters c.1 covers; the art. 96 c.5 sanction grades late payments by delay), 14 deepened, 8 mistagged. Withdrawn as encoding artefacts or misreadings: tributi minori allegato 2 punto 2 vs nota 3 (the 6 % is a deliberate special rate), allegato 1 A.19 absorbing other risks (deliberate under L. 199/2025), the IVA art. 55/109 rounding gap (art. 55 uses art. 109's rounding). Narrowed: the IVA motorcycle cliff at 350 cc holds for mixed use; the business-only case depends on reading «per uso privato».
+
+New: **TU IVA tabella A, note (\*\*) to parte I vs art. 133 c.1** (`nota_parteI_vs_art133`): the note taxes farmers' sales at «le aliquote corrispondenti a quelle di compensazione forfettaria», art. 133 c.1 at «le aliquote proprie dei singoli prodotti». Honey sold for 1,000 €: 40 € under the note, 100 € under the article. The note keeps pre-1998 wording of art. 34 D.P.R. 633/1972.
