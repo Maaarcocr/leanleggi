@@ -95,15 +95,18 @@ the expected ones (net loss × 15 %), the absolute difference is an additional
 top-up for the year (allocated under art. 336 c. 3), unless
 @fonte tu_imposte_redditi 328 6
 the filing entity elects to carry it forward as excess negative tax
-(then no additional top-up that year). Returns (additional top-up, carry-forward). -/
+(then no additional top-up that year). Returns (additional top-up, carry-forward).
+«non vi e' un reddito netto rilevante» also covers a nil net result
+(`perditaNetta = 0`): the expected taxes are then zero. -/
 def imposizioneAddizionale328 (perditaNetta imposteRettificate : Euro) (opzioneRiporto : Bool) : Euro × Euro :=
   let attese := -(pct perditaNetta 15 100)
-  if perditaNetta > 0 && imposteRettificate < 0 && imposteRettificate < attese then
+  if perditaNetta ≥ 0 && imposteRettificate < 0 && imposteRettificate < attese then
     let diff := attese - imposteRettificate
     if opzioneRiporto then (0, diff) else (diff, 0)
   else (0, 0)
 
 theorem addizionale_perdita : imposizioneAddizionale328 1000 (-200) false = (50, 0) := by decide
+theorem addizionale_reddito_nullo : imposizioneAddizionale328 0 (-30) false = (30, 0) := by decide
 
 /-- @fonte tu_imposte_redditi 328 7
 The election is annual, per country (art. 352 c. 2); the excess must be used
