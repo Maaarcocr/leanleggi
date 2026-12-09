@@ -127,6 +127,13 @@ def attoInTabellaVoce (a : AttoTabella1) (certificatoAllegato : Bool) (forma : F
     Option (Obbligo × Misura) :=
   if inTabella a certificatoAllegato then attoInTabella (articoloTabella a) forma fissa200 else none
 
+/-- Scope of tariff parte I art. 12 over the tabella: public acts and
+authenticated deeds «aventi per oggetto gli atti previsti nella stessa
+tabella, esclusi quelli di cui agli articoli 4, 5, 11, 13 e 14» pay the fixed
+200 euro in termine fisso. -/
+def autenticatoTabellaInI_12 (a : AttoTabella1) : Bool :=
+  !([4, 5, 11, 13, 14].contains (articoloTabella a))
+
 /-- A will (tabella art. 4) as a public act: still no obligation, 200 euro if
 presented. -/
 theorem testamentoPubblico :

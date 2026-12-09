@@ -1,0 +1,35 @@
+# tu_registro allegato 2 (imposte ipotecaria e catastale): tariffa (artt. 1-15, notes in the same row) and tabella delle tasse per i servizi ipotecari e catastali
+tu_registro	all.2	tariffa.1	Trascrizioni di atti e sentenze che importano trasferimento di proprieta' di beni immobili
+tu_registro	all.2	tariffa.2	Trascrizioni di atti e sentenze che importano trasferimento di proprieta' di beni immobili strumentali
+tu_registro	all.2	tariffa.3	Trascrizioni di atti a titolo oneroso a favore di regioni, province e comuni
+tu_registro	all.2	tariffa.4	Trascrizioni di cui al precedente articolo 1 per conferma o rettifica
+tu_registro	all.2	tariffa.5	Trascrizione di atti o sentenze che non importano trasferimento di proprieta'
+tu_registro	all.2	tariffa.6	Trascrizione degli atti e documenti indicati negli articoli 484 e 2648 del codice civile
+tu_registro	all.2	tariffa.7	Iscrizioni e rinnovazioni
+tu_registro	all.2	tariffa.8	Iscrizioni e rinnovazioni per conferma o rettifica
+tu_registro	all.2	tariffa.9	Iscrizioni e rinnovazioni in ripetizione di altra corrispondente formalita'
+tu_registro	all.2	tariffa.10	Annotazioni per subingresso o surrogazione; per trasferimenti di crediti
+tu_registro	all.2	tariffa.11	Annotazioni e iscrizioni per postergazione o cessioni di priorita'
+tu_registro	all.2	tariffa.12	Annotazioni di cui ai precedenti articoli 10 e 11 in ripetizione
+tu_registro	all.2	tariffa.13	Annotazioni per restrizione di ipoteca
+tu_registro	all.2	tariffa.14	Annotazioni per cancellazione o riduzione di ipoteca o pegno
+tu_registro	all.2	tariffa.15	Qualunque altra annotazione non specificamente contemplata
+tu_registro	all.2	tasse.1.1	Esecuzione di formalita': per ogni nota di trascrizione, iscrizione o domanda di annotazione
+tu_registro	all.2	tasse.1.2	per ogni formalita' con efficacia anche di voltura
+tu_registro	all.2	tasse.2.1	Ispezione ipotecaria: per ogni nominativo richiesto
+tu_registro	all.2	tasse.2.2	Ispezione ipotecaria: per ogni nota
+tu_registro	all.2	tasse.2.3	Tentativo di accesso non produttivo
+tu_registro	all.2	tasse.2.4	Trasmissione telematica di elenco dei soggetti presenti nelle formalita'
+tu_registro	all.2	tasse.3.1.1	Certificati ipotecari: per ogni certificato riguardante una sola persona
+tu_registro	all.2	tasse.3.1.2	Certificati ipotecari: per ogni nota visionata dall'ufficio
+tu_registro	all.2	tasse.3.2	Rilascio di copia, per ogni richiesta di nota o titolo
+tu_registro	all.2	tasse.4.1	Anagrafe Immobiliare Integrata: Consultazioni
+tu_registro	all.2	tasse.4.2	Anagrafe Immobiliare Integrata: Attestazioni
+tu_registro	all.2	tasse.5.1	Consultazione di documenti cartacei: per ogni documento richiesto
+tu_registro	all.2	tasse.5.1.1	Consultazione presso gli uffici della base informativa censuaria e della mappa catastale
+tu_registro	all.2	tasse.6.1	Per ciascun certificato, attestazione, copia o estratto
+tu_registro	all.2	tasse.7.1	Aggiornamento banca dati catastale: per ogni domanda di voltura
+tu_registro	all.2	tasse.7.2	per ogni voltura da atto registrato con modalita' telematiche ... libro fondiario
+tu_registro	all.2	tasse.7.3	per ogni immobile oggetto di autonomo censimento in Catasto Fabbricati
+tu_registro	all.2	tasse.7.4	per ogni tipo
+tu_registro	all.2	tasse.notaFinale	Gli importi delle ispezioni ipotecarie sono ridotti del 20 per cento per le richieste effettuate per via telematica
