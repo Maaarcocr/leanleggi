@@ -59,27 +59,60 @@ theorem primoScaglione_coerente_redditi :
 /-! ## Art. 33 — employment income -/
 
 /-- @fonte tu_versamenti 33 3 a
+@collega tu_imposte_redditi 13 1
+@collega tu_imposte_redditi 13 2
+The employee's art. 13 credit that art. 33 c. 3 a) lets the employer apply:
+«effettuando le detrazioni previste negli articoli 12 e 13, commi 1, 2, …» —
+the c. 1 work credit *and* its c. 2 increase of 65 euro (25,000 < r ≤
+35,000). The c. 10 further credit is not in the list (see
+`Scenari.PersoneAnomalie.ritenuta_senza_ulteriore_detrazione`). -/
+def detrazioneLavoroRitenuta (redditoAnnuo : Euro) (giorni giorniAnno : Int) (tempoDeterminato : Bool) : Euro :=
+  ImposteRedditi.ParteA.detrazioneLavoro redditoAnnuo giorni giorniAnno tempoDeterminato
+    + ImposteRedditi.ParteA.maggiorazioneLavoro redditoAnnuo
+
+/-- @fonte tu_versamenti 33 3 a
 @collega tu_imposte_redditi 11 1
 @collega tu_imposte_redditi 13 1
-Withholding per pay period with the art. 11 schedule and the art. 13 c. 1
+@collega tu_imposte_redditi 13 2
+Withholding per pay period with the art. 11 schedule and the art. 13 cc. 1–2
 work credit computed on the annualised pay (`giorni` of work in a year of
-`giorniAnno`); the art. 12 family credits stay an input (they need the
-family facts and the employee's declaration). -/
+`giorniAnno`); the art. 12 family credits are a parameter (they need the
+family facts and the employee's declaration; `detrazioniFamiliariC` computes
+them from art. 12).
+
+Fixed (scenario `PersoneDipendente`): the wired variant used to pass only
+the c. 1 credit and dropped the c. 2 increase of 65 euro, although art. 33
+c. 3 a) lists «articoli 12 e 13, commi 1, 2, …». -/
 def ritenutaPeriodoPagaC (imponibilePeriodo : Euro) (periodiAnno : Nat) (giorni giorniAnno : Int)
     (tempoDeterminato : Bool) (detrazioniFamiliariAnnue : Euro) (dichiarazioneFamiliari : Bool) : Euro :=
   Versamenti.ritenutaPeriodoPaga irpefArt11 imponibilePeriodo periodiAnno
-    (ImposteRedditi.ParteA.detrazioneLavoro (imponibilePeriodo * (periodiAnno : Int)) giorni giorniAnno tempoDeterminato)
+    (detrazioneLavoroRitenuta (imponibilePeriodo * (periodiAnno : Int)) giorni giorniAnno tempoDeterminato)
     detrazioniFamiliariAnnue dichiarazioneFamiliari
 
 theorem ritenutaPeriodoPagaC_eq (i : Euro) (p : Nat) (g ga : Int) (t : Bool) (df : Euro) (d : Bool) :
     ritenutaPeriodoPagaC i p g ga t df d =
-      Versamenti.ritenutaPeriodoPaga irpefArt11 i p
-        (ImposteRedditi.ParteA.detrazioneLavoro (i * (p : Int)) g ga t) df d := rfl
+      Versamenti.ritenutaPeriodoPaga irpefArt11 i p (detrazioneLavoroRitenuta (i * (p : Int)) g ga t) df d := rfl
+
+/-- @fonte tu_versamenti 33 3 a
+@collega tu_imposte_redditi 12 1 a
+@collega tu_imposte_redditi 12 1 b
+@collega tu_imposte_redditi 12 1 c
+The art. 12 family credits the employer applies once the employee has made
+the declaration of art. 33 c. 3 a), computed from the art. 12 encodings on
+the annualised pay: dependent spouse (letters a)–b)), `figli` children
+giving the right under letter c), at the parent's `quota`. -/
+def detrazioniFamiliariC (redditoAnnuo : Euro) (coniugeACarico : Bool) (figli : Nat)
+    (quota : ImposteRedditi.ParteA.Quota) : Euro :=
+  (if coniugeACarico then
+      ImposteRedditi.ParteA.detrazioneConiuge redditoAnnuo + ImposteRedditi.ParteA.maggiorazioneConiuge redditoAnnuo
+    else 0)
+    + ImposteRedditi.ParteA.applicaQuota (ImposteRedditi.ParteA.detrazioneFigli redditoAnnuo figli) quota
 
 /-- 2,500 euro a month, twelve periods, full year, no family credits: annual
 income 30,000 euro, tax 7,100 euro, art. 13 c. 1 c) credit 1,910 ×
-20,000/22,000 = 1,736.19 euro; monthly withholding 446.98 euro. -/
-theorem ritenutaPeriodoPagaC_esempio : ritenutaPeriodoPagaC 250000 12 365 365 false 0 false = 44698 := by
+20,000/22,000 = 1,736.19 euro plus the c. 2 increase of 65 euro; monthly
+withholding 591.66 − 150.09 = 441.57 euro (446.98 before the c. 2 fix). -/
+theorem ritenutaPeriodoPagaC_esempio : ritenutaPeriodoPagaC 250000 12 365 365 false 0 false = 44157 := by
   decide
 
 /-- @fonte tu_versamenti 33 3 b
@@ -259,11 +292,14 @@ theorem ritenutaTartufiC_esempio : ritenutaTartufiC (Versamenti.euro 1000) false
 
 /-- @fonte tu_versamenti 44 1 a
 @collega tu_imposte_redditi 11 1
-@collega tu_imposte_redditi 13 1 -/
+@collega tu_imposte_redditi 13 1
+@collega tu_imposte_redditi 13 2
+«con i criteri e le modalita' di cui all'articolo 33, comma 3»: the same
+art. 13 cc. 1–2 credit as `ritenutaPeriodoPagaC`. -/
 def ritenutaStatoFissaC (imponibilePeriodo : Euro) (periodiAnno : Nat) (giorni giorniAnno : Int)
     (tempoDeterminato : Bool) (detrFam : Euro) (dich : Bool) : Euro :=
   Versamenti.ritenutaStatoFissa irpefArt11 imponibilePeriodo periodiAnno
-    (ImposteRedditi.ParteA.detrazioneLavoro (imponibilePeriodo * (periodiAnno : Int)) giorni giorniAnno tempoDeterminato)
+    (detrazioneLavoroRitenuta (imponibilePeriodo * (periodiAnno : Int)) giorni giorniAnno tempoDeterminato)
     detrFam dich
 
 /-- The State applies the same computation as any other employer. -/

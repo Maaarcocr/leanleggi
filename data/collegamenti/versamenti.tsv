@@ -29,8 +29,8 @@ LeanLeggi/Codice/Versamenti/Art011_032.lean	interessiMoratori	tassoAnnuoDiecimil
 LeanLeggi/Codice/Versamenti/Art011_032.lean	decorrenzaInteressiOmissione	esigibilitaIpotetica	facts	external	
 LeanLeggi/Codice/Versamenti/Art011_032.lean	scadenzaRitenutaMensile	(August deferral)	tu_versamenti 11 1	wired	CollegamentiA.scadenzaRitenutaEffettiva
 LeanLeggi/Codice/Versamenti/Art033_047.lean	ritenutaPeriodoPaga	irpef	tu_imposte_redditi 11 1	wired	VersamentiRedditi.ritenutaPeriodoPagaC
-LeanLeggi/Codice/Versamenti/Art033_047.lean	ritenutaPeriodoPaga	detrazioniLavoroAnnue	tu_imposte_redditi 13 1	wired	VersamentiRedditi.ritenutaPeriodoPagaC
-LeanLeggi/Codice/Versamenti/Art033_047.lean	ritenutaPeriodoPaga	detrazioniFamiliariAnnue	tu_imposte_redditi 12	kept	the art. 12 credits need the family composition, which art. 33 c. 3 a) takes from the employee's declaration; left an input of the wired variant
+LeanLeggi/Codice/Versamenti/Art033_047.lean	ritenutaPeriodoPaga	detrazioniLavoroAnnue	tu_imposte_redditi 13 1, 13 2	wired	VersamentiRedditi.ritenutaPeriodoPagaC (via detrazioneLavoroRitenuta: c. 1 credit plus the c. 2 increase; the c. 2 increase was missing until the PersoneDipendente scenario)
+LeanLeggi/Codice/Versamenti/Art033_047.lean	ritenutaPeriodoPaga	detrazioniFamiliariAnnue	tu_imposte_redditi 12	kept	the family composition comes from the employee's declaration of art. 33 c. 3 a), so it stays an input of the wired variant; VersamentiRedditi.detrazioniFamiliariC computes the amount from art. 12 c. 1 a)-c) once the facts are declared
 LeanLeggi/Codice/Versamenti/Art033_047.lean	ritenutaMensilitaAggiuntiva	irpef	tu_imposte_redditi 11 1	wired	VersamentiRedditi.ritenutaMensilitaAggiuntivaC
 LeanLeggi/Codice/Versamenti/Art033_047.lean	ritenutaArretrati	irpef	tu_imposte_redditi 11 1	wired	VersamentiRedditi.ritenutaArretratiC
 LeanLeggi/Codice/Versamenti/Art033_047.lean	ritenutaArretrati	(art. 23 criteria)	tu_imposte_redditi 23 1, 3	kept	TU redditi art. 23 (aliquotaBiennio) needs each year's income; art. 33 c. 3 c) gives only the biennium total paid by the agent; the rendering and its @parziale are kept
