@@ -32,19 +32,33 @@ The issue tax is due on adoption of the act and paid «non oltre la consegna
 di esso all'interessato»; the renewal tax when expired acts are made again. -/
 def pagamentoTempestivoRilascio (pagamento consegna : Data) : Bool := pagamento.le consegna
 
+/-- @fonte tu_tributi_minori 84 1
+The renewal tax «va corrisposta allorquando gli atti, venuti a scadenza,
+vengono di nuovo posti in essere»: returns the date by which it is due (the
+renewal), or none when no renewal tax arises. -/
+def scadenzaTassaRinnovo (scadenzaAtto : Data) (nuovoAtto : Option Data) : Option Data :=
+  match nuovoAtto with
+  | some d => if scadenzaAtto.le d then some d else none
+  | none => none
+
 /-- @fonte tu_tributi_minori 84 2
 Visa and authentication taxes are paid «al momento dell'espletamento di tali
 formalita'». -/
 def pagamentoTempestivoFormalita (pagamento formalita : Data) : Bool := pagamento.le formalita
 
 /-- @fonte tu_tributi_minori 84 3
-Where the tariff says so, acts valid more than a year pay an annual tax for
-each year after the year of issue, by the tariff's deadline. Years in which
-the annual tax is due. -/
-def anniTassaAnnuale (annoEmissione annoScadenza : Nat) (previstaInTariffa : Bool) : List Nat :=
-  if previstaInTariffa then (List.range (annoScadenza - annoEmissione)).map (annoEmissione + 1 + ·) else []
+Where the tariff says so, acts «la cui validita' superi l'anno» pay an annual
+tax for each year after the year of issue, by the tariff's deadline. Years in
+which the annual tax is due (the act being valid in them). -/
+def anniTassaAnnuale (emissione scadenza : Data) (previstaInTariffa : Bool) : List Nat :=
+  if previstaInTariffa && (emissione.piuMesi 12).lt scadenza then
+    (List.range (scadenza.anno - emissione.anno)).map (emissione.anno + 1 + ·)
+  else []
 
-theorem annuale_es : anniTassaAnnuale 2027 2030 true = [2028, 2029, 2030] := by decide
+theorem annuale_es : anniTassaAnnuale ⟨2027, 3, 1⟩ ⟨2030, 3, 1⟩ true = [2028, 2029, 2030] := by decide
+/-- An act issued in June and expiring the next May is valid less than a year:
+no annual tax. -/
+theorem annuale_breve : anniTassaAnnuale ⟨2027, 6, 1⟩ ⟨2028, 5, 31⟩ true = [] := by decide
 
 /-! ## Art. 85 — Modalità di pagamento -/
 
