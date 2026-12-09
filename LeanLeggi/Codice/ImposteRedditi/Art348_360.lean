@@ -389,7 +389,8 @@ def valoreImmobilizzazioneTrasferita (dataTrasferimento inizioEsercizioTransitor
 /-- @fonte tu_imposte_redditi 355 1
 For art. 335 cc. 3–4 the 5 % rate is replaced by the rate in allegato C for
 years beginning in the calendar year indicated.
-@parziale allegato C (the rates by year) is not in the source text: taken as a parameter -/
+The table is a parameter here; `Allegati.allegatoCSpeseSalariali` and
+`Allegati.allegatoCImmobilizzazioni` (AllegatoC.lean) encode the two tables. -/
 def aliquotaSostanzaTransitoria (allegatoC : Nat → Option Rapporto) (annoInizio : Nat) : Rapporto :=
   (allegatoC annoInizio).getD ⟨5, 100⟩
 
