@@ -312,8 +312,9 @@ def importoIscrizioneRuolo (residuoImpostaInteressiSanzioni sanzioneArt69tricies
 
 /-- @fonte tu_giustizia_trib 102 4
 Instalments follow the rules for accertamento con adesione (art. 353 TU
-adempimenti), in so far as compatible.
-@parziale the instalment plan is defined by the external rule -/
+adempimenti), in so far as compatible. The plan itself is computed from
+the art. 353 encoding in `Collegamenti.SanzioniGiustizia.rateizzazioneSecondoArt353C`
+(`LeanLeggi/Codice/Collegamenti/SanzioniGiustiziaA.lean`). -/
 def rateizzazioneSecondoArt353 (pianoArt353 : List Euro) : List Euro := pianoArt353
 
 end LeanLeggi.Codice.GiustiziaTributaria

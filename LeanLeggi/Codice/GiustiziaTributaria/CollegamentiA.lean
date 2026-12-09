@@ -130,6 +130,21 @@ theorem senza_pec_posta :
     notificazioneValidaC .plicoSenzaBustaAR ⟨true, true, .consegnato, false, true, false⟩ false true = false := by
   decide
 
+/-! ## Art. 2 c. 3 (recruitment) ← artt. 5–9 -/
+
+/-- @fonte tu_giustizia_trib 2 3
+@collega tu_giustizia_trib 6 1
+@collega tu_giustizia_trib 5 5
+@collega tu_giustizia_trib 9 1
+Recruitment «secondo le modalita' previste dagli articoli da 5 a 8»: the
+candidate is admitted, idoneo and within the posts
+(`reclutabileMagistratoTributario`). -/
+def reclutamentoValidoC (r : RequisitiConcorso) (p : Punteggi) (posizione postiConcorso : Nat) : Bool :=
+  reclutamentoValido (reclutabileMagistratoTributario r p posizione postiConcorso)
+
+theorem reclutamentoValidoC_eq (r : RequisitiConcorso) (p : Punteggi) (a b : Nat) :
+    reclutamentoValidoC r p a b = reclutamentoValido (reclutabileMagistratoTributario r p a b) := rfl
+
 /-! ## Art. 12 c. 2 ← art. 49; art. 128 c. 11 against both -/
 
 /-- @fonte tu_giustizia_trib 12 2

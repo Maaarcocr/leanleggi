@@ -2,6 +2,7 @@ import LeanLeggi.Codice.Sanzioni.Art001_013
 import LeanLeggi.Codice.Sanzioni.Art014_026
 import LeanLeggi.Codice.Sanzioni.Art027_032
 import LeanLeggi.Codice.Sanzioni.Art038_057
+import LeanLeggi.Codice.Sanzioni.Art058_069
 import LeanLeggi.Codice.Sanzioni.Art069bis_069triciester
 import LeanLeggi.Codice.Sanzioni.Art070_085
 import LeanLeggi.Codice.Sanzioni.Art086_102
@@ -187,6 +188,22 @@ theorem definizione_due_tributi :
     definizioneAgevolataC (euro 900)
       [(1, Forbice.fissa (infedeleDichiarazioneRedditi (euro 1000))), (1, Forbice.euri 250 2000),
        (2, omessaDichiarazioneSenzaDebito ⟨none, false, false⟩)] = 31666 := by decide
+
+/-- **Art. 7 c. 4 vs artt. 18 c. 3 and 69-viciesnovies: settling costs more
+than the sanction imposed.** Art. 7 c. 4: with manifest disproportion the
+sanction «puo' essere ridotta fino ad un quarto della misura prevista». Art.
+18 c. 3: the settlement is one third of the sanction «e comunque non
+inferiore a un terzo dei minimi edittali previsti per le violazioni piu'
+gravi»; art. 69-viciesnovies c. 1 has the same floor for acquiescence. On a
+range of 10,000–20,000 euro reduced to 2,500, settling within the appeal term
+costs 3,333.33 euro: more than paying the sanction as imposed. -/
+theorem definizione_oltre_sanzione_ridotta :
+    let f := Forbice.euri 10000 20000
+    let ridotta := (forbiceArt7c4 f true false).min
+    ridotta = euro 2500 ∧
+    definizioneAgevolataC ridotta [(1, f)] = 333333 ∧
+    acquiescenzaC ridotta [(1, f)] true = 333333 ∧
+    definizioneAgevolataC ridotta [(1, f)] > ridotta := by decide
 
 /-! ## Art. 43 ← art. 42 -/
 
@@ -428,6 +445,126 @@ enforceable while the proceeding is pending; read through art. 98 c. 3 alone
 (`eseguibileEnte`), it is not. -/
 theorem art98c3_circolare :
     eseguibileC false false true .pendente = true ∧ eseguibileEnte true .pendente = false := by decide
+
+/-! ## Further links: artt. 4, 27 c. 7, 30 cc. 1 and 9, 49 c. 4, 66, 73 f)–g) -/
+
+/-- @fonte tu_sanzioni 4 1
+@collega tu_sanzioni 4 2
+@collega tu_sanzioni 4 3
+Culpability with the subjective element computed from the definitions of
+art. 4 cc. 2–3 (`elementoArt4`). -/
+def colpevoleC (coscienteVolontaria intentoPregiudicare ostacolareAccertamento : Bool) (fc : FattiColpa)
+    (colpa consulenzaSpecialeDifficolta : Bool) : Bool :=
+  colpevole coscienteVolontaria (elementoArt4 intentoPregiudicare ostacolareAccertamento fc colpa)
+    consulenzaSpecialeDifficolta
+
+theorem colpevoleC_eq (a b c : Bool) (fc : FattiColpa) (d e : Bool) :
+    colpevoleC a b c fc d e = colpevole a (elementoArt4 b c fc d) e := rfl
+
+/-- A consultant's simple negligence on a specially difficult problem is not
+punishable; gross negligence (art. 4 c. 2) is. -/
+theorem consulenza_colpa_grave :
+    colpevoleC true false false ⟨false, true, false, false⟩ true true = false ∧
+    colpevoleC true false false ⟨true, false, true, false⟩ true true = true := by decide
+
+/-- @fonte tu_sanzioni 27 3
+@collega tu_sanzioni 27 7
+«maggior imposta dovuta», defined by art. 27 c. 7 as liquidated on
+assessment minus liquidable on the return. -/
+def infedeleDichiarazioneRedditiC (liquidatoAccertamento liquidabileDichiarazione : Euro) : Euro :=
+  infedeleDichiarazioneRedditi (maggioreImposta liquidatoAccertamento liquidabileDichiarazione)
+
+/-- @fonte tu_sanzioni 30 1
+Omitted VAT return on the tax due computed by the same comma
+(`impostaDovutaIva`: net of payments, previous credit, regular
+liquidations). -/
+def omessaDichiarazioneIvaC (i : ImpostaIvaPeriodo) : Euro := omessaDichiarazioneIva (impostaDovutaIva i)
+
+/-- @fonte tu_sanzioni 30 5
+@collega tu_sanzioni 30 9
+«maggior imposta dovuta» as defined by c. 9. -/
+def infedeleIvaC (liquidatoAccertamento liquidabile : Euro) : Euro :=
+  infedeleIva (impostaDovutaIvaAccertamento liquidatoAccertamento liquidabile)
+
+/-- @fonte tu_sanzioni 49 2
+@collega tu_sanzioni 49 4
+The doubling for the subjects of c. 4, from `soggettoQualificato`. -/
+def divietiArt130C (imposta : Euro) (s : SoggettoObbligato) : Euro :=
+  divietiArt130 imposta (soggettoQualificato s)
+
+/-- @fonte tu_sanzioni 49 3
+@collega tu_sanzioni 49 4 -/
+def violazioneArt130c6C (s : SoggettoObbligato) : Forbice := violazioneArt130c6 (soggettoQualificato s)
+
+/-- @fonte tu_sanzioni 66 3
+@collega tu_sanzioni 66 2
+«Fuori dei casi previsti nel comma 2»: the driver who is also the carrier
+already subject to the c. 2 withdrawal. -/
+def recidivaConducenteC (violazioniTriennio : Nat) (conducenteEVettore : Bool) : Option MisuraArt66 :=
+  recidivaConducente violazioniTriennio (conducenteEVettore && (recidivaVettore violazioniTriennio).isSome)
+
+theorem infedeleDichiarazioneRedditiC_eq (a b : Euro) :
+    infedeleDichiarazioneRedditiC a b = infedeleDichiarazioneRedditi (maggioreImposta a b) := rfl
+theorem omessaDichiarazioneIvaC_eq (i : ImpostaIvaPeriodo) :
+    omessaDichiarazioneIvaC i = omessaDichiarazioneIva (impostaDovutaIva i) := rfl
+theorem infedeleIvaC_eq (a b : Euro) : infedeleIvaC a b = infedeleIva (impostaDovutaIvaAccertamento a b) := rfl
+theorem divietiArt130C_eq (i : Euro) (s : SoggettoObbligato) :
+    divietiArt130C i s = divietiArt130 i (soggettoQualificato s) := rfl
+theorem recidivaConducenteC_eq (n : Nat) (b : Bool) :
+    recidivaConducenteC n b = recidivaConducente n (b && (recidivaVettore n).isSome) := rfl
+
+theorem esempi_ulteriori :
+    infedeleDichiarazioneRedditiC (euro 5000) (euro 4000) = euro 700 ∧
+    omessaDichiarazioneIvaC ⟨euro 10000, euro 6000, euro 1000, 0⟩ = euro 3600 ∧
+    divietiArt130C (euro 1000) .banca = euro 1600 ∧
+    recidivaConducenteC 3 true = none ∧ recidivaConducenteC 3 false = some (.sospensionePatente 15 3) := by
+  decide
+
+/-- A tax of the return for artt. 75–77: due and declared tax, prepayments,
+theoretical tax from losses, undue refund requested and non-existent credits
+shown (art. 73 c. 1 f) and g)). -/
+structure ImpostaReato where
+  dovuta : Euro
+  dichiarata : Euro
+  versataPrima : Euro := 0
+  teoricaDaPerdite : Euro := 0
+  rimborsoRichiesto : Euro := 0
+  creditoInesistenteEsposto : Euro := 0
+
+/-- @fonte tu_sanzioni 75 1 a
+@fonte tu_sanzioni 76 1 a
+@collega tu_sanzioni 73 1 f
+@collega tu_sanzioni 73 1 g
+«l'imposta evasa e' superiore, con riferimento a taluna delle singole
+imposte»: the highest, among the taxes, of the evaded tax of art. 73 f)
+increased as art. 73 g) requires. -/
+def impostaEvasaMaxC (omessa : Bool) (imposte : List ImpostaReato) : Euro :=
+  imposte.foldl (fun m i => max m (importoSoglia (impostaEvasa i.dovuta i.dichiarata i.versataPrima
+    i.teoricaDaPerdite omessa) i.rimborsoRichiesto i.creditoInesistenteEsposto)) 0
+
+/-- @fonte tu_sanzioni 74 3
+@collega tu_sanzioni 73 1 f
+@collega tu_sanzioni 73 1 g
+The facts of artt. 75–76 with the evaded tax computed by art. 73. -/
+def fattiDichiarazioneC (imposte : List ImpostaReato) (attiviSottratti attiviDichiarati
+    creditiRitenuteFittizi imposta : Euro) : FattiDichiarazione :=
+  ⟨impostaEvasaMaxC false imposte, attiviSottratti, attiviDichiarati, creditiRitenuteFittizi, imposta⟩
+
+/-- IRES evaded 90,000 plus a 20,000 refund asked: 110,000 > 100,000, so the
+art. 76 a) threshold is passed only thanks to art. 73 g). -/
+theorem soglia_con_rimborso :
+    soglia76a (impostaEvasaMaxC false [⟨euro 190000, euro 100000, 0, 0, euro 20000, 0⟩]) = true ∧
+    soglia76a (impostaEvasaMaxC false [⟨euro 190000, euro 100000, 0, 0, 0, 0⟩]) = false := by decide
+
+/-- @fonte tu_sanzioni 96 2
+@collega tu_sanzioni 12 1
+«soggetti indicati nell'articolo 12, comma 1»: the natural person jointly
+liable under art. 12 c. 1 (`obbligatoSolidale`). -/
+def responsabilitaAmministrativaPermaneC (f : FattiAutore) (personaFisicaConcorrente enteArt98c3 : Bool) : Bool :=
+  responsabilitaAmministrativaPermane (obbligatoSolidale f) personaFisicaConcorrente enteArt98c3
+
+theorem responsabilitaAmministrativaPermaneC_eq (f : FattiAutore) (a b : Bool) :
+    responsabilitaAmministrativaPermaneC f a b = responsabilitaAmministrativaPermane (obbligatoSolidale f) a b := rfl
 
 /-! ## Interactions: the 90-day line -/
 
