@@ -156,6 +156,8 @@ import LeanLeggi.Codice.Iva.Art149_151
 import LeanLeggi.Codice.Iva.Art152_157
 import LeanLeggi.Codice.Iva.Art158_168
 import LeanLeggi.Codice.Iva.Art169_171
+import LeanLeggi.Codice.Iva.CollegamentiA
+import LeanLeggi.Codice.Iva.CollegamentiB
 import LeanLeggi.Codice.Iva.TabellaA_Parte1
 import LeanLeggi.Codice.Iva.TabellaA_Parte2
 import LeanLeggi.Codice.Iva.TabellaA_Parte3
