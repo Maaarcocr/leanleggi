@@ -220,10 +220,6 @@ def eventoTrust (arricchimentoGratuito : Bool) (trasferimentoAlBeneficiario : Op
 
 def scadenzaDenunciaTrust (trasferimento : Giorno) : Giorno := trasferimento + termineDenunciaEvento false
 
-/-- @fonte tu_registro 90 2
-Allowances and rates of artt. 93 and 133 follow the settlor–beneficiary
-relation. -/
-def rapportoRilevanteTrust {R : Type} (disponenteBeneficiario : R) : R := disponenteBeneficiario
 
 /-- @fonte tu_registro 90 3
 Option to pay succession/gift and mortgage/cadastral taxes at each
@@ -342,6 +338,16 @@ def eredi (chiamati rinuncianti : List String) (accettataDaTutti : Bool) (accett
   if accettataDaTutti then accettanti else chiamati.filter (fun c => !rinuncianti.contains c)
 
 theorem esempioConiuge : impostaSuccessioneLorda .coniuge 120000000 false = 800000 := by decide
+
+/-- @fonte tu_registro 90 2
+In the c. 1 cases the allowances and rates of artt. 93 and 133 apply «in base
+al rapporto tra disponente e beneficiario», not between trustee and
+beneficiary. Art. 133 repeats the art. 93 table (same rates and allowances),
+so the tax on a distribution is `impostaSuccessioneLorda` computed on the
+settlor–beneficiary relation. -/
+def impostaTrustLorda (rapportoDisponenteBeneficiario : Rapporto) (_rapportoTrusteeBeneficiario : Rapporto)
+    (valoreTrasferito : Euro) (disabile : Bool) : Euro :=
+  impostaSuccessioneLorda rapportoDisponenteBeneficiario valoreTrasferito disabile
 
 /-! ## Art. 94 — Base imponibile -/
 
