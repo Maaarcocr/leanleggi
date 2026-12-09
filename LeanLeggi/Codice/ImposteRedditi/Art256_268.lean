@@ -532,12 +532,17 @@ def limiteTasso (p : Prestito) : Bool := p.tasso ≤ tassoMassimo p
 def condizioni (p : Prestito) : Bool := limiteImporto p && limiteTasso p
 
 /-- @fonte tu_imposte_redditi 267 1
-Interest to individual members is non-deductible for the part above the
-minimum postal-bond rate «aumentata dello 0,90 per cento». Returns the
-deductible interest. -/
-def interessiDeducibili (p : Prestito) (interessi : Euro) : Euro :=
-  if p.tasso = 0 then 0 else
-  min interessi (interessi * (p.tassoMinBFP + 90) / p.tasso)
+Interest on sums paid in by individual members «alle condizioni previste dal
+comma 3» is non-deductible for the part above the minimum postal-bond rate
+«aumentata dello 0,90 per cento». Returns the deductible interest, or `none`
+when the loan does not meet c. 3 and the rule does not apply. -/
+def interessiDeducibili (p : Prestito) (interessi : Euro) : Option Euro :=
+  if !condizioni p then none else
+  if p.tasso = 0 then some 0 else
+  some (min interessi (interessi * (p.tassoMinBFP + 90) / p.tasso))
+
+theorem deducibili_esempio :
+    interessiDeducibili ⟨1000000, true, false, 300, 400, 200⟩ 30000 = some 29000 := by decide
 
 /-- @fonte tu_imposte_redditi 267 2
 Interest paid by cooperatives that are not small or micro enterprises (rec.

@@ -418,6 +418,18 @@ start if requirements fail in the year of the request. -/
 def accessoAmmesso (giaUscito requisitiNellAnnoRichiesta : Bool) : Bool :=
   !giaUscito && requisitiNellAnnoRichiesta
 
+/-- First period of c. 7: the reduced regime ceases «a partire dall'anno
+successivo» to the one in which a condition of art. 232 c. 1 fails or an
+exclusion of art. 233 c. 1 arises; from then the ordinary contribution
+regime applies. Returns the first year under the ordinary regime. -/
+def primoAnnoOrdinarioContributivo (anno : Nat) (requisitoMeno causaOstativa : Bool) : Option Nat :=
+  if requisitoMeno || causaOstativa then some (anno + 1) else none
+
+/-- Combined test of c. 7 for a given year: never after an exit, and only if
+the requirements hold in the year of the request. -/
+def inRegimeAgevolato (giaUscito requisitiNellAnnoRichiesta causaOstativaAnnoPrecedente : Bool) : Bool :=
+  accessoAmmesso giaUscito requisitiNellAnnoRichiesta && !causaOstativaAnnoPrecedente
+
 /-- @fonte tu_imposte_redditi 241 8
 New businesses apply by online declaration to INPS; existing ones «entro il
 termine di decadenza del 28 febbraio di ciascun anno»; if late, access from
