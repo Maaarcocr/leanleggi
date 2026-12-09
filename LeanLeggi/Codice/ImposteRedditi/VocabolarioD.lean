@@ -4,7 +4,7 @@ import LeanLeggi.Codice.Base
 
 Small helpers used across the files `Art281_*` … `Art371_*`.
 -/
-namespace LeanLeggi.Codice.ImposteRedditi
+namespace LeanLeggi.Codice.ImposteRedditi.ParteD
 open LeanLeggi.Codice
 
 /-- A calendar date (year, month 1–12, day). -/
@@ -94,4 +94,4 @@ inductive ImpostaP2
   | nazionale
   deriving DecidableEq, Repr
 
-end LeanLeggi.Codice.ImposteRedditi
+end LeanLeggi.Codice.ImposteRedditi.ParteD

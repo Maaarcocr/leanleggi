@@ -6,7 +6,7 @@ agricultural companies, energy from farms, young farmers.
 
 @nonnormativo tu_imposte_redditi 287 2 pure delegation to a ministerial decree («sono dettate le modalita' applicative del comma 1»)
 -/
-namespace LeanLeggi.Codice.ImposteRedditi
+namespace LeanLeggi.Codice.ImposteRedditi.ParteD
 open LeanLeggi.Codice
 
 /-! ## Art. 281 — BCC: limits of art. 93 c. 1 not applicable -/
@@ -403,4 +403,4 @@ def impostaGiovaniAgricoltori (c : CondizioniGiovaniAgricoltori) (opzione attivi
     some (pct (max 0 redditoImpresa) 125 1000)
   else none
 
-end LeanLeggi.Codice.ImposteRedditi
+end LeanLeggi.Codice.ImposteRedditi.ParteD

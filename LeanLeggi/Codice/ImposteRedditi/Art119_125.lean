@@ -4,7 +4,7 @@ import LeanLeggi.Codice.ImposteRedditi.VocabolarioB
 Valuations, insurers, derivatives, bank debt-equity swaps, Banca d'Italia,
 tax transparency.
 -/
-namespace LeanLeggi.Codice.ImposteRedditi
+namespace LeanLeggi.Codice.ImposteRedditi.ParteB
 open LeanLeggi.Codice
 
 /-! ## Art. 119 — Norme generali sulle valutazioni -/
@@ -437,4 +437,4 @@ def quotaImponibileSocioPF (plusvalenzaArt96 dividendo : Euro) (quotaArt69c2 quo
 
 end A125
 
-end LeanLeggi.Codice.ImposteRedditi
+end LeanLeggi.Codice.ImposteRedditi.ParteB

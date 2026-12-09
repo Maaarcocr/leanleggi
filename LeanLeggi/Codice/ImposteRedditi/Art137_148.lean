@@ -3,7 +3,7 @@ import LeanLeggi.Codice.ImposteRedditi.VocabolarioB
 # TU imposte sui redditi (D.Lgs. 117/2026), IRES: artt. 137–148
 Worldwide tax group (consolidato mondiale).
 -/
-namespace LeanLeggi.Codice.ImposteRedditi
+namespace LeanLeggi.Codice.ImposteRedditi.ParteB
 open LeanLeggi.Codice
 
 /-! ## Art. 137 — Soggetti ammessi -/
@@ -360,4 +360,4 @@ end A148
 @nonnormativo tu_imposte_redditi 148 1 pure delegation: «Con decreto di natura non regolamentare del Ministro … sono adottate le disposizioni applicative della presente sezione»
 -/
 
-end LeanLeggi.Codice.ImposteRedditi
+end LeanLeggi.Codice.ImposteRedditi.ParteB

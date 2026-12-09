@@ -8,7 +8,7 @@ rules, dispute prevention, entry into force.
 @nonnormativo tu_imposte_redditi 353 3 pure delegation to a ministerial decree for filing and payment modalities
 @nonnormativo tu_imposte_redditi 359 3 pure delegation to a ministerial decree for the MAP procedures
 -/
-namespace LeanLeggi.Codice.ImposteRedditi
+namespace LeanLeggi.Codice.ImposteRedditi.ParteD
 open LeanLeggi.Codice
 
 /-! ## Art. 348 — Investment entities -/
@@ -442,4 +442,4 @@ def titoloP2Applicabile (t : ImpostaP2) (inizioEsercizio : Data) (upeInStatoMemb
   | .suppletiva => Data.le (utprApplicabileDa upeInStatoMembroDifferimento) inizioEsercizio
   | _ => Data.le ⟨2023, 12, 31⟩ inizioEsercizio
 
-end LeanLeggi.Codice.ImposteRedditi
+end LeanLeggi.Codice.ImposteRedditi.ParteD

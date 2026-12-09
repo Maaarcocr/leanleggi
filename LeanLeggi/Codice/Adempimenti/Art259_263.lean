@@ -4,7 +4,7 @@ import LeanLeggi.Codice.Adempimenti.VocabolarioB
 Partial assessment, notification by registered mail, buildings, the
 assessment notice, participation of municipalities.
 -/
-namespace LeanLeggi.Codice.Adempimenti
+namespace LeanLeggi.Codice.Adempimenti.ParteB
 open LeanLeggi.Codice
 
 /-! ## Art. 259 — Accertamento parziale -/
@@ -239,4 +239,4 @@ def segnalazioneQualificata (interventiInesistenti : Bool) : Bool := interventiI
 @nonnormativo tu_adempimenti 263 13 confirms the Director's measure of c. 10
 -/
 
-end LeanLeggi.Codice.Adempimenti
+end LeanLeggi.Codice.Adempimenti.ParteB

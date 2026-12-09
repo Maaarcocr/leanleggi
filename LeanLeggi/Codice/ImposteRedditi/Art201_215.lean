@@ -11,7 +11,7 @@ Non-normative commi of this file:
 @nonnormativo tu_imposte_redditi 208 5 only delegates implementing rules of cc. 1-3 to a provvedimento of the Agenzia
 @nonnormativo tu_imposte_redditi 210 5 only delegates modalities and criteria to a ministerial decree
 -/
-namespace LeanLeggi.Codice.ImposteRedditi
+namespace LeanLeggi.Codice.ImposteRedditi.ParteC
 open LeanLeggi.Codice LeanLeggi.Codice.ImposteRedditi.VocC
 
 /-! ## Art. 201 — Apicoltori nei comuni montani -/
@@ -672,4 +672,4 @@ def lavoroSubordinato : Bool := false
 
 end A215
 
-end LeanLeggi.Codice.ImposteRedditi
+end LeanLeggi.Codice.ImposteRedditi.ParteC

@@ -10,7 +10,7 @@ nazionale), UTPR (imposta minima suppletiva).
 @nonnormativo tu_imposte_redditi 309 4 interpretive canon: accounting terms read consistently with accepted accounting standards
 @nonnormativo tu_imposte_redditi 318 9 pure delegation to a ministerial decree («disposizioni attuative»)
 -/
-namespace LeanLeggi.Codice.ImposteRedditi
+namespace LeanLeggi.Codice.ImposteRedditi.ParteD
 open LeanLeggi.Codice
 
 /-! ## Art. 309 — Object -/
@@ -522,4 +522,4 @@ def utprPaeseCapogruppoAzzerata (opzione : Bool) (inizio fine : Data) (mesiOltre
     (if !mesiOltreDodici then Data.lt fine ⟨2026, 12, 31⟩
      else esercizio53Settimane && Data.le fine ⟨2027, 1, 3⟩)
 
-end LeanLeggi.Codice.ImposteRedditi
+end LeanLeggi.Codice.ImposteRedditi.ParteD

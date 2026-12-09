@@ -5,7 +5,7 @@ import LeanLeggi.Codice.Base
 Calendar dates, month arithmetic and deadlines used by the files
 `Art086_*` … `Art158_*`. Amounts are `Euro` (cents) from `Base.lean`.
 -/
-namespace LeanLeggi.Codice.Iva
+namespace LeanLeggi.Codice.Iva.ParteB
 open LeanLeggi.Codice
 
 /-- Euro amount from whole euro. -/
@@ -107,4 +107,4 @@ theorem toGiorno_epoch : (Data.mk 1970 1 1).toGiorno = 0 := by decide
 theorem addGiorni_ex : (Data.mk 2026 12 25).addGiorni 10 = ⟨2027, 1, 4⟩ := by decide
 theorem mese_add_ex : (Mese.mk 2026 12).add 1 = ⟨2027, 1⟩ := by decide
 
-end LeanLeggi.Codice.Iva
+end LeanLeggi.Codice.Iva.ParteB

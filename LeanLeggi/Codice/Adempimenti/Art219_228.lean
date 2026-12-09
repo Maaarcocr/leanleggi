@@ -4,7 +4,7 @@ import LeanLeggi.Codice.Adempimenti.Art210_218
 DAC7 reporting, registration and exchange; arbitration convention
 (l. 99/1993) refunds and secrecy.
 -/
-namespace LeanLeggi.Codice.Adempimenti
+namespace LeanLeggi.Codice.Adempimenti.ParteB
 open LeanLeggi.Codice
 
 /-! ## Art. 219 — Obblighi di comunicazione -/
@@ -302,4 +302,4 @@ def penaSegretoCommissione : Nat × Nat := (6, 36)
 @nonnormativo tu_adempimenti 224 4 renvoi to the terms of art. 210 c. 2 (itself delegated to a decree)
 -/
 
-end LeanLeggi.Codice.Adempimenti
+end LeanLeggi.Codice.Adempimenti.ParteB

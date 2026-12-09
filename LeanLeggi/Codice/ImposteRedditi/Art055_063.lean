@@ -3,7 +3,7 @@ import LeanLeggi.Codice.ImposteRedditi.Art046_054
 # TU imposte sui redditi (D.Lgs. 117/2026), artt. 55–63
 Redditi di lavoro autonomo.
 -/
-namespace LeanLeggi.Codice.ImposteRedditi
+namespace LeanLeggi.Codice.ImposteRedditi.ParteA
 set_option linter.constructorNameAsVariable false
 open LeanLeggi.Codice
 
@@ -340,4 +340,4 @@ def redditoAssimilatoAutonomo (k : Autonomo55) (proventi : Euro) (eta : Nat) : E
   | .e_levataProtesti => proventi - pct proventi 15 100
   | _ => proventi
 
-end LeanLeggi.Codice.ImposteRedditi
+end LeanLeggi.Codice.ImposteRedditi.ParteA

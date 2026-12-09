@@ -11,7 +11,7 @@ Non-normative commi of this file:
 @nonnormativo tu_imposte_redditi 192 6 only delegates to a provvedimento of the Agenzia the way values are reported (second period suppressed)
 @nonnormativo tu_imposte_redditi 193 15 only allows provvedimenti of the Agenzia to set implementing rules (option, guarantees, monitoring)
 -/
-namespace LeanLeggi.Codice.ImposteRedditi
+namespace LeanLeggi.Codice.ImposteRedditi.ParteC
 open LeanLeggi.Codice LeanLeggi.Codice.ImposteRedditi.VocC
 
 /-! ## Art. 191 — Perdite fiscali -/
@@ -768,4 +768,4 @@ theorem proroga : termineDecadenzaEffettivo 100 70 = 130 := by decide
 
 end A200
 
-end LeanLeggi.Codice.ImposteRedditi
+end LeanLeggi.Codice.ImposteRedditi.ParteC

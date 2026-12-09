@@ -14,7 +14,7 @@ riscossione, disposizioni finali)
 @nonnormativo tu_versamenti 241 2 renvoi clause: references to repealed provisions read as references to the corresponding TU provisions
 @nonnormativo tu_versamenti 243 1 entry into application («si applicano a decorrere dal 1° gennaio 2027»)
 -/
-namespace LeanLeggi.Codice.Versamenti
+namespace LeanLeggi.Codice.Versamenti.ParteB
 open LeanLeggi.Codice
 
 /-! ## Art. 223 — Trattamento di dati personali -/
@@ -354,4 +354,4 @@ For those provisions, references in this TU to the roll and the cartella
 to sums entered in the roll, to the sums entrusted to the agent. -/
 def rinvioRuolo242 (_a : AttoEquiparato242) (sommeAffidate : Euro) : Euro := sommeAffidate
 
-end LeanLeggi.Codice.Versamenti
+end LeanLeggi.Codice.Versamenti.ParteB

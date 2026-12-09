@@ -3,7 +3,7 @@ import LeanLeggi.Codice.Iva.Art143_148
 # TU IVA (D.Lgs. 10/2026), artt. 149–151: regimi speciali OSS non-UE,
 OSS UE e IOSS
 -/
-namespace LeanLeggi.Codice.Iva
+namespace LeanLeggi.Codice.Iva.ParteB
 open LeanLeggi.Codice
 
 /-- A line of an OSS/IOSS return: Member State, rate, net amount, tax. -/
@@ -288,4 +288,4 @@ theorem es149 : termineDichiarazioneOSS 2026 4 = ⟨2027, 1, 31⟩ := by decide
 theorem es151 : venditaIOSS ⟨euro 150, false⟩ = true := by decide
 theorem es151b : termineDichiarazioneIOSS ⟨2026, 1⟩ = ⟨2026, 2, 28⟩ := by decide
 
-end LeanLeggi.Codice.Iva
+end LeanLeggi.Codice.Iva.ParteB

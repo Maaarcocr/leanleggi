@@ -5,7 +5,7 @@ Pillar Two: mergers and demergers of groups, changes in perimeter,
 transfers of assets, joint ventures, multi-parented groups, flow-through
 UPE, deductible-dividend regimes, distribution tax regimes.
 -/
-namespace LeanLeggi.Codice.ImposteRedditi
+namespace LeanLeggi.Codice.ImposteRedditi.ParteD
 open LeanLeggi.Codice
 
 /-! ## Art. 340 — Revenue threshold on mergers and demergers -/
@@ -399,4 +399,4 @@ country net income), for each year with a balance. -/
 def addizionaleUscita (addizionaleTotale redditoImpresa redditoNettoPaese : Euro) : Euro :=
   if redditoNettoPaese = 0 then 0 else addizionaleTotale * redditoImpresa / redditoNettoPaese
 
-end LeanLeggi.Codice.ImposteRedditi
+end LeanLeggi.Codice.ImposteRedditi.ParteD

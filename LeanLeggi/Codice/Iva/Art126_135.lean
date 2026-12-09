@@ -3,7 +3,7 @@ import LeanLeggi.Codice.Iva.Art117_125
 # TU IVA (D.Lgs. 10/2026), artt. 126–135: gruppo IVA (adempimenti,
 responsabilità, revoca, esclusione, controlli), IVA per cassa, agricoltura
 -/
-namespace LeanLeggi.Codice.Iva
+namespace LeanLeggi.Codice.Iva.ParteB
 open LeanLeggi.Codice
 
 /-! ## Art. 126 — Adempimenti del gruppo IVA -/
@@ -369,4 +369,4 @@ theorem es129 : dataUscita .b_riconosciutoVeniMenoEconomicoOrganizzativo ⟨2026
 theorem es133 : esoneroAgricolo ⟨euro 6000, euro 4000, false⟩ = true := by decide
 theorem es135 : impostaAttivitaConnesse 1000 = 500 := by decide
 
-end LeanLeggi.Codice.Iva
+end LeanLeggi.Codice.Iva.ParteB

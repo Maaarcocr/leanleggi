@@ -4,7 +4,7 @@ import LeanLeggi.Codice.Adempimenti.VocabolarioB
 VAT: automated liquidation, omitted returns, OSS/IOSS controls, vehicles,
 receipts, false plafond.
 -/
-namespace LeanLeggi.Codice.Adempimenti
+namespace LeanLeggi.Codice.Adempimenti.ParteB
 open LeanLeggi.Codice
 
 /-! ## Art. 276 — Liquidazione IVA -/
@@ -188,4 +188,4 @@ def fatturaAccettataSdI (protocolloLetteraInvalidata titoloNonImponibileArt45 : 
 @nonnormativo tu_adempimenti 280 5 delegation to the Director's measure of start date and exclusion criteria
 -/
 
-end LeanLeggi.Codice.Adempimenti
+end LeanLeggi.Codice.Adempimenti.ParteB

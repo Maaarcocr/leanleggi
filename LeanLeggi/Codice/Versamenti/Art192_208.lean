@@ -6,7 +6,7 @@ import LeanLeggi.Codice.Versamenti.Art177_191
 @nonnormativo tu_versamenti 194 5 organizational: the offices are set up within existing structures of the Dipartimento delle finanze and the Agenzie
 @nonnormativo tu_versamenti 208 1 financial invariance clause («non devono derivare nuovi o maggiori oneri»)
 -/
-namespace LeanLeggi.Codice.Versamenti
+namespace LeanLeggi.Codice.Versamenti.ParteB
 open LeanLeggi.Codice
 
 /-! ## Art. 192 — Ambito di applicazione -/
@@ -667,4 +667,4 @@ DG finanze claims reimbursement. -/
 def rimborsoDovutoDaRichiedente207 (azioneInfondata : Bool) (spesePerdite : Euro) : Euro :=
   if azioneInfondata then spesePerdite else 0
 
-end LeanLeggi.Codice.Versamenti
+end LeanLeggi.Codice.Versamenti.ParteB

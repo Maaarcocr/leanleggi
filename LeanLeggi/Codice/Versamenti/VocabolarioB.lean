@@ -6,7 +6,7 @@ Calendar arithmetic (civil dates ↔ day numbers, month and year ends), the
 actors of collection procedures, and the kinds of creditors and receivables
 used by the files `Art121_*` … `Art223_*`.
 -/
-namespace LeanLeggi.Codice.Versamenti
+namespace LeanLeggi.Codice.Versamenti.ParteB
 open LeanLeggi.Codice
 
 /-- Whole euros to cents. -/
@@ -159,11 +159,11 @@ structure Rif where
   comma : Option Nat := none
   deriving DecidableEq, Repr
 
-end LeanLeggi.Codice.Versamenti
+end LeanLeggi.Codice.Versamenti.ParteB
 
-namespace LeanLeggi.Codice.Versamenti
+namespace LeanLeggi.Codice.Versamenti.ParteB
 theorem num_epoch : (DataCivile.mk 1970 1 1).num = 0 := by decide
 theorem num_2027 : civileDi (DataCivile.mk 2027 1 1).num = ⟨2027, 1, 1⟩ := by decide
 theorem fineMese_feb : civileDi (fineMeseSuccessivo ⟨2027, 12, 15⟩ 2) = ⟨2028, 2, 29⟩ := by decide
 theorem sabato : giornoSettimana (DataCivile.mk 2026 12 12).num = 5 := by decide
-end LeanLeggi.Codice.Versamenti
+end LeanLeggi.Codice.Versamenti.ParteB

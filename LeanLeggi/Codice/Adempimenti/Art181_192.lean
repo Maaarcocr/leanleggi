@@ -4,7 +4,7 @@ import LeanLeggi.Codice.Adempimenti.VocabolarioB
 Administrative cooperation between EU Member States (dir. 2011/16/UE)
 and implementation of the FATCA agreement (art. 192).
 -/
-namespace LeanLeggi.Codice.Adempimenti
+namespace LeanLeggi.Codice.Adempimenti.ParteB
 open LeanLeggi.Codice
 
 /-! ## Art. 181 — Organizzazione -/
@@ -411,4 +411,4 @@ other agreements with foreign States is governed by artt. 193–197. -/
 def regimeScambioAccordi (accordoL95_2015OAltroStato : Bool) : Option (Nat × Nat) :=
   if accordoL95_2015OAltroStato then some (193, 197) else none
 
-end LeanLeggi.Codice.Adempimenti
+end LeanLeggi.Codice.Adempimenti.ParteB

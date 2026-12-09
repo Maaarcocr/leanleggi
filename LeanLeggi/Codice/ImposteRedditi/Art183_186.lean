@@ -3,7 +3,7 @@ import LeanLeggi.Codice.ImposteRedditi.VocabolarioB
 # TU imposte sui redditi (D.Lgs. 117/2026): artt. 183–186
 Permanent establishment, branch exemption, foreign tax credit, CFC.
 -/
-namespace LeanLeggi.Codice.ImposteRedditi
+namespace LeanLeggi.Codice.ImposteRedditi.ParteB
 open LeanLeggi.Codice
 
 /-! ## Art. 183 — Stabile organizzazione -/
@@ -381,4 +381,4 @@ def terminePerProve : Nat := 90
 
 end A186
 
-end LeanLeggi.Codice.ImposteRedditi
+end LeanLeggi.Codice.ImposteRedditi.ParteB

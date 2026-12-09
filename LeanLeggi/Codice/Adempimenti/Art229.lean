@@ -3,7 +3,7 @@ import LeanLeggi.Codice.Adempimenti.VocabolarioB
 # TU adempimenti e accertamento, art. 229
 Crypto-asset reporting (DAC8): definitions.
 -/
-namespace LeanLeggi.Codice.Adempimenti
+namespace LeanLeggi.Codice.Adempimenti.ParteB
 open LeanLeggi.Codice
 
 namespace Cripto
@@ -420,4 +420,4 @@ def giurisdizioneQualificata (accordiConTuttiStatiElencati obbligoItaliaArt236 i
 def giurisdizioneOggetto (statoUE qualificata : Bool) : Bool := statoUE || qualificata
 
 end Cripto
-end LeanLeggi.Codice.Adempimenti
+end LeanLeggi.Codice.Adempimenti.ParteB

@@ -6,7 +6,7 @@ import LeanLeggi.Codice.Versamenti.VocabolarioB
 @nonnormativo tu_versamenti 129 2 saving clause («Resta fermo quanto disposto dall'articolo 13, comma 3, del decreto-legge 30 dicembre 1993, n. 557») with no rule of its own
 @nonnormativo tu_versamenti 131 8 saving clause («Resta salvo quanto previsto dall'articolo 1 del decreto legislativo 18 dicembre 1997, n. 462»)
 -/
-namespace LeanLeggi.Codice.Versamenti
+namespace LeanLeggi.Codice.Versamenti.ParteB
 open LeanLeggi.Codice
 
 /-! ## Art. 121 — Entrate riscosse mediante ruolo -/
@@ -367,4 +367,4 @@ diverse da quelle elencate dall'articolo 46» TU giustizia tributaria. -/
 def sospensioneAmministrativa135 (ruoloImpugnato provvedimentoMotivato : Bool) : Bool :=
   ruoloImpugnato && provvedimentoMotivato
 
-end LeanLeggi.Codice.Versamenti
+end LeanLeggi.Codice.Versamenti.ParteB

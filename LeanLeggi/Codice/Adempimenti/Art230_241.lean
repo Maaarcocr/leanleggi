@@ -4,7 +4,7 @@ import LeanLeggi.Codice.Adempimenti.Art229
 DAC8: reporting crypto-asset service providers, due diligence, reporting,
 registration of crypto-asset operators.
 -/
-namespace LeanLeggi.Codice.Adempimenti
+namespace LeanLeggi.Codice.Adempimenti.ParteB
 open LeanLeggi.Codice
 
 namespace Cripto
@@ -365,4 +365,4 @@ def terminePubblicazioneElenco (anno : Int) : Data := ⟨anno, 5, 15⟩
 -/
 
 end Cripto
-end LeanLeggi.Codice.Adempimenti
+end LeanLeggi.Codice.Adempimenti.ParteB

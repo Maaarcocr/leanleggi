@@ -3,7 +3,7 @@ import LeanLeggi.Codice.ImposteRedditi.VocabolarioB
 # TU imposte sui redditi (D.Lgs. 117/2026), IRES: artt. 149–156
 Non-resident commercial companies, resident non-commercial entities.
 -/
-namespace LeanLeggi.Codice.ImposteRedditi
+namespace LeanLeggi.Codice.ImposteRedditi.ParteB
 open LeanLeggi.Codice
 
 /-! ## Art. 149 — Società ed enti commerciali non residenti -/
@@ -255,4 +255,4 @@ def impostaNetta (impostaLorda oneri oneriRimborsati : Euro) (deducibiliAltrove 
 
 end A156
 
-end LeanLeggi.Codice.ImposteRedditi
+end LeanLeggi.Codice.ImposteRedditi.ParteB

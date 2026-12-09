@@ -2,7 +2,11 @@
 
 Italian law, formalized in Lean 4, to find logical errors: references to articles or commi that do not exist or were repealed, and numbering faults. The first corpus is tax law (16 acts, including the eight testi unici that apply from 1 January 2027).
 
-**Results: [FINDINGS.md](FINDINGS.md)**: 19 confirmed errors, 4 of them in the new testi unici.
+**Results:**
+- [COVERAGE.md](COVERAGE.md): every comma in force of the 8 testi unici is encoded in `LeanLeggi/Codice/`.
+- [ANOMALIE.md](ANOMALIE.md): anomalies found while encoding them.
+- [FINDINGS.md](FINDINGS.md): 19 confirmed reference errors.
+- [SISTEMA.md](SISTEMA.md): system-level theorems on IRPEF and sanctions.
 
 ## Layout
 

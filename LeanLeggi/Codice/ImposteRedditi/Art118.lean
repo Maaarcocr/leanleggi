@@ -3,7 +3,7 @@ import LeanLeggi.Codice.ImposteRedditi.VocabolarioB
 # TU imposte sui redditi (D.Lgs. 117/2026), IRES: art. 118
 General rules on business income components (accrual, inherence, patent box).
 -/
-namespace LeanLeggi.Codice.ImposteRedditi
+namespace LeanLeggi.Codice.ImposteRedditi.ParteB
 open LeanLeggi.Codice
 
 namespace A118
@@ -204,4 +204,4 @@ end A118
 @nonnormativo tu_imposte_redditi 118 24 pure delegation: «Con provvedimento del direttore dell'Agenzia delle entrate sono adottate le disposizioni attuative dei commi da 18 a 27»
 -/
 
-end LeanLeggi.Codice.ImposteRedditi
+end LeanLeggi.Codice.ImposteRedditi.ParteB

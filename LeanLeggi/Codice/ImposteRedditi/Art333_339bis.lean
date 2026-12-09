@@ -8,7 +8,7 @@ harbours.
 @nonnormativo tu_imposte_redditi 339 3 pure delegation to a ministerial decree for the safe-harbour rules
 @nonnormativo tu_imposte_redditi 339-bis 7 pure delegation to a ministerial decree («modalita', termini, elementi e condizioni»)
 -/
-namespace LeanLeggi.Codice.ImposteRedditi
+namespace LeanLeggi.Codice.ImposteRedditi.ParteD
 open LeanLeggi.Codice
 
 /-! ## Art. 333 — ETR -/
@@ -374,4 +374,4 @@ covered taxes (cc. 4–5 apply). Returns (income contribution, tax change). -/
 def creditoComeIncentivo (opzione parametratoSpeseOProduzione : Bool) (credito : Euro) : Euro × Euro :=
   if opzione && parametratoSpeseOProduzione then (0, -credito) else (credito, 0)
 
-end LeanLeggi.Codice.ImposteRedditi
+end LeanLeggi.Codice.ImposteRedditi.ParteD

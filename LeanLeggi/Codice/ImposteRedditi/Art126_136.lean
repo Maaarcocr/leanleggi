@@ -3,7 +3,7 @@ import LeanLeggi.Codice.ImposteRedditi.VocabolarioB
 # TU imposte sui redditi (D.Lgs. 117/2026), IRES: artt. 126–136
 National tax group (consolidato nazionale).
 -/
-namespace LeanLeggi.Codice.ImposteRedditi
+namespace LeanLeggi.Codice.ImposteRedditi.ParteB
 open LeanLeggi.Codice
 
 /-! ## Art. 129 — Requisito di controllo (first: used by art. 126) -/
@@ -386,4 +386,4 @@ end A135
 @nonnormativo tu_imposte_redditi 136 1 pure delegation: «Con decreto di natura non regolamentare del Ministro dell'economia e delle finanze sono adottate le disposizioni applicative della presente sezione»
 -/
 
-end LeanLeggi.Codice.ImposteRedditi
+end LeanLeggi.Codice.ImposteRedditi.ParteB

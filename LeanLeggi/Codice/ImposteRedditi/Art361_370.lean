@@ -10,7 +10,7 @@ taxes.
 @nonnormativo tu_imposte_redditi 364 9 administrative: GSE manages procedures and the platform under an agreement with the Ministry
 @nonnormativo tu_imposte_redditi 364 10 financial monitoring and corrective measures under L. 196/2009 art. 17
 -/
-namespace LeanLeggi.Codice.ImposteRedditi
+namespace LeanLeggi.Codice.ImposteRedditi.ParteD
 open LeanLeggi.Codice
 
 /-! ## Art. 361 — Extraordinary tax on the interest margin (2023) -/
@@ -480,4 +480,4 @@ Presidente della Repubblica 29 settembre 1973, n. 601, e da leggi
 speciali.» Reliefs under those acts still apply alongside this code. -/
 def agevolazioneSpeciale (previstaDaDpr601OLeggeSpeciale : Bool) : Bool := previstaDaDpr601OLeggeSpeciale
 
-end LeanLeggi.Codice.ImposteRedditi
+end LeanLeggi.Codice.ImposteRedditi.ParteD

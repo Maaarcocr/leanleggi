@@ -4,7 +4,7 @@ import LeanLeggi.Codice.ImposteRedditi.Art094_100
 # TU imposte sui redditi (D.Lgs. 117/2026), IRES: artt. 109–110
 Social-purpose charges, losses and capital losses.
 -/
-namespace LeanLeggi.Codice.ImposteRedditi
+namespace LeanLeggi.Codice.ImposteRedditi.ParteB
 open LeanLeggi.Codice
 
 /-! ## Art. 109 — Oneri di utilità sociale -/
@@ -272,4 +272,4 @@ def costoPartecipazioneSocietaPersone (costo versamenti rinuncia valoreFiscaleCr
 
 end A110
 
-end LeanLeggi.Codice.ImposteRedditi
+end LeanLeggi.Codice.ImposteRedditi.ParteB

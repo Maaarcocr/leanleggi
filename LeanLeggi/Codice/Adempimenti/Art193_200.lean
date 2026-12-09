@@ -4,7 +4,7 @@ import LeanLeggi.Codice.Adempimenti.VocabolarioB
 FATCA/CRS due diligence and reporting by financial institutions; US TIN;
 country-by-country reporting.
 -/
-namespace LeanLeggi.Codice.Adempimenti
+namespace LeanLeggi.Codice.Adempimenti.ParteB
 open LeanLeggi.Codice
 
 /-! ## Art. 193 — Obblighi di comunicazione -/
@@ -267,4 +267,4 @@ def obbligoCbCControllata (residente : Bool) (p : ControllanteEstera) : Bool :=
 @nonnormativo tu_adempimenti 197 2 delegation of technical rules to the decree of art. 193 c. 2
 -/
 
-end LeanLeggi.Codice.Adempimenti
+end LeanLeggi.Codice.Adempimenti.ParteB

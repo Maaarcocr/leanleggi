@@ -4,7 +4,7 @@ import LeanLeggi.Codice.ImposteRedditi.Art01_10
 # TU imposte sui redditi (D.Lgs. 117/2026), artt. 19–26
 Tassazione separata; non residenti.
 -/
-namespace LeanLeggi.Codice.ImposteRedditi
+namespace LeanLeggi.Codice.ImposteRedditi.ParteA
 set_option linter.constructorNameAsVariable false
 open LeanLeggi.Codice
 
@@ -457,4 +457,4 @@ def nonResidenteSchumacker (scambioInformazioni : Bool) (redditoItalia redditoTo
     (agevolazioniAnalogheEstero : Bool) : Bool :=
   scambioInformazioni && 100 * redditoItalia ≥ 75 * redditoTotale && !agevolazioniAnalogheEstero
 
-end LeanLeggi.Codice.ImposteRedditi
+end LeanLeggi.Codice.ImposteRedditi.ParteA

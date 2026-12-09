@@ -3,7 +3,7 @@ import LeanLeggi.Codice.Adempimenti.VocabolarioB
 # TU adempimenti e accertamento, artt. 210–218
 Digital platform reporting (DAC7): definitions and due diligence.
 -/
-namespace LeanLeggi.Codice.Adempimenti
+namespace LeanLeggi.Codice.Adempimenti.ParteB
 open LeanLeggi.Codice
 
 /-! ## Art. 210 -/
@@ -378,4 +378,4 @@ def responsabileAdeguataVerifica (_affidataATerzi : Bool) : String := "gestore c
 @nonnormativo tu_adempimenti 210 2 delegation to MEF decree of due diligence and exchange rules for qualifying agreements
 -/
 
-end LeanLeggi.Codice.Adempimenti
+end LeanLeggi.Codice.Adempimenti.ParteB

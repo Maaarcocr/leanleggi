@@ -9,7 +9,7 @@ transitional rules, authentic interpretation, repeals, application date.
 @nonnormativo tu_imposte_redditi 372 17 delegation to ministerial decrees on technical requirements and ENEA portal adjustments
 @nonnormativo tu_imposte_redditi 376 1 pure repeal list
 -/
-namespace LeanLeggi.Codice.ImposteRedditi
+namespace LeanLeggi.Codice.ImposteRedditi.ParteD
 open LeanLeggi.Codice
 
 /-! ## Art. 371 — Sismabonus -/
@@ -473,4 +473,4 @@ def rinvioDisposizioneAbrogata (abrogataDalC1 diversamentePrevisto incompatibili
 gennaio 2027.» -/
 def testoUnicoApplicabile (d : Data) : Bool := Data.le ⟨2027, 1, 1⟩ d
 
-end LeanLeggi.Codice.ImposteRedditi
+end LeanLeggi.Codice.ImposteRedditi.ParteD

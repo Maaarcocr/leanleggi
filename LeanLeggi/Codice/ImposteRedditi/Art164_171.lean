@@ -3,7 +3,7 @@ import LeanLeggi.Codice.ImposteRedditi.VocabolarioB
 # TU imposte sui redditi (D.Lgs. 117/2026): artt. 164–171
 Derivazione rafforzata, vehicles, step-up of holdings, transformations.
 -/
-namespace LeanLeggi.Codice.ImposteRedditi
+namespace LeanLeggi.Codice.ImposteRedditi.ParteB
 open LeanLeggi.Codice
 
 /-! ## Art. 164 — Derivazione rafforzata IAS -/
@@ -249,4 +249,4 @@ def conferimento (giaNellAzienda : Bool) : Bool := !giaNellAzienda
 
 end A171
 
-end LeanLeggi.Codice.ImposteRedditi
+end LeanLeggi.Codice.ImposteRedditi.ParteB

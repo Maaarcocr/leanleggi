@@ -2,7 +2,7 @@ import LeanLeggi.Codice.ImposteRedditi.Art172
 /-!
 # TU imposte sui redditi (D.Lgs. 117/2026): art. 173 — Scissione di società
 -/
-namespace LeanLeggi.Codice.ImposteRedditi
+namespace LeanLeggi.Codice.ImposteRedditi.ParteB
 open LeanLeggi.Codice
 
 namespace A173
@@ -182,4 +182,4 @@ def obbligatoBeneficiaria (data efficacia : Giorno) : Bool := data ≥ efficacia
 
 end A173
 
-end LeanLeggi.Codice.ImposteRedditi
+end LeanLeggi.Codice.ImposteRedditi.ParteB

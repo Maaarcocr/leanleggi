@@ -5,7 +5,7 @@ Income tax assessment: natural persons (analytic and synthetic), business
 income from accounts, entities, presumed distributions, tax consolidation,
 ex officio assessment.
 -/
-namespace LeanLeggi.Codice.Adempimenti
+namespace LeanLeggi.Codice.Adempimenti.ParteB
 open LeanLeggi.Codice
 
 /-! ## Art. 253 — Persone fisiche -/
@@ -249,4 +249,4 @@ def provaAmmessaDUfficio (_ : Prova) : Bool := true
 Land income «in ogni caso» on cadastral results. -/
 def redditoFondiarioDUfficio (catastale _dichiarato : Euro) : Euro := catastale
 
-end LeanLeggi.Codice.Adempimenti
+end LeanLeggi.Codice.Adempimenti.ParteB

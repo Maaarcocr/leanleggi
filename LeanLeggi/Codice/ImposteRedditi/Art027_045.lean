@@ -3,7 +3,7 @@ import LeanLeggi.Codice.ImposteRedditi.Art019_026
 # TU imposte sui redditi (D.Lgs. 117/2026), artt. 27–45
 Redditi fondiari: terreni (dominicale, agrario) e fabbricati.
 -/
-namespace LeanLeggi.Codice.ImposteRedditi
+namespace LeanLeggi.Codice.ImposteRedditi.ParteA
 set_option linter.constructorNameAsVariable false
 open LeanLeggi.Codice
 
@@ -711,4 +711,4 @@ c. 2 last period for the time stated there. -/
 def immobileStrumentale (usoEsclusivoPossessore nonConvertibileImpresa casoArt104 : Bool) : Bool :=
   usoEsclusivoPossessore || nonConvertibileImpresa || casoArt104
 
-end LeanLeggi.Codice.ImposteRedditi
+end LeanLeggi.Codice.ImposteRedditi.ParteA

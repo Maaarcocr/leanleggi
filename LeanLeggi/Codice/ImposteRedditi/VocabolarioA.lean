@@ -4,7 +4,7 @@ import LeanLeggi.Codice.Base
 
 Helpers used across `Art011_018` … `Art076_080`.
 -/
-namespace LeanLeggi.Codice.ImposteRedditi
+namespace LeanLeggi.Codice.ImposteRedditi.ParteA
 set_option linter.constructorNameAsVariable false
 open LeanLeggi.Codice
 
@@ -79,4 +79,4 @@ non-positive amounts). -/
 def aliquotaMedia4 (base : Euro) : Int :=
   if base ≤ 0 then 0 else rapporto4 (scaglioniIrpef base) base
 
-end LeanLeggi.Codice.ImposteRedditi
+end LeanLeggi.Codice.ImposteRedditi.ParteA

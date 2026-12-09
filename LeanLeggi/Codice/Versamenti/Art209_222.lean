@@ -11,7 +11,7 @@ rendicontazione, rimborsi di somme indebite)
 @nonnormativo tu_versamenti 220 3 pure delegation to a MEF decree of the duties of offices and agent on rendering accounts
 @nonnormativo tu_versamenti 222 4 pure delegation to a MEF decree of the procedures for refunds and for repaying the agent
 -/
-namespace LeanLeggi.Codice.Versamenti
+namespace LeanLeggi.Codice.Versamenti.ParteB
 open LeanLeggi.Codice
 
 /-! ## Art. 209 — Oneri di funzionamento -/
@@ -639,4 +639,4 @@ Creditors other than the State may set different refund procedures by their
 own measure. -/
 def modalitaProprieAmmesse222 (c : Creditore) : Bool := c != .stato
 
-end LeanLeggi.Codice.Versamenti
+end LeanLeggi.Codice.Versamenti.ParteB

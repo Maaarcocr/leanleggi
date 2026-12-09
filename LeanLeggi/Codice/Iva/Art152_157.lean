@@ -4,7 +4,7 @@ import LeanLeggi.Codice.Iva.Art149_151
 riscossione OSS, mezzi di trasporto nuovi, contrassegni, regime speciale
 importazioni, franchigia nazionale
 -/
-namespace LeanLeggi.Codice.Iva
+namespace LeanLeggi.Codice.Iva.ParteB
 open LeanLeggi.Codice
 
 /-! ## Art. 152 — Soggetti identificati in un altro Stato membro -/
@@ -179,4 +179,4 @@ def regimeFranchigiaNazionale (personaFisica requisitiCapoXXI : Bool) : Bool := 
 
 theorem es154 : rimborsoMezzoNuovo true true true 5000 10000 22 = 2200 := by decide
 
-end LeanLeggi.Codice.Iva
+end LeanLeggi.Codice.Iva.ParteB

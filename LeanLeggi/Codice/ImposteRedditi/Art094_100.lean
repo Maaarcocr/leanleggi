@@ -2,7 +2,7 @@ import LeanLeggi.Codice.ImposteRedditi.VocabolarioB
 /-!
 # TU imposte sui redditi (D.Lgs. 117/2026), IRES reddito d'impresa: artt. 94–100
 -/
-namespace LeanLeggi.Codice.ImposteRedditi
+namespace LeanLeggi.Codice.ImposteRedditi.ParteB
 open LeanLeggi.Codice
 
 /-! ## Art. 94 — Ricavi -/
@@ -571,4 +571,4 @@ def computabile (v : Voce) : Bool := v == .altro
 
 end A100
 
-end LeanLeggi.Codice.ImposteRedditi
+end LeanLeggi.Codice.ImposteRedditi.ParteB

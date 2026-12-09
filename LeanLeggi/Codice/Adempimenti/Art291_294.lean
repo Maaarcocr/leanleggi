@@ -4,7 +4,7 @@ import LeanLeggi.Codice.Adempimenti.VocabolarioB
 VAT lists, automated/formal control payments and instalments, assessment
 time limits, tax havens.
 -/
-namespace LeanLeggi.Codice.Adempimenti
+namespace LeanLeggi.Codice.Adempimenti.ParteB
 open LeanLeggi.Codice
 
 /-! ## Art. 291 — Elenchi IVA -/
@@ -209,4 +209,4 @@ def personaleEstero : String := "Guardia di finanza, art. 4 D.Lgs. 68/2001"
 @nonnormativo tu_adempimenti 292 5 delegation to the Agenzia director's measure on the electronic reply
 -/
 
-end LeanLeggi.Codice.Adempimenti
+end LeanLeggi.Codice.Adempimenti.ParteB

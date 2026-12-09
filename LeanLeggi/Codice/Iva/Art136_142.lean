@@ -4,7 +4,7 @@ import LeanLeggi.Codice.Iva.Art126_135
 speciali (monofase, reverse charge rottami), liquidazioni concorsuali,
 agenzie di viaggio, spettacoli
 -/
-namespace LeanLeggi.Codice.Iva
+namespace LeanLeggi.Codice.Iva.ParteB
 open LeanLeggi.Codice
 
 /-! ## Art. 136 — Raccoglitori occasionali -/
@@ -350,4 +350,4 @@ theorem es139 : baseEditoria esEditoria = some 30000 := by decide
 theorem es140 : rimborsoSenzaGaranziaProcedura (euro 300000) = 25822845 := by decide
 theorem es141 : margineAgenzia 12200 0 22 = (12200, 2200) := by decide
 
-end LeanLeggi.Codice.Iva
+end LeanLeggi.Codice.Iva.ParteB

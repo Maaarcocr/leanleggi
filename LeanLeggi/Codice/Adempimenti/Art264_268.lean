@@ -4,7 +4,7 @@ import LeanLeggi.Codice.Adempimenti.VocabolarioB
 Fiscal domicile; notification of tax acts (messi, post, abroad, EU
 assistance, digital domicile).
 -/
-namespace LeanLeggi.Codice.Adempimenti
+namespace LeanLeggi.Codice.Adempimenti.ParteB
 open LeanLeggi.Codice
 
 /-! ## Art. 264 — Domicilio fiscale -/
@@ -261,4 +261,4 @@ list of DM 58/2022 (and the platform operator transfers back).
 @parziale terms delegated to a Director's measure -/
 def sincronizzazioneDomicili (domiciliSpeciali : List String) : List String := domiciliSpeciali
 
-end LeanLeggi.Codice.Adempimenti
+end LeanLeggi.Codice.Adempimenti.ParteB

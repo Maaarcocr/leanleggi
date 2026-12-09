@@ -7,7 +7,7 @@ Non-normative commi of this file:
 @nonnormativo tu_imposte_redditi 242 1 repeal list («Restano abrogati» a)-c))
 @nonnormativo tu_imposte_redditi 243 1 only allows ministerial decrees and provvedimenti of the Agenzia to implement the Capo
 -/
-namespace LeanLeggi.Codice.ImposteRedditi
+namespace LeanLeggi.Codice.ImposteRedditi.ParteC
 open LeanLeggi.Codice LeanLeggi.Codice.ImposteRedditi.VocC
 
 namespace Forfetario
@@ -450,4 +450,4 @@ def sceltaAmmessa (annoScelta : Nat) (requisiti : Bool) : Bool := annoScelta = 2
 
 end Forfetario
 
-end LeanLeggi.Codice.ImposteRedditi
+end LeanLeggi.Codice.ImposteRedditi.ParteC

@@ -2,7 +2,7 @@ import LeanLeggi.Codice.ImposteRedditi.VocabolarioB
 /-!
 # TU imposte sui redditi (D.Lgs. 117/2026): art. 172 — Fusione di società
 -/
-namespace LeanLeggi.Codice.ImposteRedditi
+namespace LeanLeggi.Codice.ImposteRedditi.ParteB
 open LeanLeggi.Codice
 
 namespace A172
@@ -127,4 +127,4 @@ def affrancamentoAmmesso (opzioneArt176c4 : Bool) : Bool := opzioneArt176c4
 
 end A172
 
-end LeanLeggi.Codice.ImposteRedditi
+end LeanLeggi.Codice.ImposteRedditi.ParteB

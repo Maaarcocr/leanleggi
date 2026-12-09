@@ -4,7 +4,7 @@ import LeanLeggi.Codice.ImposteRedditi.Art322_326
 Pillar Two: covered taxes, adjusted covered taxes, deferred taxes, GloBE
 loss election, allocation of covered taxes, post-filing adjustments.
 -/
-namespace LeanLeggi.Codice.ImposteRedditi
+namespace LeanLeggi.Codice.ImposteRedditi.ParteD
 open LeanLeggi.Codice
 
 /-! ## Art. 327 — Covered taxes -/
@@ -334,4 +334,4 @@ amount. Returns the adjusted covered taxes for that year. -/
 def imposteDopoMancatoPagamento (imposteRettificate nonPagate : Euro) (anniTrascorsi : Nat) : Euro :=
   if nonPagate > 100000000 && anniTrascorsi > 3 then imposteRettificate - nonPagate else imposteRettificate
 
-end LeanLeggi.Codice.ImposteRedditi
+end LeanLeggi.Codice.ImposteRedditi.ParteD

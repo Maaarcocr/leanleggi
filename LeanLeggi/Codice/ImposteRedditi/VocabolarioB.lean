@@ -5,7 +5,7 @@ import LeanLeggi.Codice.Base
 Declarations of each article live in a sub-namespace `A<n>` (e.g. `A93`) so
 that they cannot clash with the other parts of the act.
 -/
-namespace LeanLeggi.Codice.ImposteRedditi
+namespace LeanLeggi.Codice.ImposteRedditi.ParteB
 open LeanLeggi.Codice
 
 /-- A fraction `num/den` (shares, percentages with decimals). -/
@@ -32,4 +32,4 @@ inductive SoggettoIres
 /-- Rates of the act in force for IRES (art. 86 c. 1): 24 %. -/
 def aliquotaIres : Quota := (24, 100)
 
-end LeanLeggi.Codice.ImposteRedditi
+end LeanLeggi.Codice.ImposteRedditi.ParteB

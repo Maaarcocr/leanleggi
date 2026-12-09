@@ -4,7 +4,7 @@ import LeanLeggi.Codice.Adempimenti.VocabolarioB
 Registration tax: value of goods, rectification of property and business
 values, cadastral value (valore catastale), leases, time limits.
 -/
-namespace LeanLeggi.Codice.Adempimenti
+namespace LeanLeggi.Codice.Adempimenti.ParteB
 open LeanLeggi.Codice
 
 /-! ## Art. 298 — Valore -/
@@ -266,4 +266,4 @@ def impostaDovutaDopoDecadenza (registrazioneVolontaria caso_uso : Bool) : Bool 
 The credit for definitively assessed tax is time-barred in ten years. -/
 def prescrizioneRegistro (definitivo : Data) : Data := definitivo.addAnni 10
 
-end LeanLeggi.Codice.Adempimenti
+end LeanLeggi.Codice.Adempimenti.ParteB

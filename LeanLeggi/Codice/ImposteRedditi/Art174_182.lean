@@ -4,7 +4,7 @@ import LeanLeggi.Codice.ImposteRedditi.Art173
 Contributions, share exchanges, professional reorganisations, intra-group
 losses, liquidation.
 -/
-namespace LeanLeggi.Codice.ImposteRedditi
+namespace LeanLeggi.Codice.ImposteRedditi.ParteB
 open LeanLeggi.Codice
 
 /-! ## Art. 174 — Applicazione analogica -/
@@ -327,4 +327,4 @@ def applicaArtt180_181 (liquidazioneEnte : Bool) : Bool := liquidazioneEnte
 
 end A182
 
-end LeanLeggi.Codice.ImposteRedditi
+end LeanLeggi.Codice.ImposteRedditi.ParteB

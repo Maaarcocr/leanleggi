@@ -2,7 +2,7 @@ import LeanLeggi.Codice.Iva.VocabolarioB
 /-!
 # TU IVA (D.Lgs. 10/2026), artt. 86–95: registri, variazioni, semplificazioni
 -/
-namespace LeanLeggi.Codice.Iva
+namespace LeanLeggi.Codice.Iva.ParteB
 open LeanLeggi.Codice
 
 /-! ## Art. 86 — Registrazione delle fatture -/
@@ -506,7 +506,7 @@ theorem es86 : terminiRegistrazioneFattura ⟨2026, 12, 20⟩ ⟨2026, 12, 20⟩
 theorem es93 : ammessoBollettario (euro 600000) [.altreAttivita] false 0 0 = true := by decide
 theorem es94 : dispensaInVigore 2025 (some 2026) 2027 = true := by decide
 
-end LeanLeggi.Codice.Iva
+end LeanLeggi.Codice.Iva.ParteB
 
 /-!
 @nonnormativo tu_iva 89 4 delegation to a provvedimento of the Agenzia for implementing provisions

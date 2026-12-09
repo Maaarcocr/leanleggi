@@ -5,7 +5,7 @@ Associations, loss of non-commercial status, foreign non-commercial entities,
 double taxation, financial intermediaries, privileged regimes, AT1
 instruments.
 -/
-namespace LeanLeggi.Codice.ImposteRedditi
+namespace LeanLeggi.Codice.ImposteRedditi.ParteB
 open LeanLeggi.Codice
 
 /-! ## Art. 157 — Enti di tipo associativo -/
@@ -410,4 +410,4 @@ def variazioneImponibile (c : Caratteristiche) (variazione : Euro) (indicatoInDi
 
 end A163
 
-end LeanLeggi.Codice.ImposteRedditi
+end LeanLeggi.Codice.ImposteRedditi.ParteB

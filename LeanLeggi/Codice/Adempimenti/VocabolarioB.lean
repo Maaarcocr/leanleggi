@@ -5,7 +5,7 @@ import LeanLeggi.Codice.Base
 Calendar dates and deadline arithmetic used by the rules on cooperation,
 assessment terms, notifications and settlement.
 -/
-namespace LeanLeggi.Codice.Adempimenti
+namespace LeanLeggi.Codice.Adempimenti.ParteB
 open LeanLeggi.Codice
 
 /-- A calendar date. -/
@@ -99,4 +99,4 @@ def entro (t : Termine) (atto : Data) : Bool := atto.le t.scadenza
 /-- `x` divided by `d`, rounded up (used for instalments). -/
 def divCeil (x : Int) (d : Int) : Int := (x + d - 1) / d
 
-end LeanLeggi.Codice.Adempimenti
+end LeanLeggi.Codice.Adempimenti.ParteB

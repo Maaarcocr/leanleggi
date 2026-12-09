@@ -8,7 +8,7 @@ its own declaration. Many letters close with «non si fa luogo a rimborsi»
 and/or «ne' e' consentita la variazione di cui all'articolo 92»: those
 effects are returned as `EffettiPregressi`.
 -/
-namespace LeanLeggi.Codice.Iva
+namespace LeanLeggi.Codice.Iva.ParteB
 open LeanLeggi.Codice
 
 /-- Effects on past periods of an interpretive rule. -/
@@ -350,4 +350,4 @@ def riferimentoArt27c2d : String := "art. 1, c. 2, D.L. 38/2026"
 theorem es169 : supportoIntegrativoII true 750 1000 = true := by decide
 theorem es169b : baseProntiControTermine 10500 10000 = 500 := by decide
 
-end LeanLeggi.Codice.Iva
+end LeanLeggi.Codice.Iva.ParteB

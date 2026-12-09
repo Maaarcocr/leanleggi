@@ -12,7 +12,7 @@ Non-normative commi of this file:
 @nonnormativo tu_imposte_redditi 226 8 only delegates the modalities of the option to a provvedimento of the Agenzia
 @nonnormativo tu_imposte_redditi 231 3 only delegates option and payment modalities to a provvedimento of the Agenzia
 -/
-namespace LeanLeggi.Codice.ImposteRedditi
+namespace LeanLeggi.Codice.ImposteRedditi.ParteC
 open LeanLeggi.Codice LeanLeggi.Codice.ImposteRedditi.VocC
 
 /-! ## Art. 216 — TFR e assegno di ricollocazione -/
@@ -703,4 +703,4 @@ def disciplina : Disciplina := .imposteSuiRedditi
 
 end A231
 
-end LeanLeggi.Codice.ImposteRedditi
+end LeanLeggi.Codice.ImposteRedditi.ParteC

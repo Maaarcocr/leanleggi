@@ -4,7 +4,7 @@ import LeanLeggi.Codice.ImposteRedditi.Art308_321
 Pillar Two: qualifying income or loss (reddito o perdita rilevante),
 international shipping, permanent establishments, flow-through entities.
 -/
-namespace LeanLeggi.Codice.ImposteRedditi
+namespace LeanLeggi.Codice.ImposteRedditi.ParteD
 open LeanLeggi.Codice
 
 /-! ## Art. 322 — Computation procedure -/
@@ -446,4 +446,4 @@ receive an allocation (rescaled to one). -/
 def quotaProprietario (residuo : Euro) (quotaUtiliProprietario sommaQuoteProprietariGruppo : Int) : Euro :=
   if sommaQuoteProprietariGruppo = 0 then 0 else residuo * quotaUtiliProprietario / sommaQuoteProprietariGruppo
 
-end LeanLeggi.Codice.ImposteRedditi
+end LeanLeggi.Codice.ImposteRedditi.ParteD

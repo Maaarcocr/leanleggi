@@ -3,7 +3,7 @@ import LeanLeggi.Codice.ImposteRedditi.VocabolarioB
 # TU imposte sui redditi (D.Lgs. 117/2026): artt. 187–190
 Treaties, EU cross-border reorganisations.
 -/
-namespace LeanLeggi.Codice.ImposteRedditi
+namespace LeanLeggi.Codice.ImposteRedditi.ParteB
 open LeanLeggi.Codice
 
 /-! ## Art. 187 — Accordi internazionali -/
@@ -164,4 +164,4 @@ def fondiTassati (fondi ricostituiti : Euro) : Euro := max 0 (fondi - ricostitui
 
 end A190
 
-end LeanLeggi.Codice.ImposteRedditi
+end LeanLeggi.Codice.ImposteRedditi.ParteB

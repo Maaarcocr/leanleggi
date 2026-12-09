@@ -3,7 +3,7 @@ import LeanLeggi.Codice.Iva.Art096_106
 # TU IVA (D.Lgs. 10/2026), artt. 108–116: ambito CESOP, versamenti, acconto,
 privilegi, conguaglio, restituzione e rimborsi
 -/
-namespace LeanLeggi.Codice.Iva
+namespace LeanLeggi.Codice.Iva.ParteB
 open LeanLeggi.Codice
 
 /-- Rounding of `a / b` to the nearest integer, halves away from zero
@@ -435,4 +435,4 @@ theorem es109 : scorporo 12200 22 = some (10000, 2200) := by decide
 theorem es111 : accontoDovuto 10000 = 0 := by decide
 theorem es116 : scostamentoRilevante (euro 100000) (euro 11000) = true := by decide
 
-end LeanLeggi.Codice.Iva
+end LeanLeggi.Codice.Iva.ParteB

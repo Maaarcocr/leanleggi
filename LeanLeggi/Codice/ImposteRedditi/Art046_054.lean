@@ -3,7 +3,7 @@ import LeanLeggi.Codice.ImposteRedditi.Art027_045
 # TU imposte sui redditi (D.Lgs. 117/2026), artt. 46–54
 Redditi di capitale; redditi di lavoro dipendente e assimilati.
 -/
-namespace LeanLeggi.Codice.ImposteRedditi
+namespace LeanLeggi.Codice.ImposteRedditi.ParteA
 set_option linter.constructorNameAsVariable false
 open LeanLeggi.Codice
 
@@ -619,4 +619,4 @@ def imponibileAssimilato : Regola54 → Euro
   | .e_lsu c tot eta => if eta && tot ≤ 929622 then max 0 (c - 309874) else c
   | .f_ippica c => max 0 (c - 1500000)
 
-end LeanLeggi.Codice.ImposteRedditi
+end LeanLeggi.Codice.ImposteRedditi.ParteA

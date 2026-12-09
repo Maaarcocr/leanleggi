@@ -4,7 +4,7 @@ import LeanLeggi.Codice.Adempimenti.VocabolarioB
 VAT assessment: rectification, OSS/IOSS assessment, inductive assessment,
 notices, payment and recharge, joint liability, customs, EU cooperation.
 -/
-namespace LeanLeggi.Codice.Adempimenti
+namespace LeanLeggi.Codice.Adempimenti.ParteB
 open LeanLeggi.Codice
 
 /-! ## Art. 283 — Rettifica IVA -/
@@ -208,4 +208,4 @@ def ispezioneSuRichiestaUE (richiestaStatoMembro reciprocita : Bool) : Bool :=
 @nonnormativo tu_adempimenti 288 1 delegation to a MEF decree identifying the goods for cc. 2-3
 -/
 
-end LeanLeggi.Codice.Adempimenti
+end LeanLeggi.Codice.Adempimenti.ParteB

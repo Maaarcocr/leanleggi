@@ -3,7 +3,7 @@ import LeanLeggi.Codice.ImposteRedditi.Art055_063
 # TU imposte sui redditi (D.Lgs. 117/2026), artt. 64–75
 Redditi d'impresa (persone fisiche e società di persone); imprese minori.
 -/
-namespace LeanLeggi.Codice.ImposteRedditi
+namespace LeanLeggi.Codice.ImposteRedditi.ParteA
 set_option linter.constructorNameAsVariable false
 open LeanLeggi.Codice
 
@@ -277,4 +277,4 @@ def deduzioneAutotrasportatori (importoGiornaliero : Euro) (giorniFuoriComune gi
 
 theorem agenti_esempio : deduzioneForfetariaAgenti 619748 = 18592 := by decide
 
-end LeanLeggi.Codice.ImposteRedditi
+end LeanLeggi.Codice.ImposteRedditi.ParteA

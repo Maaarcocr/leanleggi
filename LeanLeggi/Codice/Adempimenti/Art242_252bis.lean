@@ -4,7 +4,7 @@ import LeanLeggi.Codice.Adempimenti.VocabolarioB
 Income tax: competent office, automated liquidation, formal control, credit
 transfer fraud, recovery acts, assumption of debts, control of returns.
 -/
-namespace LeanLeggi.Codice.Adempimenti
+namespace LeanLeggi.Codice.Adempimenti.ParteB
 open LeanLeggi.Codice
 
 /-! ## Art. 242 — Ufficio competente -/
@@ -430,4 +430,4 @@ def difformitaRilevante (difformita ulterioriElementiGPC manifestaERilevante : B
 @nonnormativo tu_adempimenti 251 4 delegation to the Agenzia director's measure of technical modalities
 -/
 
-end LeanLeggi.Codice.Adempimenti
+end LeanLeggi.Codice.Adempimenti.ParteB

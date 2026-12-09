@@ -6,7 +6,7 @@ tax on capital gains (regime dichiarativo, amministrato, gestito).
 
 @nonnormativo tu_imposte_redditi 307 15 approval of the return form by provvedimento
 -/
-namespace LeanLeggi.Codice.ImposteRedditi
+namespace LeanLeggi.Codice.ImposteRedditi.ParteD
 open LeanLeggi.Codice
 
 /-! ## Art. 301 — Società di comodo -/
@@ -548,4 +548,4 @@ four-year window counts from each period in which the loss accrued. -/
 def perditaGestioneUtilizzabile (annoMaturazione y : Nat) : Bool :=
   annoMaturazione ≤ y && y ≤ annoMaturazione + 4
 
-end LeanLeggi.Codice.ImposteRedditi
+end LeanLeggi.Codice.ImposteRedditi.ParteD

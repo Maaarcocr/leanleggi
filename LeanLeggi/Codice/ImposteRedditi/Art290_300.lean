@@ -8,7 +8,7 @@ material (artt. 298–300).
 @nonnormativo tu_imposte_redditi 297 1 pure delegation to a ministerial decree («sono adottate le disposizioni applicative»)
 @nonnormativo tu_imposte_redditi 300 1 administrative collaboration agreements may be signed; no tax rule
 -/
-namespace LeanLeggi.Codice.ImposteRedditi
+namespace LeanLeggi.Codice.ImposteRedditi.ParteD
 open LeanLeggi.Codice
 
 /-! ## Art. 290 — Scope of the tonnage tax -/
@@ -318,4 +318,4 @@ def addizionale298 (redditoNetto : Euro) (r : RicaviAddizionale) (periodoDal2008
 
 theorem addizionale_meta : addizionale298 10000 ⟨500, 0, 0, 1000⟩ false = 1250 := by decide
 
-end LeanLeggi.Codice.ImposteRedditi
+end LeanLeggi.Codice.ImposteRedditi.ParteD

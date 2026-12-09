@@ -4,7 +4,7 @@ import LeanLeggi.Codice.Adempimenti.VocabolarioB
 Representation, heirs, computation of terms, double taxation, publication
 of taxpayer lists; VAT competent office.
 -/
-namespace LeanLeggi.Codice.Adempimenti
+namespace LeanLeggi.Codice.Adempimenti.ParteB
 open LeanLeggi.Codice
 
 /-! ## Art. 269 -/
@@ -167,4 +167,4 @@ def ufficioIva (residente stabileOrgORappresentante identificatoArt70 : Bool)
 @nonnormativo tu_adempimenti 274 5 delegation to the Agenzia director's measure of terms and modalities for the lists
 -/
 
-end LeanLeggi.Codice.Adempimenti
+end LeanLeggi.Codice.Adempimenti.ParteB

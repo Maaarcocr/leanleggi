@@ -3,7 +3,7 @@ import LeanLeggi.Codice.Iva.Art152_157
 # TU IVA (D.Lgs. 10/2026), artt. 158–168: franchigia transfrontaliera
 (SME scheme, Dir. 2020/285) e istituzione dell'imposta
 -/
-namespace LeanLeggi.Codice.Iva
+namespace LeanLeggi.Codice.Iva.ParteB
 open LeanLeggi.Codice
 
 /-! ## Art. 158 — Definizioni -/
@@ -343,4 +343,4 @@ theorem es162 : inizioDopoComunicazione ⟨2026, 3, 10⟩ = ⟨2026, 5, 1⟩ := 
 theorem es162b : inizioDopoComunicazione ⟨2026, 2, 10⟩ = ⟨2026, 4, 1⟩ := by decide
 theorem es168 : operazioneNelCampoTemporale ⟨1973, 1, 1⟩ = true := by decide
 
-end LeanLeggi.Codice.Iva
+end LeanLeggi.Codice.Iva.ParteB

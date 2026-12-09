@@ -3,7 +3,7 @@ import LeanLeggi.Codice.ImposteRedditi.VocabolarioB
 # TU imposte sui redditi (D.Lgs. 117/2026), IRES: artt. 101–104
 Inventories, long-term contracts, securities, labour costs.
 -/
-namespace LeanLeggi.Codice.ImposteRedditi
+namespace LeanLeggi.Codice.ImposteRedditi.ParteB
 open LeanLeggi.Codice
 
 /-! ## Art. 101 — Variazioni delle rimanenze -/
@@ -364,4 +364,4 @@ def impostaPerAcconto (impostaEffettiva impostaSenzaAgevolazione : Euro) (agevol
 
 end A104
 
-end LeanLeggi.Codice.ImposteRedditi
+end LeanLeggi.Codice.ImposteRedditi.ParteB

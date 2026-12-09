@@ -10,7 +10,7 @@ Non-normative commi of this file:
 @nonnormativo tu_imposte_redditi 247 9 only delegates the modalities of the regime to a provvedimento of the Agenzia
 @nonnormativo tu_imposte_redditi 255 1 only delegates to a ministerial decree the implementing rules a)-l) of the SIIQ regime
 -/
-namespace LeanLeggi.Codice.ImposteRedditi
+namespace LeanLeggi.Codice.ImposteRedditi.ParteC
 open LeanLeggi.Codice LeanLeggi.Codice.ImposteRedditi.VocC
 
 /-! ## Art. 244 — Plusvalenze immobiliari, imposta sostitutiva -/
@@ -524,4 +524,4 @@ def assegnazioneFondo (pluralitaImmobiliPrevalentementeLocati : Bool) : Trattame
 
 end SIIQ
 
-end LeanLeggi.Codice.ImposteRedditi
+end LeanLeggi.Codice.ImposteRedditi.ParteC

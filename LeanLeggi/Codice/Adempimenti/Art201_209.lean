@@ -3,7 +3,7 @@ import LeanLeggi.Codice.Adempimenti.VocabolarioB
 # TU adempimenti e accertamento, artt. 201–209
 Mandatory disclosure of cross-border arrangements (DAC6).
 -/
-namespace LeanLeggi.Codice.Adempimenti
+namespace LeanLeggi.Codice.Adempimenti.ParteB
 open LeanLeggi.Codice
 
 /-! ## Art. 201 -/
@@ -316,4 +316,4 @@ def termineConservazioneDAC6 (anno : Int) (omessa : Bool) : Data :=
 @nonnormativo tu_adempimenti 207 4 delegation to the Agenzia director's measure of reporting modalities
 -/
 
-end LeanLeggi.Codice.Adempimenti
+end LeanLeggi.Codice.Adempimenti.ParteB

@@ -6,7 +6,7 @@ import LeanLeggi.Codice.Versamenti.Art153_176
 @nonnormativo tu_versamenti 187 6 pure delegation to a MEF decree (with Interior and Transport) of the procedures of art. 187; see art. 238 c. 1 g) for the interim regime
 @nonnormativo tu_versamenti 188 2 pure delegation to a MEF–Labour decree of the cases in which the claim in the insolvency may be waived
 -/
-namespace LeanLeggi.Codice.Versamenti
+namespace LeanLeggi.Codice.Versamenti.ParteB
 open LeanLeggi.Codice
 
 /-! ## Art. 177 — Espropriazione immobiliare -/
@@ -453,4 +453,4 @@ jurisdiction, art. 138). -/
 def inserimentoProvvisorio191 (contestazioni giurisdizioneGiudiceOrdinario : Bool) : Bool :=
   contestazioni && riservaConcorsualeApplicabile giurisdizioneGiudiceOrdinario
 
-end LeanLeggi.Codice.Versamenti
+end LeanLeggi.Codice.Versamenti.ParteB

@@ -4,7 +4,7 @@ import LeanLeggi.Codice.Adempimenti.VocabolarioB
 Accertamento con adesione: procedure, PVC adhesion, application, the act,
 payment and instalments, consolidation; indirect taxes; coordination.
 -/
-namespace LeanLeggi.Codice.Adempimenti
+namespace LeanLeggi.Codice.Adempimenti.ParteB
 open LeanLeggi.Codice
 
 /-! ## Art. 348 — Competenza -/
@@ -269,4 +269,4 @@ def obbligoCopiaDichiarazione (scrittureContabili socioArt5OConiuge : Bool) : Bo
 @nonnormativo tu_adempimenti 363 1 delegification clause (regulations under art. 17 c. 2 l. 400/1988)
 -/
 
-end LeanLeggi.Codice.Adempimenti
+end LeanLeggi.Codice.Adempimenti.ParteB

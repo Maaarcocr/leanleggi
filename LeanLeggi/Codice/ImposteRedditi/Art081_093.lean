@@ -2,7 +2,7 @@ import LeanLeggi.Codice.ImposteRedditi.VocabolarioB
 /-!
 # TU imposte sui redditi (D.Lgs. 117/2026), Titolo II (IRES): artt. 81–93
 -/
-namespace LeanLeggi.Codice.ImposteRedditi
+namespace LeanLeggi.Codice.ImposteRedditi.ParteB
 open LeanLeggi.Codice
 
 /-! ## Art. 81 — Presupposto dell'imposta -/
@@ -592,4 +592,4 @@ def eccedenzeAmmesse (c : Cambio) (eccedenzaInteressi eccedenzaAce : Euro) (peri
 
 end A93
 
-end LeanLeggi.Codice.ImposteRedditi
+end LeanLeggi.Codice.ImposteRedditi.ParteB

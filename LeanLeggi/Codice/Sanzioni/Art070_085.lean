@@ -138,7 +138,7 @@ def creditoInesistenteNumero (requisitiMancanti rappresentazioneFraudolenta : Bo
 over the allowed measure; 2) with the requirements but based on facts
 outside the granting rules for lack of further elements; 3) used without
 formalities required on pain of forfeiture. -/
-def creditoNonSpettante (violaModalitaOEccedenza fattiNonRientranti adempimentoADecadenzaMancante : Bool) : Bool :=
+def creditoNonSpettante_070_085 (violaModalitaOEccedenza fattiNonRientranti adempimentoADecadenzaMancante : Bool) : Bool :=
   violaModalitaOEccedenza || fattiNonRientranti || adempimentoADecadenzaMancante
 
 /-! ## Art. 74 — Dichiarazione fraudolenta con fatture false -/

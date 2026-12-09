@@ -3,7 +3,7 @@ import LeanLeggi.Codice.Adempimenti.Art298_305
 # TU adempimenti e accertamento, artt. 306–313
 Mortgage and cadastral taxes; inheritance and gift tax assessment.
 -/
-namespace LeanLeggi.Codice.Adempimenti
+namespace LeanLeggi.Codice.Adempimenti.ParteB
 open LeanLeggi.Codice
 
 /-! ## Art. 306 -/
@@ -254,4 +254,4 @@ Part III or art. 309 cc. 5 and 12 provide otherwise.
 def regolaDonazioni (disciplinaSpecifica : Option String) : String :=
   disciplinaSpecifica.getD "imposta di registro, parte I TU 123/2025"
 
-end LeanLeggi.Codice.Adempimenti
+end LeanLeggi.Codice.Adempimenti.ParteB

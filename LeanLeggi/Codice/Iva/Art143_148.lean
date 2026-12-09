@@ -3,7 +3,7 @@ import LeanLeggi.Codice.Iva.Art136_142
 # TU IVA (D.Lgs. 10/2026), artt. 143–148: regime del margine (beni usati,
 oggetti d'arte, antiquariato, collezione) e agenzie di vendita all'asta
 -/
-namespace LeanLeggi.Codice.Iva
+namespace LeanLeggi.Codice.Iva.ParteB
 open LeanLeggi.Codice
 
 /-! ## Art. 143 — Base imponibile (regime del margine) -/
@@ -239,4 +239,4 @@ theorem es143 : margine 12200 0 0 22 = (12200, 2200) := by decide
 theorem es143c5 : margineForfettario (.b_ambulante true) 10000 = 2500 := by decide
 theorem es148 : margineAsta 1000 200 0 100 = 300 := by decide
 
-end LeanLeggi.Codice.Iva
+end LeanLeggi.Codice.Iva.ParteB

@@ -3,7 +3,7 @@ import LeanLeggi.Codice.Iva.Art086_095
 # TU IVA (D.Lgs. 10/2026), artt. 96–106: pro-loco, operazioni intraunionali,
 obblighi dei prestatori di servizi di pagamento (CESOP)
 -/
-namespace LeanLeggi.Codice.Iva
+namespace LeanLeggi.Codice.Iva.ParteB
 open LeanLeggi.Codice
 
 /-! ## Art. 96 — Estensione del D.P.R. 69/2002 -/
@@ -401,4 +401,4 @@ def recordCompleto (senzaContoPagamento idDisponibile indirizzoDisponibile : Boo
 theorem es97 : termineAutofatturaUE ⟨2026, 3, 10⟩ none = some ⟨2026, 6, 15⟩ := by decide
 theorem es103 : fineConservazionePagamenti ⟨2026, 5, 2⟩ = ⟨2029, 12, 31⟩ := by decide
 
-end LeanLeggi.Codice.Iva
+end LeanLeggi.Codice.Iva.ParteB

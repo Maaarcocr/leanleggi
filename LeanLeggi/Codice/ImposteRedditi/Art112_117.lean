@@ -3,7 +3,7 @@ import LeanLeggi.Codice.ImposteRedditi.VocabolarioB
 # TU imposte sui redditi (D.Lgs. 117/2026), IRES: artt. 112–117
 Intangibles, devolvable assets, provisions, multi-year costs.
 -/
-namespace LeanLeggi.Codice.ImposteRedditi
+namespace LeanLeggi.Codice.ImposteRedditi.ParteB
 open LeanLeggi.Codice
 
 /-! ## Art. 112 — Ammortamento dei beni immateriali -/
@@ -298,4 +298,4 @@ def deducibileSecondoQualifica (q : Qualificazione) (spese omaggi ricavi : Euro)
 
 end A117
 
-end LeanLeggi.Codice.ImposteRedditi
+end LeanLeggi.Codice.ImposteRedditi.ParteB

@@ -7,7 +7,7 @@ presso terzi)
 @nonnormativo tu_versamenti 168 2 pure delegation to a MEF–Justice decree of the procedures and fees of the istituti vendite giudiziarie
 @nonnormativo tu_versamenti 176 2 pure delegation to MEF decrees of the technical solutions of c. 1 (with data-protection safeguards)
 -/
-namespace LeanLeggi.Codice.Versamenti
+namespace LeanLeggi.Codice.Versamenti.ParteB
 open LeanLeggi.Codice
 
 /-! ## Art. 153 — Deposito degli atti e del prezzo -/
@@ -490,4 +490,4 @@ chiunque detenute». -/
 def cooperazioneApplicativaAmmessa176 (primaDelRecuperoCoattivo informazioneNecessaria : Bool) : Bool :=
   primaDelRecuperoCoattivo && informazioneNecessaria
 
-end LeanLeggi.Codice.Versamenti
+end LeanLeggi.Codice.Versamenti.ParteB

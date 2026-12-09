@@ -11,7 +11,7 @@ Non-normative commi of this file:
 @nonnormativo tu_imposte_redditi 278 7 only allows a ministerial decree to set implementing modalities
 @nonnormativo tu_imposte_redditi 280 12 only delegates implementing rules to a provvedimento of the Agenzia
 -/
-namespace LeanLeggi.Codice.ImposteRedditi
+namespace LeanLeggi.Codice.ImposteRedditi.ParteC
 open LeanLeggi.Codice LeanLeggi.Codice.ImposteRedditi.VocC
 
 namespace Cooperative
@@ -427,4 +427,4 @@ def disciplina : Disciplina := .imposteSuiRedditi
 
 end A280
 
-end LeanLeggi.Codice.ImposteRedditi
+end LeanLeggi.Codice.ImposteRedditi.ParteC

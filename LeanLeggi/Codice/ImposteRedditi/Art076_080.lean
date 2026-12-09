@@ -3,7 +3,7 @@ import LeanLeggi.Codice.ImposteRedditi.Art064_075
 # TU imposte sui redditi (D.Lgs. 117/2026), artt. 76–80
 Redditi diversi.
 -/
-namespace LeanLeggi.Codice.ImposteRedditi
+namespace LeanLeggi.Codice.ImposteRedditi.ParteA
 set_option linter.constructorNameAsVariable false
 open LeanLeggi.Codice
 
@@ -425,4 +425,4 @@ al comma 2, lettera c» of art. 34: the art. 66 cc. 2–3 profitability rates
 def redditoOccasionaleAgricoltore (corrispettiviManipolazione corrispettiviServizi : Euro) : Euro :=
   redditoManipolazioneAltri corrispettiviManipolazione + redditoServiziAgricoli corrispettiviServizi
 
-end LeanLeggi.Codice.ImposteRedditi
+end LeanLeggi.Codice.ImposteRedditi.ParteA

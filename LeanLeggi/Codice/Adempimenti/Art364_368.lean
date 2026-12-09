@@ -9,7 +9,7 @@ same 18-comma structure, so they are encoded once, parametrised by
 Then: art. 366 (authentic interpretation), art. 367 (repeals), art. 368
 (application from 1 January 2027).
 -/
-namespace LeanLeggi.Codice.Adempimenti
+namespace LeanLeggi.Codice.Adempimenti.ParteB
 open LeanLeggi.Codice
 
 /-! ## Artt. 364, 365, 365-bis — parameters of each article -/
@@ -422,4 +422,4 @@ theorem ravv_proroga :
     termineAccertamentoCPB cfg365 2023 false ⟨2025, 12, 31⟩ = ⟨2026, 12, 31⟩ := by decide
 theorem applicazione_2027 : testoUnicoApplicabile ⟨2026, 12, 9⟩ = false := by decide
 
-end LeanLeggi.Codice.Adempimenti
+end LeanLeggi.Codice.Adempimenti.ParteB

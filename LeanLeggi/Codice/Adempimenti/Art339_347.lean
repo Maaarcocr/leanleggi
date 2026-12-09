@@ -4,7 +4,7 @@ import LeanLeggi.Codice.Adempimenti.VocabolarioB
 Suspensions and extensions of terms; remissione in bonis; accertamento con
 adesione (general rules and effects).
 -/
-namespace LeanLeggi.Codice.Adempimenti
+namespace LeanLeggi.Codice.Adempimenti.ParteB
 open LeanLeggi.Codice
 
 /-- `d` falls between 1 August and 4 September (inclusive). -/
@@ -214,4 +214,4 @@ Penalties after settlement: art. 69-viciesocties TU sanzioni.
 @parziale renvoi -/
 def regolaSanzioniAdesioneIndiretta : String := "art. 69-viciesocties TU sanzioni"
 
-end LeanLeggi.Codice.Adempimenti
+end LeanLeggi.Codice.Adempimenti.ParteB

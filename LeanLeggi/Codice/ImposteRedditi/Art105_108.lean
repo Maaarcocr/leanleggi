@@ -3,7 +3,7 @@ import LeanLeggi.Codice.ImposteRedditi.VocabolarioB
 # TU imposte sui redditi (D.Lgs. 117/2026), IRES: artt. 105–108
 Interest limitation (ATAD), taxes and contributions.
 -/
-namespace LeanLeggi.Codice.ImposteRedditi
+namespace LeanLeggi.Codice.ImposteRedditi.ParteB
 open LeanLeggi.Codice
 
 /-! ## Art. 105 — Interessi passivi -/
@@ -282,4 +282,4 @@ def contributoAssociativo (corrisposto dovutoDaDelibera : Euro) : Euro := min co
 
 end A108
 
-end LeanLeggi.Codice.ImposteRedditi
+end LeanLeggi.Codice.ImposteRedditi.ParteB

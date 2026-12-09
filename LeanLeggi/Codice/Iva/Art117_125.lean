@@ -3,7 +3,7 @@ import LeanLeggi.Codice.Iva.Art108_116
 # TU IVA (D.Lgs. 10/2026), artt. 117–125: rimborsi transfrontalieri, OSS,
 gruppo IVA (requisiti, vincoli, costituzione, operazioni)
 -/
-namespace LeanLeggi.Codice.Iva
+namespace LeanLeggi.Codice.Iva.ParteB
 open LeanLeggi.Codice
 
 /-! ## Art. 117 — Rimborso dell'imposta assolta in altri Stati membri -/
@@ -532,4 +532,4 @@ theorem es123 : annoEfficacia ⟨2026, 10, 1⟩ = 2028 := by decide
 theorem es124 : trattamento (.membro 1) (.membro 1) = .irrilevante := by decide
 theorem es125 : eccedenzaPreGruppo 1000 300 = (700, 300) := by decide
 
-end LeanLeggi.Codice.Iva
+end LeanLeggi.Codice.Iva.ParteB

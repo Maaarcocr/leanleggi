@@ -3,7 +3,7 @@ import LeanLeggi.Codice.ImposteRedditi.VocabolarioB
 # TU imposte sui redditi (D.Lgs. 117/2026), IRES: art. 111
 Depreciation of tangible assets.
 -/
-namespace LeanLeggi.Codice.ImposteRedditi
+namespace LeanLeggi.Codice.ImposteRedditi.ParteB
 open LeanLeggi.Codice
 
 namespace A111
@@ -188,4 +188,4 @@ end A111
 @nonnormativo tu_imposte_redditi 111 6 pure delegation: «Con provvedimento del direttore dell'Agenzia delle entrate sono adottate le disposizioni di attuazione dei commi da 3 a 5»
 -/
 
-end LeanLeggi.Codice.ImposteRedditi
+end LeanLeggi.Codice.ImposteRedditi.ParteB

@@ -5,7 +5,7 @@ import LeanLeggi.Codice.ImposteRedditi.VocabolarioC
 GEIE, supplementary pension funds and PEPP, cooperative reserves, revaluation
 of shares, mutual funds, refunds to members and members' loans.
 -/
-namespace LeanLeggi.Codice.ImposteRedditi
+namespace LeanLeggi.Codice.ImposteRedditi.ParteC
 open LeanLeggi.Codice LeanLeggi.Codice.ImposteRedditi.VocC
 
 /-! ## Art. 256 — GEIE -/
@@ -566,4 +566,4 @@ def applicabili (soggettaL59 confidiArt106 : Bool) : Bool := soggettaL59 && !con
 
 end A268
 
-end LeanLeggi.Codice.ImposteRedditi
+end LeanLeggi.Codice.ImposteRedditi.ParteC

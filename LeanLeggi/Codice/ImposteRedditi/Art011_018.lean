@@ -7,7 +7,7 @@ Amounts are euro cents. Unless stated, `r` is the reddito complessivo as each
 article defines it (artt. 12 c. 6, 13 c. 9, 14 c. 9, 18 c. 7: net of the main
 home and its appurtenances).
 -/
-namespace LeanLeggi.Codice.ImposteRedditi
+namespace LeanLeggi.Codice.ImposteRedditi.ParteA
 set_option linter.constructorNameAsVariable false
 open LeanLeggi.Codice
 
@@ -907,4 +907,4 @@ def redditoPerArt18 (complessivo abitazionePrincipale : Euro) : Euro :=
 
 theorem tetto_esempio : tettoOneri 9000000 2000000 1 false = 980000 := by decide
 
-end LeanLeggi.Codice.ImposteRedditi
+end LeanLeggi.Codice.ImposteRedditi.ParteA

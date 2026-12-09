@@ -6,7 +6,7 @@ pagamenti delle PA; espropriazione forzata: disposizioni generali)
 
 @nonnormativo tu_versamenti 144 4 pure delegation to a MEF regulation of the «modalita' di attuazione» of c. 1
 -/
-namespace LeanLeggi.Codice.Versamenti
+namespace LeanLeggi.Codice.Versamenti.ParteB
 open LeanLeggi.Codice
 
 /-! ## Art. 136 — Entrate non tributarie -/
@@ -587,4 +587,4 @@ interposta persona.» -/
 def acquistoOAssegnazioneAmmessi152 (richiedente : Attore) (interpostaPersonaDellAgente : Bool) : Bool :=
   richiedente != .agenteRiscossione && !interpostaPersonaDellAgente
 
-end LeanLeggi.Codice.Versamenti
+end LeanLeggi.Codice.Versamenti.ParteB

@@ -4,7 +4,7 @@ import LeanLeggi.Codice.Adempimenti.VocabolarioB
 Enforceable assessment notices (accertamento esecutivo), official secrecy,
 common provisions.
 -/
-namespace LeanLeggi.Codice.Adempimenti
+namespace LeanLeggi.Codice.Adempimenti.ParteB
 open LeanLeggi.Codice
 
 /-! ## Art. 295 — Accertamento esecutivo -/
@@ -142,4 +142,4 @@ Twenty percent of the proceeds of pecuniary penalties go to the funds of the
 assessing administration or corps. -/
 def quotaFondiAccertatori (proventi : Euro) : Euro := pct proventi 20 100
 
-end LeanLeggi.Codice.Adempimenti
+end LeanLeggi.Codice.Adempimenti.ParteB

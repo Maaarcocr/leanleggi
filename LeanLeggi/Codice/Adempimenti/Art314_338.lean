@@ -4,7 +4,7 @@ import LeanLeggi.Codice.Adempimenti.VocabolarioB
 Stamp duty, insurance tax, gaming and entertainment, other minor taxes,
 building land, large taxpayers, summer/December suspension of mailings.
 -/
-namespace LeanLeggi.Codice.Adempimenti
+namespace LeanLeggi.Codice.Adempimenti.ParteB
 open LeanLeggi.Codice
 
 /-! ## Art. 314 — Bollo: organi -/
@@ -338,4 +338,4 @@ def invioSospeso (i : InvioSospeso) (oggi : Data) (urgente : Bool) : Bool :=
 @nonnormativo tu_adempimenti 322 3 Director's measure on how automated controls are run
 -/
 
-end LeanLeggi.Codice.Adempimenti
+end LeanLeggi.Codice.Adempimenti.ParteB
