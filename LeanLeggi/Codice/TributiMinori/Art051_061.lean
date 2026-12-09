@@ -63,6 +63,13 @@ Whoever starts or renews paying the January–June instalment «e' in ogni caso
 obbligato» to pay the July–December one. -/
 def obbligoSecondaRata (pagataPrimaRata : Bool) : Bool := pagataPrimaRata
 
+/-- @fonte tu_tributi_minori 52 4
+Amount still owed for the year by a semester subscriber (new from the first
+semester, or renewed by paying the January–June instalment): the July–December
+instalment is owed «in ogni caso», whatever happens to the apparatus. -/
+def residuoSemestrale (pagataPrimaRata pagataSecondaRata : Bool) : Euro :=
+  if obbligoSecondaRata pagataPrimaRata && !pagataSecondaRata then rataSemestrale else 0
+
 /-- @fonte tu_tributi_minori 52 5
 Semester instalments in advance by 31 January and 31 July; optional quarterly
 instalments (31 January, 30 April, 31 July, 31 October) each increased by
@@ -75,6 +82,15 @@ def scadenzeCanone (anno : Nat) : ModalitaCanone → List (Data × Euro)
       let r := canoneAnnuo / 4 + canoneAnnuo / 4 / 25
       [(⟨anno, 1, 31⟩, r), (⟨anno, 4, 30⟩, r), (⟨anno, 7, 31⟩, r), (⟨anno, 10, 31⟩, r)]
   | .dueSemestriInsieme => [(⟨anno, 1, 31⟩, 2 * rataSemestrale - rataSemestrale / 25)]
+
+/-- @fonte tu_tributi_minori 52 3
+@fonte tu_tributi_minori 55 1
+Tacit renewal: a subscriber of the previous year owes, without notice, the
+canone of `anno` at the c. 1 amount in the chosen way (and, for electricity
+customers, art. 53); since 2016 the «suggellamento» cancellation is no longer
+available to stop the renewal. -/
+def canoneRinnovo (abbonatoAnnoPrecedente : Bool) (anno : Nat) (m : ModalitaCanone) : List (Data × Euro) :=
+  if dovutoAnnoSuccessivo abbonatoAnnoPrecedente then scadenzeCanone anno m else []
 
 theorem trimestrale_es : (scadenzeCanone 2027 .trimestrale).map (·.2) = [2340, 2340, 2340, 2340] := by decide
 
@@ -150,12 +166,21 @@ def esenteOver75 (anno : Nat) (o : Over75) : Bool :=
   anno ≥ 2020 && o.eta ≥ 75 && o.redditoProprioEConiuge ≤ 800000 && !o.conviventiConReddito &&
     o.apparecchioTelevisivoResidenza
 
+/-- Managers listed in art. 54-quater c. 2. -/
+inductive GestoreCentro
+  | etsNonCommerciale | promozioneSociale | fondazioneOPatronato | volontariato
+  | altroPubblicoOPrivato | altro
+  deriving DecidableEq, Repr
+
 /-- Facts about a senior citizens' social centre. -/
 structure CentroAnziani where
-  /-- c. 2: managed by a non-commercial Third-sector body, social-promotion
-  body, foundation, patronato, volunteer organisation, or other public or
-  private body with L. 328/2000 aims of socialisation of the elderly -/
-  gestoreQualificato : Bool
+  /-- c. 2: who manages the centre -/
+  gestore : GestoreCentro
+  /-- c. 2: the manager's aims fall within the L. 328/2000 integrated system of
+  social services -/
+  finalitaL328 : Bool
+  /-- c. 2: in particular, aimed at socialisation and integration of the elderly -/
+  finalitaSocializzazioneAnziani : Bool
   apparecchiAscoltoCollettivo : Bool
   attivitaOccasionaleInAttuazioneFinalita : Bool
   /-- c. 3: request to Ufficio Canone TV with documentation -/
@@ -166,7 +191,8 @@ structure CentroAnziani where
 /-- @fonte tu_tributi_minori 54-quater 2
 The exemption goes to centres managed by the bodies listed, whose aims fall in
 L. 328/2000 and are aimed at socialisation and integration of the elderly. -/
-def centroQualificato (c : CentroAnziani) : Bool := c.gestoreQualificato
+def centroQualificato (c : CentroAnziani) : Bool :=
+  c.gestore != .altro && c.finalitaL328 && c.finalitaSocializzazioneAnziani
 
 /-- @fonte tu_tributi_minori 54-quater 3
 Requests: for the canone, to Ufficio Canone TV with documentation of the
@@ -199,6 +225,13 @@ def suggellamentoAmmesso (dataDenuncia : Data) : Bool := dataDenuncia.lt ⟨2016
 Private-use canoni not paid on time are paid «secondo le modalita' di cui
 all'articolo 53». -/
 def canoneArretratoInBolletta (nonCorrispostoAScadenza : Bool) : Bool := nonCorrispostoAScadenza
+
+/-- @fonte tu_tributi_minori 56 1
+How an overdue private-use canone of `anno` is paid: in the art. 53 way,
+i.e. by instalments charged on the electricity bills (deemed due on the first
+of the months January–October). -/
+def versamentoArretrato (nonCorrispostoAScadenza : Bool) (anno : Nat) (arretrato : Euro) : List (Data × Euro) :=
+  if canoneArretratoInBolletta nonCorrispostoAScadenza then rateBolletta anno arretrato else []
 
 /-- @fonte tu_tributi_minori 56 2
 Coercive collection of unpaid canoni and sanctions by the Agenzia delle
@@ -235,7 +268,9 @@ def rinnovoLocalePubblico (anno : Nat) (disdetta : Option Data) : Bool :=
 
 /-- @fonte tu_tributi_minori 58 4
 Artt. 56, 57 and TU adempimenti art. 332 also apply to apparatus in public
-places. -/
+places. @parziale only the art. 57 privileges are carried over here; the
+renvoi to art. 56 (collection) and to TU adempimenti art. 332 is not
+re-encoded. -/
 def privilegiLocalePubblico : List Privilegio := privilegiCanone
 
 /-! ## Art. 59 — Trattenuta sulla pensione -/

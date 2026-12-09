@@ -427,6 +427,18 @@ Untaxed permanent passes are valid only with the stamp of the assessing
 office. -/
 def tesseraValida (timbroUfficio : Bool) : Bool := timbroUfficio
 
+/-- @fonte tu_tributi_minori 34 1
+@fonte tu_tributi_minori 33 1
+Taxable permanent passes of a category, given whether each bears the
+office's stamp: an unstamped pass is not a valid untaxed pass, so it is
+taxed; stamped ones are untaxed up to the quota (art. 33 contingent or art.
+32 percentage). -/
+def tessereTassabiliConTimbro (timbri : List Bool) (quotaEsente : Nat) : Nat :=
+  let valide := (timbri.filter tesseraValida).length
+  (timbri.length - valide) + (valide - quotaEsente)
+
+theorem tessera_senza_timbro_tassata : tessereTassabiliConTimbro [false, true] 5 = 1 := by decide
+
 /-- @fonte tu_tributi_minori 34 2
 In the art. 32 and 33 quotas, passes to authorities with special duties and
 those of TU adempimenti art. 328 are not counted. -/
