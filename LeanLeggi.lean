@@ -62,6 +62,7 @@ import LeanLeggi.Codice.ImposteRedditi.Art046_054
 import LeanLeggi.Codice.ImposteRedditi.Art055_063
 import LeanLeggi.Codice.ImposteRedditi.Art064_075
 import LeanLeggi.Codice.ImposteRedditi.Art076_080
+import LeanLeggi.Codice.ImposteRedditi.AnomalieA
 import LeanLeggi.Codice.ImposteRedditi.Art081_093
 import LeanLeggi.Codice.ImposteRedditi.Art094_100
 import LeanLeggi.Codice.ImposteRedditi.Art101_104
