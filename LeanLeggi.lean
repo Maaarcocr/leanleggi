@@ -5,7 +5,10 @@ import LeanLeggi.Findings
 import LeanLeggi.Sistema.IrpefTeoremi
 import LeanLeggi.Sistema.Ravvedimento
 import LeanLeggi.Sistema.Stranezze
+import LeanLeggi.Codice.Adempimenti.Allegato2
+import LeanLeggi.Codice.Adempimenti.AllegatoI
 import LeanLeggi.Codice.Adempimenti.AnomalieA
+import LeanLeggi.Codice.Adempimenti.AnomalieAllegati
 import LeanLeggi.Codice.Adempimenti.AnomalieB
 import LeanLeggi.Codice.Adempimenti.Art001_018
 import LeanLeggi.Codice.Adempimenti.Art019_031
@@ -57,7 +60,16 @@ import LeanLeggi.Codice.GiustiziaTributaria.Art096_102
 import LeanLeggi.Codice.GiustiziaTributaria.Art103_118
 import LeanLeggi.Codice.GiustiziaTributaria.Art119_131
 import LeanLeggi.Codice.GiustiziaTributaria.VocabolarioA
+import LeanLeggi.Codice.ImposteRedditi.AllegatoA
+import LeanLeggi.Codice.ImposteRedditi.AllegatoC
+import LeanLeggi.Codice.ImposteRedditi.AllegatoD
+import LeanLeggi.Codice.ImposteRedditi.AllegatoE
+import LeanLeggi.Codice.ImposteRedditi.AllegatoF
+import LeanLeggi.Codice.ImposteRedditi.AllegatoG
+import LeanLeggi.Codice.ImposteRedditi.AllegatoH
+import LeanLeggi.Codice.ImposteRedditi.AllegatoI
 import LeanLeggi.Codice.ImposteRedditi.AnomalieA
+import LeanLeggi.Codice.ImposteRedditi.AnomalieAllegati
 import LeanLeggi.Codice.ImposteRedditi.AnomalieB
 import LeanLeggi.Codice.ImposteRedditi.AnomalieC
 import LeanLeggi.Codice.ImposteRedditi.AnomalieD
@@ -172,6 +184,7 @@ import LeanLeggi.Codice.TributiMinori.Art051_061
 import LeanLeggi.Codice.TributiMinori.Art062_082
 import LeanLeggi.Codice.TributiMinori.Art083_100
 import LeanLeggi.Codice.TributiMinori.VocabolarioA
+import LeanLeggi.Codice.Versamenti.AllegatiAB
 import LeanLeggi.Codice.Versamenti.AnomalieA
 import LeanLeggi.Codice.Versamenti.AnomalieB
 import LeanLeggi.Codice.Versamenti.Art001_010
