@@ -249,12 +249,36 @@ exempt, unless a producer, transformer or trader has opted for taxation
 def oroEsente (oro : FormaOro) (cedenteQualificatoConOpzione : Bool) : Bool :=
   oroDaInvestimento oro && !cedenteQualificatoConOpzione
 
+/-- A Third-sector entity qualifies for the exemptions of art. 37 c. 1 o), u),
+v), ee) unless it is a social enterprise in one of the company forms of book V,
+title V, of the civil code («escluse le imprese sociali costituite nelle forme
+di cui al libro V, titolo V, del codice civile»). -/
+def etsQualificato (ets impresaSocialeSocietaria : Bool) : Bool :=
+  ets && !impresaSocialeSocietaria
+
+/-- Recipients of free supplies under art. 37 c. 1 o). -/
+inductive DestinatarioO
+  | entePubblico
+  /-- recognised association or foundation; `soloFinalitaElencate` = its aims
+  are exclusively welfare, charity, education, instruction, study or research -/
+  | associazioneOFondazioneRiconosciuta (soloFinalitaElencate : Bool)
+  /-- Third-sector entity; `impresaSocialeSocietaria` as in `etsQualificato` -/
+  | ets (impresaSocialeSocietaria : Bool)
+  | altro
+  deriving DecidableEq, Repr
+
 /-- @fonte tu_iva 37 1 o
 Free supplies (art. 5 c. 2 d)) to public bodies, recognised associations or
-foundations exclusively for welfare, charity, education, study or research,
-and to Third-sector entities (not company-form social enterprises). -/
-def esenteO (cessioneGratuita destinatarioQualificato : Bool) : Bool :=
-  cessioneGratuita && destinatarioQualificato
+foundations «aventi esclusivamente finalità di assistenza, beneficenza,
+educazione, istruzione, studio o ricerca scientifica», and to Third-sector
+entities (not company-form social enterprises). -/
+def esenteO (cessioneGratuita : Bool) (d : DestinatarioO) : Bool :=
+  cessioneGratuita &&
+    match d with
+    | .entePubblico => true
+    | .associazioneOFondazioneRiconosciuta f => f
+    | .ets s => etsQualificato true s
+    | .altro => false
 
 /-- @fonte tu_iva 37 1 p
 Free supplies to populations hit by declared natural disasters (l. 996/1970,
@@ -297,23 +321,48 @@ party. Returns the exempt amount of the stay. -/
 def esenteT (p : PrestazioneSanitaria) : Bool :=
   p.professioneSanitaria && (!p.chirurgiaEstetica || p.attestazioneTerapeutica)
 
-def quotaRicoveroEsente (corrispettivoRicovero corrispettivoAlTerzo : Euro) (acquistoEsenteT : Bool) : Euro :=
-  if acquistoEsenteT then min corrispettivoRicovero corrispettivoAlTerzo else 0
+def quotaRicoveroEsente (corrispettivoRicovero corrispettivoAlTerzo : Euro) (acquistoEsenteT : Bool)
+    (erogatoreLetteraU : Bool := false) : Euro :=
+  if acquistoEsenteT && !erogatoreLetteraU then min corrispettivoRicovero corrispettivoAlTerzo else 0
+
+/-- Providers of hospitalisation and care under art. 37 c. 1 u). -/
+inductive ErogatoreU
+  | enteOspedaliero
+  /-- clinic or nursing home; `convenzionata` = under agreement with the SSN -/
+  | clinicaOCasaDiCura (convenzionata : Bool)
+  /-- mutual-aid society; `personalitaGiuridica` = it has legal personality -/
+  | societaMutuoSoccorso (personalitaGiuridica : Bool)
+  | ets (impresaSocialeSocietaria : Bool)
+  /-- spa establishment (only for «prestazioni di cura») -/
+  | stabilimentoTermale
+  | altro
+  deriving DecidableEq, Repr
 
 /-- @fonte tu_iva 37 1 u
-Hospitalisation and care by hospitals, contracted clinics, mutual aid
-societies with legal personality, Third-sector entities (not company-form
-social enterprises), including medicines and board; spa cures. -/
-def esenteU (soggettoQualificato : Bool) : Bool := soggettoQualificato
+Hospitalisation and care («ricovero e cura», including medicines, medical
+devices and board) by hospitals, contracted clinics and nursing homes,
+mutual-aid societies with legal personality, Third-sector entities (not
+company-form social enterprises); and care services («prestazioni di cura»)
+by spa establishments. -/
+def esenteU (e : ErogatoreU) (ricoveroECura prestazioneDiCura : Bool) : Bool :=
+  match e with
+  | .enteOspedaliero => ricoveroECura
+  | .clinicaOCasaDiCura c => c && ricoveroECura
+  | .societaMutuoSoccorso p => p && ricoveroECura
+  | .ets s => etsQualificato true s && ricoveroECura
+  | .stabilimentoTermale => prestazioneDiCura
+  | .altro => false
 
 /-- @fonte tu_iva 37 1 v
 Education and training by publicly recognised schools or Third-sector
 entities, incl. board, lodging and books from annexed institutions, and private
 lessons on school/university subjects; not driving lessons for B and C1
 licences. c. 6 extends it to university colleges (l. 296/2006 c. 603). -/
-def esenteV (didatticaRiconosciuta lezionePrivataMaterieScolastiche scuolaGuidaBC1
-    collegioUniversitario : Bool) : Bool :=
-  (didatticaRiconosciuta || lezionePrivataMaterieScolastiche || collegioUniversitario) &&
+def esenteV (prestazioneEducativaODidattica istitutoRiconosciutoPA ets impresaSocialeSocietaria
+    lezionePrivataMaterieScolastiche scuolaGuidaBC1 collegioUniversitario : Bool) : Bool :=
+  ((prestazioneEducativaODidattica &&
+      (istitutoRiconosciutoPA || etsQualificato ets impresaSocialeSocietaria || collegioUniversitario)) ||
+    lezionePrivataMaterieScolastiche) &&
     !scuolaGuidaBC1
 
 /-- The remaining unconditional exemptions of art. 37 c. 1. -/
@@ -360,8 +409,11 @@ addicts, AIDS patients, minors, migrants, homeless, asylum seekers, prisoners,
 trafficked women, by public-law bodies, recognised health institutions (art. 41
 l. 833/1978), social-welfare bodies or Third-sector entities (not
 company-form social enterprises). -/
-def esenteEE (destinatarioElencato erogatoreQualificato : Bool) : Bool :=
-  destinatarioElencato && erogatoreQualificato
+def esenteEE (destinatarioElencato : Bool) (organismoDirittoPubblico istituzioneSanitariaArt41
+    enteAssistenzaSociale ets impresaSocialeSocietaria : Bool) : Bool :=
+  destinatarioElencato &&
+    (organismoDirittoPubblico || istituzioneSanitariaArt41 || enteAssistenzaSociale ||
+      etsQualificato ets impresaSocialeSocietaria)
 
 /-- @fonte tu_iva 37 1 ff
 Services of the compagnie barracellari. -/
@@ -380,11 +432,12 @@ def esenteHH (impresaPesca inPorto primaDiConsegna : Bool) : Bool :=
 
 /-- @fonte tu_iva 37 2
 Services by consortia (incl. consortium companies and cooperatives) to members
-whose deduction percentage (art. 57, also via art. 94) was «non superiore al
-10 per cento» in the previous three calendar years, if the fees do not exceed
+«costituiti tra soggetti» whose deduction percentage (art. 57, also via art.
+94) was «non superiore al 10 per cento» in the previous three calendar years
+(one list of three yearly percentages per member), if the fees do not exceed
 the attributable costs. -/
-def consorzioEsente (percentualiTriennio : List Nat) (corrispettivi costi : Euro) : Bool :=
-  percentualiTriennio.length == 3 && percentualiTriennio.all (· ≤ 10) && corrispettivi ≤ costi
+def consorzioEsente (percentualiTriennioSoci : List (List Nat)) (corrispettivi costi : Euro) : Bool :=
+  percentualiTriennioSoci.all (fun p => p.length == 3 && p.all (· ≤ 10)) && corrispettivi ≤ costi
 
 /-- @fonte tu_iva 37 3
 Supplies to a platform deemed buyer and reseller under art. 7 c. 1 a) are
@@ -404,7 +457,7 @@ def esenteRaccoltaApparecchi (raccoltaApparecchi110c6 : Bool) : Bool := esenteF 
 
 /-- @fonte tu_iva 37 6
 University colleges (art. 1 c. 603 l. 296/2006) get the v) exemption. -/
-def esenteCollegioUniversitario : Bool := esenteV false false false true
+def esenteCollegioUniversitario : Bool := esenteV true false false false false false true
 
 /-- @fonte tu_iva 37 7
 Specific forensic-medicine services are under the ordinary regime from the

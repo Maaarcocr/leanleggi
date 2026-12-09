@@ -255,9 +255,77 @@ inductive OperazioneNonCommerciale
   | e_organiCostituzionali | f_ticketSanitari
   deriving DecidableEq, Repr
 
+/-- Who carries out an operation, for art. 3 c. 6. -/
+inductive OperatoreC6
+  /-- State, regions, provinces, municipalities, other public-law entities -/
+  | entePubblico
+  | bancaDItalia
+  /-- military administrations or police corps -/
+  | amministrazioneMilitareOPolizia
+  /-- consortia or cooperatives -/
+  | consorzioOCooperativa
+  /-- political party represented in national or regional assemblies -/
+  | partitoRappresentato
+  /-- Presidency of the Republic, Senate, Chamber, Constitutional Court -/
+  | organoCostituzionale
+  /-- local health units and hospital companies of the national health service -/
+  | aslOAziendaOspedaliera
+  | altro
+  deriving DecidableEq, Repr
+
+/-- Facts on one operation for art. 3 c. 6. -/
+structure FattiC6 where
+  operatore : OperatoreC6
+  /-- a) within an activity of public authority -/
+  pubblicaAutorita : Bool := false
+  /-- b) operation on gold or foreign currency, deposits included -/
+  oroOValute : Bool := false
+  /-- c) canteens or shops reserved to own staff and to staff of the parent
+  Ministry admitted for service reasons -/
+  mensaSpaccioRiservato : Bool := false
+  /-- d) mutual guarantees or quality-control services (quality marks
+  included) to member or partner firms -/
+  garanzieOControlloQualitaASoci : Bool := false
+  /-- d) supply made at a propaganda event -/
+  manifestazionePropagandistica : Bool := false
+  /-- e) in pursuit of institutional aims -/
+  finalitaIstituzionali : Bool := false
+  /-- f) health service subject to a co-payment (ticket) -/
+  prestazioneSanitariaConTicket : Bool := false
+
 /-- @fonte tu_iva 3 6
-«Non sono invece considerate attività commerciali» operations a)–f). -/
-def nonCommercialeC6 (_ : OperazioneNonCommerciale) : Bool := true
+«Non sono invece considerate attività commerciali» a) operations of public
+entities «nell'ambito di attività di pubblica autorità»; b) gold and foreign
+currency operations of the Banca d'Italia; c) canteens and shops of military
+and police administrations reserved to their staff; d) mutual guarantees and
+quality-control services of consortia/cooperatives to members, and supplies
+at propaganda events of parties represented in national and regional
+assemblies; e) supplies of the constitutional bodies for institutional aims;
+f) ticket-bearing health services of ASL and hospital companies. Returns the
+letter that applies, if any. -/
+def letteraC6 (f : FattiC6) : Option OperazioneNonCommerciale :=
+  match f.operatore with
+  | .entePubblico => if f.pubblicaAutorita then some .a_pubblicaAutorita else none
+  | .bancaDItalia => if f.oroOValute then some .b_oroValuteBancaItalia else none
+  | .amministrazioneMilitareOPolizia =>
+      if f.mensaSpaccioRiservato then some .c_menseMilitariPolizia else none
+  | .consorzioOCooperativa =>
+      if f.garanzieOControlloQualitaASoci then some .d_garanzieMutualisticheConsorzi else none
+  | .partitoRappresentato =>
+      if f.manifestazionePropagandistica then some .d_manifestazioniPartiti else none
+  | .organoCostituzionale =>
+      if f.finalitaIstituzionali then some .e_organiCostituzionali else none
+  | .aslOAziendaOspedaliera =>
+      if f.prestazioneSanitariaConTicket then some .f_ticketSanitari else none
+  | .altro => none
+
+/-- @fonte tu_iva 3 6
+The operation is not commercial when one of the letters a)–f) applies. -/
+def nonCommercialeC6 (f : FattiC6) : Bool := (letteraC6 f).isSome
+
+theorem nonCommercialeC6_ex :
+    nonCommercialeC6 { operatore := .entePubblico, pubblicaAutorita := true } = true ∧
+    nonCommercialeC6 { operatore := .entePubblico } = false := by decide
 
 /-- Facts for art. 3 c. 7 a). -/
 structure GodimentoBeni where
@@ -908,8 +976,9 @@ def omaggioNonImponibile (e : EmittenteOmaggio) (entroContingenteDM : Bool)
 /-- @fonte tu_iva 10 6
 c. 3 first period does not apply to private use or free provision to staff of
 a) road vehicles whose input tax was deducted at the art. 58 c. 1 c)
-percentage; b) mobile terminals and services when deducted tax did not exceed
-the non-business use share. -/
+percentage; b) mobile terminals and services when the deducted share did not exceed the
+share of use for purposes other than those of art. 56 c. 4 second period
+(i.e. the business-use share). -/
 def esclusoC6 (veicoloDetrazioneArt58c1c : Bool) (cellulare : Bool)
     (quotaDetrattaPct quotaUsoImpresaPct : Nat) : Bool :=
   veicoloDetrazioneArt58c1c || (cellulare && quotaDetrattaPct ≤ quotaUsoImpresaPct)
