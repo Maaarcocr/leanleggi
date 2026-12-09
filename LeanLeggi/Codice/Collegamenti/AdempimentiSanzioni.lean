@@ -106,16 +106,48 @@ theorem anniArt22_valore : anniArt22 = 5 := by decide
 /-- @fonte tu_adempimenti 294 4
 @collega tu_sanzioni 22 1
 @collega tu_adempimenti 294 2
-«i termini di cui all'articolo 22 … sono raddoppiati» for art. 58 violations on
-c. 2 assets: the art. 22 term and the presumption are both computed. Returns
-the deadline for the sanction act. -/
-def termineSanzioneParadisiC (annoViolazione : Nat) (presunzione : Bool) : Sanzioni.Data :=
+«Per le violazioni di cui all'articolo 58, commi 1 e 2, riferite agli
+investimenti e alle attivita' … di cui al comma 2, i termini di cui
+all'articolo 22 … sono raddoppiati»: the art. 22 term is read off its
+encoding and doubled when the violation concerns c. 2 assets
+(`attivitaComma2`: held in a black-list State and not declared under art.
+58). Unlike art. 294 c. 3, c. 4 does not hinge on the presumption: proof to
+the contrary rebuts the presumed income, not the doubling of the sanction
+term. Returns the deadline for the sanction act.
+
+Fixed (review): the docstring claimed the presumption was computed, while it
+was a bare input, and the doubling was keyed to the presumption (lost on
+proof to the contrary) instead of to the c. 2 assets; see
+`termineSanzioneParadisiFattiC` for the computed flag. -/
+def termineSanzioneParadisiC (annoViolazione : Nat) (attivitaComma2 : Bool) : Sanzioni.Data :=
   Sanzioni.termineDecadenza annoViolazione
-    (some (Sanzioni.Data.fineAnno (annoViolazione + ParteB.terminiRaddoppiati anniArt22 presunzione)))
+    (some (Sanzioni.Data.fineAnno (annoViolazione + ParteB.terminiRaddoppiati anniArt22 attivitaComma2)))
 
 theorem termineSanzioneParadisiC_eq (a : Nat) (p : Bool) :
     termineSanzioneParadisiC a p = Sanzioni.termineDecadenza a
       (some (Sanzioni.Data.fineAnno (a + ParteB.terminiRaddoppiati anniArt22 p))) := rfl
+
+/-- @fonte tu_adempimenti 294 4
+@collega tu_adempimenti 294 2
+@collega tu_adempimenti 58 1
+@collega tu_sanzioni 22 1
+The c. 4 term with the c. 2 assets computed: held in a black-list State and
+not declared although art. 58 (with the art. 60 exemptions) required it. -/
+def termineSanzioneParadisiFattiC (annoViolazione : Nat) (statoBlackList : Bool) (a : AttivitaEstera)
+    (lavoroEstero residenzaDaAccordi inPeriodo frontaliere nelPaeseDiLavoro dichiarata : Bool) : Sanzioni.Data :=
+  termineSanzioneParadisiC annoViolazione
+    (statoBlackList && CollegamentiB.violazioneArt58 a lavoroEstero residenzaDaAccordi inPeriodo frontaliere
+      nelPaeseDiLavoro dichiarata)
+
+/-- The doubled term survives the proof to the contrary that defeats the
+presumption of c. 2. -/
+theorem termineSanzioneParadisi_senza_presunzione (anno : Nat) (a : AttivitaEstera) (p q r s t : Bool)
+    (h : CollegamentiB.violazioneArt58 a p q r s t false = true) :
+    CollegamentiB.presuntoRedditoSottrattoC true a p q r s t false true = false ∧
+    termineSanzioneParadisiFattiC anno true a p q r s t false = termineSanzioneParadisiC anno true := by
+  constructor
+  · simp [CollegamentiB.presuntoRedditoSottrattoC, ParteB.presuntoRedditoSottratto, presunzione]
+  · simp [termineSanzioneParadisiFattiC, h]
 
 example : termineSanzioneParadisiC 2026 true = ⟨2036, 12, 31⟩ ∧
     termineSanzioneParadisiC 2026 false = Sanzioni.termineDecadenza 2026 none := by decide
