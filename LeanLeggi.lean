@@ -46,10 +46,22 @@ import LeanLeggi.Codice.Adempimenti.Art314_338
 import LeanLeggi.Codice.Adempimenti.Art339_347
 import LeanLeggi.Codice.Adempimenti.Art348_363
 import LeanLeggi.Codice.Adempimenti.Art364_368
+import LeanLeggi.Codice.Adempimenti.CollegamentiA
+import LeanLeggi.Codice.Adempimenti.CollegamentiB
 import LeanLeggi.Codice.Adempimenti.VocabolarioA
 import LeanLeggi.Codice.Adempimenti.VocabolarioB
 import LeanLeggi.Codice.Base
+import LeanLeggi.Codice.Collegamenti.AdempimentiIvaRegistro
+import LeanLeggi.Codice.Collegamenti.AdempimentiRedditi
+import LeanLeggi.Codice.Collegamenti.AdempimentiSanzioni
+import LeanLeggi.Codice.Collegamenti.AdempimentiVersamenti
+import LeanLeggi.Codice.Collegamenti.ImposteRedditi
+import LeanLeggi.Codice.Collegamenti.Iva
+import LeanLeggi.Codice.Collegamenti.RegistroMinoriA
 import LeanLeggi.Codice.Collegamenti.SanzioniGiustiziaA
+import LeanLeggi.Codice.Collegamenti.VersamentiAdempimentiIva
+import LeanLeggi.Codice.Collegamenti.VersamentiRedditi
+import LeanLeggi.Codice.Collegamenti.VersamentiSanzioni
 import LeanLeggi.Codice.GiustiziaTributaria.AnomalieA
 import LeanLeggi.Codice.GiustiziaTributaria.AnomalieAllegati
 import LeanLeggi.Codice.GiustiziaTributaria.Art001_012
@@ -126,6 +138,9 @@ import LeanLeggi.Codice.ImposteRedditi.Art340_347
 import LeanLeggi.Codice.ImposteRedditi.Art348_360
 import LeanLeggi.Codice.ImposteRedditi.Art361_370
 import LeanLeggi.Codice.ImposteRedditi.Art371_377
+import LeanLeggi.Codice.ImposteRedditi.CollegamentiA
+import LeanLeggi.Codice.ImposteRedditi.CollegamentiB
+import LeanLeggi.Codice.ImposteRedditi.CollegamentiC
 import LeanLeggi.Codice.ImposteRedditi.VocabolarioA
 import LeanLeggi.Codice.ImposteRedditi.VocabolarioB
 import LeanLeggi.Codice.ImposteRedditi.VocabolarioC
@@ -158,6 +173,8 @@ import LeanLeggi.Codice.Iva.Art149_151
 import LeanLeggi.Codice.Iva.Art152_157
 import LeanLeggi.Codice.Iva.Art158_168
 import LeanLeggi.Codice.Iva.Art169_171
+import LeanLeggi.Codice.Iva.CollegamentiA
+import LeanLeggi.Codice.Iva.CollegamentiB
 import LeanLeggi.Codice.Iva.TabellaA_Parte1
 import LeanLeggi.Codice.Iva.TabellaA_Parte2
 import LeanLeggi.Codice.Iva.TabellaA_Parte3
@@ -187,6 +204,7 @@ import LeanLeggi.Codice.Registro.Art132_151
 import LeanLeggi.Codice.Registro.Art152_170
 import LeanLeggi.Codice.Registro.Art171_190
 import LeanLeggi.Codice.Registro.Art191_205
+import LeanLeggi.Codice.Registro.CollegamentiA
 import LeanLeggi.Codice.Registro.VocabolarioA
 import LeanLeggi.Codice.Sanzioni.AnomalieA
 import LeanLeggi.Codice.Sanzioni.Art001_013
@@ -214,6 +232,7 @@ import LeanLeggi.Codice.TributiMinori.Art038_050
 import LeanLeggi.Codice.TributiMinori.Art051_061
 import LeanLeggi.Codice.TributiMinori.Art062_082
 import LeanLeggi.Codice.TributiMinori.Art083_100
+import LeanLeggi.Codice.TributiMinori.CollegamentiA
 import LeanLeggi.Codice.TributiMinori.VocabolarioA
 import LeanLeggi.Codice.Versamenti.AllegatiAB
 import LeanLeggi.Codice.Versamenti.AnomalieA
@@ -234,5 +253,7 @@ import LeanLeggi.Codice.Versamenti.Art177_191
 import LeanLeggi.Codice.Versamenti.Art192_208
 import LeanLeggi.Codice.Versamenti.Art209_222
 import LeanLeggi.Codice.Versamenti.Art223_243
+import LeanLeggi.Codice.Versamenti.CollegamentiA
+import LeanLeggi.Codice.Versamenti.CollegamentiB
 import LeanLeggi.Codice.Versamenti.VocabolarioA
 import LeanLeggi.Codice.Versamenti.VocabolarioB

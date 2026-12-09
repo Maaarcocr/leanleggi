@@ -151,3 +151,28 @@ The 25 annexes (1,300 items) are encoded in `Codice/<Act>/Allegato*.lean`, `Tabe
 - **Tributi minori allegato 3** (financial transaction tax): brackets «0-2,5» and «2,5-5» share their bound; row 1 omits «warrants», so a warrant on an index pays 100 € against 7,50 € for a covered warrant.
 - **Tributi minori allegato 5**: A.1 charges 4 € for an income certificate that the exemption paragraph frees; A.2 charges 25 € for access that L. 241/1990 access exempts; C.3 with art. 97 c.2 doubles twice for the same out-of-hours fact.
 - **EU company lists** (redditi allegato A, versamenti allegati A–B): UK entries dead letter (art. 53 c.4 a) and art. 188 require EU residence); versamenti A p) «aktieboag» (not a Swedish form; «aktiebolag» is thus excluded); «Körperschaftsteuer» vs «Körperschaftssteuer» across the two acts; Normattiva corrupts Hungarian names («felel6ssegu»); tabella 1 updates itself automatically, tabella 2 does not.
+
+## Cross-provision anomalies found while wiring the acts together
+
+The links between provisions are now real (`@collega` tags; `Codice/*/Collegamenti*.lean`, `Codice/Collegamenti/`; inventory in `data/collegamenti/*.tsv`: 432 wired, 287 external, 44 discretion, 185 kept with reasons). Proved conflicts:
+
+- **TU redditi art. 10 i) ↔ art. 53 c.2 a)**: each counts the other's payments against the same cap, so two payments of 3,000 € get 1,230.40 € of relief against one cap of 3,615.20 €.
+- **TU redditi art. 104 c.1 ↔ art. 109 c.1**: the base of the cap depends on itself (circular).
+- **TU redditi art. 362**: its 35 % / 42 % use cap makes the art. 93 80 % limit inert.
+- **TU IVA art. 64 c.8 vs art. 171**: c.8 applies «alle operazioni effettuate fino al 31 dicembre 2026», the TU applies from 1 Jan 2027, so the art. 64 c.6 e)–i) reverse charge can never apply.
+- **TU IVA art. 65 c.6 vs TU versamenti art. 38 c.1**: split payment for business services to PA-controlled companies applies in 2027 and stops from 2028, when the new 0.5 % withholding starts.
+- **TU IVA art. 159 c.1 b) vs TU redditi art. 232**: «la minor soglia stabilita dall'articolo 232» never arises (art. 232 says 85,000 too).
+- **TU adempimenti art. 23 c.1 vs TU redditi art. 154 c.2**: opposite presumptions of prevailing activity for the same non-commercial entity.
+- **TU adempimenti art. 293 c.7 vs art. 294 c.3**: «ridotti di due anni» and «raddoppiati» give 6 or 8 years depending on the order.
+- **TU adempimenti art. 354 vs TU versamenti art. 96**: a first instalment 5 days late voids the settlement under one and is a forgiven «lieve inadempimento» under the other.
+- **TU adempimenti art. 160 c.1 a)**: bounded by art. 18 c.1, which now covers only crypto transfers.
+- **TU versamenti art. 74 c.2, 49 c.4**: cite «articolo 10, comma 2» of TU sanzioni, which has one comma.
+- **TU versamenti art. 217 c.2**: needs an art. 211 c.2 communication that exists only for quotas from 2025; art. 217 covers 2000–2024.
+- **TU versamenti art. 178 c.2 ↔ 177 c.1 c)**: circular (177 requires the 178 mortgage already registered).
+- **TU versamenti art. 7 c.9**: the special 2 M€ limit equals the ordinary one.
+- **TU registro 19 c.1 e) ↔ TU adempimenti 303 c.1**: the five-year term restarts from its own expiry.
+- **TU registro 47 c.5 vs TU adempimenti 299 c.10**: home sales outside 299 c.10 are left with only the stated price.
+- **TU sanzioni 96 c.2 ↔ 98 c.3**: circular references.
+- **TU sanzioni 7 c.4 vs settlement floors**: definizione and conciliazione can cost more than a sanction reduced «fino alla metà del minimo».
+- **TU sanzioni art. 27**: a return filed ≤ 30 days late can be punished more than one within 120 days.
+- **TU giustizia 129 c.3 vs 63 cc.2, 4**: paper filing allowed, but the decision needs a «firma digitale» on pain of nullity; 128 c.11 «composizione monocratica» with no single judge provided; 22-ter c.7 qualifica order undetermined.
