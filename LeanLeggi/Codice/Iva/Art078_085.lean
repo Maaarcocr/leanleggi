@@ -133,11 +133,13 @@ structure Esercente where
 From 1 January 2020 (from 1 July 2019 if volume d'affari > 400,000 euro) art. 81
 operators store and transmit daily takings data, replacing the art. 87 c. 1
 records; 2019 options made by 31 Dec 2018 remain valid; decree exemptions by
-type of activity. Returns the start date (yyyymmdd) of the obligation. -/
+type of activity. Returns the start date (yyyymmdd) of the obligation (an
+option made by 31 Dec 2018 binds from 1 January 2019). -/
 def decorrenzaCorrispettivi (e : Esercente) : Option Nat :=
   if !e.attivitaArt81 || e.esoneratoDM then none
   else if e.distributoriAutomatici then some 20170401
   else if e.carburanti then some 20180701
+  else if e.opzioneEntro2018 then some 20190101
   else if e.volumeAffari > 40000000 then some 20190701
   else some 20200101
 

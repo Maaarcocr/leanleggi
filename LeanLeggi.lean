@@ -116,6 +116,7 @@ import LeanLeggi.Codice.Iva.Art068_071
 import LeanLeggi.Codice.Iva.Art072_075
 import LeanLeggi.Codice.Iva.Art076_077
 import LeanLeggi.Codice.Iva.Art078_085
+import LeanLeggi.Codice.Iva.AnomalieA
 import LeanLeggi.Codice.Iva.Art086_095
 import LeanLeggi.Codice.Iva.Art096_106
 import LeanLeggi.Codice.Iva.Art108_116
