@@ -1059,8 +1059,12 @@ def numeroSezioniSecondo (adeguamentoDM : String → Option Nat) (corte : String
 /-- Art. 1 c. 4 with tabella B supplied: members of a first-degree court. -/
 def organicoCortePrimo (corte : String) : Nat := ((cortePrimoPerNome corte).map organicoPrimo).getD 0
 
+/-- Art. 1 c. 4 with tabella B supplied: members of a second-degree court. -/
+def organicoCorteSecondo (corte : String) : Nat := ((corteSecondoPerNome corte).map organicoSecondo).getD 0
+
 theorem sezioni_milano : numeroSezioniPrimo (fun _ => none) "Milano" = 28 := by decide
 theorem sezioni_milano_dm : numeroSezioniPrimo (fun s => if s == "Milano" then some 30 else none) "Milano" = 30 := by decide
 theorem organico_napoli : organicoCortePrimo "Napoli" = 408 := by decide
+theorem organico_bolzano2 : organicoCorteSecondo "Bolzano (2° grado)" = 12 := by decide
 
 end LeanLeggi.Codice.GiustiziaTributaria.Allegati
