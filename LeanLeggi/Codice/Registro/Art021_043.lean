@@ -269,7 +269,10 @@ def sogliaLiberalita : Euro := 18075991
 Transfers between spouses or direct-line relatives «si presumono donazioni»
 when the value (or value-price difference) exceeds 180,759.91 euro and the
 taxes due are lower than those on a free transfer; exchanges of immovables
-are excluded up to the lower value exchanged. -/
+are excluded up to the lower value exchanged. The 180,759.91 euro threshold
+is worded for shareholdings («il valore della partecipazione»); it is applied
+here to immovable transfers too, as one reading of the sentence.
+@parziale the scope of the threshold over immovable transfers is ambiguous -/
 def presuntaDonazione (f : FattiLiberalita) : Bool :=
   let rilevante := if f.permutaImmobili then f.valore - f.minoreValorePermutato else f.valore
   f.trasferimentoImmobileOQuote && f.coniugiOLineaRetta && !f.conguaglioDivisioneOAsta
