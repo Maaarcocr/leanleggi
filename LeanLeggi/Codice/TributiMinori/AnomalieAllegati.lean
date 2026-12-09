@@ -6,12 +6,10 @@ import LeanLeggi.Codice.TributiMinori.Allegato5
 /-!
 # TU tributi erariali minori: anomalies of the annexes, as theorems
 
-Text: Normattiva, vigenza 9 Dec 2026. Beyond what is proved here: tabelle
-A–C of allegato 1, allegato 3 and tabelle A–B of allegato 5 are «Parte di
-provvedimento in formato grafico» in the source, so the references into them
-(art. 1 c. 5 «articolo 2, lettera A)» of tabella A; A.19 «artt. 4, 5, 6, 7,
-15, 17 e 24»; the notes to tabella B «servizi veterinari di cui al n. 3»)
-cannot be checked.
+Text: Normattiva, vigenza 9 Dec 2026. Tabelle A–C of allegato 1, allegato 3
+and tabelle A–B of allegato 5 are «Parte di provvedimento in formato grafico»
+in Normattiva; they are encoded from the Gazzetta Ufficiale text, and their
+anomalies proved, in `AnomalieAllegatiGU`.
 -/
 namespace LeanLeggi.Codice.TributiMinori.AnomalieAllegati
 open LeanLeggi.Codice LeanLeggi.Codice.TributiMinori LeanLeggi.Codice.TributiMinori.Allegati
