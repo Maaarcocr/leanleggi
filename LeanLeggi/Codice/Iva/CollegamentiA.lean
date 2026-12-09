@@ -635,9 +635,24 @@ def rettificaProRataC (imposta : Euro) (percentualeOperata : Int) (anno : Operaz
 
 /-- @fonte tu_iva 62 2
 @collega tu_iva 109 2
-Retail takings net of the art. 109 c. 2 reduction for their rate. -/
+Retail takings net of the art. 109 c. 2 reduction for their rate, computed
+as art. 109 c. 2 does («arrotondando … al centesimo», via `scorporoC`) for
+each recorded amount, not by truncating the fraction. -/
 def volumeAffariC (ops : List OperazioneVA) (aliquotaCorrispettivi : Int) : Euro :=
-  volumeAffari ops (aliquotaCorrispettivi, 100 + aliquotaCorrispettivi)
+  somma ((ops.filter fun o => !o.beneAmmortizzabile && !o.passaggioInterno).map fun o =>
+    if o.corrispettivoLordo then scorporoC o.importo aliquotaCorrispettivi else o.importo)
+
+/-- With no retail takings recorded gross, the wired volume equals the
+original encoding for any reduction fraction. -/
+theorem volumeAffariC_senza_corrispettivi (ops : List OperazioneVA) (a : Int)
+    (h : ∀ o ∈ ops, o.corrispettivoLordo = false) :
+    volumeAffariC ops a = volumeAffari ops (a, 100 + a) := by
+  unfold volumeAffariC volumeAffari
+  congr 1
+  apply List.map_congr_left
+  intro o ho
+  have := h o (List.mem_filter.mp ho).1
+  simp [this]
 
 /-- @fonte tu_iva 63 4
 @collega tu_iva 133 2

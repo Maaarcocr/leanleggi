@@ -466,4 +466,32 @@ theorem computoPerditeC_tetto80 :
     computoPerditeC 100 0 ⟨1000, 800, 500, 100, false⟩ true = (20, 0, 80, 60) ∧
     Adempimenti.ParteB.computoPerdite 100 0 500 true = (0, 0, 100, 60) := by decide
 
+/-- @fonte tu_adempimenti 262 4
+@collega tu_imposte_redditi 8 3
+The same rule for IRPEF taxpayers: «ai sensi degli articoli 8 e 93» also
+reaches business losses of individuals and partnerships, carried forward
+under art. 8 c. 3 (80 % of the income, in full for the first three periods
+of a new activity; none for an snc/sas after a change of control and of
+activity, art. 93 c. 3 recalled there). -/
+def perditePregresseUtilizzabiliIrpef (p : PerditeAccertamento) (maggiore : Euro)
+    (snc_sasCambio : Bool := false) : Euro :=
+  let consentite := (ImposteRedditi.riportoPerdite (p.usateInDichiarazione + p.residue)
+    (p.redditoDichiarato + maggiore) (p.nuovaAttivita && 1 ≤ p.periodo && p.periodo ≤ 3) snc_sasCambio).1
+  max 0 (min p.residue (consentite - p.usateInDichiarazione))
+
+/-- @fonte tu_adempimenti 262 4
+@collega tu_imposte_redditi 8 3
+Art. 262 c. 4 for an IRPEF business taxpayer. -/
+def computoPerditeIrpefC (maggiore perditePeriodo : Euro) (p : PerditeAccertamento) (istanza : Bool)
+    (snc_sasCambio : Bool := false) : Euro × Euro × Euro × Nat :=
+  Adempimenti.ParteB.computoPerdite maggiore perditePeriodo
+    (perditePregresseUtilizzabiliIrpef p (maggiore - min maggiore perditePeriodo) snc_sasCambio) istanza
+
+/-- The same figures as the IRES example: art. 8 c. 3 and art. 93 give the
+same 80 % cap; after an snc change of control nothing can be offset. -/
+theorem computoPerditeIrpefC_tetto80 :
+    computoPerditeIrpefC 100 0 ⟨1000, 800, 500, 100, false⟩ true =
+      computoPerditeC 100 0 ⟨1000, 800, 500, 100, false⟩ true ∧
+    perditePregresseUtilizzabiliIrpef ⟨1000, 800, 500, 100, false⟩ 100 true = 0 := by decide
+
 end LeanLeggi.Codice.Collegamenti.AdempimentiRedditi

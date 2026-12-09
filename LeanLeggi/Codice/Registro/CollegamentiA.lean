@@ -501,6 +501,28 @@ def donazioneAMisuraFissaC (e : Option Esclusione97) (dichiarazioneArt98c2 esent
 example : donazioneAMisuraFissaC (some .g_beniCulturaliArt98) true false = true
     ∧ donazioneAMisuraFissaC (some .h_titoliDebitoPubblico) false true = false := by decide
 
+/-- @fonte tu_registro 136 1 a
+@collega tu_registro 98 3
+@collega tu_registro 98 4
+«salvo quanto stabilito nei commi 3, 4 e 5 dello stesso articolo»: the
+declaration also counts when the refusal was overturned on appeal to the
+Ministry (art. 98 c. 3, «decisione di accoglimento del ricorso»), and the
+fixed measure is lost when the good is sold within five years, exported
+without authorisation, changes use without authorisation or the State's
+pre-emption duties are not met (art. 98 c. 4). Art. 98 c. 5 only names the
+competent bodies in Sicily and Trento/Bolzano. -/
+def donazioneAMisuraFissa98C (e : Option Esclusione97) (dichiarazioneArt98c2 ricorsoAccoltoArt98c3
+    decadenzaArt98c4 esentePerLegge : Bool) : Bool :=
+  if e == some .g_beniCulturaliArt98 && decadenzaArt98c4 then false
+  else donazioneAMisuraFissaC e (dichiarazioneArt98c2 || ricorsoAccoltoArt98c3) esentePerLegge
+
+theorem donazioneAMisuraFissa98C_eq (e : Option Esclusione97) (d b : Bool) :
+    donazioneAMisuraFissa98C e d false false b = donazioneAMisuraFissaC e d b := by
+  simp [donazioneAMisuraFissa98C]
+
+example : donazioneAMisuraFissa98C (some .g_beniCulturaliArt98) false true false false = true
+    ∧ donazioneAMisuraFissa98C (some .g_beniCulturaliArt98) true false true false = false := by decide
+
 /-! ## Art. 95 c. 1 ← artt. 97, 98 -/
 
 /-- A good of the estate with what artt. 97 and 98 need to decide its
