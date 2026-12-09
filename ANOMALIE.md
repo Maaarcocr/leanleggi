@@ -121,7 +121,7 @@ Proved:
 - **versamenti 214 c.6 vs c.2 b), c.10 b)** (`art214_c6_vs_c10`): start dates differ (entry into force vs 8 Aug 2024).
 - **versamenti 217 c.5** (`art217_c5_revoca_sospensione_senza_oggetto`): revocation of a suspension that c.4 b) never provides.
 - **sanzioni art. 30 note (5)** (`art30_novella_1973_non_trova_il_testo`): the amendment replaces «26 ottobre 1973», but the text says 1972, so it cannot apply as written; same for 36 c.15 (`art36c15_novella_non_trova_il_testo`).
-- **sanzioni 41-bis c.2 vs 48-bis c.1** (`riduzione_di_vs_a_un_terzo`): «ridotto di un terzo» vs «ridotta a un terzo» for the same kind of payment: 666.67 € vs 333.33 € on 1,000 €.
+- **sanzioni 41-bis c.2 vs 48-bis c.1** (`riduzione_di_vs_a_un_terzo`): «ridotto di un terzo» vs «ridotta a un terzo» for the same kind of payment: on 1,000 € unpaid, 166.67 € vs 83.33 €.
 - **giustizia 26 cc.1–2** (`censurato_eleggibile_non_elettore`): after three years a censured judge can be elected but can never vote.
 - **registro 5 c.2 vs 44 c.1** (`art5_art44_lettereDiverse`): the same exclusion lists lettera l) in one article and not the other.
 - **registro 123 c.2** (`art123c2_restoNullo`): «un terzo … due terzi … e per il resto» leaves nothing for «il resto».
