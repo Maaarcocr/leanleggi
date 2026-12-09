@@ -43,25 +43,30 @@ def quotaTassataPrevalente : TipoCoop → Int
 From the year in progress at 31 Dec 2004, for cooperatives without prevailing
 mutuality art. 263 c. 1 is limited to 30 % of net profit (23 % for consumer
 cooperatives) if allocated to an indivisible statutory reserve; art. 263 c. 3
-(10 % minimum reserve taxed) still applies. Returns the exempt share in
+(10 % of the allocation to the minimum reserve stays taxed) still applies. Returns the exempt share in
 percent. -/
 def quotaEsenteNonPrevalente (t : TipoCoop) (riservaStatutariaIndivisibile : Bool) : Int :=
   if !riservaStatutariaIndivisibile then 0
   else if t == .consumo then 23 else 30
 
 /-- Taxable profit of a cooperative, given the amount actually allocated to
-indivisible reserves (art. 263 cc. 1, 3; artt. 269–270). -/
-def utileTassato (prevalente : Bool) (t : TipoCoop) (utileNetto accantonatoIndivisibile : Euro)
-    (riservaStatutaria : Bool) : Euro :=
+indivisible reserves and, within it, to the compulsory minimum reserve
+(art. 263 cc. 1, 3; artt. 269–270). Of the exempt amount, 10 % of the
+minimum-reserve allocation stays taxed (art. 263 c. 3, recalled by both
+artt. 269 and 270). With the legal 30 % allocation this gives 43 % taxed
+for an «altra» prevailing-mutuality cooperative and 73 % without
+prevailing mutuality. -/
+def utileTassato (prevalente : Bool) (t : TipoCoop) (utileNetto accantonatoIndivisibile
+    destinatoRiservaMinima : Euro) (riservaStatutaria : Bool) : Euro :=
   let minimoTassato := if prevalente then pct utileNetto (quotaTassataPrevalente t) 100 else 0
   let esenteMax := if prevalente then utileNetto - minimoTassato
                    else pct utileNetto (quotaEsenteNonPrevalente t riservaStatutaria) 100
-  let esente := min accantonatoIndivisibile esenteMax
-  let esente := min esente (utileNetto - pct utileNetto 10 100)
+  let esente := min (max 0 accantonatoIndivisibile) esenteMax
+  let esente := max 0 (esente - pct (max 0 destinatoRiservaMinima) 10 100)
   utileNetto - esente
 
-theorem coop_altra : utileTassato true .altra 1000 1000 true = 400 := by decide
-theorem coop_non_prev : utileTassato false .altra 1000 1000 true = 700 := by decide
+theorem coop_altra : utileTassato true .altra 1000 1000 300 true = 430 := by decide
+theorem coop_non_prev : utileTassato false .altra 1000 1000 300 true = 730 := by decide
 
 /-! ## Art. 271 — Agricole e piccola pesca -/
 
@@ -111,6 +116,18 @@ def integrazioneDeducibile (retribuzione integrazione salarioCorrente : Euro) : 
 Cc. 1-3 apply only to the taxable income arising from the non-deductibility
 of IRAP. -/
 def baseAgevolata (redditoDaIndeducibilitaIRAP : Euro) : Euro := redditoDaIndeducibilitaIRAP
+
+/-- IRES of a production-and-labour cooperative combining cc. 1 and 4: the
+c. 1 exemption or halving reaches only the part of the taxable income that
+derives from the non-deductibility of IRAP; the rest is taxed ordinarily.
+`aliquota` is the IRES rate. -/
+def iresDovuta (retribuzioniSoci altriCosti redditoImponibile redditoDaIndeducibilitaIRAP : Euro)
+    (aliquota : Frazione) : Euro :=
+  let agevolato := min (max 0 redditoImponibile) (max 0 (baseAgevolata redditoDaIndeducibilitaIRAP))
+  quota (redditoImponibile - agevolato) aliquota +
+    ires retribuzioniSoci altriCosti (quota agevolato aliquota)
+
+theorem lavoro_c4 : iresDovuta 60 100 1000 200 (24, 100) = 192 := by decide
 
 /-! ## Art. 273 — Cooperative sociali -/
 

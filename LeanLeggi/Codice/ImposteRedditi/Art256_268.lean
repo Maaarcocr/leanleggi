@@ -415,9 +415,15 @@ def decadenza (riserveUsatePerPerdite distribuzioneUtiliPrimaDellaRicostituzione
   riserveUsatePerPerdite && distribuzioneUtiliPrimaDellaRicostituzione
 
 /-- @fonte tu_imposte_redditi 263 3
-C. 1 does not apply to the 10 % of annual net profit allocated to the
-compulsory minimum reserve. -/
-def quotaRiservaMinimaTassata (utileNetto : Euro) : Euro := pct utileNetto 10 100
+C. 1 does not apply to «la quota del 10 per cento degli utili netti annuali
+destinati alla riserva minima obbligatoria»: 10 % of the profit allocated to
+the compulsory minimum reserve (art. 2545-quater c.c.) stays taxable. The
+argument is that allocation, not the whole net profit (with the legal 30 %
+allocation this is 3 % of net profit). -/
+def quotaRiservaMinimaTassata (destinatoRiservaMinima : Euro) : Euro :=
+  pct (max 0 destinatoRiservaMinima) 10 100
+
+theorem riserva_minima_30 : quotaRiservaMinimaTassata 300 = 30 := by decide
 
 /-- @fonte tu_imposte_redditi 263 4
 Income taxes on the adjustments of artt. 65 and 92 (other than those granted
