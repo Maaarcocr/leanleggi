@@ -92,4 +92,34 @@ def anni (a b : Nat) : Reclusione := ⟨12 * a, 12 * b⟩
 def scala (r : Reclusione) (n d : Nat) : Reclusione := ⟨r.minMesi * n / d, r.maxMesi * n / d⟩
 end Reclusione
 
+/-- «del `n` per cento di `base`, con un minimo di euro `m`». -/
+def percentualeConMinimo (base : Euro) (n : Int) (minimo : Euro) : Euro :=
+  max (pct base n 100) minimo
+
+/-- «aumentata dalla meta' al doppio»: from 1.5× to 2×. -/
+def dallaMetaAlDoppio (s : Euro) : Forbice := ⟨s + s / 2, 2 * s⟩
+
+/-- «ridotta di un terzo»: two thirds remain. -/
+def ridottaDiUnTerzo (s : Euro) : Euro := s - s / 3
+
+/-- @fonte tu_sanzioni 38 1
+Late or omitted direct payment (advances, periodic, balance): «sanzione
+amministrativa pari al 25 per cento di ogni importo non versato»; for
+payments made «con un ritardo non superiore a novanta giorni» it is halved;
+«con un ritardo non superiore a quindici giorni» it is further reduced «a un
+quindicesimo per ciascun giorno di ritardo» (art. 14 aside). `giorniRitardo =
+none` means never paid. Used by many other articles («la sanzione prevista
+dall'articolo 38, comma 1»). -/
+def sanzioneArt38c1 (nonVersato : Euro) (giorniRitardo : Option Nat := none) : Euro :=
+  match giorniRitardo with
+  | none => pct nonVersato 25 100
+  | some g =>
+    if g ≤ 15 then nonVersato * 25 * g / (100 * 2 * 15)
+    else if g ≤ 90 then nonVersato * 25 / (100 * 2)
+    else pct nonVersato 25 100
+
+theorem art38c1_pieno : sanzioneArt38c1 (euro 1000) = euro 250 := by decide
+theorem art38c1_90 : sanzioneArt38c1 (euro 1000) (some 60) = euro 125 := by decide
+theorem art38c1_15 : sanzioneArt38c1 (euro 1500) (some 1) = 1250 := by decide
+
 end LeanLeggi.Codice.Sanzioni
