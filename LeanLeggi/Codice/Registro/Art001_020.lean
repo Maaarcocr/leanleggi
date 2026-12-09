@@ -186,10 +186,17 @@ def casoDUso (d : Deposito) : Bool :=
 
 /-- @fonte tu_registro 7 1
 Acts in the tabella: no obligation to register even in case of use; «se
-presentati per la registrazione, l'imposta e' dovuta in misura fissa», also
-for acts in tabella artt. 4, 5, 11, 12 «anche se autenticati o redatti in
-forma pubblica». Returns (obligation, measure if presented). -/
-def attoInTabella (misuraFissa : Euro) : Obbligo × Misura := (.nessuno, .fissa misuraFissa)
+presentati per la registrazione, l'imposta e' dovuta in misura fissa». Second
+period: the rule «si applica agli atti indicati nella medesima tabella, agli
+articoli 4, 5, 11 e 12, anche se autenticati o redatti in forma pubblica»; so
+for the other tabella articles an authenticated or public act falls outside
+art. 7 (`none`: the general rules apply). Returns (obligation, measure if
+presented) when art. 7 governs the act. -/
+def attoInTabella (articoloTabella : Nat) (forma : FormaAtto) (misuraFissa : Euro) :
+    Option (Obbligo × Misura) :=
+  let formaQualificata := forma == .attoPubblico || forma == .scritturaPrivataAutenticata
+  if formaQualificata && !([4, 5, 11, 12].contains articoloTabella) then none
+  else some (.nessuno, .fissa misuraFissa)
 
 /-! ## Art. 8 — Registrazione volontaria -/
 
@@ -551,12 +558,64 @@ inductive CasoUfficio
   | e_decadenzaOCasoDUso
   deriving DecidableEq, Repr
 
+/-- Facts deciding whether a case of art. 19 c. 1 applies. -/
+structure FattiUfficio where
+  forma : FormaAtto
+  /-- a) public act or private deed kept by the official who drew up or
+  authenticated it, or judicial act kept by the court registry (or, if not
+  found, entered in the repertories) -/
+  conservatoOInRepertorio : Bool := false
+  /-- b) the deed is subject to fixed-term registration -/
+  termineFisso : Bool := false
+  /-- b) deposited with public offices -/
+  depositataPressoPubbliciUffici : Bool := false
+  /-- b) lawfully obtained under a law authorizing seizure -/
+  sequestroAutorizzato : Bool := false
+  /-- b) seen during accesses, inspections or audits for other taxes -/
+  visioneInVerifica : Bool := false
+  /-- c) verbal lease of art. 3 c. 1 a) or art. 4 operation -/
+  verbaleArt3aOOperazioneArt4 : Bool := false
+  /-- d) verbal business contract of art. 3 c. 1 b) -/
+  verbaleArt3b : Bool := false
+  provaDiretta : Bool := false
+  presunzioniGravi : Bool := false
+  /-- d) same business continued in the same premises (or part of them) -/
+  stessaAttivitaStessoLocale : Bool := false
+  /-- d) change of firm, sign or ownership of the business -/
+  cambioDittaInsegnaTitolarita : Bool := false
+  /-- e) fixed-term act after the decadenza of TU adempimenti art. 303 c. 1 -/
+  decadenzaArt303 : Bool := false
+  /-- e) case-of-use act deposited under art. 6 -/
+  depositoCasoDUsoArt6 : Bool := false
+
+/-- The case of art. 19 c. 1 that applies, if any (first matching letter). -/
+def casoUfficio (f : FattiUfficio) : Option CasoUfficio :=
+  let scritta := f.forma == .attoPubblico || f.forma == .scritturaPrivataAutenticata
+    || f.forma == .scritturaPrivataNonAutenticata || f.forma == .attoGiurisdizionale
+  if scritta && f.conservatoOInRepertorio then some .a_attiConservati
+  else if f.forma == .scritturaPrivataNonAutenticata && f.termineFisso
+      && (f.depositataPressoPubbliciUffici || f.sequestroAutorizzato || f.visioneInVerifica) then
+    some .b_scrittureAcquisite
+  else if f.verbaleArt3aOOperazioneArt4 && !f.provaDiretta && f.presunzioniGravi then
+    some .c_presunzioniLocazioniOperazioniEstere
+  else if f.verbaleArt3b && !f.provaDiretta
+      && ((f.stessaAttivitaStessoLocale && f.cambioDittaInsegnaTitolarita) || f.presunzioniGravi) then
+    some .d_presunzioniAzienda
+  else if (f.termineFisso && f.decadenzaArt303) || f.depositoCasoDUsoArt6 then
+    some .e_decadenzaOCasoDUso
+  else none
+
 /-- @fonte tu_registro 19 1
 «In mancanza di richiesta da parte dei soggetti indicati all'articolo 10,
 comma 1, lettere a), b) e c), la registrazione e' eseguita d'ufficio, previa
-riscossione dell'imposta dovuta» in cases a)–e). -/
+riscossione dell'imposta dovuta» in the cases a)–e) (`casoUfficio`). -/
 def registrazioneDUfficio (richiestaPresentata : Bool) (caso : Option CasoUfficio) (impostaRiscossa : Bool) : Bool :=
   !richiestaPresentata && caso.isSome && impostaRiscossa
+
+/-- `registrazioneDUfficio` driven by the facts of art. 19 c. 1 a)–e).
+@fonte tu_registro 19 1 -/
+def registrazioneDUfficioDaFatti (richiestaPresentata : Bool) (f : FattiUfficio) (impostaRiscossa : Bool) : Bool :=
+  registrazioneDUfficio richiestaPresentata (casoUfficio f) impostaRiscossa
 
 /-- @fonte tu_registro 19 2
 In cases c) and d) contrary proof is allowed, «a esclusione di quella
