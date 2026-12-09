@@ -47,6 +47,9 @@ structure Congiunto where
   abilitatoAssistenzaPressoSede : Bool
   /-- carries on, also in non-individual form, the activities of c. 2 h) -/
   attivitaLetteraH : Bool
+  /-- those activities are carried on at the seat of the magistrate's court
+  (c. 1: «presso le cui sedi … esercitano») -/
+  attivitaHPressoSede : Bool := false
   /-- where: in the region of the court -/
   nellaRegione : Bool
   /-- in a province bordering the region (for 1st degree) -/
@@ -58,12 +61,13 @@ structure Congiunto where
 Ord. giud. Titolo I capo II applies to magistrati tributari «in quanto
 compatibili» (input); they may not sit in courts at whose seats relatives up
 to 2nd degree, affines in 1st degree, spouse or cohabitant are authorised to
-technical assistance or, if enrolled in a register, do the h) activities.
+technical assistance or, if enrolled in a register, do the h) activities
+(both at the seat of that court: «presso le cui sedi»).
 @parziale the R.D. 12/1941 incompatibilities are an input -/
 def incompatibileMagistratoSede (incompatibilitaOrdGiud : Bool) (congiunti : List Congiunto) : Bool :=
   incompatibilitaOrdGiud ||
   congiunti.any (fun c => rapportoStretto c.rapporto &&
-    (c.abilitatoAssistenzaPressoSede || (c.iscrittoAlbo && c.attivitaLetteraH)))
+    (c.abilitatoAssistenzaPressoSede || (c.iscrittoAlbo && c.attivitaLetteraH && c.attivitaHPressoSede)))
 
 /-- Causes of incompatibility, c. 2 a)–l). -/
 inductive CausaIncompatibilita
@@ -189,11 +193,15 @@ def conservazioneVerbale (g : Giurante) : Organo := davantiAChiGiura g
 
 /-- @fonte tu_giustizia_trib 17 1
 Appointing a giudice tributario of the ruolo unico «non costituisce in nessun
-caso rapporto di pubblico impiego». -/
+caso rapporto di pubblico impiego». Members of the ruolo unico drawn from
+other magistrature (`altroMagistrato`) are giudici tributari of that ruolo
+too: their appointment creates no employment either. Only the magistrato
+tributario recruited by concorso is an employee (art. 9 c. 3 «rapporto di
+impiego»). -/
 def rapportoPubblicoImpiego (c : Componente) : Bool :=
   match c with
-  | .giudiceTributario => false
-  | _ => true
+  | .magistratoTributario => true
+  | .giudiceTributario | .altroMagistrato _ => false
 
 /-- @fonte tu_giustizia_trib 17 9
 Age limit in force in a year: 72 in 2027, 71 in 2028, 70 from 2029 on.
@@ -316,7 +324,8 @@ def decadenzaDichiarata (decretoMEF deliberaCPGT : Bool) : Bool := decretoMEF &&
 /-! ## Artt. 18-bis – 18-sexies — Status dei magistrati tributari -/
 
 /-- @fonte tu_giustizia_trib 18-bis 1
-Resignation and readmission: the rules for ordinary magistrates apply (input). -/
+Resignation and readmission: the rules for ordinary magistrates apply (input).
+@parziale pure renvoi to the ordinary magistrates' rules, external to the act -/
 def dimissioniRiammissione (regolaMagistratiOrdinari : Bool) : Bool := regolaMagistratiOrdinari
 
 /-- Outcome of an infirmity procedure. -/
@@ -335,17 +344,23 @@ structure FattiInfermita where
   infermitaTemporanea : Bool
   /-- aspettativa reached the maximum legal term and still not recallable -/
   aspettativaEsauritaNonRichiamabile : Bool
+  /-- a procedure to ascertain permanent infirmity is pending and the
+  infirmity already ascertained is incompatible with the functions -/
+  istruttoriaPermanenteInfermitaIncompatibile : Bool := false
 
 /-- @fonte tu_giustizia_trib 18-ter 1
 Permanent infirmity or supervening ineptitude → dispensa (with CPGT
 conforming opinion), possibly redeployed at the MEF on request within
 available posts; temporary infirmity → aspettativa up to the legal maximum;
-then dispensa if still not recallable.
+aspettativa also «fino alla conclusione del procedimento» when, during the
+inquiry into a permanent infirmity, the infirmity already ascertained is
+incompatible with the functions; then dispensa if still not recallable.
 @parziale the comparative criteria of the MEF decree are external -/
 def esitoInfermita (f : FattiInfermita) : EsitoInfermita :=
   if (f.infermitaPermanenteOInettitudine || f.aspettativaEsauritaNonRichiamabile) && f.parereConformeCPGT then
     .dispensa (f.compatibileFunzioniAmministrative && f.domandaDestinazione && f.postiDisponibiliMEF)
-  else if f.infermitaTemporanea && f.parereConformeCPGT then .aspettativa
+  else if (f.infermitaTemporanea && f.parereConformeCPGT) ||
+      f.istruttoriaPermanenteInfermitaIncompatibile then .aspettativa
   else .nessuno
 
 /-- @fonte tu_giustizia_trib 18-ter 1
@@ -434,7 +449,8 @@ def rimborsoMissione (daRemoto : Bool) (spese : Euro) : Euro := if daRemoto then
 /-! ## Art. 20 — Trattamento economico dei magistrati tributari -/
 
 /-- @fonte tu_giustizia_trib 20 1
-Ordinary magistrates' pay rules apply «in quanto compatibili» (input). -/
+Ordinary magistrates' pay rules apply «in quanto compatibili» (input).
+@parziale pure renvoi to the ordinary magistrates' pay rules, external -/
 def trattamentoMagistratoTributario (regolaMagistratiOrdinari : Euro) : Euro := regolaMagistratiOrdinari
 
 /-- @fonte tu_giustizia_trib 20 2
@@ -657,7 +673,9 @@ inductive IllecitoExtra
 /-- @fonte tu_giustizia_trib 22-bis 5
 «L'illecito disciplinare non e' configurabile quando il fatto e' di scarsa
 rilevanza»; letter p) is extinguished when the disposal plan has been
-respected, a benefit usable only once. -/
+respected, a benefit usable only once. The text says «Il beneficio di cui al
+primo periodo» (the scarsa-rilevanza period); it is read as the extinction of
+the second period (see AnomalieA). -/
 def illecitoConfigurabile (scarsaRilevanza : Bool) (letteraP pianoRispettato : Bool) (beneficioGiaFruito : Bool) : Bool :=
   !scarsaRilevanza && !(letteraP && pianoRispettato && !beneficioGiaFruito)
 
