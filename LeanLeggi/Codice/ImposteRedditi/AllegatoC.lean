@@ -102,6 +102,21 @@ def riduzioneBeniTransitoria (annoInizio : Nat)
   (aliquotaSostanzaTransitoria allegatoCImmobilizzazioni annoInizio).applica
     ((valoreInizio + valoreFine) / 2 - immobiliInvestimentoMedi - beniArt324Medi)
 
+/-- @fonte tu_imposte_redditi 355 1
+Transitional payroll carve-out with the payroll «imputabili a un reddito
+escluso a norma dell'articolo 324» (art. 335 c. 3 b)) allocated by art. 324
+c. 4: direct payroll of the excluded shipping activity, plus indirect payroll
+in the ratio of shipping revenues to total revenues.
+@collega tu_imposte_redditi 324 4 -/
+def riduzioneSalariTransitoriaC (annoInizio : Nat) (speseAmmissibili capitalizzate salariDirettiTrasporto
+    salariIndiretti ricaviTrasporto ricaviTotali : Euro) : Euro :=
+  riduzioneSalariTransitoria annoInizio speseAmmissibili capitalizzate
+    (costiAttivita salariDirettiTrasporto salariIndiretti ricaviTrasporto ricaviTotali)
+
+theorem riduzioneSalariTransitoriaC_eq (y : Nat) (s c d i r t : Euro) :
+    riduzioneSalariTransitoriaC y s c d i r t =
+      riduzioneSalariTransitoria y s c (costiAttivita d i r t) := rfl
+
 /-- Fiscal year starting in 2026: payroll carve-out at 9,4 % (1 million euro
 of payroll gives 94.000 euro), tangible assets at 7,4 %. -/
 theorem sbie_2026 :

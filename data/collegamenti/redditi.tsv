@@ -190,7 +190,7 @@ Art371_377.lean	beneficioC11Spettante	ENEA authorization	spending authorization	
 AllegatoA.lean	inTabella1	aggiuntaDaModificaDirettiva	Dir. 2009/133/CE annex	external	
 AllegatoB.lean	FattiSedeAffari	attribuzioneArt7	OECD Model art. 7	external	
 AllegatoB.lean	trasparentePerPresunzione	«nella misura in cui»	tu_imposte_redditi all.B 21	kept	partial transparency per item is not modelled (not a link)
-AllegatoC.lean	riduzioneSalariTransitoria	imputabiliArt324	tu_imposte_redditi 324 4	kept	same parameter as art. 335; wired in `riduzioneSalariC` for the permanent rate
+AllegatoC.lean	riduzioneSalariTransitoria	imputabiliArt324	tu_imposte_redditi 324 4	wired	riduzioneSalariTransitoriaC (as riduzioneSalariC for the permanent rate)
 AllegatoG.lean	costoPonderatoAllegatoG	coeff	ministerial decree (art. 104 c. 15)	external	
 AllegatoG.lean	SoggettoParagrafo2	giovaneIncentiviArt27DL48	DL 48/2023 art. 27	external	
 AllegatoI.lean	FrontaliereComune	tassatoArt3	Italy-Switzerland agreement art. 3	external	
