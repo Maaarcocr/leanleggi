@@ -874,10 +874,21 @@ def impresaBassaImposizione (impresaDelGruppo : Bool) (valori : List ValoriImpre
 /-- @fonte tu_imposte_redditi all.B 29
 «imposizione integrativa»: «la maggiore imposta calcolata in relazione ad un
 Paese o ad un'impresa a norma dell'articolo 334»: the country top-up of art.
-334 c. 4 and the entity top-up of art. 334 c. 7. -/
+334 cc. 1–4 (`imposizioneIntegrativaPaese`). The entity top-up, i.e. the
+share of the country top-up allocated to an entity by art. 334 c. 7, is
+`imposizioneIntegrativaImpresaAllB`. -/
 def imposizioneIntegrativa (etr : Option Rapporto) (redditoNetto riduzioneSostanza addizionale qdmtt : Euro)
     (contestazione : ContestazioneQdmtt) : Euro :=
   imposizioneIntegrativaPaese etr redditoNetto riduzioneSostanza addizionale qdmtt contestazione
+
+/-- @fonte tu_imposte_redditi all.B 29
+«imposizione integrativa» calculated «in relazione … ad un'impresa»: the
+share of the country top-up of art. 334 allocated to the entity in
+proportion to its qualifying income (art. 334 c. 7). -/
+def imposizioneIntegrativaImpresaAllB (etr : Option Rapporto) (redditoNetto riduzioneSostanza addizionale qdmtt : Euro)
+    (contestazione : ContestazioneQdmtt) (redditoImpresa sommaRedditiPositivi : Euro) : Euro :=
+  imposizioneIntegrativaImpresa (imposizioneIntegrativa etr redditoNetto riduzioneSostanza addizionale qdmtt contestazione)
+    redditoImpresa sommaRedditiPositivi
 
 /-- Outcome of n. 50. -/
 inductive EsitoRilevante | redditoRilevante | perditaRilevante

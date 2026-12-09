@@ -14,19 +14,13 @@ anomalies proved, in `AnomalieAllegatiGU`.
 namespace LeanLeggi.Codice.TributiMinori.AnomalieAllegati
 open LeanLeggi.Codice LeanLeggi.Codice.TributiMinori LeanLeggi.Codice.TributiMinori.Allegati
 
-/-! ## Allegato 2: punto 2 and nota 3 give two rates to the same device -/
-
-/-- Punto 2: «qualsiasi tipo di apparecchio e congegno a gettone, a moneta o a
-scheda, da divertimento o trattenimento … 8 per cento»; nota 3: «Per
-l'utilizzazione degli apparecchi da divertimento e intrattenimento di cui
-all'articolo 28-ter, comma 1 … l'aliquota e' fissata al 6 per cento». Art.
-28-ter c. 1 covers every device «per il gioco lecito di cui all'articolo 110»
-TULPS, i.e. the coin-operated amusement devices of punto 2: the same device
-falls in a punto at 8 % and in a note at 6 %. The encoding lets the note
-prevail (special rule). -/
-theorem punto2_nota3 :
-    (puntoDi (.punto2 .apparecchioAGettone true true)).map aliquotaPunto = some 800 ∧
-    aliquotaAllegato2 (.punto2 .apparecchioAGettone true true) = some 600 := by decide
+/-! Withdrawn: «Allegato 2: punto 2 and nota 3 give two rates to the same
+device» (`punto2_nota3`). Nota 3 («Per l'utilizzazione degli apparecchi da
+divertimento e intrattenimento di cui all'articolo 28-ter, comma 1 … l'aliquota
+e' fissata al 6 per cento») is an express special rate for a subset of the
+devices of punto 2 (since 2004 only those of art. 110 c. 7 TULPS, art. 28-ter
+c. 1 second period), not a conflicting rule; `aliquotaAllegato2` applies it
+(`Allegati.apparecchio_28ter`). -/
 
 /-! ## Allegato 4, art. 15 n. 9: «presente legge» -/
 

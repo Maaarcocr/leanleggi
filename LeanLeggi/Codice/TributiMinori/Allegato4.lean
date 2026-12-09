@@ -668,11 +668,18 @@ def tassaConcessioneAllegato4 (v : Option VoceCG) (soggettoTassaLocale : Bool) :
 
 /-- @fonte tu_tributi_minori 84 3
 Art. 84 c. 3 with allegato 4 supplied: years in which the annual tax is due
-and, for each, its deadline (31 January, premessa.2; arts. 2 and 14 set
-their own). -/
-def anniTassaAnnualeAllegato4 (v : VoceCG) (emissione scadenza : Data) : List (Nat × Data) :=
+and, for each, its deadline: 31 January (premessa.2, «salva diversa
+disposizione della tariffa»), except where the tariff sets its own: art. 2
+nota 1 («per ciascun anno successivo a quello di emanazione, prima dell'uso
+dell'arma», the year running from the issue date: see `tassaArt2`) and art.
+9 nota 1 («entro il ventesimo anno di validita' del brevetto»: see
+`pagamento9_1bTempestivo`), for which no calendar deadline is given
+(`none`). -/
+def anniTassaAnnualeAllegato4 (v : VoceCG) (emissione scadenza : Data) : List (Nat × Option Data) :=
   (anniTassaAnnuale emissione scadenza (tassaAnnualePrevista v)).map
-    fun a => (a, termineAnnualeDefault a)
+    fun a => (a, match v with
+      | .a2_1 | .a9_1b => none
+      | _ => some (termineAnnualeDefault a))
 
 /-! ## Checks -/
 
@@ -702,7 +709,11 @@ theorem spa_grande : tassaArt16 ⟨true, true, 100000000⟩ [⟨2000, true, fals
 theorem snc_libro_giornale : tassaArt16 ⟨true, false, 0⟩ [⟨600, true, false⟩, ⟨300, true, true⟩] = 13400 := by decide
 theorem concessione_locale : tassaConcessioneAllegato4 (some .a4_1a) true = 0 := by decide
 theorem annuale_tv :
-    anniTassaAnnualeAllegato4 .a11_1a2 ⟨2027, 3, 1⟩ ⟨2029, 3, 1⟩ = [(2028, ⟨2028, 1, 31⟩), (2029, ⟨2029, 1, 31⟩)] := by decide
+    anniTassaAnnualeAllegato4 .a11_1a2 ⟨2027, 3, 1⟩ ⟨2029, 3, 1⟩ = [(2028, some ⟨2028, 1, 31⟩), (2029, some ⟨2029, 1, 31⟩)] := by decide
+/-- The hunting licence's annual tax has no 31 January deadline: it is paid
+before the weapon is used (2.nota1). -/
+theorem annuale_caccia_prima_dell_uso :
+    (anniTassaAnnualeAllegato4 .a2_1 ⟨2027, 3, 1⟩ ⟨2033, 3, 1⟩).all (·.2 == none) = true := by decide
 theorem topografia_respinta : domandaTopografiaRespinta 100 (some 161) = true := by decide
 
 end LeanLeggi.Codice.TributiMinori.Allegati
