@@ -311,7 +311,8 @@ theorem itf_otc : imposta42 { strumentoRilevante := true, capitalizzazioneMediaN
 /-- @fonte tu_tributi_minori 43 1
 Transactions on derivatives (TUF art. 1 c. 2-ter) and securities (art. 1 c.
 1-bis lett. c) whose underlying or value is mainly art. 42 instruments pay at
-conclusion a fixed tax from the table of allegato 3 (an input), regardless of
+conclusion a fixed tax from the table of allegato 3 (here an input; encoded in
+`Allegati.imposta43Allegato3`, Allegato3.lean), regardless of
 place and residence; if settled by delivery, the transfer also pays art. 42;
 on regulated markets and MTFs the fixed tax is «ridotta a un quinto».
 @parziale the per-lot determination is left to the decree of art. 50. -/

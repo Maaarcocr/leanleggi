@@ -203,6 +203,7 @@ import LeanLeggi.Codice.TributiMinori.Allegato4
 import LeanLeggi.Codice.TributiMinori.Allegato5
 import LeanLeggi.Codice.TributiMinori.AnomalieA
 import LeanLeggi.Codice.TributiMinori.AnomalieAllegati
+import LeanLeggi.Codice.TributiMinori.AnomalieAllegatiGU
 import LeanLeggi.Codice.TributiMinori.Art001_023
 import LeanLeggi.Codice.TributiMinori.Art024_037
 import LeanLeggi.Codice.TributiMinori.Art038_050

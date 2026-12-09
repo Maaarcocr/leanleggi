@@ -1,5 +1,19 @@
-tu_tributi_minori	all.5	A	Tributi speciali per servizi resi dal Ministero dell'Economia e delle finanze (in formato grafico)
-tu_tributi_minori	all.5	B	Tributi speciali per i servizi resi dal Ministero della salute (in formato grafico)
+tu_tributi_minori	all.5	A.1	Diritto per il rilascio di certificati e attestazioni, copie ed estratti 16,00 (4,00; esenzioni)
+tu_tributi_minori	all.5	A.2	Diritto per il rilascio di documentazione a seguito di istanze di accesso all'Anagrafe Tributaria 25,00
+tu_tributi_minori	all.5	A.esenzione	E' esente dal tributo speciale il rilascio della documentazione a seguito di istanze di accesso documentale ... e di accesso civico
+tu_tributi_minori	all.5	B.A.1	Servizi medici: Rilascio di certificati a richiesta di privati o di Enti 0,26
+tu_tributi_minori	all.5	B.A.2	Servizi medici: Accertamenti tecnico-sanitari eseguiti su richiesta di privati o di Enti 0,52
+tu_tributi_minori	all.5	B.B.1	Accertamenti igienico-sanitari per l'ammissione a pratica di navi in arrivo 0,21 / 0,06
+tu_tributi_minori	all.5	B.B.2	Controllo tecnico-sanitario derattizzazione navi con gas tossici o ispezione per esonero 0,52 / 0,21
+tu_tributi_minori	all.5	B.B.3.a	Agli agenti di sanita' addetti agli impianti di disinfezione: in qualita' di macchinista 0,12
+tu_tributi_minori	all.5	B.B.3.b	Agli agenti di sanita' addetti agli impianti di disinfezione: in qualita' di fuochista 0,06
+tu_tributi_minori	all.5	B.B.4	Visite tecnico-sanitarie alle navi 0,18 / 0,08 (ridotto della meta' sotto 250 t)
+tu_tributi_minori	all.5	B.B.5	Agli agenti di sanita' per sorveglianza merci, accompagnamento infermi, disinfezioni 0,06
+tu_tributi_minori	all.5	B.C.1	Servizi veterinari: Rilascio di certificati a richiesta di privati o di Enti 0,26
+tu_tributi_minori	all.5	B.C.2	Servizi veterinari: Accertamenti tecnico-sanitari effettuati su richiesta di privati o Enti 0,52
+tu_tributi_minori	all.5	B.C.3.a	Servizi fuori orario: a) oltre l'orario normale, entro il circuito doganale e portuale 0,26/0,15; 0,13/0,08; 0,08/0,04
+tu_tributi_minori	all.5	B.C.3.b	Servizi fuori orario: b) fuori del circuito doganale, o portuale 0,31/0,21; 0,15/0,10; 0,08/0,04
+tu_tributi_minori	all.5	B.C.4	Operazioni inerenti alle prove della brucellina ... per ogni capo 0,03 con un minimo di euro 0,26
 tu_tributi_minori	all.5	B.nota1	Per i servizi prestati in giorno festivo, le indennita' suddette sono aumentate del 50 per cento
 tu_tributi_minori	all.5	B.nota2	Per i servizi a bordo di barche, chiatte, pontoni ... l'indennita' e' ridotta alla meta'
 tu_tributi_minori	all.5	B.nota3	Sono considerate ore di notte quelle dalle 19 alle 5
