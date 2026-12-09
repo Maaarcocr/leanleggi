@@ -269,12 +269,19 @@ def minusvalenzaDeducibileC (v : Option ParteB.A94.Voce) (pex : Option ParteB.A9
 /-! ## Art. 119 cc. 1–2 ← art. 94 -/
 
 /-- @fonte tu_imposte_redditi 119 1 c
-«beni indicati nell'articolo 94, comma 1, lettere a), b) ed e)».
+«diversi da quelli di cui all'articolo 94, comma 1, lettere a), b) ed e)».
+Letter e) covers only bonds and mass securities «che non costituiscono
+immobilizzazioni finanziarie»: bonds held as financial fixed assets are not
+art. 94 c. 1 e) goods.
 @collega tu_imposte_redditi 94 1 -/
 def beneArt94abe (v : Option ParteB.A94.Voce) : Bool :=
   match v with
-  | some .a_beniMerce | some .b_materiePrime | some (.e_obbligazioni _) => true
+  | some .a_beniMerce | some .b_materiePrime => true
+  | some (.e_obbligazioni imm) => !imm
   | _ => false
+
+example : beneArt94abe (some (.e_obbligazioni true)) = false := rfl
+example : beneArt94abe (some (.e_obbligazioni false)) = true := rfl
 
 /-- @fonte tu_imposte_redditi 119 1 c
 @collega tu_imposte_redditi 94 1 -/
@@ -346,10 +353,11 @@ def concorreC (importo : Euro) (k : ParteA.RedditoNR) (esente ritenuta impresaSO
 /-- @fonte tu_imposte_redditi 152 3
 The non-commercial entity's business assets, identified by art. 74 c. 1
 (art. 94 a)–b) goods, instrumental goods, business receivables, goods in the
-inventory; art. 45 c. 2 property only if in the inventory); art. 74 c. 4 sets
-the cost of goods moved from the institutional estate.
-@collega tu_imposte_redditi 74 1
-@collega tu_imposte_redditi 74 4 -/
+inventory; art. 45 c. 2 property only if in the inventory). Art. 74 c. 4,
+also named by art. 152 c. 3, only sets the recognised cost of instrumental
+goods moved from the personal estate; this Boolean test does not compute it,
+so that link stays open.
+@collega tu_imposte_redditi 74 1 -/
 def beniRelativiImpresaC (v : Option ParteB.A94.Voce) (strumentale credito inInventario : Bool)
     (immobile : Option (Bool × Bool × ParteB.A104.Struttura × Option Nat)) : Bool :=
   ParteB.A152.beniRelativiImpresa (beneRelativoImpresaIndividualeC v strumentale credito inInventario immobile)
@@ -411,5 +419,42 @@ the exit gain. -/
 theorem compensaPerdite193_esempio :
     ParteC.A193.compensaPerdite (FattiPerdite193 .a_trasferimentoResidenza true true 1000 1000 5000 50) =
       (800, 150, 50) := by decide
+
+/-! ## Equations of the wired variants above -/
+
+theorem collegamentoPeriodiC_eq (ce r a i : Euro) (sc : ParteB.A89.Scelta) (pp rd : Euro) :
+    collegamentoPeriodiC ce r a i sc pp rd =
+      ⟨(ParteB.A89.destinazione (ParteB.A89.eccedenza ce r a i) sc).1,
+       (ParteB.A93.utilizzo pp rd).2⟩ := rfl
+
+theorem valoreCommessaCompletataC_eq (b : Bool) (c p m s l : Euro) (md : Option Euro) :
+    valoreCommessaCompletataC b c p m s l md =
+      ParteB.A102.valoreCommessaCompletata b c (ParteB.A102.rimanenzaFinale p m s l md) := rfl
+
+theorem minusvalenzaDeducibileC_eq (v : Option ParteB.A94.Voce) (pex : Option ParteB.A96.Partecipazione)
+    (r : ParteB.A95.Realizzo) (m : Euro) :
+    minusvalenzaDeducibileC v pex r m =
+      ParteB.A110.minusvalenzaDeducibile ((v.map ParteB.A94.ricavo).getD false)
+        ((pex.map fun p => p.soggettoAmmesso && requisitiArt96abcd p).getD false) r m := rfl
+
+theorem costoFiscaleC_eq (b : ParteB.A119.Bene) (c : ParteB.A119.Costo) (v : Option ParteB.A94.Voce)
+    (i : Bool) :
+    costoFiscaleC b c v i = ParteB.A119.costoFiscale b c (beneArt94abe v) i := rfl
+
+theorem rimanenzeRiconosciuteC_eq (vb : Euro) (q : Int) (vn : Euro) :
+    rimanenzeRiconosciuteC vb q vn = ParteB.A141.rimanenzeRiconosciute vb (q * vn) := rfl
+
+theorem concorreC_eq (x : Euro) (k : ParteA.RedditoNR) (e r i : Bool) :
+    concorreC x k e r i = ParteB.A149.concorre ⟨x, ParteA.prodottoInItalia k, e, r, i⟩ := rfl
+
+theorem beniRelativiImpresaC_eq (v : Option ParteB.A94.Voce) (s c i : Bool)
+    (im : Option (Bool × Bool × ParteB.A104.Struttura × Option Nat)) :
+    beniRelativiImpresaC v s c i im =
+      ParteB.A152.beniRelativiImpresa (beneRelativoImpresaIndividualeC v s c i im) := rfl
+
+theorem redditoPESeparatoC_eq (u vf ra : Euro) (dc da : Bool) :
+    redditoPESeparatoC u vf ra dc da =
+      (ParteB.A150.redditoPE u vf dc).map fun r =>
+        ParteB.A184.redditoPESeparato (ParteB.A150.redditoConDealing r ra da) := rfl
 
 end LeanLeggi.Codice.ImposteRedditi.Collegamenti

@@ -359,4 +359,17 @@ theorem art171_primo_giorno :
     ParteB.testoUnicoApplicabile ⟨2027, 1, 1⟩ = true ∧ ParteB.testoUnicoApplicabile ⟨2026, 12, 31⟩ = false := by
   decide
 
+/-- @fonte tu_iva 169 1 i
+@collega tu_iva 34 1
+Mooring and movement of pleasure craft in ports: taxable from 1 January 1989
+«con l'aliquota ordinaria», the rate of art. 34 c. 1. -/
+def aliquotaDiportoC (effettuazione : ParteB.Data) : Option Int :=
+  ParteB.aliquotaDiporto effettuazione aliquotaOrdinaria
+
+theorem aliquotaDiportoC_eq (d : ParteB.Data) :
+    aliquotaDiportoC d = ParteB.aliquotaDiporto d aliquotaOrdinaria := rfl
+
+theorem aliquotaDiportoC_es :
+    aliquotaDiportoC ⟨2027, 3, 1⟩ = some 22 ∧ aliquotaDiportoC ⟨1988, 12, 31⟩ = none := by decide
+
 end LeanLeggi.Codice.Iva.Collegamenti

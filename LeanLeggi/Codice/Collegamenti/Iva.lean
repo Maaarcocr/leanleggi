@@ -118,16 +118,21 @@ theorem sanzioneCessazione_es : sanzioneCessazioneAccertata 6 true = 300000 := b
 @collega tu_sanzioni 31 10
 A paper invoice between Italian parties «si intende non emessa»: the customer
 who does not regularise via SdI bears the art. 31 c. 10 penalty (70 % of the
-tax, minimum 250 euro, unless notified within ninety days). -/
+tax, minimum 250 euro, unless notified within ninety days). Art. 31 c. 10
+punishes only the customer «che, nell'esercizio di imprese, arti o
+professioni, abbia acquistato»: a final consumer bears no penalty. -/
 def sanzioneFatturaNonElettronica (p : PartiOperazione) (viaSdi : Bool) (imposta : Euro)
     (giorniComunicazione : Option Nat) : Euro :=
-  if (fatturaNonElettronica p viaSdi).2 then Sanzioni.acquistoSenzaFattura imposta giorniComunicazione else 0
+  if (fatturaNonElettronica p viaSdi).2 && !p.consumatoreFinale then
+    Sanzioni.acquistoSenzaFattura imposta giorniComunicazione
+  else 0
 
 theorem sanzioneFatturaNonElettronica_es :
     sanzioneFatturaNonElettronica ⟨true, true, false⟩ false 22000 none = 25000 ∧
     sanzioneFatturaNonElettronica ⟨true, true, false⟩ false 100000 none = 70000 ∧
     sanzioneFatturaNonElettronica ⟨true, true, false⟩ false 22000 (some 30) = 0 ∧
-    sanzioneFatturaNonElettronica ⟨true, false, false⟩ false 22000 none = 0 := by decide
+    sanzioneFatturaNonElettronica ⟨true, false, false⟩ false 22000 none = 0 ∧
+    sanzioneFatturaNonElettronica ⟨true, true, true⟩ false 22000 none = 0 := by decide
 
 /-! ## Art. 111 c. 5 ← TU sanzioni art. 38 c. 1 -/
 

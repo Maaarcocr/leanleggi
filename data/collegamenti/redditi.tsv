@@ -89,7 +89,7 @@ Art137_148.lean	A139	Agenzia conditions	Agenzia delle entrate	discretion
 Art137_148.lean	A141.rimanenzeRiconosciute	valoreNormaleArt101c5	tu_imposte_redditi 101 5	wired	
 Art137_148.lean	A148.altaInflazione	criteria	ministerial decree	external	
 Art149_156.lean	A149.Voce	prodottoInItaliaArt25	tu_imposte_redditi 25 1	wired	
-Art149_156.lean	A152.beniRelativiImpresa	relativoSecondoArt74	tu_imposte_redditi 74 1, 74 4	wired	
+Art149_156.lean	A152.beniRelativiImpresa	relativoSecondoArt74	tu_imposte_redditi 74 1	wired	art. 74 c. 4 (cost of goods from the personal estate) not computed by the Boolean test
 Art149_156.lean	A152.speseMembriReligiosi	importoCriteriL222	L. 222/1985	external	
 Art149_156.lean	A153.utiliImponibili	quotaDecreto	ministerial decree	external	
 Art157_163.lean	A158.perdeQualifica	prevalenzaCommercialeIntero	tu_imposte_redditi 158 2 (indices to be weighed)	discretion	
@@ -157,7 +157,7 @@ Art301_307.lean	FattiMaggiorazione	redditoImputatoDaPartecipataArt124	tu_imposte
 Art301_307.lean	FattiMaggiorazione	redditoImputatoDaComodoArt5	tu_imposte_redditi 5 1 + 301 (another company's result)	kept	needs the partnership's own art. 301-302 computation; it is that company's output, an input here
 Art301_307.lean	versanti302	partecipataArt124o125	tu_imposte_redditi 124, 125 (option exercised: fact)	external	
 Art301_307.lean	SocioSS.nonResidente	art55c5	tu_versamenti 55 5 (kind of partner: fact)	external	
-Art301_307.lean	trattamentoDividendoSS	aliquota55, aliquota55c5	tu_versamenti 55 1, 55 5	wired	
+Art301_307.lean	trattamentoDividendoSS	aliquota55, aliquota55c5	tu_versamenti 55 1, 55 4, 55 5	wired	
 Art301_307.lean	obbligoDichiarazione304	opzioneArt306	tu_imposte_redditi 306 (option exercised: fact)	external	
 Art301_307.lean	esenteNonResidente	soggettoArt67c1	tu_versamenti 67 1	wired	
 Art301_307.lean	opzioneAmministratoAmmessa	operatoreVaspArt3	D.Lgs. 231/2007 art. 3	external	
