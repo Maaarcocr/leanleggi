@@ -184,6 +184,24 @@ theorem regimeFranchigiaNazionaleC_es :
     regimeFranchigiaNazionaleC true ⟨9000000, 0, 0, false⟩ {} none = false ∧
     regimeFranchigiaNazionaleC true ⟨8000000, 0, 4000000, false⟩ {} none = false := by decide
 
+/-! ## Art. 157 ← TU redditi art. 238 c. 1 -/
+
+/-- @fonte tu_iva 157 1
+@collega tu_imposte_redditi 238 1
+@collega tu_iva 34 1
+The regime of art. 157 is the one of TU redditi capo XXI, including its end
+during the year: «e' dovuta l'imposta sul valore aggiunto a partire dalle
+operazioni effettuate che comportano il superamento» of 100,000 euro (TU
+redditi art. 238 c. 1). VAT due on the year's operations, in order, at the
+ordinary rate of art. 34 c. 1 (each amount taken as the taxable base). -/
+def ivaSuperamentoForfetarioC (operazioni : List Euro) : Euro :=
+  ImposteRedditi.VocC.somma
+    ((operazioni.zip (ImposteRedditi.ParteC.Forfetario.operazioniConIva operazioni)).map fun (x, iva) =>
+      if iva then pct x aliquotaOrdinaria 100 else 0)
+
+theorem ivaSuperamentoForfetarioC_esempio :
+    ivaSuperamentoForfetarioC [9900000, 100000, 100100] = 22022 := by decide
+
 /-! ## Art. 159 ← TU redditi artt. 232–233 -/
 
 /-- The revenue threshold of TU redditi art. 232 c. 1 a) («non superiori a

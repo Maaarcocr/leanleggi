@@ -97,6 +97,7 @@ LeanLeggi/Codice/Iva/Art076_077.lean	fatturaNonElettronica	sanzione cessionario	
 LeanLeggi/Codice/Iva/Art108_116.lean	accontoNonVersato	sanzione	tu_sanzioni 38 1	wired
 LeanLeggi/Codice/Iva/Art143_148.lean	sanzioneRegistriMargine	importi	tu_sanzioni 31 1; 31 3	wired
 LeanLeggi/Codice/Iva/Art152_157.lean	regimeFranchigiaNazionale	requisitiCapoXXI	tu_imposte_redditi 232 1; 233 1	wired
+LeanLeggi/Codice/Iva/Art152_157.lean	regimeFranchigiaNazionale	(end during the year)	tu_imposte_redditi 238 1	wired	Collegamenti.Iva.ivaSuperamentoForfetarioC: VAT from the operation that takes fees above 100,000 euro (added by the PersoneForfetario scenario)
 LeanLeggi/Codice/Iva/Art158_168.lean	FattiAmmissioneItalia	sogliaArt232	tu_imposte_redditi 232 1 a	wired
 LeanLeggi/Codice/Iva/Art064_067.lean	FattiSplit	compensiConRitenuta	tu_versamenti 38 1	wired
 LeanLeggi/Codice/Iva/Art108_116.lean	ammessoTrimestrale	sogliaArt23Adempimenti	tu_adempimenti 23 1	wired

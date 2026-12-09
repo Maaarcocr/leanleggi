@@ -198,6 +198,27 @@ theorem impostaForfetariaC_esempio :
     ParteC.Forfetario.imposta ⟨5000000, 78, 500000, 4000000⟩ 5 id = 0 := by
   decide
 
+/-! ## Art. 238 c. 1 ← artt. 232 c. 1, 233 c. 1 -/
+
+/-- @fonte tu_imposte_redditi 238 1
+«a partire dall'anno successivo a quello in cui viene meno taluna delle
+condizioni di cui all'articolo 232, comma 1, ovvero si verifica taluna delle
+fattispecie indicate dall'articolo 233, comma 1»: both flags computed from
+the year's facts by the art. 232 and 233 encodings; the 100,000 euro test of
+the second period on the fees actually received.
+@collega tu_imposte_redditi 232 1
+@collega tu_imposte_redditi 233 1 -/
+def primoAnnoFuoriC (anno : Nat) (annoInCorso : ParteC.Forfetario.AnnoPrecedente)
+    (e : ParteC.Forfetario.Esclusioni) (d : Option ParteC.Forfetario.Deroga) (ricaviPercepiti : Euro) :
+    Option Nat :=
+  ParteC.Forfetario.primoAnnoFuori anno (!ParteC.Forfetario.requisiti annoInCorso)
+    (ParteC.Forfetario.escluso e annoInCorso d) ricaviPercepiti
+
+theorem primoAnnoFuoriC_eq (a : Nat) (x : ParteC.Forfetario.AnnoPrecedente) (e : ParteC.Forfetario.Esclusioni)
+    (d : Option ParteC.Forfetario.Deroga) (r : Euro) :
+    primoAnnoFuoriC a x e d r = ParteC.Forfetario.primoAnnoFuori a (!ParteC.Forfetario.requisiti x)
+      (ParteC.Forfetario.escluso e x d) r := rfl
+
 /-! ## Art. 302 c. 4 ← art. 124 c. 1 -/
 
 /-- @fonte tu_imposte_redditi 302 1

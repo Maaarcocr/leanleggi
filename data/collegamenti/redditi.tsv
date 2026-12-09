@@ -194,3 +194,4 @@ AllegatoC.lean	riduzioneSalariTransitoria	imputabiliArt324	tu_imposte_redditi 32
 AllegatoG.lean	costoPonderatoAllegatoG	coeff	ministerial decree (art. 104 c. 15)	external	
 AllegatoG.lean	SoggettoParagrafo2	giovaneIncentiviArt27DL48	DL 48/2023 art. 27	external	
 AllegatoI.lean	FrontaliereComune	tassatoArt3	Italy-Switzerland agreement art. 3	external	
+Art232_243.lean	primoAnnoFuori	requisitoMeno, causaOstativa	tu_imposte_redditi 232 1, 233 1	wired	Collegamenti.primoAnnoFuoriC (added by the PersoneForfetario scenario)

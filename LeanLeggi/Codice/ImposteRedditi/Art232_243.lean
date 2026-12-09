@@ -344,6 +344,23 @@ def primoAnnoFuori (anno : Nat) (requisitoMeno causaOstativa : Bool) (ricaviAnno
 
 theorem oltre_centomila : primoAnnoFuori 2026 false false 10000001 = some 2026 := by decide
 
+/-- @fonte tu_imposte_redditi 238 1
+Third period: «In tale ultimo caso e' dovuta l'imposta sul valore aggiunto a
+partire dalle operazioni effettuate che comportano il superamento del predetto
+limite.» Given the year's operations in order, marks those that bear VAT: the
+one whose amount takes the running total above 100,000 euro, and every later
+one. (Added by scenario `PersoneForfetario`: only the first two periods were
+encoded.) -/
+def operazioniConIva (operazioni : List Euro) : List Bool :=
+  go 0 operazioni
+where
+  go (cumulato : Euro) : List Euro → List Bool
+    | [] => []
+    | x :: xs => decide (cumulato + x > 10000000) :: go (cumulato + x) xs
+
+theorem operazioniConIva_esempio : operazioniConIva [9900000, 100000, 100, 5000] = [false, false, true, true] := by
+  decide
+
 /-- @fonte tu_imposte_redditi 238 2
 On moving from the regime to ordinary rules, revenues already taxed are
 ignored later and those not yet taxed count when cashed; costs of the regime
