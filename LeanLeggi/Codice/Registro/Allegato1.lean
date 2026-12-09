@@ -125,8 +125,7 @@ the sanction of TU sanzioni art. 44-bis c. 1 and default interest (art. 56
 c. 4); for IVA sales the office recovers the rate difference. «Le predette
 disposizioni non si applicano nel caso in cui il contribuente, entro un anno
 dall'alienazione …, proceda all'acquisto di altro immobile da adibire a
-propria abitazione principale.»
-@parziale the sanction and the interest are inputs (other acts) -/
+propria abitazione principale.» -/
 def decadenzaPrimaCasa (mendace trasferitoEntroCinqueAnni riacquistoEntroUnAnno : Bool) : Bool :=
   mendace || (trasferitoEntroCinqueAnni && !riacquistoEntroUnAnno)
 

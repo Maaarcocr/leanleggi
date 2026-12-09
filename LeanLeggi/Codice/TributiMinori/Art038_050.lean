@@ -146,7 +146,8 @@ def impostaNonImmatricolato (annua : Euro) (mesiPermanenzaIn12 : Nat) (meseSuper
 
 /-- @fonte tu_tributi_minori 40 2
 Omitted or insufficient payment of the artt. 38 and 39 c. 1 taxes: the TU
-sanzioni applies. @parziale renvoi; only the unpaid amount is computed. -/
+sanzioni applies; the unpaid amount is computed here, the sanction in
+`Collegamenti.sanzioneAeromobiliC`. -/
 def omessoVersamentoAeromobili (dovuto versato : Euro) : Euro := max 0 (dovuto - versato)
 
 /-- @fonte tu_tributi_minori 40 3
