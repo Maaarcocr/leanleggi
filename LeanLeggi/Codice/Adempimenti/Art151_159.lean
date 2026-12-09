@@ -165,12 +165,18 @@ structure Movimento where
   beneficiarioIndicato : Bool
   inScritture : Bool
 
+/-- A withdrawal the presumption can reach: not accounted for, beneficiary not
+stated, not in the books. -/
+def prelevamentoNonGiustificato (m : Movimento) : Bool :=
+  m.prelevamento && !m.giustificato && !m.beneficiarioIndicato && !m.inScritture
+
 /-- Daily and monthly totals of unjustified withdrawals. -/
 def totaleGiorno (ms : List Movimento) (d : Data) : Euro :=
-  (ms.filter (fun m => m.prelevamento && m.data == d)).foldl (fun s m => s + m.importo) 0
+  (ms.filter (fun m => prelevamentoNonGiustificato m && m.data == d)).foldl (fun s m => s + m.importo) 0
 
 def totaleMese (ms : List Movimento) (anno mese : Nat) : Euro :=
-  (ms.filter (fun m => m.prelevamento && m.data.anno == anno && m.data.mese == mese)).foldl (fun s m => s + m.importo) 0
+  (ms.filter (fun m => prelevamentoNonGiustificato m && m.data.anno == anno && m.data.mese == mese)).foldl
+    (fun s m => s + m.importo) 0
 
 /-- @fonte tu_adempimenti 159 2 b
 Invitation to appear and give data; bank data acquired under l) or art. 161
@@ -179,10 +185,26 @@ unless the taxpayer proves they were accounted for: 1) deposits as income;
 withdrawals as revenue if the beneficiary is not stated and not in the books,
 «per importi superiori a euro 1.000 giornalieri e, comunque, a euro 5.000
 mensili»; 2) for VAT at the prevailing rate. Returns whether a withdrawal is
-presumed revenue. -/
+presumed revenue. «superiori a euro 1.000 giornalieri e, comunque, a euro
+5.000 mensili»: both thresholds must be exceeded (a day above 1,000 in a
+month whose total stays within 5,000 is not reached). -/
 def prelevamentoPresuntoRicavo (ms : List Movimento) (m : Movimento) : Bool :=
-  m.prelevamento && !m.giustificato && !m.beneficiarioIndicato && !m.inScritture &&
-  (totaleGiorno ms m.data > 100000 || totaleMese ms m.data.anno m.data.mese > 500000)
+  prelevamentoNonGiustificato m &&
+  (totaleGiorno ms m.data > 100000 && totaleMese ms m.data.anno m.data.mese > 500000)
+
+/-- VAT side (c. 2 b) 2)): unexplained operations are taxed «all'aliquota in
+prevalenza rispettivamente applicata o che avrebbe dovuto essere applicata»;
+the prevailing rate is the one with the largest share of the taxpayer's
+operations. `operazioni` lists the total amount per rate. -/
+def aliquotaPrevalente (operazioni : List (Nat × Euro)) : Option Nat :=
+  (operazioni.foldl (fun (acc : Option (Nat × Euro)) o =>
+    match acc with
+    | none => some o
+    | some a => if o.2 > a.2 then some o else some a) none).map (·.1)
+
+theorem prelievo_1500_un_giorno_non_presunto :
+    let m : Movimento := ⟨⟨2026, 3, 2⟩, true, 150000, false, false, false⟩
+    prelevamentoPresuntoRicavo [m] m = false := by decide
 
 /-- Deposits presumed income unless accounted for. -/
 def versamentoPresuntoReddito (m : Movimento) : Bool := !m.prelevamento && !m.giustificato
