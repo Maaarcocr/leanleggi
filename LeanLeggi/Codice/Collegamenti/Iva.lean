@@ -6,6 +6,8 @@ import LeanLeggi.Codice.Versamenti.Art033_047
 import LeanLeggi.Codice.ImposteRedditi.Art157_163
 import LeanLeggi.Codice.ImposteRedditi.Art232_243
 import LeanLeggi.Codice.Adempimenti.Art019_031
+import LeanLeggi.Codice.Iva.AliquoteTabelle
+import LeanLeggi.Codice.Registro.Allegato1
 /-!
 # TU IVA ↔ the other testi unici
 
@@ -201,6 +203,44 @@ def ivaSuperamentoForfetarioC (operazioni : List Euro) : Euro :=
 
 theorem ivaSuperamentoForfetarioC_esempio :
     ivaSuperamentoForfetarioC [9900000, 100000, 100100] = 22022 := by decide
+
+/-! ## Tabella A parte II n. 19 and parte IV n. 114 ← TU registro allegato 1, nota I -/
+
+/-- @fonte tu_iva tab.A II.19
+@fonte tu_iva tab.A IV.114
+@collega tu_registro all.1 I.1.notaI.1
+Rate on the sale of a dwelling by a builder: 4 % «in presenza delle
+condizioni di cui alla nota I all'articolo 1 della tariffa, parte I, di cui
+all'allegato 1» of the TU registro, computed by that nota's encoding
+(`condizioniNotaI`); otherwise parte IV n. 114 (10 %) for houses not A1, A8,
+A9; otherwise the ordinary rate. -/
+def aliquotaCasaC (cat : Allegati.CategoriaCatastale) (c : Registro.Allegati.CondizioniNotaI)
+    (destinazioneOriginaria : Bool) : Int :=
+  let notaI := Registro.Allegati.condizioniNotaI c
+  Allegati.aliquotaIva (some (if notaI then .parteII (.n19_caseAbitazione cat true destinazioneOriginaria)
+    else .parteIV (.n114_caseFabbricati (.casa cat false destinazioneOriginaria))))
+
+/-- @fonte tu_iva tab.A II.19
+@collega tu_iva tab.A IV.114
+@collega tu_registro all.1 I.1.notaI.4
+Recovery on a false declaration or a resale within five years: the
+«aliquota esigibile in assenza di agevolazioni» is the rate of the same sale
+without the nota I conditions (`aliquotaCasaC` with them failing). -/
+def recuperoII19C (imponibile : Euro) (cat : Allegati.CategoriaCatastale) (destinazioneOriginaria : Bool)
+    (dichiarazioneMendace rivenditaQuinquennio riacquistoEntroAnno : Bool) : Euro :=
+  Allegati.recuperoII19 imponibile (aliquotaCasaC cat {} destinazioneOriginaria)
+    dichiarazioneMendace rivenditaQuinquennio riacquistoEntroAnno
+
+/-- A first home bought from the builder by a resident of the comune with the
+nota I declarations: 4 %; without them 10 %; an A8 villa 22 %. Resale in the
+fifth year of a 200,000 euro house: 6 % = 12,000 euro recovered. -/
+def condizioniPrimaCasaEsempio : Registro.Allegati.CondizioniNotaI :=
+  { residenzaNelComune := true, dichiaraNessunaCasaNelComune := true, dichiaraNessunaCasaAgevolata := true }
+
+theorem aliquotaCasaC_esempio :
+    aliquotaCasaC .altra condizioniPrimaCasaEsempio true = 4 ∧
+    aliquotaCasaC .altra {} true = 10 ∧ aliquotaCasaC .A8 {} true = 22 ∧
+    recuperoII19C 20000000 .altra true false true false = 1200000 := by decide
 
 /-! ## Art. 159 ← TU redditi artt. 232–233 -/
 

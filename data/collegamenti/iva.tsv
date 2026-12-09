@@ -182,6 +182,8 @@ LeanLeggi/Codice/Iva/Art169_171.lean	EffettiPregressi	variazioneArt92Ammessa	tu_
 LeanLeggi/Codice/Iva/Art169_171.lean	aliquotaDiporto	aliquotaOrdinaria	tu_iva 34 1	kept	could be wired to Iva.aliquotaOrdinaria but ParteB file must not import Part A; same constant 22, checked by aliquotaImportazioneSpecialeC_es
 LeanLeggi/Codice/Iva/TabellaA_Parte1.lean	vociDoganaliI	produttoreArt133	tu_iva 133	kept	producer status is wired in agricoltura133C; here the table entry takes it as given
 LeanLeggi/Codice/Iva/TabellaA_Parte2.lean	veicoloII24Ammesso / differenzaDecadenzaII24	aliquotaSenzaAgevolazione / aliquotaInVigore	tu_iva 34	kept	rate in force at a past date is data
+LeanLeggi/Codice/Iva/TabellaA_Parte2.lean	VoceParteII.n19_caseAbitazione	condizioniNotaI	tu_registro all.1 I.1.notaI.1	wired	Collegamenti.Iva.aliquotaCasaC (added by the PersonePrimaCasa scenario)
+LeanLeggi/Codice/Iva/TabellaA_Parte2.lean	recuperoII19	aliquotaSenzaAgevolazione	tu_iva tab.A IV.114	wired	Collegamenti.Iva.recuperoII19C (added by the PersonePrimaCasa scenario)
 LeanLeggi/Codice/Iva/TabellaA_Parte4.lean	itticoIV11Ammesso	esenteArt37tu	tu_iva 37 1	kept	classification fact on the supply
 LeanLeggi/Codice/Iva/TabellaA_Parte4.lean	immobileIV114Ammesso	esenteArt37q	tu_iva 37 1	kept	classification fact on the supply
 LeanLeggi/Codice/Iva/Art108_116.lean	rimborsoNonSospeso	procedimentoDefinito / impostaFattureIllecite	tu_sanzioni 74; 79	kept	offences and the state of the criminal case are facts found by the court
