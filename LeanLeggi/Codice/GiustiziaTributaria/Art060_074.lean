@@ -398,9 +398,13 @@ def attoConsiderato (nelFascicoloTelematico copiaInformaticaAttestata : Bool) : 
 /-! ## Art. 73 — Assegnazione -/
 
 /-- @fonte tu_giustizia_trib 73 1
-The president assigns to a section; outside art. 77 c. 1 he may route
-appeals on identical repetitive questions of law to the same section. -/
-def stessaSezione (questioneDirittoIdenticaRipetitiva : Bool) : Bool := questioneDirittoIdenticaRipetitiva
+The president assigns to a section; «al di fuori dei casi di cui
+all'articolo 77, comma 1» (appeals with the same object or connected, already
+in one section, which its president joins) he may route appeals on
+identical repetitive questions of law to the same section, to be heard
+together. -/
+def stessaSezione (questioneDirittoIdenticaRipetitiva : Bool) (casoRiunioneArt77c1 : Bool := false) : Bool :=
+  questioneDirittoIdenticaRipetitiva && !casoRiunioneArt77c1
 
 /-! ## Art. 74 — Ipoteca e sequestro conservativo -/
 

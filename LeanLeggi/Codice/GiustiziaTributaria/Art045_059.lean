@@ -284,11 +284,28 @@ inductive Parte
   | enteLocale | regione
   deriving DecidableEq, Repr
 
-/-- @fonte tu_giustizia_trib 55 1
-Parties: the appellant; the Agency office, other taxing bodies, the collection
-agent and albo art. 53 subjects that issued the act or failed to issue it;
-for national Agency structures, the office competent on the relationship. -/
+/-- A public body is a respondent only if it issued the contested act or
+failed to issue the requested one (see `parteNelProcesso`). -/
 def parteResistenteLegittimata (haEmessoONonEmessoAtto : Bool) : Bool := haEmessoONonEmessoAtto
+
+/-- @fonte tu_giustizia_trib 55 1
+Parties: «oltre al ricorrente», the Agency office (Entrate, Dogane e
+Monopoli), other taxing bodies, the collection agent and albo art. 53 subjects
+«che hanno emesso l'atto impugnato o non hanno emesso l'atto richiesto»; when
+the office is an Entrate structure with national or multi-regional
+competence, the party is «l'ufficio al quale spettano le attribuzioni sul
+rapporto controverso». `ufficioAttribuzioni` names that office when the act
+comes from such a structure. -/
+def parteNelProcesso (p : Parte) (haEmessoONonEmessoAtto : Bool)
+    (ufficioAttribuzioni : Option String) : Bool :=
+  match p with
+  | .ricorrente => true
+  | .ufficioAgenzia s =>
+      match ufficioAttribuzioni with
+      | some u => s == u
+      | none => haEmessoONonEmessoAtto
+  | .altroEnteImpositore | .agenteRiscossione | .iscrittoAlboArt53 | .enteLocale | .regione =>
+      haEmessoONonEmessoAtto
 
 /-! ## Art. 56 — Capacità di stare in giudizio -/
 
@@ -322,15 +339,16 @@ Agency offices and the collection agent stand directly or through the
 higher territorial structure; court registries directly for the contributo
 unificato.
 @fonte tu_giustizia_trib 56 3
-Local bodies also via the head of the tax office or, without managers, the
-holder of the organisational position.
+Local bodies may stand directly and «anche» via the head of the tax office
+or, without managers, the holder of the organisational position.
 @fonte tu_giustizia_trib 56 4
-Regions also via managers of the financial and tax offices or officials
-identified by the region. -/
+Regions may stand directly and «anche» via managers of the financial and tax
+offices or officials identified by the region. -/
 def rappresentanzaValida (p : Parte) (r : Rappresentante) (enteSenzaDirigenti : Bool) : Bool :=
   match p, r with
   | .ufficioAgenzia _, .direttamente | .ufficioAgenzia _, .strutturaSovraordinata => true
   | .agenteRiscossione, .direttamente | .agenteRiscossione, .strutturaSovraordinata => true
+  | .enteLocale, .direttamente | .regione, .direttamente => true
   | .enteLocale, .dirigenteTributi => !enteSenzaDirigenti
   | .enteLocale, .titolarePosizioneOrganizzativa => enteSenzaDirigenti
   | .regione, .dirigentiUfficiFinanziari | .regione, .funzionarioIndividuato => true
@@ -533,16 +551,23 @@ Compensated (wholly or partly) on reciprocal defeat, grave and exceptional
 reasons expressly motivated, or victory on decisive documents produced only
 during the case.
 @fonte tu_giustizia_trib 59 8
-Unjustified refusal of a proposal with a worse outcome: costs +50%; on
-settlement costs are compensated unless otherwise agreed.
-Returns the amount the losing party pays (full compensation → 0).
+Unjustified refusal of a proposal with a worse outcome: the costs «restano a
+carico» of the refusing party, increased by 50%, also where the defeat is
+reciprocal (a partial recognition below the proposal is the typical case), so
+this rule is applied before the compensation grounds of c. 2; on settlement
+costs are compensated unless otherwise agreed.
+Returns the amount the losing (here: refusing) party pays (full compensation → 0).
 @parziale partial compensation is left to the judge (here: full) -/
 def speseACaricoSoccombente (f : FattiSpese) : Euro :=
   if f.conciliazione then f.diversaPattuizioneVerbale.getD 0
-  else if f.soccombenzaReciproca || f.graviEccezionaliMotivate || f.vittoriaPerDocumentiTardivi then 0
   else if f.propostaRifiutataEsitoInferiore then f.spese + pct f.spese 50 100
+  else if f.soccombenzaReciproca || f.graviEccezionaliMotivate || f.vittoriaPerDocumentiTardivi then 0
   else f.spese
 
+theorem maggiorazione_50_reciproca :
+    speseACaricoSoccombente
+      { spese := 100000, soccombenzaReciproca := true, propostaRifiutataEsitoInferiore := true }
+      = 150000 := by decide
 theorem maggiorazione_50 : speseACaricoSoccombente { spese := 100000, propostaRifiutataEsitoInferiore := true } = 150000 := by decide
 
 /-- @fonte tu_giustizia_trib 59 3

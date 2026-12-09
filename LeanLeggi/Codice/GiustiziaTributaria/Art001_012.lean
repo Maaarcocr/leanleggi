@@ -5,7 +5,6 @@ Organi, composizione, reclutamento dei magistrati tributari.
 
 @nonnormativo tu_giustizia_trib 1 6 delegation: new courts and changes by decree of the MEF with the Ministro della giustizia, no rule of its own
 @nonnormativo tu_giustizia_trib 2 5 delegation: the punteggi of tabella C are changed by MEF decree on the Consiglio di presidenza's opinion
-@nonnormativo tu_giustizia_trib 11 1 delegation to a regulation of the Consiglio di presidenza on continuing training and its funding
 -/
 namespace LeanLeggi.Codice.GiustiziaTributaria
 open LeanLeggi.Codice
@@ -131,10 +130,8 @@ def precedeRuoloGiudici (a b : VoceRuolo) : Bool :=
   | some pa, some pb => decide (pa > pb) || (decide (pa = pb) && decide (a.nascita < b.nascita))
   | _, _ => precedeRuoloMagistrati a b
 
-/-- @fonte tu_giustizia_trib 2 3
-«I magistrati tributari sono reclutati secondo le modalita' previste dagli
-articoli da 5 a 8» (concorso per esami). Recruitment channel of a magistrato
-tributario: valid only through the concorso. -/
+/-- Recruitment channel of a magistrato tributario: valid only through the
+concorso (see `reclutabileMagistratoTributario` after art. 9 for art. 2 c. 3). -/
 def reclutamentoValido (perConcorsoArt5 : Bool) : Bool := perConcorsoArt5
 
 /-- @fonte tu_giustizia_trib 2 4
@@ -358,9 +355,22 @@ theorem idoneo_esempio :
     idoneo ⟨[14,14,14], [6,6,6,6,6,6,6,6], true⟩ = true := by decide
 
 /-- @fonte tu_giustizia_trib 5 6
-University teachers of the languages chosen by admitted candidates are added
-to the commission «in soprannumero», only for the oral language tests. -/
-def docenteLinguaPartecipa (proveOraliLingua : Bool) : Bool := proveOraliLingua
+University teachers «delle lingue indicate dai candidati ammessi alla prova
+orale» are appointed to the commission once the written papers are assessed:
+the languages for which a teacher is appointed are those chosen by the
+admitted candidates (each language once). -/
+def lingueDocentiCommissione (candidati : List (Punteggi × Lingua)) : List Lingua :=
+  ((candidati.filter (fun c => ammessoOrale c.1)).map (·.2)).eraseDups
+
+/-- @fonte tu_giustizia_trib 5 6
+The teachers sit «in soprannumero» and only «limitatamente alle prove orali
+relative alla lingua straniera della quale sono docenti»: a teacher of
+`linguaDocente` takes part in an oral test only if it is the language
+conversation (c. 4 i) in that language, and only after the written papers
+have been assessed. -/
+def docenteLinguaPartecipa (valutazioneScrittiTerminata : Bool) (linguaDocente : Lingua)
+    (materia : MateriaOrale) (linguaCandidato : Lingua) : Bool :=
+  valutazioneScrittiTerminata && materia == .linguaStraniera && linguaDocente == linguaCandidato
 
 /-- @fonte tu_giustizia_trib 5 7
 For posts in the province of Bolzano the requirements of D.P.R. 752/1976
@@ -565,9 +575,19 @@ def titoliPreferenzaValidi (deposito provaOrale : Giorno) : Bool := decide (depo
 The MEF may ask to assign to further idonei «un numero di ulteriori posti non
 superiore al doppio del decimo di quelli messi a concorso», within hiring
 capacity. -/
-def maxPostiUlteriori (postiConcorso : Nat) : Nat := 2 * (postiConcorso / 10)
+def maxPostiUlteriori (postiConcorso : Nat) : Nat := 2 * postiConcorso / 10
 
 theorem ulteriori_100 : maxPostiUlteriori 100 = 20 := by decide
+/-- «il doppio del decimo» of 15 posts is 3 (not 2 × ⌊1.5⌋ = 2). -/
+theorem ulteriori_15 : maxPostiUlteriori 15 = 3 := by decide
+
+/-- @fonte tu_giustizia_trib 9 1-bis
+Further posts go to idonei «secondo l'ordine della graduatoria»: the idonei
+after the first `posti` in the ranking, up to the number granted (capped at
+`maxPostiUlteriori`). -/
+def nominatiUlteriori (graduatoria : List (String × Nat)) (posti richiesti : Nat) : List String :=
+  (((graduatoria.mergeSort (fun a b => a.2 ≥ b.2)).drop posti).take
+    (min richiesti (maxPostiUlteriori posti))).map (·.1)
 
 /-- @fonte tu_giustizia_trib 9 2
 Training in «due sessioni consecutive della durata di tre mesi ciascuna»; a
@@ -590,6 +610,16 @@ def esitoTirocinio (valutazioniNegative : Nat) : EsitoTirocinio :=
 /-- @fonte tu_giustizia_trib 9 3 -/
 def durataSecondoTirocinioMesi : Nat := 6
 
+/-- @fonte tu_giustizia_trib 2 3
+«I magistrati tributari sono reclutati secondo le modalita' previste dagli
+articoli da 5 a 8»: a candidate becomes magistrato tributario only if admitted
+to the concorso (art. 6), declared idoneo (art. 5 c. 5) and placed within the
+posts put out (art. 9 c. 1). `posizione` is the 0-based place in the ranking
+of the idonei. -/
+def reclutabileMagistratoTributario (r : RequisitiConcorso) (p : Punteggi)
+    (posizione postiConcorso : Nat) : Bool :=
+  ammessoConcorso r && idoneo p && decide (posizione < postiConcorso)
+
 /-! ## Art. 10 — Componenti delle corti di secondo grado -/
 
 /-- @fonte tu_giustizia_trib 10 1
@@ -601,6 +631,39 @@ def nominabileSecondoGrado (c : Componente) (anniPrimoGrado : Nat) (inRuoloUnico
   | .magistratoTributario => decide (anniPrimoGrado ≥ 3)
   | .giudiceTributario => inRuoloUnico
   | .altroMagistrato _ => false
+
+/-! ## Art. 11 — Formazione continua -/
+
+/-- Bodies that may run the training courses. -/
+inductive EnteFormatore
+  | scuolaNazionaleAmministrazione | universitaAccreditata | altroEntePubblico | altro
+  deriving DecidableEq, Repr
+
+/-- @fonte tu_giustizia_trib 11 1
+Courses are run under a convention «prioritariamente, dalla Scuola nazionale
+dell'amministrazione … o, subordinatamente, dalle universita' accreditate … o
+da altri enti pubblici». A body may be chosen only if it is eligible and,
+for the subordinate ones, the SNA is not available.
+@parziale criteria and modalities of training are left to the CPGT
+regulation -/
+def formatoreAmmesso (e : EnteFormatore) (snaDisponibile : Bool) : Bool :=
+  match e with
+  | .scuolaNazionaleAmministrazione => true
+  | .universitaAccreditata | .altroEntePubblico => !snaDisponibile
+  | .altro => false
+
+/-- @fonte tu_giustizia_trib 11 1
+SNA courses must be «con modalita' separate e corsi distinti rispetto ai corsi
+di formazione destinati all'amministrazione finanziaria». -/
+def corsoSNARegolare (distintoDaCorsiAmministrazioneFinanziaria : Bool) : Bool :=
+  distintoDaCorsiAmministrazioneFinanziaria
+
+/-- @fonte tu_giustizia_trib 11 1
+The annual training programme is «comunicato al Ministero dell'economia e
+delle finanze entro il mese di luglio dell'anno precedente lo svolgimento dei
+corsi». -/
+def programmaFormazioneTempestivo (comunicazione : Mese) (annoCorsi : Nat) : Bool :=
+  decide (comunicazione.indice ≤ (Mese.mk (annoCorsi - 1) 7).indice)
 
 /-! ## Art. 12 — Sezioni e collegi -/
 

@@ -240,6 +240,13 @@ with priority for magistrati tributari. -/
 def applicazioneValida (necessita stessaRegione : Bool) (mesi : Nat) : Bool :=
   necessita && stessaRegione && decide (mesi ≤ 12)
 
+/-- @fonte tu_giustizia_trib 30 1 o
+«con priorita' per i magistrati tributari»: among those available for an
+applicazione, magistrati tributari are chosen first. -/
+def sceltaApplicati (disponibili : List Componente) (posti : Nat) : List Componente :=
+  ((disponibili.filter (· == .magistratoTributario)) ++
+    (disponibili.filter (· != .magistratoTributario))).take posti
+
 /-- @fonte tu_giustizia_trib 30 1 h
 Workloads are set yearly, separately for magistrates and for judges. -/
 def carichiEsigibili (perMagistrati perGiudici : Nat) : Nat × Nat := (perMagistrati, perGiudici)
