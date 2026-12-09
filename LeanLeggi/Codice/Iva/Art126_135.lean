@@ -225,6 +225,16 @@ def esigibilitaCassa (o : OperazioneCassa) : Option Data :=
 /-- Deduction for the customer arises at the operation regardless. -/
 def detrazioneCessionarioCassa (o : OperazioneCassa) : Data := o.effettuazione
 
+/-- @fonte tu_iva 132 1
+«Per i medesimi soggetti l'esercizio del diritto alla detrazione dell'imposta
+relativa agli acquisti … sorge al momento del pagamento dei relativi
+corrispettivi»: for a supplier in the regime (`cassaApplicabile`), deduction on
+a purchase arises when it pays for it (none = not yet paid); otherwise under
+the ordinary rules (date given as input). -/
+def detrazioneAcquistiCassa (o : OperazioneCassa) (detrazioneOrdinaria : Data)
+    (pagamentoAcquisto : Option Data) : Option Data :=
+  if cassaApplicabile o then pagamentoAcquisto else some detrazioneOrdinaria
+
 /-- @fonte tu_iva 132 2
 The regime applies only on the taxpayer's option (modalities by provvedimento). -/
 def regimeCassaOpzionale (opzione : Bool) : Bool := opzione
@@ -240,6 +250,8 @@ inductive ProduttoreAgricolo
   | a_art2135OPescaAllevamento
   | b_organismoIntervento
   | c_cooperativaAssociazioneEnte (prevalentementeDaiSoci : Bool)
+  /-- c) last clause: bodies selling by law collectively for member producers -/
+  | c_enteVenditaCollettiva
   deriving DecidableEq, Repr
 
 /-- @fonte tu_iva 133 2
@@ -247,7 +259,7 @@ Farm producers: a) art. 2135 c.c. activities and freshwater fishing, fish,
 mussel, oyster, shellfish farming, frog breeding; b) intervention bodies under
 EU market regulations; c) cooperatives (art. 1 c. 2 D.Lgs. 228/2001),
 recognised associations selling goods produced mainly by members, and bodies
-selling collectively for members. -/
+selling collectively for members (the latter with no predominance test). -/
 def eProduttoreAgricolo : ProduttoreAgricolo → Bool
   | .c_cooperativaAssociazioneEnte p => p
   | _ => true
@@ -305,6 +317,18 @@ def esoneroAgricolo (f : FattiEsonero) : Bool :=
   !f.rinuncia && f.volumeAffari ≤ euro 7000 && f.cessioniTabellaA * 3 ≥ f.volumeAffari * 2
 
 def autofatturaCessionario (esoneroCedente cessionarioImpresa : Bool) : Bool := esoneroCedente && cessionarioImpresa
+
+/-- @fonte tu_iva 133 5
+Third sentence, read literally: «cessano comunque di avere applicazione a
+partire dall'anno solare successivo a quello in cui e' stato superato il limite
+di 7.000 euro a condizione che non sia superato il limite di un terzo delle
+cessioni di altri beni». Returns the first year without the exemption, if the
+clause triggers (`altriBeniOltreUnTerzo` = sales of other goods above one third
+of the volume). -/
+def cessazioneEsoneroLetterale (annoSuperamento : Option Int) (altriBeniOltreUnTerzo : Bool) : Option Int :=
+  match annoSuperamento with
+  | some a => if !altriBeniOltreUnTerzo then some (a + 1) else none
+  | none => none
 
 /-- @fonte tu_iva 133 6
 Passages to c. 2 c) bodies for sale take place when the price is paid to the

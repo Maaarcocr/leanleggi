@@ -288,11 +288,17 @@ def versamentoGruppo (societa : List SocietaGruppoVersamenti) : Euro :=
 /-! ## Art. 92 — Variazioni dell'imponibile o dell'imposta -/
 
 /-- @fonte tu_iva 92 1
-When after invoicing or registration the taxable amount or the tax «viene ad
-aumentare per qualsiasi motivo», artt. 72 ff. apply to the increase
-(a supplementary invoice for the difference). -/
-def variazioneInAumento (imponibileOriginale imponibileNuovo : Euro) : Option Euro :=
-  if imponibileNuovo > imponibileOriginale then some (imponibileNuovo - imponibileOriginale) else none
+When, after the invoice is issued or the art. 86/87 registration is made, «l'ammontare
+imponibile di un'operazione o quello della relativa imposta viene ad aumentare
+per qualsiasi motivo, compresa la rettifica di inesattezze», artt. 72 ff. apply
+«in relazione al maggiore ammontare». Inputs are (taxable amount, tax) before
+and after; returns the increases (taxable, tax) to invoice, or `none` when
+nothing increased or the invoice/registration has not yet occurred. -/
+def variazioneInAumento (fatturaEmessaORegistrata : Bool)
+    (originale nuovo : Euro × Euro) : Option (Euro × Euro) :=
+  if fatturaEmessaORegistrata && (nuovo.1 > originale.1 || nuovo.2 > originale.2) then
+    some (max 0 (nuovo.1 - originale.1), max 0 (nuovo.2 - originale.2))
+  else none
 
 /-- Causes of a decrease (c. 2, c. 4). -/
 inductive CausaVariazione
@@ -384,6 +390,15 @@ def registroCorrezione (aumento : Bool) (erroreTrascrizioneCorrispettivi : Bool)
   if erroreTrascrizioneCorrispettivi then .corrispettivi87
   else if aumento then .fatture86 else .acquisti88
 
+/-- @fonte tu_iva 92 7
+Articles whose registrations c. 7 says are corrected this way, as written:
+«registrazioni di cui agli articoli 86, 88 e 95». -/
+def articoliRegistrazioniArt92c7 : List Nat := [86, 88, 95]
+
+/-- Articles of this chapter that prescribe registrations: 86 (invoices),
+87 (takings), 88 (purchases); art. 95 only governs keeping and storage. -/
+def articoliCheDisciplinanoRegistrazioni : List Nat := [86, 87, 88]
+
 /-- @fonte tu_iva 92 8
 The variations of cc. 2–5 and 7 may be made also by correcting entries:
 supplier on the registers of artt. 86/87, purchaser on art. 88. -/
@@ -407,7 +422,10 @@ inductive EventoConcorsuale
 The debtor is subject to insolvency proceedings from the date of the judgment,
 order or decree listed. -/
 def dataAssoggettamento (eventi : List (EventoConcorsuale × Data)) : Option Data :=
-  eventi.head?.map (·.2)
+  -- the earliest of the listed judgments, orders or decrees
+  eventi.foldl (fun acc (_, d) => match acc with
+    | none => some d
+    | some m => some (if d < m then d else m)) none
 
 /-- Kinds of enforcement. -/
 inductive Esecuzione
@@ -504,6 +522,9 @@ def fineConservazionePiattaforma (annoOperazione : Int) : Data := fineAnno (anno
 
 theorem es86 : terminiRegistrazioneFattura ⟨2026, 12, 20⟩ ⟨2026, 12, 20⟩ false = (⟨2027, 1, 15⟩, ⟨2026, 12⟩) := by decide
 theorem es93 : ammessoBollettario (euro 600000) [.altreAttivita] false 0 0 = true := by decide
+theorem es92c1_imposta : variazioneInAumento true (10000, 1000) (10000, 2200) = some (0, 1200) := by decide
+theorem es92c11 : dataAssoggettamento [(.decretoAmmissioneConcordato, ⟨2026, 5, 1⟩),
+    (.sentenzaLiquidazioneGiudiziale, ⟨2026, 3, 1⟩)] = some ⟨2026, 3, 1⟩ := by decide
 theorem es94 : dispensaInVigore 2025 (some 2026) 2027 = true := by decide
 
 end LeanLeggi.Codice.Iva.ParteB

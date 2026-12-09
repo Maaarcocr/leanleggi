@@ -89,8 +89,10 @@ def margineGlobale (vendite acquisti costoEsportati riportoPrecedente : Euro) : 
   let netto := vendite - (acquisti - costoEsportati) - riportoPrecedente
   if netto ≥ 0 then (netto, 0) else (0, -netto)
 
-def soggettoMargineGlobale (veicoliMoneteCollezioneAbbigliamentoMasse : Bool) (costo : Euro) (opzioneAnalitico : Bool) : Bool :=
-  !opzioneAnalitico && (veicoliMoneteCollezioneAbbigliamentoMasse || costo < 51646)
+def soggettoMargineGlobale (veicoliMoneteCollezioneAbbigliamentoMasse : Bool) (costo : Euro) (opzioneAnalitico : Bool)
+    (attivitaComma5bcd : Bool := false) : Bool :=
+  -- only «per le attivita' di commercio diverse da quelle indicate nel comma 5, lettere b), c) e d)»
+  !attivitaComma5bcd && !opzioneAnalitico && (veicoliMoneteCollezioneAbbigliamentoMasse || costo < 51646)
 
 /-- @fonte tu_iva 143 7
 Ministerial decrees may extend c. 5 b) and c. 6 to other sectors.
@@ -112,6 +114,12 @@ def opzioneMargineInVigore (annoEsercizio : Int) (annoRevoca : Option Int) (anno
 Supplies of these goods follow this article (not c. 6) even when made by
 non-dealers. -/
 def margineGlobaleAmmesso (commerciante : Bool) : Bool := commerciante
+
+/-- @fonte tu_iva 143 9
+Returns (art. 143 applies, global margin of c. 6 available) for a supplier of
+c. 1 goods: the article applies whether or not the supplier deals in them; the
+global margin only for dealers. -/
+def regimeMargineCedente (commerciante : Bool) : Bool × Bool := (true, margineGlobaleAmmesso commerciante)
 
 /-- @fonte tu_iva 143 10
 In intra-EU trade between margin-scheme dealers, vehicles are used goods if so

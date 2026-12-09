@@ -273,9 +273,12 @@ def aliquotaMensaAziendale (commessaDaDatoreLavoro : Bool) : Option Int :=
   if commessaDaDatoreLavoro then some 4 else none
 
 /-- @fonte tu_iva 169 1 rr
-School meals by local authorities (all schools, nurseries, crèches) fall in
-Table A II 29; past treatment stands, no refund nor art. 92 variation. -/
-def mensaScolasticaEnteLocale (enteLocale scuolaMaternaONido : Bool) : Bool := enteLocale && scuolaMaternaONido
+School meals by local authorities «nelle scuole di ogni ordine e grado, nonche'
+nelle scuole materne e negli asili nido» fall in Table A II 29; past treatment
+stands, no refund nor art. 92 variation. Returns (within Table A II 29,
+past effects). -/
+def mensaScolasticaEnteLocale (enteLocale scuolaDiOgniOrdineMaternaONido : Bool) : Bool × EffettiPregressi :=
+  (enteLocale && scuolaDiOgniOrdineMaternaONido, {})
 
 /-- @fonte tu_iva 169 1 ss
 Food preparations of Table A IV 78 include ready dishes and meals cooked or
@@ -340,12 +343,41 @@ def tabellaAIII6Applicabile (data decorrenzaL234 : Data) (rientraArt3c4 : Bool) 
 For art. 27 c. 2 d), art. 1 c. 2 D.L. 38/2026 stays. -/
 def riferimentoArt27c2d : String := "art. 1, c. 2, D.L. 38/2026"
 
+/-! ## Art. 170 — Abrogazioni -/
+
+/-- @fonte tu_iva 170 3
+«Salvo che sia diversamente previsto dal presente testo unico e fuori dei casi
+di abrogazione per incompatibilita', quando leggi, regolamenti, decreti, o
+altre norme o provvedimenti, fanno riferimento a disposizioni espressamente
+abrogate dal comma 1, il riferimento si intende alle corrispondenti
+disposizioni del presente testo unico». `corrispondente` is the TU provision
+that reproduces the repealed one (from each article's sources), if any.
+Returns the provision the reference is read as. -/
+def riferimentoEffettivo {α : Type} (diversamentePrevisto abrogazionePerIncompatibilita
+    abrogataEspressamenteC1 : Bool) (originale : α) (corrispondente : Option α) : α :=
+  if !diversamentePrevisto && !abrogazionePerIncompatibilita && abrogataEspressamenteC1 then
+    corrispondente.getD originale
+  else originale
+
+/-! ## Art. 171 — Decorrenza -/
+
+/-- @fonte tu_iva 171 1
+«Le disposizioni del presente testo unico si applicano a decorrere dal 1°
+gennaio 2027.» -/
+def testoUnicoApplicabile (d : Data) : Bool := decide (Data.mk 2027 1 1 ≤ d)
+
+/-- @fonte tu_iva 170 1
+The repeals of c. 1 take effect «a decorrere dalla data indicata
+dall'articolo 171». Returns whether a provision listed in c. 1 is still in
+force on `d`.
+@parziale the list a)–oooo) of repealed provisions is not enumerated -/
+def disposizioneAbrogataInVigore (d : Data) : Bool := !testoUnicoApplicabile d
+
 /-!
-@nonnormativo tu_iva 170 1 list of repealed provisions
 @nonnormativo tu_iva 170 2 confirmation of earlier repeals (IGE and other pre-1973 taxes)
-@nonnormativo tu_iva 170 3 renvoi clause: references to repealed provisions read as references to the corresponding TU articles
-@nonnormativo tu_iva 171 1 entry into force: the TU applies from 1 January 2027
 -/
+
+theorem es171 : testoUnicoApplicabile ⟨2026, 12, 31⟩ = false ∧ testoUnicoApplicabile ⟨2027, 1, 1⟩ = true := by decide
 
 theorem es169 : supportoIntegrativoII true 750 1000 = true := by decide
 theorem es169b : baseProntiControTermine 10500 10000 = 500 := by decide

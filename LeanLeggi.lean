@@ -132,6 +132,7 @@ import LeanLeggi.Codice.Iva.Art149_151
 import LeanLeggi.Codice.Iva.Art152_157
 import LeanLeggi.Codice.Iva.Art158_168
 import LeanLeggi.Codice.Iva.Art169_171
+import LeanLeggi.Codice.Iva.AnomalieB
 import LeanLeggi.Codice.Iva.VocabolarioA
 import LeanLeggi.Codice.Iva.VocabolarioB
 import LeanLeggi.Codice.NonNormativi

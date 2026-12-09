@@ -186,6 +186,13 @@ def fineFranchigiaItalia : CessazioneItalia → Data
 
 def sogliaCessazioneItalia : Euro := euro 100000
 
+/-- @fonte tu_iva 162 1 c
+Trigger of letter c) as written: the regime ends when «e' superata la soglia
+di 100.000 euro di volume d'affari dello Stato», i.e. the current-year volume
+realised in Italy (not the Union volume). -/
+def cessazioneSogliaStatoSuperata (volumeStatoAnnoCorrente : Euro) : Bool :=
+  volumeStatoAnnoCorrente > sogliaCessazioneItalia
+
 /-- @fonte tu_iva 162 2
 The Agenzia promptly notifies electronically to the State of establishment the
 date the regime ceased in Italy. -/
