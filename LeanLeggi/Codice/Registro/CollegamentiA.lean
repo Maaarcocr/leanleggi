@@ -450,17 +450,36 @@ example : operazioneTitoliConsentitaC ⟨false, false, false⟩ true 25 true 300
 
 /-! ## Art. 167 c. 2 ← allegato 3, art. 9 c. 4 -/
 
+/-- The duty of tariff parte I art. 9 c. 3 paid on the statements listed
+(only the c. 3 voices count: `I_9_3_a`, natural-person client, and
+`I_9_3_b`, other client). -/
+def bolloArt9c3Pagato (estratti : List Allegati.VoceBollo) : Euro :=
+  (estratti.map fun v => match v with
+    | .I_9_3_a | .I_9_3_b _ => Allegati.impostaVoce v
+    | _ => 0).foldl (· + ·) 0
+
 /-- @fonte tu_registro 167 2
-The special stamp duty of 4 per mille, net of the duty of tariff parte I
-art. 9 c. 4 when it was paid on the same assets (computed by the tariff for
-the year).
-@collega tu_registro all.3 tariffa.I.9.4 -/
-def bolloSpecialeNettoC (valore : Euro) (anno : Nat) (bolloArt9Corrisposto : Bool) : Euro :=
+The special stamp duty of 4 per mille, net of «l'eventuale imposta di bollo
+pagata ai sensi dell'articolo 9, commi 3 e 4, della parte I della tariffa»:
+the c. 4 duty on the same assets (computed by the tariff for the year) when
+it was paid, and the c. 3 duty on the statements listed in `estrattiArt9c3`.
+
+Deepened (review): only the c. 4 duty was netted; c. 3 was missing.
+@collega tu_registro all.3 tariffa.I.9.4
+@collega tu_registro all.3 tariffa.I.9.3 -/
+def bolloSpecialeNettoC (valore : Euro) (anno : Nat) (bolloArt9Corrisposto : Bool)
+    (estrattiArt9c3 : List Allegati.VoceBollo := []) : Euro :=
   bolloSpecialeNetto valore
-    (if bolloArt9Corrisposto then Allegati.impostaVoce (.I_9_4 anno) { somma := valore } else 0)
+    ((if bolloArt9Corrisposto then Allegati.impostaVoce (.I_9_4 anno) { somma := valore } else 0)
+      + bolloArt9c3Pagato estrattiArt9c3)
 
 theorem bolloSpecialeNettoC_eq (v : Euro) (a : Nat) :
-    bolloSpecialeNettoC v a true = bolloSpecialeNetto v (Allegati.impostaVoce (.I_9_4 a) { somma := v }) := rfl
+    bolloSpecialeNettoC v a true = bolloSpecialeNetto v (Allegati.impostaVoce (.I_9_4 a) { somma := v } + 0) :=
+  rfl
+
+/-- 100,000 euro disclosed on a natural person's current account: 400 euro,
+less 200 euro (c. 4, 2 per mille) and 34.20 euro (c. 3 a)). -/
+example : bolloSpecialeNettoC 10000000 2027 true [.I_9_3_a] = 40000 - 20000 - 3420 := by decide
 
 /-- 10,000 euro of disclosed assets: 40 euro special duty, less the 20 euro
 (2 per mille) ordinary duty paid in 2027: 20 euro. -/
@@ -538,17 +557,19 @@ example : impostePerFondoChiusoC 100000000 true true = (1500000, 500000)
 
 /-- @fonte tu_registro 167 3
 The pro-rata special duty when segregation ends during the year, net of the
-tariff art. 9 c. 4 duty for the year as in c. 2.
-@collega tu_registro all.3 tariffa.I.9.4 -/
+tariff art. 9 cc. 3–4 duty as in c. 2.
+@collega tu_registro all.3 tariffa.I.9.4
+@collega tu_registro all.3 tariffa.I.9.3 -/
 def bolloSpecialeProRataC (valore : Euro) (anno : Nat) (bolloArt9Corrisposto : Bool)
-    (giorniSegretazione giorniAnno : Int) : Euro :=
+    (giorniSegretazione giorniAnno : Int) (estrattiArt9c3 : List Allegati.VoceBollo := []) : Euro :=
   bolloSpecialeProRata valore
-    (if bolloArt9Corrisposto then Allegati.impostaVoce (.I_9_4 anno) { somma := valore } else 0)
+    ((if bolloArt9Corrisposto then Allegati.impostaVoce (.I_9_4 anno) { somma := valore } else 0)
+      + bolloArt9c3Pagato estrattiArt9c3)
     giorniSegretazione giorniAnno
 
 theorem bolloSpecialeProRataC_eq (v : Euro) (a : Nat) (g n : Int) :
     bolloSpecialeProRataC v a true g n
-      = bolloSpecialeProRata v (Allegati.impostaVoce (.I_9_4 a) { somma := v }) g n := rfl
+      = bolloSpecialeProRata v (Allegati.impostaVoce (.I_9_4 a) { somma := v } + 0) g n := rfl
 
 /-! ## Art. 20 c. 4 ← art. 31 -/
 

@@ -58,8 +58,8 @@ LeanLeggi/Codice/Registro/Art152_170.lean	modoRiscossioneCoattivaBollo	(ruolo)	t
 LeanLeggi/Codice/Registro/Art152_170.lean	bolloSentenzePenaliDa	regolaArt16Tariffa	tu_registro all.3 tariffa.I.16	wired	pre-existing (bolloSentenzePenali)
 LeanLeggi/Codice/Registro/Art152_170.lean	oggettoRegolarizzazione	casoArt156	tu_registro 156	kept	whether the case falls under art. 156 is a fact
 LeanLeggi/Codice/Registro/Art152_170.lean	regimeAnte1973Vigente	(end term)	later provisions	external	
-LeanLeggi/Codice/Registro/Art152_170.lean	bolloSpecialeNetto	bolloArt9	tu_registro all.3 tariffa.I.9.4	wired	bolloSpecialeNettoC
-LeanLeggi/Codice/Registro/Art152_170.lean	bolloSpecialeProRata	bolloArt9	tu_registro all.3 tariffa.I.9.4	wired	bolloSpecialeProRataC
+LeanLeggi/Codice/Registro/Art152_170.lean	bolloSpecialeNetto	bolloArt9	tu_registro all.3 tariffa.I.9.3, I.9.4	wired	bolloSpecialeNettoC (c. 3 added in review)
+LeanLeggi/Codice/Registro/Art152_170.lean	bolloSpecialeProRata	bolloArt9	tu_registro all.3 tariffa.I.9.3, I.9.4	wired	bolloSpecialeProRataC (c. 3 added in review)
 LeanLeggi/Codice/Registro/Art152_170.lean	regimeProceduraleEmersione	(procedure)	D.L. 78/2009	external	
 LeanLeggi/Codice/Registro/Art152_170.lean	soggettoPassivoIvafe	obbligatoArt58c1	tu_adempimenti 58 1	wired	Collegamenti.soggettoPassivoIvafeC
 LeanLeggi/Codice/Registro/Art152_170.lean	regimeProceduraleIvafe	(income-tax procedure)	tu_imposte_redditi (procedural renvoi)	kept	renvoi to a whole procedural regime; nothing to compute
