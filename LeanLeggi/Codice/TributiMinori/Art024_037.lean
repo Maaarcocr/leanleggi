@@ -3,7 +3,8 @@ import LeanLeggi.Codice.TributiMinori.VocabolarioA
 # TU tributi erariali minori, Titolo II: imposta sugli intrattenimenti, artt. 24–37
 
 The rates and the list of taxable activities are in the tariff of allegato 2,
-not in the articles: they are inputs.
+not in the articles: they are inputs here, supplied in `Allegati`
+(Allegato2.lean: `soggettoAllegato2`, `aliquotaArt27`).
 
 @nonnormativo tu_tributi_minori 26-ter 3 mere delegation of implementing rules to a provvedimento
 @nonnormativo tu_tributi_minori 37 1 confirmation of the repeal of the diritti erariali sui pubblici spettacoli
