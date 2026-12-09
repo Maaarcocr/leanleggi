@@ -75,6 +75,7 @@ import LeanLeggi.Codice.ImposteRedditi.AllegatoI
 import LeanLeggi.Codice.ImposteRedditi.AnomalieA
 import LeanLeggi.Codice.ImposteRedditi.AnomalieAllegati
 import LeanLeggi.Codice.ImposteRedditi.AnomalieAllegati2
+import LeanLeggi.Codice.ImposteRedditi.AnomalieAllegatiGU
 import LeanLeggi.Codice.ImposteRedditi.AnomalieB
 import LeanLeggi.Codice.ImposteRedditi.AnomalieC
 import LeanLeggi.Codice.ImposteRedditi.AnomalieD
@@ -210,6 +211,7 @@ import LeanLeggi.Codice.TributiMinori.Art083_100
 import LeanLeggi.Codice.TributiMinori.VocabolarioA
 import LeanLeggi.Codice.Versamenti.AllegatiAB
 import LeanLeggi.Codice.Versamenti.AnomalieA
+import LeanLeggi.Codice.Versamenti.AnomalieAllegatiGU
 import LeanLeggi.Codice.Versamenti.AnomalieB
 import LeanLeggi.Codice.Versamenti.Art001_010
 import LeanLeggi.Codice.Versamenti.Art011_032

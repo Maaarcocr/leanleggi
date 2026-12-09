@@ -7,12 +7,13 @@ dell'Unione europea»: tabella 1 (companies), tabella 2 (taxes).
 
 Item numbering: `1.<lettera>` for the entries of tabella 1 (`1.a-bis`,
 `1.a-ter`, `1.k-bis` for «a bis)», «a ter)», «k bis)»), `1.nota1` for its
-footnote, `2` for tabella 2.
+footnote, `2.<n>` for the rows of tabella 2.
 
-In the source several entries (c, d, i, m, n, u, w, x, y, k bis) and the whole
-of tabella 2 are «Parte di provvedimento in formato grafico»: the legal-form
-names they contain are not in the text and are taken as an input
-(`denominazioneParteGrafica`), and those entries are marked partial.
+Entries c, d, i, m, n, u, w, x, y, k bis of tabella 1 and the whole of
+tabella 2 are «Parte di provvedimento in formato grafico» in the Normattiva
+export; their text is taken from the Gazzetta Ufficiale publication (S.O. n.
+26/L to G.U. n. 152 of 3 July 2026, pp. 329–332). Tabella 2 rows are
+numbered `2.1`–`2.28` in the order printed.
 -/
 namespace LeanLeggi.Codice.ImposteRedditi.Allegati
 open LeanLeggi.Codice LeanLeggi.Codice.ImposteRedditi.ParteB
@@ -56,9 +57,6 @@ structure SocietaTabella1 where
   soggettaAutomaticamenteIS : Bool := false
   /-- v) commercial company or civil company in commercial form -/
   formaCommerciale : Bool := false
-  /-- partial entries: the form is one of those in the graphic part of the
-  entry for its legal system (input: the names are not in the source) -/
-  denominazioneParteGrafica : Bool := false
   deriving DecidableEq, Repr
 
 def SocietaTabella1.denominazioneIn (s : SocietaTabella1) (l : List String) : Bool := l.contains s.denominazione
@@ -223,38 +221,70 @@ def tabella1Testuale (s : SocietaTabella1) : Bool :=
   | _ => false
 
 /-- @fonte tu_imposte_redditi all.A 1.c
-«le societa' di diritto bulgaro denominate: [formato grafico] costituite in
-conformita' della legislazione bulgara e dedite ad attivita' commerciali».
+«le societa' di diritto bulgaro denominate: «събирателното дружество»,
+«командитното дружество», «дружеството с ограничена отговорност»,
+«акционерното дружество», «командитното дружество с акции», «кооперации»,
+«кооперативни съюзи» e «държавни предприятия» costituite in conformita'
+della legislazione bulgara e dedite ad attivita' commerciali».
 @fonte tu_imposte_redditi all.A 1.d
-«le societa' di diritto ceco denominate [formato grafico]».
+«le societa' di diritto ceco denominate «akciová společnost» e «společnost s
+ručením omezeným»».
 @fonte tu_imposte_redditi all.A 1.i
-«le societa' di diritto greco denominate [formato grafico]».
+«le societa' di diritto greco denominate «ανώνυμη εταιρεία» e «εταιρεία
+περιορισμένης ευθύνης (Ε.Π.Ε.)»».
 @fonte tu_imposte_redditi all.A 1.m
-«nel diritto cipriota: [formato grafico], ai sensi della legislazione
-sull'imposta sul reddito».
+«nel diritto cipriota: «εταιρείες», ai sensi della legislazione sull'imposta
+sul reddito» (the qualifier is part of the definition of the term, so the
+test is on the name).
 @fonte tu_imposte_redditi all.A 1.n
-«le societa' di diritto lettone denominate [formato grafico]».
+«le societa' di diritto lettone denominate «akciju sabiedrība» e «sabiedrība
+ar ierobežotu atbildību»».
 @fonte tu_imposte_redditi all.A 1.u
-«le societa' di diritto polacco denominate [formato grafico]».
+«le societa' di diritto polacco denominate «spółka akcyjna» e «spółka z
+ograniczoną odpowiedzialnością»».
 @fonte tu_imposte_redditi all.A 1.w
-«le societa' di diritto rumeno denominate: [formato grafico]».
+«le societa' di diritto rumeno denominate: «societăți pe acțiuni»,
+«societăți în comandită pe acțiuni» e «societăți cu răspundere limitată»».
 @fonte tu_imposte_redditi all.A 1.x
-«le societa' di diritto sloveno denominate [formato grafico]».
+«le societa' di diritto sloveno denominate «delniška družba», «komanditna
+družba» e «družba z omejeno odgovornostjo»».
 @fonte tu_imposte_redditi all.A 1.y
-«le societa' di diritto slovacco denominate [formato grafico]».
+«le societa' di diritto slovacco denominate «akciová spoločnosť»,
+«spoločnosť s ručením obmedzeným» e «komanditná spoločnosť»».
 @fonte tu_imposte_redditi all.A 1.k-bis
-«le societa' di diritto croato denominate [formato grafico], e altre
-societa' costituite conformemente al diritto croato e soggette all'imposta
-croata sugli utili».
-Tabella 1, entries whose list of names is in graphic form.
-@parziale the legal-form names are «Parte di provvedimento in formato grafico» in the source: membership in them is the input `denominazioneParteGrafica` -/
+«le societa' di diritto croato denominate «dioničko društvo», «društvo s
+ograničenom odgovornošću», e altre societa' costituite conformemente al
+diritto croato e soggette all'imposta croata sugli utili».
+Tabella 1, the entries that Normattiva serves as «Parte di provvedimento in
+formato grafico». Text from the Gazzetta Ufficiale publication (S.O. n. 26/L
+to G.U. n. 152 of 3 July 2026, pp. 329–331); the names are spelled as printed
+there (the PDF text layer is garbled for these words — shifted Latin glyphs,
+Greek and Cyrillic fonts without a Unicode map — so they were read from the
+rendered page and checked against the glyph substitution). No amendment of
+the annex is recorded in the consolidated text. -/
 def tabella1Grafica (s : SocietaTabella1) : Bool :=
   match s.ordinamento with
-  | .bulgaria => s.denominazioneParteGrafica && s.costituitaSecondoOrdinamento && s.attivitaCommerciale
-  | .cechia | .grecia | .cipro | .lettonia | .polonia | .romania | .slovenia | .slovacchia =>
-      s.denominazioneParteGrafica
+  | .bulgaria =>
+      s.denominazioneIn ["събирателното дружество", "командитното дружество",
+        "дружеството с ограничена отговорност", "акционерното дружество",
+        "командитното дружество с акции", "кооперации", "кооперативни съюзи",
+        "държавни предприятия"] &&
+      s.costituitaSecondoOrdinamento && s.attivitaCommerciale
+  | .cechia => s.denominazioneIn ["akciová společnost", "společnost s ručením omezeným"]
+  | .grecia => s.denominazioneIn ["ανώνυμη εταιρεία", "εταιρεία περιορισμένης ευθύνης (Ε.Π.Ε.)"]
+  | .cipro => s.denominazioneIn ["εταιρείες"]
+  | .lettonia => s.denominazioneIn ["akciju sabiedrība", "sabiedrība ar ierobežotu atbildību"]
+  | .polonia => s.denominazioneIn ["spółka akcyjna", "spółka z ograniczoną odpowiedzialnością"]
+  | .romania =>
+      s.denominazioneIn ["societăți pe acțiuni", "societăți în comandită pe acțiuni",
+        "societăți cu răspundere limitată"]
+  | .slovenia =>
+      s.denominazioneIn ["delniška družba", "komanditna družba", "družba z omejeno odgovornostjo"]
+  | .slovacchia =>
+      s.denominazioneIn ["akciová spoločnosť", "spoločnosť s ručením obmedzeným", "komanditná spoločnosť"]
   | .croazia =>
-      s.denominazioneParteGrafica || (s.costituitaSecondoOrdinamento && s.soggettaImpostaSocietaNazionale)
+      s.denominazioneIn ["dioničko društvo", "društvo s ograničenom odgovornošću"] ||
+      (s.costituitaSecondoOrdinamento && s.soggettaImpostaSocietaNazionale)
   | _ => false
 
 /-- @fonte tu_imposte_redditi all.A 1.nota1
@@ -265,26 +295,127 @@ annex (input) is in tabella 1. -/
 def inTabella1 (s : SocietaTabella1) (aggiuntaDaModificaDirettiva : Bool := false) : Bool :=
   tabella1Testuale s || tabella1Grafica s || aggiuntaDaModificaDirettiva
 
-/-- @fonte tu_imposte_redditi all.A 2
-«TABELLA 2 ELENCO DELLE IMPOSTE»: the taxes of art. 188 c. 1 a) («sottoposti
-a una delle imposte indicate nella tabella 2 … o ad altra che in futuro la
-sostituisca, senza possibilita' di opzione»).
-@parziale the whole table is «Parte di provvedimento in formato grafico» in the source: whether a tax is listed is an input -/
-def soggettoTabella2 (impostaElencata impostaSostitutiva senzaOpzione : Bool) : Bool :=
-  (impostaElencata || impostaSostitutiva) && senzaOpzione
+/-- A tax of tabella 2: the State it is listed for and its name as printed. -/
+structure ImpostaTabella2 where
+  stato : Ordinamento
+  nome : String
+  deriving DecidableEq, Repr
+
+/-- «TABELLA 2 ELENCO DELLE IMPOSTE», one row per dash, in the order printed
+(Croatia comes after France). Text from the Gazzetta Ufficiale publication
+(S.O. n. 26/L to G.U. n. 152 of 3 July 2026, pp. 331–332): Normattiva serves
+the whole table as «Parte di provvedimento in formato grafico». No amendment
+is recorded in the consolidated text.
+@fonte tu_imposte_redditi all.A 2.1
+«— impôt des sociétés/vennootschapsbelasting in Belgio»
+@fonte tu_imposte_redditi all.A 2.2
+«— корпоративен данък in Bulgaria»
+@fonte tu_imposte_redditi all.A 2.3
+«— daň z příjmů právnických osob nella Repubblica ceca»
+@fonte tu_imposte_redditi all.A 2.4
+«— selskabsskat in Danimarca»
+@fonte tu_imposte_redditi all.A 2.5
+«— Körperschaftssteuer in Germania»
+@fonte tu_imposte_redditi all.A 2.6
+«— tulumaks in Estonia»
+@fonte tu_imposte_redditi all.A 2.7
+«— corporation tax in Irlanda»
+@fonte tu_imposte_redditi all.A 2.8
+«— φόρος εισοδήματος νομικών προσώπων κερδοσκοπικού χαρακτήρα in Grecia»
+@fonte tu_imposte_redditi all.A 2.9
+«— impuesto sobre sociedades in Spagna»
+@fonte tu_imposte_redditi all.A 2.10
+«— impôt sur les sociétés in Francia»
+@fonte tu_imposte_redditi all.A 2.11
+«— porez na dobit in Croazia»
+@fonte tu_imposte_redditi all.A 2.12
+«— imposta sul reddito delle società in Italia»
+@fonte tu_imposte_redditi all.A 2.13
+«— φόρος εισοδήματος a Cipro»
+@fonte tu_imposte_redditi all.A 2.14
+«— uzņēmumu ienākuma nodoklis in Lettonia»
+@fonte tu_imposte_redditi all.A 2.15
+«— pelno mokestis in Lituania»
+@fonte tu_imposte_redditi all.A 2.16
+«— impôt sur le revenu des collectivités in Lussemburgo»
+@fonte tu_imposte_redditi all.A 2.17
+«— társasági adó in Ungheria»
+@fonte tu_imposte_redditi all.A 2.18
+«— taxxa fuq l-income a Malta»
+@fonte tu_imposte_redditi all.A 2.19
+«— vennootschapsbelasting nei Paesi Bassi»
+@fonte tu_imposte_redditi all.A 2.20
+«— Körperschaftssteuer in Austria»
+@fonte tu_imposte_redditi all.A 2.21
+«— podatek dochodowy od osób prawnych in Polonia»
+@fonte tu_imposte_redditi all.A 2.22
+«— imposto sobre o rendimento das pessoas colectivas in Portogallo»
+@fonte tu_imposte_redditi all.A 2.23
+«— impozit pe profit in Romania»
+@fonte tu_imposte_redditi all.A 2.24
+«— davek od dobička pravnih oseb in Slovenia»
+@fonte tu_imposte_redditi all.A 2.25
+«— daň z príjmov právnických osôb in Slovacchia»
+@fonte tu_imposte_redditi all.A 2.26
+«— yhteisöjen tulovero/inkomstskatten för samfund in Finlandia»
+@fonte tu_imposte_redditi all.A 2.27
+«— statlig inkomstskatt in Svezia»
+@fonte tu_imposte_redditi all.A 2.28
+«— corporation tax nel Regno Unito» -/
+def tabella2 : List ImpostaTabella2 := [
+  ⟨.belgio, "impôt des sociétés/vennootschapsbelasting"⟩,
+  ⟨.bulgaria, "корпоративен данък"⟩,
+  ⟨.cechia, "daň z příjmů právnických osob"⟩,
+  ⟨.danimarca, "selskabsskat"⟩,
+  ⟨.germania, "Körperschaftssteuer"⟩,
+  ⟨.estonia, "tulumaks"⟩,
+  ⟨.irlanda, "corporation tax"⟩,
+  ⟨.grecia, "φόρος εισοδήματος νομικών προσώπων κερδοσκοπικού χαρακτήρα"⟩,
+  ⟨.spagna, "impuesto sobre sociedades"⟩,
+  ⟨.francia, "impôt sur les sociétés"⟩,
+  ⟨.croazia, "porez na dobit"⟩,
+  ⟨.italia, "imposta sul reddito delle società"⟩,
+  ⟨.cipro, "φόρος εισοδήματος"⟩,
+  ⟨.lettonia, "uzņēmumu ienākuma nodoklis"⟩,
+  ⟨.lituania, "pelno mokestis"⟩,
+  ⟨.lussemburgo, "impôt sur le revenu des collectivités"⟩,
+  ⟨.ungheria, "társasági adó"⟩,
+  ⟨.malta, "taxxa fuq l-income"⟩,
+  ⟨.paesiBassi, "vennootschapsbelasting"⟩,
+  ⟨.austria, "Körperschaftssteuer"⟩,
+  ⟨.polonia, "podatek dochodowy od osób prawnych"⟩,
+  ⟨.portogallo, "imposto sobre o rendimento das pessoas colectivas"⟩,
+  ⟨.romania, "impozit pe profit"⟩,
+  ⟨.slovenia, "davek od dobička pravnih oseb"⟩,
+  ⟨.slovacchia, "daň z príjmov právnických osôb"⟩,
+  ⟨.finlandia, "yhteisöjen tulovero/inkomstskatten för samfund"⟩,
+  ⟨.svezia, "statlig inkomstskatt"⟩,
+  ⟨.regnoUnito, "corporation tax"⟩]
+
+
+def inTabella2 (i : ImpostaTabella2) : Bool := tabella2.contains i
+
+/-- @fonte tu_imposte_redditi 188 1 a
+«… e siano sottoposti a una delle imposte indicate nella tabella 2, allegato
+A del presente testo unico o ad altra che in futuro la sostituisca, senza
+possibilita' di opzione». The tax a company pays is checked against
+`tabella2` (any listed tax, as the article says «una delle imposte», not
+the one of its own State); a later tax replacing a listed one, and the
+absence of an option, are facts. -/
+def soggettoTabella2 (imposta : ImpostaTabella2) (impostaSostitutiva senzaOpzione : Bool) : Bool :=
+  (inTabella2 imposta || impostaSostitutiva) && senzaOpzione
 
 /-- @fonte tu_imposte_redditi 188 1 a
 «… che appartengano alle categorie indicate nella tabella 1, allegato A …, e
 siano sottoposti a una delle imposte indicate nella tabella 2, allegato A …
 senza possibilita' di opzione». Builds the `A188.Soggetto` of an EU company
-from the Allegato A tests.
-@parziale tabella 2 and some tabella 1 names are in graphic form in the source -/
+from the Allegato A tests, both now computed from the encoded tables. -/
 def soggettoAllegatoA (s : SocietaTabella1) (aggiuntaDaModificaDirettiva : Bool)
     (residenteItalia residenteUE nonResidenteExtraUEPerConvenzione : Bool)
-    (impostaElencata impostaSostitutiva senzaOpzione : Bool) : A188.Soggetto :=
+    (imposta : ImpostaTabella2) (impostaSostitutiva senzaOpzione : Bool) : A188.Soggetto :=
   { formaAmmessa := inTabella1 s aggiuntaDaModificaDirettiva
     residenteItalia, residenteUE, nonResidenteExtraUEPerConvenzione
-    soggettoAImpostaTabella2 := soggettoTabella2 impostaElencata impostaSostitutiva senzaOpzione }
+    soggettoAImpostaTabella2 := soggettoTabella2 imposta impostaSostitutiva senzaOpzione }
 
 /-- A German GmbH and an Italian srl are in tabella 1. -/
 theorem gmbh_srl :
@@ -303,5 +434,43 @@ theorem societe_civile :
     inTabella1 { ordinamento := .francia, denominazione := "societes civiles" } = false ∧
     inTabella1 { ordinamento := .francia, denominazione := "societes civiles",
                  soggettaAutomaticamenteIS := true } = true := by decide
+
+
+/-- A Polish «spółka z ograniczoną odpowiedzialnością» and a Croatian
+«dioničko društvo» are in tabella 1; a Bulgarian «акционерното дружество»
+only if constituted under Bulgarian law and carrying on commercial activity
+(entry c)). -/
+theorem voci_grafiche_tabella1 :
+    inTabella1 { ordinamento := .polonia, denominazione := "spółka z ograniczoną odpowiedzialnością" } = true ∧
+    inTabella1 { ordinamento := .croazia, denominazione := "dioničko društvo" } = true ∧
+    inTabella1 { ordinamento := .bulgaria, denominazione := "акционерното дружество" } = false ∧
+    inTabella1 { ordinamento := .bulgaria, denominazione := "акционерното дружество",
+                 costituitaSecondoOrdinamento := true, attivitaCommerciale := true } = true := by decide
+
+/-- A Czech «veřejná obchodní společnost» (general partnership) is not in
+entry d), which lists only «akciová společnost» and «společnost s ručením
+omezeným»; a Greek Ε.Π.Ε. is in entry i). -/
+theorem ceca_greca :
+    inTabella1 { ordinamento := .cechia, denominazione := "veřejná obchodní společnost" } = false ∧
+    inTabella1 { ordinamento := .grecia, denominazione := "εταιρεία περιορισμένης ευθύνης (Ε.Π.Ε.)" } = true := by decide
+
+/-- Tabella 2 has 28 rows, one for each State of tabella 1 (every
+`Ordinamento` but `altro`), and no State twice. -/
+theorem tabella2_un_imposta_per_stato :
+    tabella2.length = 28 ∧
+    [Ordinamento.belgio, .bulgaria, .cechia, .danimarca, .germania, .estonia, .irlanda, .grecia,
+      .spagna, .francia, .italia, .cipro, .lettonia, .lituania, .lussemburgo, .ungheria,
+      .malta, .paesiBassi, .austria, .polonia, .portogallo, .romania, .slovenia,
+      .slovacchia, .finlandia, .svezia, .regnoUnito, .croazia].all
+      (fun o => (tabella2.filter (·.stato == o)).length == 1) = true ∧
+    tabella2.all (·.stato != .altro) = true := by decide
+
+/-- A German GmbH resident in Germany and subject without option to the
+«Körperschaftssteuer» is an eligible EU participant of art. 188; the same
+company paying a tax not in tabella 2 (and not replacing one) is not. -/
+theorem gmbh_ammessa :
+    let g : SocietaTabella1 := { ordinamento := .germania, denominazione := "Gesellschaft mit beschränkter Haftung" }
+    A188.ammesso (soggettoAllegatoA g false false true true ⟨.germania, "Körperschaftssteuer"⟩ false true) = true ∧
+    A188.ammesso (soggettoAllegatoA g false false true true ⟨.germania, "Gewerbesteuer"⟩ false true) = false := by decide
 
 end LeanLeggi.Codice.ImposteRedditi.Allegati

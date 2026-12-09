@@ -45,7 +45,7 @@ remove it. -/
 theorem regno_unito_lettera_morta :
     let uk : SocietaTabella1 := { ordinamento := .regnoUnito, costituitaSecondoOrdinamento := true }
     inTabella1 uk = true ∧
-    A188.ammesso (soggettoAllegatoA uk false false false true true false true) = false := by decide
+    A188.ammesso (soggettoAllegatoA uk false false false true ⟨.regnoUnito, "corporation tax"⟩ false true) = false := by decide
 
 /-! ## Allegato A, tabella 1 l) vs art. 188 c. 1 a) — Italian entities -/
 
