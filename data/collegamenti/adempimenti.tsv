@@ -1,0 +1,132 @@
+file	decl	param	target	status	note
+LeanLeggi/Codice/Adempimenti/Art001_018.lean	iscrittoAnagrafe	datiArt1Riferiti	tu_adempimenti 1 1	wired	
+LeanLeggi/Codice/Adempimenti/Art001_018.lean	obbligoRichiestaCodice	tenutoIndicazioneArt6	tu_adempimenti 6 1	wired	
+LeanLeggi/Codice/Adempimenti/Art001_018.lean	esitoCodiceTerzi	datiArt4Completi	tu_adempimenti 4 1	wired	
+LeanLeggi/Codice/Adempimenti/Art001_018.lean	segnalazioneRegolare	indicaDatiArt4	tu_adempimenti 4 1	wired	
+LeanLeggi/Codice/Adempimenti/Art001_018.lean	domandaRicevibile	elementiArt4	tu_adempimenti 4 1	wired	
+LeanLeggi/Codice/Adempimenti/Art001_018.lean	obbligoComunicazioneEstinzione	tenutoDichiarazioneOArt68OArt178	tu_adempimenti 178 1	wired	
+LeanLeggi/Codice/Adempimenti/Art001_018.lean	obbligoComunicazioneEstinzione	tenutoDichiarazioneOArt68OArt178	tu_iva 68 1	kept	art. 68 TU IVA encodes the deadline and content of the start-of-activity declaration; who is bound to file it (whoever starts an activity) is a fact not computed there
+LeanLeggi/Codice/Adempimenti/Art001_018.lean	questionarioRitualmenteInviato	modalitaArt268	tu_adempimenti 268 1	wired	
+LeanLeggi/Codice/Adempimenti/Art001_018.lean	obbligoCertificazioneIntermediario	redditoArt76dI	tu_imposte_redditi 76 1 d-i	wired	
+LeanLeggi/Codice/Adempimenti/Art001_018.lean	obbligoCertificazioneIntermediario	opzione306o307	tu_imposte_redditi 306 / 307 (option exercised: fact)	external	
+LeanLeggi/Codice/Adempimenti/Art001_018.lean	obbligoComunicazioneOperazioniArt11	redditoArt76dI	tu_imposte_redditi 76 1 d-i	wired	
+LeanLeggi/Codice/Adempimenti/Art001_018.lean	esoneroRilevazioneArt18	opzione306o307	tu_imposte_redditi 306 / 307 (option exercised: fact)	external	
+LeanLeggi/Codice/Adempimenti/Art001_018.lean	trasferimentoDaTrasmettere	esoneroArt11c4	tu_adempimenti 11 4	wired	
+LeanLeggi/Codice/Adempimenti/Art001_018.lean	trasferimentoDaTrasmettere	criptoAttivita	tu_imposte_redditi 76 1 i	wired	
+LeanLeggi/Codice/Adempimenti/Art001_018.lean	iscrittoAnagrafe	(coding system)	ministerial decree	external	
+LeanLeggi/Codice/Adempimenti/Art019_031.lean	obbligoScrittureAllevamento	entroArt34c2b	tu_imposte_redditi 34 2 b	wired	
+LeanLeggi/Codice/Adempimenti/Art019_031.lean	bilancioAmmesso	rispettaArt54c2	tu_adempimenti 54 2	wired	
+LeanLeggi/Codice/Adempimenti/Art019_031.lean	bilancioAmmesso	rispettaCodiceCivileELeggiSpeciali	civil code, special laws	external	
+LeanLeggi/Codice/Adempimenti/Art019_031.lean	obbligoCommi2_4	esoneratoArt133Iva	tu_iva 133 5	wired	
+LeanLeggi/Codice/Adempimenti/Art019_031.lean	obbligoRegistroAnimaliArt64	soggettoArt64c2c	tu_imposte_redditi 64 2 c	wired	
+LeanLeggi/Codice/Adempimenti/Art019_031.lean	registriAgricoltori	regimeArt66OL413	tu_imposte_redditi 66 6-7	wired	
+LeanLeggi/Codice/Adempimenti/Art019_031.lean	registriAgricoltori	regimeArt66OL413	L. 413/1991 art. 5	external	
+LeanLeggi/Codice/Adempimenti/Art019_031.lean	contabilitaSuperSemplificata	forfetarioArt154	tu_imposte_redditi 154 1, 3	wired	
+LeanLeggi/Codice/Adempimenti/Art019_031.lean	esitoArt31	EsitoArt31.art254c3ESanzione	tu_sanzioni 34 1-bis	wired	
+LeanLeggi/Codice/Adempimenti/Art019_031.lean	esitoArt31	termineDPR126	D.P.R. 126/2003 art. 1	external	
+LeanLeggi/Codice/Adempimenti/Art019_031.lean	esoneroProspetto	ricavi	tu_imposte_redditi 94 (revenues: amount)	external	
+LeanLeggi/Codice/Adempimenti/Art032_048.lean	determinazioneArt254c2	(sanction)	tu_sanzioni 34 1-ter	wired	
+LeanLeggi/Codice/Adempimenti/Art032_048.lean	puoOptareOrdinaria	soggettoArt75c1_3	tu_imposte_redditi 75 1 -> tu_adempimenti 23 1	wired	
+LeanLeggi/Codice/Adempimenti/Art032_048.lean	opzioneValida	validaSecondoArt344c1	tu_adempimenti 344 1	wired	
+LeanLeggi/Codice/Adempimenti/Art032_048.lean	delegabile	intermediarioArt3c3	D.P.R. 322/1998 art. 3 c. 3	external	
+LeanLeggi/Codice/Adempimenti/Art049_060.lean	termineDecadenzaRidotto	termineOrdinario	tu_adempimenti 293 1	wired	
+LeanLeggi/Codice/Adempimenti/Art049_060.lean	termineDecadenzaRidotto	anniAnticipo	provvedimento of art. 49 c. 16	external	
+LeanLeggi/Codice/Adempimenti/Art049_060.lean	sanzioniUlterioriComponenti	scadenzaSaldo	income-tax balance deadline (D.P.R. 435/2001 art. 17)	external	
+LeanLeggi/Codice/Adempimenti/Art049_060.lean	obbligoBilancioImprenditore	semplificatoNonOptante	tu_adempimenti 23 1 + 44 1 a + 54 2	wired	
+LeanLeggi/Codice/Adempimenti/Art049_060.lean	obbligoConservazioneCertificazioni	termineArt293	tu_adempimenti 293	wired	
+LeanLeggi/Codice/Adempimenti/Art049_060.lean	obbligoDichiarazioneSocietaPersone	soggettoArt5	tu_imposte_redditi 5 3	wired	
+LeanLeggi/Codice/Adempimenti/Art049_060.lean	dichiarareAttivita	esoneroArt60	tu_adempimenti 60 1	wired	
+LeanLeggi/Codice/Adempimenti/Art061_077.lean	obbligoTelematico	personaFisicaOSocietaArt57	tu_adempimenti 57 1 -> tu_imposte_redditi 5	wired	
+LeanLeggi/Codice/Adempimenti/Art061_077.lean	datoEspostoInDichiarazione	comunicatoArt65	tu_adempimenti 65 1 (communication made: fact)	external	
+LeanLeggi/Codice/Adempimenti/Art061_077.lean	trasmittenteAmmesso	intermediarioArt3	D.P.R. 322/1998 art. 3 cc. 2-bis, 3	external	
+LeanLeggi/Codice/Adempimenti/Art061_077.lean	CanalePrecompilata	altroIntermediarioArt3	D.P.R. 322/1998 art. 3	external	
+LeanLeggi/Codice/Adempimenti/Art061_077.lean	datiUtilizzabili	datiArt50c7	D.L. 269/2003 art. 50 c. 7	external	
+LeanLeggi/Codice/Adempimenti/Art061_077.lean	congiuntaAmmessa	requisitiArt13c4	D.M. 164/1999 art. 13 c. 4	external	
+LeanLeggi/Codice/Adempimenti/Art061_077.lean	presentazionePrecompilataTempestiva	termineDM164	D.M. 164/1999	external	
+LeanLeggi/Codice/Adempimenti/Art061_077.lean	art69SiApplica	art66c5	tu_adempimenti 66 5	wired	
+LeanLeggi/Codice/Adempimenti/Art061_077.lean	obbligoRegistriIva	opzioneArt23c5	tu_adempimenti 23 5	kept	art. 23 c. 5 is an option of the taxpayer; its encoding fixes only the three-year lock-in, not whether the option was exercised
+LeanLeggi/Codice/Adempimenti/Art078_090.lean	professionistaPuoVistare	abilitatoArt3c3ab	D.P.R. 322/1998 art. 3 c. 3 a)-b)	external	
+LeanLeggi/Codice/Adempimenti/Art091_108.lean	dataAdesioneConvenzionale	adesioneArt92c7	tu_adempimenti 92 7	wired	
+LeanLeggi/Codice/Adempimenti/Art091_108.lean	nuovaPropostaDovuta	requisiti93	tu_adempimenti 93 1-2	wired	
+LeanLeggi/Codice/Adempimenti/Art091_108.lean	nuovaPropostaDovuta	escluso94	tu_adempimenti 94 1	wired	
+LeanLeggi/Codice/Adempimenti/Art091_108.lean	adesioneEfficace93	requisiti	tu_adempimenti 93 1-2	wired	
+LeanLeggi/Codice/Adempimenti/Art091_108.lean	adesioneEfficace94	escluso	tu_adempimenti 94 1	wired	
+LeanLeggi/Codice/Adempimenti/Art091_108.lean	ComponentiEscluseAutonomo	partecipazioniArt5	tu_imposte_redditi 5 (amount of income from participations: fact)	external	
+LeanLeggi/Codice/Adempimenti/Art091_108.lean	redditoAutonomoBase	redditoArt56	tu_imposte_redditi 56 1	wired	
+LeanLeggi/Codice/Adempimenti/Art091_108.lean	redditoImpresaBase	redditoArt65	tu_imposte_redditi 75 1 (minor businesses)	wired	
+LeanLeggi/Codice/Adempimenti/Art091_108.lean	redditoImpresaBase	redditoArt65	tu_imposte_redditi 65 1 (IRES rules)	kept	art. 65 c. 1 is itself encoded as the identity on the result of the IRES rules (`redditoImpresaDaSezioneI`); there is no computation to compose
+LeanLeggi/Codice/Adempimenti/Art091_108.lean	aliquotaOltreSogliaIrpef	aliquotaArt11c1c	tu_imposte_redditi 11 1 c	wired	
+LeanLeggi/Codice/Adempimenti/Art091_108.lean	aliquotaOltreSogliaIres	aliquotaArt86	tu_imposte_redditi 86 1	wired	
+LeanLeggi/Codice/Adempimenti/Art091_108.lean	impostaSostitutiva	aliquotaOltre	tu_imposte_redditi 11 1 c / 86 1	wired	
+LeanLeggi/Codice/Adempimenti/Art091_108.lean	sostitutivaTempestiva	scadenzaSaldo	income-tax balance deadline (D.P.R. 435/2001 art. 17 c. 2)	external	
+LeanLeggi/Codice/Adempimenti/Art091_108.lean	cessazionePerCircostanzeEccezionali	circostanzaDecreto	ministerial decree	external	
+LeanLeggi/Codice/Adempimenti/Art091_108.lean	ViolazioniCpb	violazioniArt27_28_30, violazioniArt31c3_4, violazioneArt34c2, violazioneArt36c9_10	tu_sanzioni 27-36 (violations committed: facts)	external	
+LeanLeggi/Codice/Adempimenti/Art091_108.lean	ammessoArt110	limiteDecreto	ministerial decree (ISA revenue limit)	external	
+LeanLeggi/Codice/Adempimenti/Art109_119.lean	versamentoProrogato2024	ammessoArt110_111	tu_adempimenti 110 1 + 111 1	wired	
+LeanLeggi/Codice/Adempimenti/Art109_119.lean	ammessoArt111	partecipanteArt5_124_125	tu_imposte_redditi 5, 82 1 a, 124-125	wired	
+LeanLeggi/Codice/Adempimenti/Art109_119.lean	ammessoArt111	regimeArt27	D.L. 98/2011 art. 27	external	
+LeanLeggi/Codice/Adempimenti/Art109_119.lean	ambito115a	normaleValoreArt119c11	tu_imposte_redditi 119 11 (object of the request: fact)	external	
+LeanLeggi/Codice/Adempimenti/Art109_119.lean	retroattivitaUnilaterale	termineArt293Aperto	tu_adempimenti 293	wired	
+LeanLeggi/Codice/Adempimenti/Art120_129.lean	accessoRifiutatoObbligatorio	condannaArt74_85	tu_sanzioni 74-85	kept	the input is a final criminal conviction (a judicial fact); TU sanzioni encodes the offences, not the judgment
+LeanLeggi/Codice/Adempimenti/Art130_141.lean	termineEsecuzione	termineArt293	tu_adempimenti 293 1-3	wired	
+LeanLeggi/Codice/Adempimenti/Art130_141.lean	sospensioneAmmessa	procedimentoPenaleArt74_85	tu_sanzioni 74-85 (pending proceedings: fact)	external	
+LeanLeggi/Codice/Adempimenti/Art130_141.lean	sospensioneAmmessa	simultaneo	Agenzia's choice to suspend	discretion	
+LeanLeggi/Codice/Adempimenti/Art130_141.lean	ruling115cAmmesso	istanzaArt115c1c	tu_adempimenti 115 1 c (application filed: fact)	external	
+LeanLeggi/Codice/Adempimenti/Art142_150.lean	termineAccertamento	termineOrdinario	tu_adempimenti 293 1	wired	
+LeanLeggi/Codice/Adempimenti/Art142_150.lean	termineAccertamento	riduzione293c7	tu_adempimenti 293 7	wired	
+LeanLeggi/Codice/Adempimenti/Art151_159.lean	questionario159d	impresaOProfessionistaOArt19	tu_adempimenti 19 (status of the addressee: fact)	external	
+LeanLeggi/Codice/Adempimenti/Art160_172.lean	operazioneRichiedibile160a	entroLimitiArt18	tu_adempimenti 18 1	wired	
+LeanLeggi/Codice/Adempimenti/Art160_172.lean	richiesta160Autorizzata	autCapoDivisione / autComandante	authorisation by the Head of Division / GdF Commander	discretion	
+LeanLeggi/Codice/Adempimenti/Art181_192.lean	tramiteGuardiaFinanza	detentoreArt193	tu_adempimenti 193 1	wired	
+LeanLeggi/Codice/Adempimenti/Art181_192.lean	tramiteGuardiaFinanza	detentoreArt3_231	D.Lgs. 231/2007 art. 3	external	
+LeanLeggi/Codice/Adempimenti/Art181_192.lean	scambioSpontaneo	infoArt179	tu_adempimenti 179 1, 3	wired	
+LeanLeggi/Codice/Adempimenti/Art181_192.lean	scambioSpontaneo	casoArt9Direttiva	dir. 2011/16/UE art. 9	external	
+LeanLeggi/Codice/Adempimenti/Art181_192.lean	obbligoNotificaPerConto	impostaArt179c3	tu_adempimenti 179 3	wired	
+LeanLeggi/Codice/Adempimenti/Art181_192.lean	obbligoNotificaPerConto	presuppostiArt13_4	dir. 2011/16/UE art. 13(4)	external	
+LeanLeggi/Codice/Adempimenti/Art181_192.lean	ritrasmissioneAmmessa	(directive conditions)	dir. 2011/16/UE	external	
+LeanLeggi/Codice/Adempimenti/Art193_200.lean	condivisioneAmmessa	necessariaArt193_194	institution's assessment of necessity	discretion	
+LeanLeggi/Codice/Adempimenti/Art193_200.lean	SocietaGruppo	residenteArt82	tu_imposte_redditi 82 3	wired	
+LeanLeggi/Codice/Adempimenti/Art193_200.lean	obbligoCbCControllante	(modalities)	ministerial decree	external	
+LeanLeggi/Codice/Adempimenti/Art210_218.lean	accordoQualificanteEffettivo	scambioEquivalenteArt220	EU implementing act (dir. 2011/16 art. 8-bis-quater(7))	external	
+LeanLeggi/Codice/Adempimenti/Art229.lean	CriptoAttivita	micaArt3_5	Reg. (UE) 2023/1114 (MiCA) art. 3(1)(5)	external	
+LeanLeggi/Codice/Adempimenti/Art229.lean	giurisdizioneQualificata	obbligoItaliaArt236	agreements binding Italy to send art. 236 data (fact)	external	
+LeanLeggi/Codice/Adempimenti/Art230_241.lean	autocertRiutilizzabile	validaArt234	tu_adempimenti 234 1-2	wired	
+LeanLeggi/Codice/Adempimenti/Art230_241.lean	termineRegistrazioneGestore	esoneratoArt230	tu_adempimenti 230 1-9	wired	
+LeanLeggi/Codice/Adempimenti/Art242_252bis.lean	norme_sanzioni_applicabili	(renvoi)	tu_sanzioni 18 3, 20 3	wired	
+LeanLeggi/Codice/Adempimenti/Art242_252bis.lean	acquisizioneConsentita	presuppostiArt35o42	D.Lgs. 231/2007 artt. 35, 42	external	
+LeanLeggi/Codice/Adempimenti/Art242_252bis.lean	giudiceTributarioContributo	art1c1DL137, art25c1DL34	D.L. 137/2020, D.L. 34/2020	external	
+LeanLeggi/Codice/Adempimenti/Art242_252bis.lean	interpelloInterposizioneAmmesso	(ruling procedure)	L. 212/2000 art. 11	external	
+LeanLeggi/Codice/Adempimenti/Art253_258.lean	imponibileSintetico	oneriArt10	tu_imposte_redditi 10 1	wired	
+LeanLeggi/Codice/Adempimenti/Art253_258.lean	metodoMinori	soggettoArt23c4	tu_adempimenti 23 4	kept	art. 23 c. 4 is encoded as the identity on the same fact (`registriIvaSostitutivi`); composing adds nothing
+LeanLeggi/Codice/Adempimenti/Art253_258.lean	integrazioneConsolidatoAmmessa	termineArt293	tu_adempimenti 293	wired	
+LeanLeggi/Codice/Adempimenti/Art259_263.lean	ElementiParziale	casoArt243o245	tu_adempimenti 243, 245	kept	artt. 243/245 encode the liquidation amounts, not whether an element is one those controls can detect; deriving the class from the amounts would be a guess
+LeanLeggi/Codice/Adempimenti/Art264_268.lean	domicilioSpecialeAmmesso	(modalities)	Director's measure	external	
+LeanLeggi/Codice/Adempimenti/Art269_275.lean	ufficioIva	identificatoArt70	tu_iva 70 2, 5	wired	
+LeanLeggi/Codice/Adempimenti/Art269_275.lean	ufficioIva	ufficioDesignato	Director's measure	external	
+LeanLeggi/Codice/Adempimenti/Art276_282.lean	fatturaAccettataSdI	titoloNonImponibileArt45	tu_iva 45 1 d	kept	the input is the title written on the invoice, not whether the supply qualifies under art. 45: linking to `esportazioneNonImponibile` would change the meaning
+LeanLeggi/Codice/Adempimenti/Art283_290.lean	parzialeIvaAmmesso	casoArt276	tu_adempimenti 276	kept	art. 276 encodes the tax due on liquidation, not the class of elements art. 276 can catch
+LeanLeggi/Codice/Adempimenti/Art283_290.lean	titoloEsecutivoOSS	termineArt293	tu_adempimenti 293	wired	
+LeanLeggi/Codice/Adempimenti/Art291_294.lean	regolaDecadenzaRateale	(renvoi)	tu_versamenti 96 1, 3	wired	
+LeanLeggi/Codice/Adempimenti/Art291_294.lean	presuntoRedditoSottratto	violazioneArt58	tu_adempimenti 58 1-2 + 60 1	wired	
+LeanLeggi/Codice/Adempimenti/Art291_294.lean	presuntoRedditoSottratto	statoBlackList	D.M. 4 May 1999, D.M. 21 Nov 2001	external	
+LeanLeggi/Codice/Adempimenti/Art291_294.lean	presuntoRedditoSottratto	(sanction)	tu_sanzioni 69-triciessemel 1	wired	
+LeanLeggi/Codice/Adempimenti/Art291_294.lean	terminiRaddoppiati	presunzioneArt294	tu_adempimenti 294 2	wired	
+LeanLeggi/Codice/Adempimenti/Art291_294.lean	terminiRaddoppiati	anni	tu_adempimenti 293 1-2	wired	
+LeanLeggi/Codice/Adempimenti/Art291_294.lean	terminiRaddoppiati	anni (c. 4)	tu_sanzioni 22 1	wired	
+LeanLeggi/Codice/Adempimenti/Art295_297.lean	intimazione	importoProvvisorioArt94	tu_versamenti 94 1	wired	
+LeanLeggi/Codice/Adempimenti/Art295_297.lean	normeSussidiarie	(renvoi)	codice penale, c.p.p., L. 4/1929, R.D.L. 63/1926	external	
+LeanLeggi/Codice/Adempimenti/Art298_305.lean	AvvisoRettificaRegistro	elementiArt298	content of the notice (fact)	external	
+LeanLeggi/Codice/Adempimenti/Art306_313.lean	regoleSussidiarieIpoCat	(renvoi)	tu_registro (whole regime of registro and successioni)	kept	generic renvoi to two whole tax regimes «in quanto non disposto»: there is no single encoding to compose
+LeanLeggi/Codice/Adempimenti/Art306_313.lean	momentoRiscossioneIpotecaria	autoliquidazioneArt118	tu_registro 118 1	wired	
+LeanLeggi/Codice/Adempimenti/Art306_313.lean	AvvisoSuccessione	criteriArt99_104	content of the notice (fact)	external	
+LeanLeggi/Codice/Adempimenti/Art306_313.lean	regolaDonazioni	(renvoi)	tu_registro parte I (registration tax rules)	kept	generic renvoi to the registration-tax regime for liquidation, rectification, collection, refunds and penalties: no single encoding to compose
+LeanLeggi/Codice/Adempimenti/Art314_338.lean	regoleContenziosoAssicurazioni	(renvoi)	tu_registro (dispute and collection rules)	kept	generic renvoi to the registration-tax rules on disputes and coercive collection
+LeanLeggi/Codice/Adempimenti/Art314_338.lean	regolaAdempimentiIntrattenimenti	(renvoi)	D.P.R. 544/1999	external	
+LeanLeggi/Codice/Adempimenti/Art339_347.lean	termineConSospensione	esclusoArt340	tu_adempimenti 340 1	kept	the art. 340 exclusion (requests during accesses, inspections, audits, VAT refunds) is a fact about the request and is encoded only through this parameter
+LeanLeggi/Codice/Adempimenti/Art339_347.lean	remissioneInBonis	sanzioneMinimaVersataSenzaCompensazione	tu_sanzioni 36 1	wired	
+LeanLeggi/Codice/Adempimenti/Art339_347.lean	regolaSanzioniAdesioneIndiretta	(renvoi)	tu_sanzioni 69-viciesocties 1	wired	
+LeanLeggi/Codice/Adempimenti/Art348_363.lean	modalitaPagamentoAdesione	(renvoi default)	tu_versamenti 96 2 + tu_sanzioni 38 1	wired	
+LeanLeggi/Codice/Adempimenti/Art348_363.lean	obbligoCopiaDichiarazione	socioArt5OConiuge	tu_imposte_redditi 5 3	wired	
+LeanLeggi/Codice/Adempimenti/Art364_368.lean	puoVersareEnte	soggettoArt5OTrasparente	tu_imposte_redditi 5, 82 1 a, 124-125	wired	
+LeanLeggi/Codice/Adempimenti/Art364_368.lean	termineAccertamentoCPB	termine	tu_adempimenti 293 1	wired	
+LeanLeggi/Codice/Adempimenti/Art364_368.lean	importoRataRavv	tasso legale	c.c. art. 1284 / MEF decree	external	
