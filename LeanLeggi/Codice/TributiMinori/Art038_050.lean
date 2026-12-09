@@ -188,13 +188,25 @@ def ivieApplicabile (anno : Nat) (residente : Bool) : Bool := anno ≥ 2012 && r
 Taxpayers: the persons of TU adempimenti art. 58 c. 1 who own or hold another
 real right; tax proportional to the share and to the months of possession,
 «il mese durante il quale il possesso si e' protratto per almeno quindici
-giorni e' computato per intero». @parziale the intermediaries' duty to apply
-and pay (or report when not funded) in the exemption cases of art. 58 c. 2 is
-not encoded. -/
+giorni e' computato per intero». The intermediaries' duty is in
+`adempimentoIntermediarioIvie`. -/
 def mesiPossesso (i : ImmobileEstero) : Nat := (i.giorniPossessoPerMese.filter (· ≥ 15)).length
 
 def ragguaglio (i : ImmobileEstero) (x : Euro) : Euro :=
   x * i.quota.1 * (mesiPossesso i : Int) / (i.quota.2 * 12)
+
+/-- What the intermediary does, art. 41 c. 2. -/
+inductive AdempimentoIntermediarioIvie | nessuno | applicaEVersa | segnalazioneNominativa
+  deriving DecidableEq, Repr
+
+/-- @fonte tu_tributi_minori 41 2
+In the exemption cases of TU adempimenti art. 58 c. 2, the intermediaries
+«devono applicare e versare l'imposta dovuta dal contribuente, ricevendo
+apposita provvista»; if the taxpayer does not provide the funds, they make
+nominative reports through the withholding-agent returns. -/
+def adempimentoIntermediarioIvie (esoneroArt58c2 provvistaFornita : Bool) : AdempimentoIntermediarioIvie :=
+  if !esoneroArt58c2 then .nessuno
+  else if provvistaFornita then .applicaEVersa else .segnalazioneNominativa
 
 /-- @fonte tu_tributi_minori 41 3
 Value: cost from deed or contracts, else local market value; in EU/EEA
@@ -263,8 +275,11 @@ structure Trasferimento where
   conversioneInNuoveAzioni : Bool := false
   /-- temporary acquisitions of reg. (CE) 1287/2006 art. 2 point 10 -/
   acquisizioneTemporanea : Bool := false
-  /-- on a regulated market or MTF (art. 44) -/
+  /-- the transfer takes place on a regulated market or MTF (art. 44) -/
   inMercatoRegolamentato : Bool := false
+  /-- the shares are traded on a regulated market or MTF (small-cap exclusion:
+  «azioni negoziate in mercati regolamentari»), wherever the transfer occurs -/
+  azioniNegoziateInMercato : Bool := false
   /-- average capitalisation of the issuer in November of the previous year -/
   capitalizzazioneMediaNovembre : Euro
   /-- net daily balance of same-day settled transactions, or consideration paid -/
@@ -276,12 +291,13 @@ Tax «con l'aliquota dello 0,4 per cento sul valore della transazione»
 on conversion of bonds into shares; regardless of place of conclusion and
 residence of the parties. Not due on succession or donation, issue and
 cancellation, conversion into new shares, temporary acquisitions, and
-transfers on regulated markets of shares of companies with average November
+transfers of shares traded on regulated markets or MTFs (the transfer itself
+may take place off-market) of companies with average November
 capitalisation below 500 million euro. -/
 def escluso42 (t : Trasferimento) : Bool :=
   !t.strumentoRilevante || t.perSuccessioneODonazione || t.emissioneOAnnullamento ||
     t.conversioneInNuoveAzioni || t.acquisizioneTemporanea ||
-    (t.inMercatoRegolamentato && t.capitalizzazioneMediaNovembre < 50000000000)
+    (t.azioniNegoziateInMercato && t.capitalizzazioneMediaNovembre < 50000000000)
 
 def aliquota42 (t : Trasferimento) : PuntiBase := if t.inMercatoRegolamentato then 20 else 40
 
@@ -355,7 +371,7 @@ def debitore (art42 : Bool) (r : RuoloOperazione) : Bool :=
   match r with
   | .cessionario => true
   | .controparteDerivato => !art42
-  | .cedente => false
+  | .cedente => !art42
   | .interposto => false
 
 inductive Versante | intermediarioCheRiceveOrdine | contribuente
@@ -396,6 +412,14 @@ def impostaAltaFrequenza (intervalloDecretoMs : Nat) (sogliaPct : Nat) (interval
 Due by the person on whose behalf the orders are executed; payment follows
 art. 45 «in quanto compatibili». -/
 def debitoreAltaFrequenza (perContoDelQuale : Bool) : Bool := perContoDelQuale
+
+/-- @fonte tu_tributi_minori 47 1
+Who pays over the HFT tax: art. 45 applied «in quanto compatibili»: the
+intermediary receiving the order from the person for whom the orders are
+executed, otherwise that person; by the 16th of the month after the trading
+day. -/
+def versamentoAltaFrequenza (intervengonoIntermediari : Bool) (giornata : Data) : Versante × Data :=
+  (versante intervengonoIntermediari, termineVersamentoITF giornata)
 
 /-! ## Art. 48 — Decorrenza -/
 
