@@ -4,7 +4,7 @@ LeanLeggi/Codice/Registro/Art001_020.lean	casoUfficio	FattiUfficio.verbaleArt3aO
 LeanLeggi/Codice/Registro/Art001_020.lean	casoUfficio	FattiUfficio.decadenzaArt303	tu_adempimenti 303 1	wired	Collegamenti.casoUfficioC (anomaly art303_termine_ricorrente)
 LeanLeggi/Codice/Registro/Art001_020.lean	menzioneArt31Richiesta	fissaArt31	tu_registro 31 1,3	wired	menzioneArt31RichiestaC
 LeanLeggi/Codice/Registro/Art001_020.lean	sanzioneAvvisoPubblicita	sanzione	tu_sanzioni 38 1	wired	Collegamenti.sanzioneAvvisoPubblicitaC
-LeanLeggi/Codice/Registro/Art001_020.lean	giorniInteressiMora	(interest and sanction of 13 c1)	tu_sanzioni 41-bis 1; tu_versamenti 28 1	wired	Collegamenti.dovutoArt13C
+LeanLeggi/Codice/Registro/Art001_020.lean	giorniInteressiMora	(interest and sanction of 13 c1)	tu_sanzioni 41-bis 1, 38 1; tu_versamenti 28 1	wired	Collegamenti.dovutoArt13C (art. 38 c. 1 delay grading added in review)
 LeanLeggi/Codice/Registro/Art001_020.lean	obbligoPresentazioneFunzionari	rinvenutoArt19a,ottenutoArt19b	tu_registro 19 1 a-b	kept	facts (acts found or lawfully obtained); art. 19 a-b do not compute them
 LeanLeggi/Codice/Registro/Art001_020.lean	DisposizioneIva	art37	tu_iva 37 1 h,i,l,gg; tu_iva 37 2	wired	Collegamenti.consideraSoggettaIvaC (anomaly art5_art44_lettera_l)
 LeanLeggi/Codice/Registro/Art021_043.lean	impostaRisoluzioneEspressa	aliquotaArt6o10	tu_registro all.1 I.6, I.10	wired	pre-existing in Allegato1 (impostaRisoluzioneEspressaVoce)
@@ -58,8 +58,8 @@ LeanLeggi/Codice/Registro/Art152_170.lean	modoRiscossioneCoattivaBollo	(ruolo)	t
 LeanLeggi/Codice/Registro/Art152_170.lean	bolloSentenzePenaliDa	regolaArt16Tariffa	tu_registro all.3 tariffa.I.16	wired	pre-existing (bolloSentenzePenali)
 LeanLeggi/Codice/Registro/Art152_170.lean	oggettoRegolarizzazione	casoArt156	tu_registro 156	kept	whether the case falls under art. 156 is a fact
 LeanLeggi/Codice/Registro/Art152_170.lean	regimeAnte1973Vigente	(end term)	later provisions	external	
-LeanLeggi/Codice/Registro/Art152_170.lean	bolloSpecialeNetto	bolloArt9	tu_registro all.3 tariffa.I.9.4	wired	bolloSpecialeNettoC
-LeanLeggi/Codice/Registro/Art152_170.lean	bolloSpecialeProRata	bolloArt9	tu_registro all.3 tariffa.I.9.4	wired	bolloSpecialeProRataC
+LeanLeggi/Codice/Registro/Art152_170.lean	bolloSpecialeNetto	bolloArt9	tu_registro all.3 tariffa.I.9.3, I.9.4	wired	bolloSpecialeNettoC (c. 3 added in review)
+LeanLeggi/Codice/Registro/Art152_170.lean	bolloSpecialeProRata	bolloArt9	tu_registro all.3 tariffa.I.9.3, I.9.4	wired	bolloSpecialeProRataC (c. 3 added in review)
 LeanLeggi/Codice/Registro/Art152_170.lean	regimeProceduraleEmersione	(procedure)	D.L. 78/2009	external	
 LeanLeggi/Codice/Registro/Art152_170.lean	soggettoPassivoIvafe	obbligatoArt58c1	tu_adempimenti 58 1	wired	Collegamenti.soggettoPassivoIvafeC
 LeanLeggi/Codice/Registro/Art152_170.lean	regimeProceduraleIvafe	(income-tax procedure)	tu_imposte_redditi (procedural renvoi)	kept	renvoi to a whole procedural regime; nothing to compute

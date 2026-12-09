@@ -14,6 +14,7 @@ import LeanLeggi.Codice.Adempimenti.Art298_305
 import LeanLeggi.Codice.Adempimenti.Art314_338
 import LeanLeggi.Codice.GiustiziaTributaria.Art119_131
 import LeanLeggi.Codice.Iva.Art034_038
+import LeanLeggi.Codice.Collegamenti.VersamentiSanzioni
 /-!
 # Links from TU registro and TU tributi minori to the other testi unici
 
@@ -54,17 +55,23 @@ def giorniDaEsigibilita (esigibilita pagamento : Giorno) : Int :=
 /-- @fonte tu_registro 13 1
 Late payment after the art. 13 avviso by the art. 10 c. 1 b) officials:
 - the TU sanzioni art. 41-bis c. 1 sanction (art. 38 c. 1 on the higher tax),
-  due only if payment is not made «entro quindici giorni» of the notice;
+  due only if payment is not made «entro quindici giorni» of the notice; the
+  payment is made, late, so art. 38 c. 1 grades it by the days after the
+  fifteenth (halved up to ninety, one fifteenth a day up to fifteen);
 - default interest at the TU versamenti art. 28 rate for the days of
   `giorniInteressiMora`.
 
 Returns (sanction, interest).
+
+Fixed (review): the full 25 % was charged whatever the delay, ignoring the
+reductions of art. 38 c. 1, second and third periods.
 @collega tu_sanzioni 41-bis 1
+@collega tu_sanzioni 38 1
 @collega tu_versamenti 28 1 -/
 def dovutoArt13C (maggioreImposta : Euro) (tassoAnnuoDiecimillesimi : Int)
     (notifica pagamento ultimoGiornoRichiesta : Giorno) : Euro × Euro :=
   (if Registro.entro notifica 15 pagamento then 0
-   else Sanzioni.maggioreImpostaRegistroNonPagata maggioreImposta,
+   else Sanzioni.sanzioneArt38c1 maggioreImposta (some (pagamento - (notifica + 15)).toNat),
    Versamenti.interessiMoratori maggioreImposta tassoAnnuoDiecimillesimi
      (Registro.giorniInteressiMora notifica pagamento ultimoGiornoRichiesta))
 
@@ -72,11 +79,13 @@ theorem dovutoArt13C_eq (m : Euro) (t : Int) (n p u : Giorno) :
     (dovutoArt13C m t n p u).2
       = Versamenti.interessiMoratori m t (Registro.giorniInteressiMora n p u) := rfl
 
-/-- Paid on day 10 after the notice: nothing. Paid on day 40, 70 days after
-the last day for requesting registration, at a 2 % rate on 1.000 euro: 250
-euro sanction and 3,83 euro interest. -/
+/-- Paid on day 10 after the notice: nothing. Paid on day 40 (25 days after
+the fifteen), 70 days after the last day for requesting registration, at a
+2 % rate on 1.000 euro: 125 euro sanction (half of 25 %) and 3,83 euro
+interest; paid on day 200, the full 250 euro. -/
 example : dovutoArt13C 100000 200 0 10 (-30) = (0, 0)
-    ∧ dovutoArt13C 100000 200 0 40 (-30) = (25000, 383) := by decide
+    ∧ dovutoArt13C 100000 200 0 40 (-30) = (12500, 383)
+    ∧ (dovutoArt13C 100000 200 0 200 (-30)).1 = 25000 := by decide
 
 /-- @fonte tu_registro 13 1-bis
 The sanction in the art. 13 c. 1-bis avviso: «la sanzione amministrativa di
@@ -225,26 +234,35 @@ Under c. 5, a minor failure or a late non-first instalment leads to roll
 entry of:
 - the unpaid fraction;
 - the sanction «di cui all'articolo 38» of the TU sanzioni, «commisurata
-  all'importo non pagato o pagato in ritardo» (`baseSanzioneLieve`, graded by
-  delay under art. 38 c. 1);
+  all'importo non pagato o pagato in ritardo»: full on the part never paid,
+  graded by delay under art. 38 c. 1 on the part paid late
+  (`VersamentiSanzioni.sanzioneInadempimentoLieve`);
 - interest.
 
 Under c. 6 there is no roll entry after a timely ravvedimento. Returns the
 sanction put on the roll (0 if the entry is avoided).
+
+Fixed (review): the delay reduction was applied to the whole
+`baseSanzioneLieve`, the unpaid fraction included, which art. 38 c. 1
+reduces only for amounts actually paid late.
 @collega tu_versamenti 96 5
 @collega tu_versamenti 96 6
 @collega tu_sanzioni 38 1 -/
 def sanzioneRataC (r : Versamenti.Rata) (ravvedimento : Option Giorno) (ultimaOUnica : Bool)
     (scadenzaSuccessiva : Giorno) : Euro :=
   Registro.rinvioArt96TUVersamenti
-    (fun base => if Versamenti.iscrizioneEvitata ravvedimento ultimaOUnica r.scadenza scadenzaSuccessiva then 0
-                 else Sanzioni.sanzioneArt38c1 base (giorniRitardoRata r))
+    (fun _ => if Versamenti.iscrizioneEvitata ravvedimento ultimaOUnica r.scadenza scadenzaSuccessiva then 0
+              else VersamentiSanzioni.sanzioneInadempimentoLieve r)
     (Versamenti.baseSanzioneLieve r)
 
 theorem sanzioneRataC_eq (r : Versamenti.Rata) (v : Option Giorno) (u : Bool) (s : Giorno) :
     sanzioneRataC r v u s
       = if Versamenti.iscrizioneEvitata v u r.scadenza s then 0
-        else Sanzioni.sanzioneArt38c1 (Versamenti.baseSanzioneLieve r) (giorniRitardoRata r) := rfl
+        else VersamentiSanzioni.sanzioneInadempimentoLieve r := rfl
+
+/-- 900 of 1.000 euro paid 20 days late: 25 euro on the 100 never paid and
+112,50 euro on the 900 paid late (125 euro before the fix). -/
+example : sanzioneRataC ⟨100000, 90000, 0, some 20⟩ none false 90 = 2500 + 11250 := by decide
 
 /-- A 1.000 euro instalment paid 20 days late (before the next one): 12,5 %
 of 1.000 euro on the roll; nothing after ravvedimento by the next deadline. -/

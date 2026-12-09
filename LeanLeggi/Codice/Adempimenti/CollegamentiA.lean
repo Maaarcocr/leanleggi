@@ -89,7 +89,11 @@ def domandaRicevibileC (codice : Bool) (dati : DomandaCodice) : Bool :=
 theorem domandaRicevibileC_eq (c : Bool) (d : DomandaCodice) :
     domandaRicevibileC c d = domandaRicevibile c (elementiArt4 d) := rfl
 
-/-- Outcome of art. 6 c. 2 with the art. 4 data computed. -/
+/-- @fonte tu_adempimenti 6 2
+@collega tu_adempimenti 4 1
+Outcome of art. 6 c. 2 with the art. 4 data computed. For a non-resident
+the domicile element of art. 4 stands for «il domicilio o sede legale
+all'estero», which replaces the domicilio fiscale. -/
 def esitoCodiceTerziC (codiceNoto nonResidente : Bool) (dati : DomandaCodice) : EsitoCodiceTerzi :=
   esitoCodiceTerzi codiceNoto nonResidente (elementiArt4 dati)
 
@@ -106,18 +110,25 @@ example : domandaRicevibileC true
 
 /-- @fonte tu_adempimenti 7 11
 @collega tu_adempimenti 178 1
-The exemption limb «a fornire le notizie previste … dall'articolo 178»: the
-entity is bound by art. 178 when, as one of the bodies named there, it
-learns of a tax violation in office. The art. 68 TU IVA limb stays an input
-(`tenutoDichiarazioneOArt68`). -/
+The exemption limb «tenuti … a fornire le notizie previste … dall'articolo
+178»: «tenuti» is a status, so the entity is exempt when it is one of the
+bodies art. 178 binds (inspecting or supervisory bodies, courts, judicial
+police with the authorisation), whether or not it has learnt of a violation
+at the moment (`conosciutoPerFunzioni` is kept for the signature and no
+longer decides). The art. 68 TU IVA limb stays an input
+(`tenutoDichiarazioneOArt68`).
+
+Fixed (review): the wired variant exempted such a body only when it had
+actually learnt of a violation in office, so the same body would owe the
+communication of its extinction in one year and not in the next. -/
 def obbligoComunicazioneEstinzioneC (personaFisica tenutoDichiarazioneOArt68 : Bool)
-    (organo : OrganoArt178) (conosciutoPerFunzioni : Bool) : Bool :=
+    (organo : OrganoArt178) (_conosciutoPerFunzioni : Bool) : Bool :=
   obbligoComunicazioneEstinzione personaFisica
-    (tenutoDichiarazioneOArt68 || (obbligoComunicazioneViolazione organo conosciutoPerFunzioni).isSome)
+    (tenutoDichiarazioneOArt68 || (obbligoComunicazioneViolazione organo true).isSome)
 
 theorem obbligoComunicazioneEstinzioneC_eq (p t : Bool) (o : OrganoArt178) (k : Bool) :
     obbligoComunicazioneEstinzioneC p t o k =
-      obbligoComunicazioneEstinzione p (t || (obbligoComunicazioneViolazione o k).isSome) := rfl
+      obbligoComunicazioneEstinzione p (t || (obbligoComunicazioneViolazione o true).isSome) := rfl
 
 /-- Art. 7 c. 11 exempts the legal representatives of entities «tenuti … a
 fornire le notizie previste … dall'articolo 178», but art. 178 binds only
@@ -174,21 +185,6 @@ detenzione di attivita' … all'estero») is confined, by the renvoi, to crypto.
 theorem art160a_solo_cripto (importo : Euro) (v : Bool) : operazioneRichiedibile160aC false importo v = false := by
   simp [operazioneRichiedibile160aC, operazioneRichiedibile160a, entroLimitiOggettiviArt18]
 
-/-! ## Art. 21 c. 4 ← art. 54 c. 2 -/
-
-/-- @fonte tu_adempimenti 21 4
-@collega tu_adempimenti 54 2
-The balance sheet may follow any method «salvo quanto stabilito nell'articolo
-54, comma 2»: art. 54 c. 2 removes the art. 54 c. 1 balance-sheet duty of
-simplified-regime subjects that did not opt for ordinary accounts. The
-reservation is met when the subject is not in that case or keeps no balance
-sheet under it. -/
-def bilancioAmmessoC (conforme rispettaCC ammessoSemplificato optatoOrdinario : Bool) : Bool :=
-  bilancioAmmesso conforme rispettaCC (!esclusoArt54c1 ammessoSemplificato optatoOrdinario)
-
-theorem bilancioAmmessoC_eq (a b c d : Bool) :
-    bilancioAmmessoC a b c d = bilancioAmmesso a b (!esclusoArt54c1 c d) := rfl
-
 /-! ## Art. 58 ← art. 60 -/
 
 /-- @fonte tu_adempimenti 58 1
@@ -223,12 +219,22 @@ example : dichiarareAttivitaC contoEstero false false false true true = false :=
 @collega tu_adempimenti 66 5
 Art. 69 applies to returns filed «con le modalita' previste dall'articolo 66,
 comma 5»: the analytical data were accessible under art. 66 c. 5 (from 2024,
-directly) and the return was filed through that path. -/
-def art69SiApplicaC (precompilata : Bool) (anno : Nat) (accessoDiretto presentataDaDatiAnalitici : Bool) : Bool :=
-  art69SiApplica precompilata (accessoDatiAnalitici anno accessoDiretto && presentataDaDatiAnalitici)
+directly; «negli anni successivi» also through the delegates of art. 66 c. 4,
+`tramiteDelegato`) and the return was filed through that path.
 
-theorem art69SiApplicaC_eq (p : Bool) (n : Nat) (d q : Bool) :
-    art69SiApplicaC p n d q = art69SiApplica p (accessoDatiAnalitici n d && q) := rfl
+Deepened (review): the delegate route of art. 66 c. 5, second and third
+periods, was missing. -/
+def art69SiApplicaC (precompilata : Bool) (anno : Nat) (accessoDiretto presentataDaDatiAnalitici : Bool)
+    (tramiteDelegato : Bool := false) : Bool :=
+  art69SiApplica precompilata
+    ((accessoDatiAnalitici anno accessoDiretto || (tramiteDelegato && anno > 2024)) && presentataDaDatiAnalitici)
+
+theorem art69SiApplicaC_eq (p : Bool) (n : Nat) (d q t : Bool) :
+    art69SiApplicaC p n d q t =
+      art69SiApplica p ((accessoDatiAnalitici n d || (t && n > 2024)) && q) := rfl
+
+example : art69SiApplicaC false 2025 false true (tramiteDelegato := true) = true := by decide
+example : art69SiApplicaC false 2024 false true (tramiteDelegato := true) = false := by decide
 
 example : art69SiApplicaC false 2023 true true = false := by decide
 example : art69SiApplicaC false 2025 true true = true := by decide

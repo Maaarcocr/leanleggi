@@ -76,6 +76,22 @@ theorem art178c2_condizioni177_circolari (i : Immobile177) (credito : Euro) (e :
     presuppostoIpoteca178C i credito none e oggi = decide (credito ≥ euroInteri 20000) := by
   simp [presuppostoIpoteca178C, presuppostoIpoteca178, espropriazioneImmobiliareAmmessa, sogliaECarenza177c]
 
+/-- Deepened (review): the alternative is void for *every* mortgage, not only
+the first: the art. 177 c. 1 c) threshold (credit above 120,000 euro) already
+exceeds the art. 178 c. 2 floor of 20,000 euro, so the art. 177 branch of
+art. 178 c. 2 never decides anything. -/
+theorem art178c2_condizioni177_ridondanti (i : Immobile177) (credito : Euro) (ip : Option DataCivile)
+    (e : Bool) (oggi : Giorno) :
+    presuppostoIpoteca178C i credito ip e oggi = decide (credito ≥ euroInteri 20000) := by
+  simp only [presuppostoIpoteca178C, presuppostoIpoteca178, espropriazioneImmobiliareAmmessa,
+    sogliaECarenza177c]
+  by_cases h : credito > euroInteri 120000
+  · have : credito ≥ euroInteri 20000 := by
+      unfold euroInteri at *
+      exact Int.le_of_lt (Int.lt_trans (by decide) h)
+    simp [this]
+  · simp [h]
+
 /-- @fonte tu_versamenti 178 4
 @collega tu_versamenti 177 1
 @collega tu_versamenti 177 2 -/
@@ -118,6 +134,9 @@ cui all'articolo 146»: the avviso is required when a year has passed since
 service of the cartella. -/
 def avvisoPreventivo213C (notificaCartella : DataCivile) (oggi : Giorno) (avvisoNotificato : Bool) : Bool :=
   avvisoPreventivo213 (avvisoNecessario146 notificaCartella oggi) avvisoNotificato
+
+theorem avvisoPreventivo213C_eq (n : DataCivile) (o : Giorno) (a : Bool) :
+    avvisoPreventivo213C n o a = avvisoPreventivo213 (avvisoNecessario146 n o) a := rfl
 
 /-! ## Artt. 216–217 — early discharge of art. 211 c. 2 -/
 

@@ -24,10 +24,14 @@ def daIva (d : Iva.ParteB.Data) : Versamenti.Data := ⟨d.anno.toNat, d.mese, d.
 
 /-- @fonte tu_versamenti 17 1
 @collega tu_adempimenti 292 2
-@collega tu_adempimenti 292 3
+@collega tu_adempimenti 292 4
 «entro i termini previsti dall'articolo 292, comma 2»: the offset after an
-art. 243 communication is made within the days of art. 292 (60 from receipt,
-90 when the invitation goes through the filing intermediary). -/
+art. 243 communication is made within the days of art. 292: 60 from receipt
+(c. 2), or 90 «decorrenti dalla data di trasmissione telematica dell'invito»
+when the invitation goes through the filing intermediary (c. 4, with c. 3
+a)). In that case `ricevimento` is the date of the telematic transmission.
+
+Retagged (review): the 90 days are in art. 292 c. 4, not c. 3. -/
 def entroTerminiArt292 (invitoTelematicoIntermediario : Bool) (ricevimento compensazione : Adempimenti.ParteB.Data) : Bool :=
   Adempimenti.ParteB.Data.le compensazione
     (ricevimento.addGiorni (Adempimenti.ParteB.giorniPagamento (.automatico invitoTelematicoIntermediario)))
@@ -145,6 +149,10 @@ def scadenzaF24EPC (t : Versamenti.TipoScadenza) (anno mese : Nat) : Option Vers
   match t with
   | .accontoIvaDicembre => some (daIva (Iva.ParteB.termineAcconto anno))
   | _ => Versamenti.scadenzaF24EP t anno mese
+
+theorem scadenzaF24EPC_eq (t : Versamenti.TipoScadenza) (a m : Nat) (h : t ≠ .accontoIvaDicembre) :
+    scadenzaF24EPC t a m = Versamenti.scadenzaF24EP t a m := by
+  cases t <;> simp_all [scadenzaF24EPC]
 
 theorem scadenzaAccontoIva_2027 : scadenzaArt8C .accontoIvaDicembre 2027 12 = some ⟨2027, 12, 27⟩ := by decide
 

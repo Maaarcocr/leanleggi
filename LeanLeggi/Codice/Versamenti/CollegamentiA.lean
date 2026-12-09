@@ -124,6 +124,9 @@ theorem esenteNonResidenteC_eq (r : Rapporto46) (n : NonResidente67) :
 def esenteNonResidenteOICRC (n : NonResidente67) (depositoIntermediarioItaliano : Bool) : Bool :=
   esenteNonResidenteOICR (n != .altro) depositoIntermediarioItaliano
 
+theorem esenteNonResidenteOICRC_eq (n : NonResidente67) (d : Bool) :
+    esenteNonResidenteOICRC n d = esenteNonResidenteOICR (n != .altro) d := rfl
+
 /-- The art. 67 c. 1 subjects exempt on bond interest (`esente67`, read with
 any bond) are exactly those exempt under art. 50 c. 1 on the listed
 relationships. -/
@@ -162,7 +165,8 @@ theorem sostitutivaMonteTitoliC_eq (p : PercettoreUtili) (u : Euro) :
 @collega tu_versamenti 57 1
 39 % of the art. 55 and 57 taxes «che sarebbero dovute … tenendo conto della
 natura dei soggetti aventi diritto»: payees with their share of the resolved
-profits, `inMonteTitoli` saying which regime applies. -/
+profits and a flag (third component) saying whether the shares are in the
+art. 57 central depository regime (otherwise art. 55 applies). -/
 def importoAnticipoC (aventiDiritto : List (PercettoreUtili × Euro × Bool)) : Euro :=
   importoAnticipo (somma (aventiDiritto.map fun (p, u, mt) =>
     if mt then sostitutivaMonteTitoliC p u else ritenutaArt55 p u))
