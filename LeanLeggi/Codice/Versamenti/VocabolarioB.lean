@@ -87,6 +87,17 @@ def entro (t : Giorno) (n : Nat) (atto : Giorno) : Bool := atto ≤ t + n
 /-- «decorso il termine di n giorni da t» at day `oggi`. -/
 def decorso (t : Giorno) (n : Nat) (oggi : Giorno) : Bool := oggi > t + n
 
+/-- The `n`-th working day after `da`, given which days are working days
+(searches at most a year ahead; `da + 366` if not found). -/
+def giornoLavorativoN (lavorativo : Giorno → Bool) (da : Giorno) (n : Nat) : Giorno :=
+  let rec go (g : Giorno) (k : Nat) (fuel : Nat) : Giorno :=
+    match fuel with
+    | 0 => da + 366
+    | f + 1 =>
+      if lavorativo (g + 1) then (if k + 1 == n then g + 1 else go (g + 1) (k + 1) f)
+      else go (g + 1) k f
+  if n == 0 then da else go da 0 366
+
 /-! ## Actors -/
 
 /-- Who acts or is bound in the collection procedures. -/
@@ -95,7 +106,7 @@ inductive Attore
   | enteCreditore | ufficioRuolo | agenziaEntrate | mef | direttoreGeneraleFinanze
   | debitore | coobbligato | terzo | terzoPignorato | aggiudicatario | ricorrente
   | giudiceEsecuzione | giudiceLavoro | giudiceDelegato | curatore | commissarioLiquidatore
-  | cancelliere | conservatoreRegistri | comune | prefetto
+  | cancelliere | conservatoreRegistri | comune | prefetto | ufficialeGiudiziario
   | ufficioCollegamento | autoritaRichiedente | autoritaAdita | commissioneEuropea
   | pubblicaAmministrazione
   deriving DecidableEq, Repr
