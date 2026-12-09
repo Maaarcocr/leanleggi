@@ -116,12 +116,16 @@ def esenteTabellaC (inTabellaC esenteLeggeSpeciale : Bool) : Bool :=
 /-- @fonte tu_tributi_minori 1 5
 Rate «ridotta alla misura dello 0,05 per cento a decorrere dal 1° gennaio
 1998» for marine-navigation risks of ships registered in Italy (art. 2
-lett. A of tariff A), except extensions covering storage on land beyond
-sixty days. Returns the reduced rate when it applies. -/
+lett. A of tariff A), «a eccezione dei prolungamenti … rilasciati per
+concedere garanzia per giacenze a terra che non superino la durata di
+sessanta giorni». Encoded literally: an extension for on-land storage of at
+most sixty days is excluded from the reduced rate (see the report: the
+literal reading favours longer storage). `prolungamentoGiacenza` = days of
+storage covered by an extension. Returns the reduced rate when it applies. -/
 def aliquotaNavigazioneMarittima (dataPremio : Data) (rischioNavigazioneNaveItaliana : Bool)
     (prolungamentoGiacenza : Option Nat) : Option PuntiBase :=
   let escluso := match prolungamentoGiacenza with
-    | some giorni => giorni > 60
+    | some giorni => giorni ≤ 60
     | none => false
   if rischioNavigazioneNaveItaliana && !escluso && (⟨1998, 1, 1⟩ : Data).le dataPremio then some 5 else none
 

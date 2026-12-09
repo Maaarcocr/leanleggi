@@ -280,4 +280,34 @@ def autorizzatiScambioDati : List String :=
   ["Anagrafe tributaria", "ARERA", "Acquirente Unico S.p.A.", "Ministero dell'interno", "comuni",
    "altri soggetti pubblici o privati che ne hanno la disponibilita'"]
 
+/-- @fonte tu_tributi_minori 61 4
+Direct-debit authorisations given to financial intermediaries by electricity
+customers for their bills «si intendono in ogni caso estese al pagamento del
+canone», including those already given on 1 January 2016, unless the whole
+authorisation is revoked. -/
+def addebitoEsteso (autorizzazioneAddebitoBollette revocataNelComplesso : Bool) : Bool :=
+  autorizzazioneAddebitoBollette && !revocataNelComplesso
+
+/-- @fonte tu_tributi_minori 61 5 a
+The Agenzia delle entrate gives the electricity companies, through the
+Acquirente Unico integrated information system, the list of exempt persons
+and of those who filed the art. 51 c. 2 declaration, and data to identify
+the obliged. A customer on that list is not charged in the bill. -/
+def addebitareInBolletta (titolareUtenzaResidenza inElencoEsentiODichiaranti : Bool) : Bool :=
+  titolareUtenzaResidenza && !inElencoEsentiODichiaranti
+
+/-- @fonte tu_tributi_minori 61 5 b
+On new supply contracts the company obtains the customer's declaration on
+registered residence at the supply address; the customer communicates every
+later change. -/
+structure DichiarazioneResidenzaCliente where
+  residenzaAnagraficaNelLuogoDiFornitura : Bool
+  variazioniComunicate : Bool
+
+/-- @fonte tu_tributi_minori 61 5
+«In applicazione di quanto disposto dal presente titolo» a) and b): the
+residence declaration of b) feeds the art. 51 c. 2 presumption. -/
+def utenzaResidenzaDaDichiarazione (d : DichiarazioneResidenzaCliente) : Bool :=
+  d.residenzaAnagraficaNelLuogoDiFornitura
+
 end LeanLeggi.Codice.TributiMinori
