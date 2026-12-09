@@ -110,7 +110,9 @@ import LeanLeggi.Codice.ImposteRedditi.VocabolarioA
 import LeanLeggi.Codice.ImposteRedditi.VocabolarioB
 import LeanLeggi.Codice.ImposteRedditi.VocabolarioC
 import LeanLeggi.Codice.ImposteRedditi.VocabolarioD
+import LeanLeggi.Codice.Iva.AliquoteTabelle
 import LeanLeggi.Codice.Iva.AnomalieA
+import LeanLeggi.Codice.Iva.AnomalieAllegati
 import LeanLeggi.Codice.Iva.AnomalieB
 import LeanLeggi.Codice.Iva.Art001_010
 import LeanLeggi.Codice.Iva.Art011_023
@@ -136,6 +138,11 @@ import LeanLeggi.Codice.Iva.Art149_151
 import LeanLeggi.Codice.Iva.Art152_157
 import LeanLeggi.Codice.Iva.Art158_168
 import LeanLeggi.Codice.Iva.Art169_171
+import LeanLeggi.Codice.Iva.TabellaA_Parte1
+import LeanLeggi.Codice.Iva.TabellaA_Parte2
+import LeanLeggi.Codice.Iva.TabellaA_Parte3
+import LeanLeggi.Codice.Iva.TabellaA_Parte4
+import LeanLeggi.Codice.Iva.TabelleBCD
 import LeanLeggi.Codice.Iva.VocabolarioA
 import LeanLeggi.Codice.Iva.VocabolarioB
 import LeanLeggi.Codice.NonNormativi

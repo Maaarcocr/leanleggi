@@ -1,0 +1,239 @@
+tu_iva	tab.A	nota	(*) Per l'applicazione della presente tabella si osservano le norme
+tu_iva	tab.A	I.1	Cavalli, asini, muli e bardotti, vivi (v.d. 0101);
+tu_iva	tab.A	I.2	animali vivi della specie bovina, compresi gli animali
+tu_iva	tab.A	I.3	volatili da cortile vivi, volatili da cortile morti,
+tu_iva	tab.A	I.4	conigli domestici, piccioni, lepri, pernici, fagiani, rane ed
+tu_iva	tab.A	I.5	carni, frattaglie e parti di animali di cui
+tu_iva	tab.A	I.6	grasso di volatili non pressato ne' fuso, fresco
+tu_iva	tab.A	I.7	pesci freschi (vivi o morti), refrigerati, semplicemente salati
+tu_iva	tab.A	I.8	crostacei o molluschi, compresi i testacei (anche separati
+tu_iva	tab.A	I.9	latte e crema di latte freschi non concentrati
+tu_iva	tab.A	I.10	burro, formaggi e latticini (v.d. ex 0405 -
+tu_iva	tab.A	I.11	uova di volatili in guscio, fresche o conservate
+tu_iva	tab.A	I.12	miele naturale (v.d. 0409);
+tu_iva	tab.A	I.13	bulbi, tuberi, radici tuberose, zampe e rizomi, allo
+tu_iva	tab.A	I.14	fiori e boccioli di fiori, recisi, per mazzi
+tu_iva	tab.A	I.15	ortaggi e piante mangerecce, esclusi i tartufi, freschi,
+tu_iva	tab.A	I.16	tartufi, nei limiti delle quantita' standard di produzione
+tu_iva	tab.A	I.17	legumi da granella, secchi, sgranati, anche decorticati o
+tu_iva	tab.A	I.18	radici di manioca, d'arrow-root e di salep, topinambur,
+tu_iva	tab.A	I.19	frutta commestibili, fresche o secche, o temporaneamente conservate
+tu_iva	tab.A	I.20	scorze di agrumi e di meloni, fresche, escluse
+tu_iva	tab.A	I.21	spezie (v.d. da 0904 a 0910);
+tu_iva	tab.A	I.22	cereali (escluso il riso pilato, brillato, lucidato e
+tu_iva	tab.A	I.23	semi e frutti oleosi, esclusi quelli frantumati (v.d.
+tu_iva	tab.A	I.24	semi, spore e frutti da sementa (v.d. 1209);
+tu_iva	tab.A	I.25	barbabietole da zucchero, anche tagliate in fettucce, fresche
+tu_iva	tab.A	I.26	radici di cicoria, fresche o disseccate, anche tagliate
+tu_iva	tab.A	I.27	coni di luppolo (v.d. 1210);
+tu_iva	tab.A	I.28	piante, parti di piante, semi e frutti, delle
+tu_iva	tab.A	I.29	carrube fresche o secche; noccioli di frutta e
+tu_iva	tab.A	I.30	paglia e lolla di cereali, gregge, anche trinciate
+tu_iva	tab.A	I.31	barbabietole da foraggio, navoni-rutabaga, radici da foraggio, fieno,
+tu_iva	tab.A	I.32	vimini, canne comuni, canne palustri e giunchi, greggi,
+tu_iva	tab.A	I.33	alghe (v.d. ex 1212);
+tu_iva	tab.A	I.34	olio d'oliva, morchie e fecce d'olio d'oliva (v.d.
+tu_iva	tab.A	I.35	cera d'api greggia (v.d. ex 1521);
+tu_iva	tab.A	I.36	mosti di uve parzialmente fermentati anche mutizzati con
+tu_iva	tab.A	I.37	vini di uve fresche con esclusione di quelli
+tu_iva	tab.A	I.38	sidro, sidro di pere e idromele (v.d. ex
+tu_iva	tab.A	I.39	aceto di vino (v.d. ex 2209);
+tu_iva	tab.A	I.40	panelli, sansa di olive ed altri residui dell'estrazione
+tu_iva	tab.A	I.41	fecce di vino, tartaro greggio (v.d. 2307);
+tu_iva	tab.A	I.42	prodotti di origine vegetale del genere di quelli
+tu_iva	tab.A	I.43	tabacchi greggi o non lavorati; cascami di tabacco
+tu_iva	tab.A	I.44	legna da ardere in tondelli, ceppi, ramaglie o
+tu_iva	tab.A	I.45	legno rozzo anche scortecciato o semplicemente sgrossato (v.d.
+tu_iva	tab.A	I.46	legno semplicemente squadrato, escluso il legno tropicale (v.d.
+tu_iva	tab.A	I.47	sughero naturale greggio e cascami di sughero, sughero
+tu_iva	tab.A	I.48	bozzoli di bachi da seta atti alla trattura
+tu_iva	tab.A	I.49	lane in massa sudice o semplicemente lavate; cascami
+tu_iva	tab.A	I.50	peli fini o grossolani, in massa, greggi (v.d.
+tu_iva	tab.A	I.51	lino greggio, macerato, stigliato; stoppe e cascami di
+tu_iva	tab.A	I.52	ramie' greggio (v.d. ex 5305);
+tu_iva	tab.A	I.53	cotone in massa; cascami di cotone non pettinati
+tu_iva	tab.A	I.54	canapa (cannabis sativa) greggia, macerata, stigliata, stoppa e
+tu_iva	tab.A	I.55	abaca greggia; stoppa e cascami di abaca (v.d.
+tu_iva	tab.A	I.56	sisal greggia (v.d. ex 5305);
+tu_iva	tab.A	I.57	olio essenziale non deterpenato di mentha piperita (v.d.
+tu_iva	tab.A	I.nota	(**) Per le cessioni dei prodotti agricoli e ittici
+tu_iva	tab.A	II.1	latte fresco, non concentrato ne' zuccherato, destinato al
+tu_iva	tab.A	II.2	burro, formaggi e latticini (v.d. ex 0405 -
+tu_iva	tab.A	II.3	ortaggi e piante mangerecce, esclusi i tartufi, freschi,
+tu_iva	tab.A	II.4	ortaggi e piante mangerecce, anche cotti, congelati o
+tu_iva	tab.A	II.5	legumi da granella, secchi, sgranati, anche decorticati o
+tu_iva	tab.A	II.6	frutta commestibili, fresche o secche o temporaneamente conservate;
+tu_iva	tab.A	II.7	frumento, compreso quello segalato, segala; granturco; riso; risone;
+tu_iva	tab.A	II.8	farine e semole di frumento, granturco e segala;
+tu_iva	tab.A	II.9	frumento, granturco, segala e orzo, spezzati o schiacciati;
+tu_iva	tab.A	II.10	germi di mais destinati alla disoleazione (v.d. ex
+tu_iva	tab.A	II.11	olio d'oliva, oli vegetali destinati all'alimentazione umana od
+tu_iva	tab.A	II.12	margarina animale o vegetale (v.d. ex 1517);
+tu_iva	tab.A	II.13	paste alimentari; crackers e fette biscottate; pane, biscotto
+tu_iva	tab.A	II.14	pomidoro pelati e conserve di pomodoro; olive in
+tu_iva	tab.A	II.15	crusche, stacciature ed altri residui della vagliatura, della
+tu_iva	tab.A	II.16	giornali e notiziari quotidiani, dispacci delle agenzie di
+tu_iva	tab.A	II.17	fertilizzanti di cui al decreto legislativo 29 aprile
+tu_iva	tab.A	II.18	mangimi semplici di origine vegetale; mangimi integrati contenenti
+tu_iva	tab.A	II.19	case di abitazione ad eccezione di quelle di
+tu_iva	tab.A	II.20	costruzioni rurali destinate ad uso abitativo del proprietario
+tu_iva	tab.A	II.21	beni, escluse le materie prime e semilavorate, forniti
+tu_iva	tab.A	II.22	assegnazioni, anche in godimento, di case di abitazione
+tu_iva	tab.A	II.23	apparecchi di ortopedia (comprese le cinture medico-chirurgiche); oggetti
+tu_iva	tab.A	II.24	poltrone e veicoli simili per invalidi anche con
+tu_iva	tab.A	II.25	gas per uso terapeutico; reni artificiali;
+tu_iva	tab.A	II.26	parti, pezzi staccati ed accessori esclusivamente destinati ai
+tu_iva	tab.A	II.27	prestazioni relative alla composizione, montaggio, duplicazione, legatoria e
+tu_iva	tab.A	II.28	canoni di abbonamento alle radiodiffusioni circolari con esclusione
+tu_iva	tab.A	II.28.nota	(***) L'imposta con l'aliquota ridotta si applica esclusivamente
+tu_iva	tab.A	II.29	somministrazioni di alimenti e bevande effettuate nelle mense
+tu_iva	tab.A	II.30	prestazioni di servizi dipendenti da contratti di appalto
+tu_iva	tab.A	II.31	prestazioni di servizi dipendenti da contratti di appalto
+tu_iva	tab.A	II.32	protesi e ausili inerenti a menomazioni di tipo
+tu_iva	tab.A	II.33	sussidi tecnici ed informatici rivolti a facilitare l'autosufficienza
+tu_iva	tab.A	II.34	materiale tipografico, inclusi carta e inchiostri in esso
+tu_iva	tab.A	III.1	Le prestazioni di cui all'articolo 37, comma 1,
+tu_iva	tab.A	III.2	basilico, rosmarino e salvia, freschi, origano a rametti
+tu_iva	tab.A	III.3	prestazioni di trasporto urbano di persone effettuate mediante
+tu_iva	tab.A	III.4	Ventilatori polmonari per terapia intensiva e subintensiva; monitor
+tu_iva	tab.A	III.5	tartufi freschi o refrigerati;
+tu_iva	tab.A	III.6	erogazione di corsi di attivita' sportiva invernale e
+tu_iva	tab.A	III.7	cavalli vivi destinati a finalita' diverse da quelle
+tu_iva	tab.A	III.8	oggetti d'arte, di antiquariato, da collezione di cui
+tu_iva	tab.A	IV.1	Cavalli, asini, muli e bardotti, vivi, destinati ad
+tu_iva	tab.A	IV.2	animali vivi della specie bovina, compresi gli animali
+tu_iva	tab.A	IV.3	carni e parti commestibili degli animali della specie
+tu_iva	tab.A	IV.4	frattaglie commestibili degli animali della specie equina, asinina,
+tu_iva	tab.A	IV.5	volatili da cortile vivi; volatili da cortile morti
+tu_iva	tab.A	IV.6	carni, frattaglie e parti di animali di cui
+tu_iva	tab.A	IV.7	conigli domestici, piccioni, lepri, pernici, fagiani, rane ed
+tu_iva	tab.A	IV.8	carni, frattaglie e parti commestibili, congelate o surgelate
+tu_iva	tab.A	IV.9	grasso di volatili non pressato ne' fuso, fresco,
+tu_iva	tab.A	IV.10	lardo, compreso il grasso di maiale non pressato
+tu_iva	tab.A	IV.11	pesci freschi (vivi o morti), refrigerati, congelati o
+tu_iva	tab.A	IV.12	yogurt, kephir, latte fresco, latte cagliato, siero di
+tu_iva	tab.A	IV.13	latte conservato, concentrato o zuccherato (v. d. ex
+tu_iva	tab.A	IV.14	crema di latte fresca, conservata, concentrata o non,
+tu_iva	tab.A	IV.15	uova di volatili in guscio, fresche o conservate
+tu_iva	tab.A	IV.16	uova di volatili e giallo di uova, essiccati
+tu_iva	tab.A	IV.17	miele naturale (v. d. 0409);
+tu_iva	tab.A	IV.18	budella, vesciche e stomachi di animali, interi o
+tu_iva	tab.A	IV.19	ossa gregge, sgrassate o semplicemente preparate, acidulate o
+tu_iva	tab.A	IV.20	prodotti di origine animale, non nominati ne' compresi
+tu_iva	tab.A	IV.21	bulbi, tuberi, radici tuberose, zampe e rizomi, allo
+tu_iva	tab.A	IV.22	tartufi congelati, essiccati o preservati immersi in acqua
+tu_iva	tab.A	IV.23	ortaggi e piante mangerecce macinati o polverizzati, ma
+tu_iva	tab.A	IV.24	uva da vino (v. d. ex 0806);
+tu_iva	tab.A	IV.25	scorze di agrumi e di meloni, fresche, escluse
+tu_iva	tab.A	IV.26	te', mate (v.d. 0902 - 0903);
+tu_iva	tab.A	IV.27	spezie (v. d. da 0904 a 0910);
+tu_iva	tab.A	IV.28	orzo destinato alla semina; avena, grano saraceno, miglio,
+tu_iva	tab.A	IV.29	farine di avena e di altri cereali minori
+tu_iva	tab.A	IV.30	semole e semolini di orzo, avena e di
+tu_iva	tab.A	IV.31	riso, avena, altri cereali minori, spezzati o schiacciati,
+tu_iva	tab.A	IV.32	farine dei legumi da granella secchi compresi nella
+tu_iva	tab.A	IV.33	malto, anche torrefatto (v. d. 1107);
+tu_iva	tab.A	IV.34	amidi e fecole; inulina (v. d. 1108);
+tu_iva	tab.A	IV.35	glutine e farina di glutine, anche torrefatti (v.
+tu_iva	tab.A	IV.36	semi di lino e di ricino; altri semi
+tu_iva	tab.A	IV.37	farine di semi e di frutti oleosi, non
+tu_iva	tab.A	IV.38	semi, spore e frutti da sementa (v. d.
+tu_iva	tab.A	IV.39	barbabietole da zucchero, anche tagliate in fettucce, fresche
+tu_iva	tab.A	IV.40	coni di luppolo (v. d. ex 1210);
+tu_iva	tab.A	IV.41	radici di cicoria, fresche o disseccate, anche tagliate,
+tu_iva	tab.A	IV.42	paglia e lolla di cereali, gregge, anche trinciate
+tu_iva	tab.A	IV.43	barbabietole da foraggio, navoni-rutabaga, radici da foraggio; fieno,
+tu_iva	tab.A	IV.44	succhi ed estratti vegetali di luppolo; manna (v.
+tu_iva	tab.A	IV.45	alghe (v. d. ex 1212);
+tu_iva	tab.A	IV.46	strutto ed altri grassi di maiale pressati o
+tu_iva	tab.A	IV.47	sevi (delle specie bovina, ovina e caprina), greggi
+tu_iva	tab.A	IV.48	stearina solare, oleostearina, olio di strutto e oleomargarina
+tu_iva	tab.A	IV.49	grassi ed oli di pesci e di mammiferi
+tu_iva	tab.A	IV.50	altri grassi ed oli animali destinati alla nutrizione
+tu_iva	tab.A	IV.51	oli e grassi animali o vegetali parzialmente o
+tu_iva	tab.A	IV.52	imitazioni dello strutto e altri grassi alimentari preparati
+tu_iva	tab.A	IV.53	cera d'api greggia (v. d. ex 1521);
+tu_iva	tab.A	IV.54	salsicce, salami e simili di carni, di frattaglie
+tu_iva	tab.A	IV.55	altre preparazioni e conserve di carni o di
+tu_iva	tab.A	IV.56	estratti e sughi di carne ed estratti di
+tu_iva	tab.A	IV.57	preparazioni e conserve di pesci, escluso il caviale
+tu_iva	tab.A	IV.58	zuccheri di barbabietola e di canna allo stato
+tu_iva	tab.A	IV.59	altri zuccheri allo stato solido, esclusi quelli aromatizzati
+tu_iva	tab.A	IV.60	melassi destinati all'alimentazione umana od animale, esclusi quelli
+tu_iva	tab.A	IV.61	prodotti a base di zucchero non contenenti cacao
+tu_iva	tab.A	IV.62	cacao in polvere non zuccherato (v. d. 1805);
+tu_iva	tab.A	IV.63	cioccolato ed altre preparazioni alimentari contenenti cacao in
+tu_iva	tab.A	IV.64	latte in polvere o liquido per l'alimentazione dei
+tu_iva	tab.A	IV.65	tapioca, compresa quella di fecola di patate (v.
+tu_iva	tab.A	IV.66	prodotti a base di cereali; ottenuti per soffiatura
+tu_iva	tab.A	IV.67	prodotti della panetteria fine, della pasticceria e della
+tu_iva	tab.A	IV.68	ortaggi, piante mangerecce e frutta, preparati o conservati
+tu_iva	tab.A	IV.69	ortaggi e piante mangerecce preparati o conservati senza
+tu_iva	tab.A	IV.70	frutta congelate, con aggiunta di zuccheri (v. d.
+tu_iva	tab.A	IV.71	frutta, scorze di frutta, piante e parti di
+tu_iva	tab.A	IV.72	puree e paste di frutta, gelatine, marmellate, ottenute
+tu_iva	tab.A	IV.73	frutta altrimenti preparate o conservate, anche con aggiunta
+tu_iva	tab.A	IV.74	cicoria torrefatta e altri succedanei torrefatti del caffe'
+tu_iva	tab.A	IV.75	farina di senape e senape preparate (v. d.
+tu_iva	tab.A	IV.76	salse; condimenti composti; preparazioni per zuppe, minestre, brodi;
+tu_iva	tab.A	IV.77	lieviti naturali, vivi o morti, lieviti artificiali preparati
+tu_iva	tab.A	IV.78	preparazioni alimentari non nominate ne' comprese altrove (v.d.
+tu_iva	tab.A	IV.79	acqua (v. d. ex 2201);
+tu_iva	tab.A	IV.80	aceto di vino; aceti commestibili non di vino
+tu_iva	tab.A	IV.81	farine e polveri di carne e di frattaglie,
+tu_iva	tab.A	IV.82	polpe di barbabietole, cascami di canne da zucchero
+tu_iva	tab.A	IV.83	panelli, sansa di olive ed altri residui dell'estrazione
+tu_iva	tab.A	IV.84	fecce di vino, tartaro greggio (v. d. 2307);
+tu_iva	tab.A	IV.85	prodotti di origine vegetale del genere di quelli
+tu_iva	tab.A	IV.86	foraggi melassati o zuccherati; altre preparazioni del genere
+tu_iva	tab.A	IV.87	tabacchi greggi o non lavorati; cascami di tabacco
+tu_iva	tab.A	IV.88	lecitine destinate all'alimentazione umana od animale (v. d.
+tu_iva	tab.A	IV.89	legna da ardere in tondelli, ceppi, ramaglie o
+tu_iva	tab.A	IV.90	energia elettrica per uso domestico; energia elettrica e
+tu_iva	tab.A	IV.91	oli minerali greggi, oli combustibili ed estratti aromatici
+tu_iva	tab.A	IV.92	prodotti petroliferi per uso agricolo e per la
+tu_iva	tab.A	IV.93	prodotti fitosanitari;
+tu_iva	tab.A	IV.94	seme per la fecondazione artificiale del bestiame;
+tu_iva	tab.A	IV.95	principi attivi per la preparazione ed integratori per
+tu_iva	tab.A	IV.96	prodotti di origine minerale e chimico-industriale ed additivi
+tu_iva	tab.A	IV.97	medicinali pronti per l'uso umano o veterinario, compresi
+tu_iva	tab.A	IV.98	prodotti assorbenti e tamponi destinati alla protezione dell'igiene
+tu_iva	tab.A	IV.99	pannolini per bambini;
+tu_iva	tab.A	IV.100	contratti di scrittura connessi con gli spettacoli di
+tu_iva	tab.A	IV.101	prestazioni rese ai clienti alloggiati nelle strutture ricettive
+tu_iva	tab.A	IV.102	somministrazioni di alimenti e bevande, effettuate anche mediante
+tu_iva	tab.A	IV.103	prestazioni di servizi e forniture di apparecchiature e
+tu_iva	tab.A	IV.104	spettacoli teatrali di qualsiasi tipo, compresi opere liriche,
+tu_iva	tab.A	IV.105	prestazioni di servizi mediante macchine agricole o aeromobili
+tu_iva	tab.A	IV.106	prestazioni di trasporto eseguite con i mezzi di
+tu_iva	tab.A	IV.107	somministrazione di gas metano usato per combustione per
+tu_iva	tab.A	IV.108	prestazioni di allacciamento alle reti di teleriscaldamento realizzate
+tu_iva	tab.A	IV.109	opere di urbanizzazione primaria e secondaria elencate nell'
+tu_iva	tab.A	IV.110	beni, escluse materie prime e semilavorate, forniti per
+tu_iva	tab.A	IV.111	prestazioni di servizi dipendenti da contratti di appalto
+tu_iva	tab.A	IV.112	prestazioni di trasporto di persone e dei rispettivi
+tu_iva	tab.A	IV.113	francobolli da collezione e collezioni di francobolli;
+tu_iva	tab.A	IV.114	case di abitazione ad eccezione di quelle di
+tu_iva	tab.A	IV.115	prestazioni di servizi aventi ad oggetto la realizzazione
+tu_iva	tab.A	IV.116	beni, escluse le materie prime e semilavorate, forniti
+tu_iva	tab.A	IV.117	prestazioni di servizi dipendenti da contratti di appalto
+tu_iva	tab.A	IV.118	fabbricati o porzioni di fabbricati sui quali sono
+tu_iva	tab.A	IV.119	prestazioni di gestione, stoccaggio e deposito temporaneo, esclusi
+tu_iva	tab.A	IV.120	locazioni di fabbricati abitativi effettuate dalle imprese costruttrici
+tu_iva	tab.A	IV.121	prestazioni aventi per oggetto interventi di recupero del
+tu_iva	tab.A	IV.122	le cessioni e le importazioni dei farmaci appartenenti
+tu_iva	tab.A	IV.123	tutti gli spettacoli cinematografici e gli spettacoli sportivi
+tu_iva	tab.B	a	lavori in platino, esclusi quelli per uso industriale,
+tu_iva	tab.B	b	pelli da pellicceria, conciate o preparate, anche confezionate
+tu_iva	tab.B	c	vini spumanti a denominazione di origine la cui
+tu_iva	tab.B	d	motocicli per uso privato con motore di cilindrata
+tu_iva	tab.B	e	tappeti e guide fabbricati a mano originari dall'Oriente,
+tu_iva	tab.C	1	Spettacoli cinematografici e misti di cinema e avanspettacolo,
+tu_iva	tab.C	2	spettacoli sportivi, di ogni genere, ovunque si svolgono;
+tu_iva	tab.C	3	esecuzioni musicali di qualsiasi genere esclusi i concerti
+tu_iva	tab.C	4	spettacoli teatrali di qualsiasi tipo, compresi balletto, opere
+tu_iva	tab.C	5	mostre e fiere campionarie; esposizioni scientifiche, artistiche e
+tu_iva	tab.C	6	prestazioni di servizio fornite in locali aperti al
+tu_iva	tab.D	a	«Oggetti d'arte»: - quadri «collages» e quadretti simili
+tu_iva	tab.D	b	«Oggetti da collezione»: - francobolli, marche da bollo,
+tu_iva	tab.D	c	«Oggetti di antiquariato»: i beni diversi dagli oggetti
