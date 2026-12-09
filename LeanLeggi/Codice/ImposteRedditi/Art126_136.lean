@@ -39,9 +39,19 @@ theorem demoltiplicazione :
     controllata .srl [⟨800000, 800000⟩, ⟨600000, 600000⟩] = false := by decide
 
 /-- @fonte tu_imposte_redditi 129 3
-Control «deve sussistere sin dall'inizio di ogni esercizio» for which the
-option is used. -/
-def requisitoTemporale (controlloAllInizioEsercizio : Bool) : Bool := controlloAllInizioEsercizio
+«Il requisito del controllo di cui all'articolo 126, comma 1, deve sussistere
+sin dall'inizio di ogni esercizio relativamente al quale la societa' o ente
+controllante e la societa' controllata si avvalgono dell'esercizio
+dell'opzione.» `controlloDal` = first day of the uninterrupted control (none
+if there is no control). Days. -/
+def requisitoTemporale (inizioEsercizio : Giorno) (controlloDal : Option Giorno) : Bool :=
+  match controlloDal with
+  | some d => d ≤ inizioEsercizio
+  | none => false
+
+/-- The requirement for every year of the option. -/
+def requisitoTemporaleTuttiGliEsercizi (iniziEsercizi : List Giorno) (controlloDal : Option Giorno) : Bool :=
+  iniziEsercizi.all fun i => requisitoTemporale i controlloDal
 
 end A129
 
@@ -99,15 +109,35 @@ def perditaAttribuita (perditaProdotta perditaUtilizzata : Euro) (escono : Bool)
   if escono then max 0 (perditaProdotta - perditaUtilizzata) else 0
 
 /-- @fonte tu_imposte_redditi 126 3 e
-If control over the designated company ends before three years, another
-subsidiary can be designated without interruption; it is jointly liable with
-the former one for the past periods. -/
-def sostituzioneDesignata (altraControllataIdonea : Bool) : Bool := altraControllataIdonea
+«se il requisito del controllo nei confronti della controllata designata cessa
+per qualsiasi motivo prima del compimento del triennio, il soggetto
+controllante non residente puo' designare, tra le controllate appartenenti al
+medesimo consolidato, un'altra controllata residente avente le
+caratteristiche di cui al presente comma senza che si interrompa la tassazione
+di gruppo.» Returns whether the group continues. -/
+def sostituzioneDesignata (controlloCessatoPrimaDelTriennio nuovaDesignataNelConsolidato
+    nuovaDesignataResidenteIdonea : Bool) : Bool :=
+  controlloCessatoPrimaDelTriennio && nuovaDesignataNelConsolidato && nuovaDesignataResidenteIdonea
+
+/-- @fonte tu_imposte_redditi 126 3 e
+«La nuova controllata designata assume le responsabilita' previste
+dall'articolo 135 … relativamente ai precedenti periodi d'imposta …, in solido
+con la societa' designata nei cui confronti cessa il requisito del
+controllo.» Who answers as parent for a period: `true` = the new designated
+company is liable for it (jointly with the old one when the period precedes the
+substitution). Returns (new designated liable, old designated liable). -/
+def responsabiliDopoSostituzione (periodo periodoSostituzione : Nat) : Bool × Bool :=
+  if periodo < periodoSostituzione then (true, true) else (true, false)
 
 /-- @fonte tu_imposte_redditi 126 4
-Controlled non-residents may opt as subsidiaries through a PE as defined by
-art. 129 c. 2. -/
-def controllataNonResidente (stabileOrganizzazione129c2 : Bool) : Bool := stabileOrganizzazione129c2
+«I soggetti di cui all'articolo 82, comma 1, lettera d), controllati ai sensi
+dell'articolo 2359, primo comma, numero 1), del codice civile, possono
+esercitare l'opzione … in qualita' di controllata mediante una stabile
+organizzazione come definita dall'articolo 129, comma 2» (EU/EEA resident with
+exchange of information, form analogous to c. 1, art. 129 requirements). -/
+def controllataNonResidente (s : SoggettoIres) (controllo2359n1 : Bool) (f : A129.Forma)
+    (catena : List A129.Anello) : Bool :=
+  s == .nonResidente && controllo2359n1 && f == .stabileOrganizzazioneUEeSEE && A129.controllata f catena
 
 /-- @fonte tu_imposte_redditi 126 5
 While control lasts the option lasts three years and is irrevocable; it is
@@ -302,7 +332,13 @@ Without a favourable ruling, continuation must be reported in the return.
 def continua (fusioneControllanteConEsterni requisitiPermangono : Bool) : Bool :=
   !fusioneControllanteConEsterni || requisitiPermangono
 
-def obbligoSegnalazione (continuaSenzaInterpelloPositivo : Bool) : Bool := continuaSenzaInterpelloPositivo
+/-- @fonte tu_imposte_redditi 132 7
+«La societa' o ente controllante che intende continuare ad avvalersi della
+tassazione di gruppo ma non ha presentato l'istanza di interpello … ovvero,
+avendola presentata, non ha ricevuto risposta positiva deve segnalare detta
+circostanza nella dichiarazione dei redditi.» -/
+def obbligoSegnalazione (intendeContinuare interpelloPresentato rispostaPositiva : Bool) : Bool :=
+  intendeContinuare && !(interpelloPresentato && rispostaPositiva)
 
 /-- @fonte tu_imposte_redditi 132 8
 Art. 127 c. 5 also covers sums exchanged to compensate IRES burdens of the
@@ -321,10 +357,15 @@ def rettificaRevoca (differenzeResidueNeutralita : Euro) : Euro := differenzeRes
 
 /-- @fonte tu_imposte_redditi 133 2
 On revocation, advances are computed per company on its own income; art. 132
-c. 4 applies; the parent communicates the losses attributed.
-@fonte tu_imposte_redditi 133 3
-Art. 127 c. 5 also covers compensations for the revocation. -/
+c. 4 applies; the parent communicates the losses attributed. -/
 def accontoRevoca (impostaPropriaPrecedente : Euro) : Euro := impostaPropriaPrecedente
+
+/-- @fonte tu_imposte_redditi 133 3
+«L'articolo 127, comma 5, si applica anche relativamente alle somme percepite
+o versate tra le societa' … per compensare gli oneri connessi con la revoca
+della tassazione di gruppo relativi all'imposta sulle societa'»: they are
+excluded from income. -/
+def compensoRevoca (_importo : Euro) : Euro := A127.compensoVantaggiFiscali _importo
 
 end A133
 
