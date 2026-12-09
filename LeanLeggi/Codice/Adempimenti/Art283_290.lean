@@ -114,8 +114,15 @@ structure AvvisoIva where
   ragioniPericolo : Bool               -- c. 4
   motivazioneEAllegati : Bool          -- c. 5
 
-/-- Kind of VAT assessment. -/
-inductive TipoAccIva | rettifica (presuntiva : Bool) | induttivo | parzialeOAnticipato
+/-- Kind of VAT assessment: a rectification (art. 283 cc. 1–3), a partial
+assessment (art. 283 c. 4, itself a rectification), an inductive assessment
+(art. 285 cc. 1–2) or an early inductive one for danger to collection (art.
+285 c. 3). -/
+inductive TipoAccIva
+  | rettifica (presuntiva : Bool)
+  | parziale (presuntiva : Bool)
+  | induttivo
+  | induttivoAnticipato
   deriving DecidableEq, Repr
 
 /-- @fonte tu_adempimenti 286 1
@@ -128,12 +135,16 @@ municipal messengers. On pain of annulment: for rectification, the errors
 and evidence (and the certain facts behind presumptions); for inductive
 assessment, taxable amount, rates, deductions and reasons; in the cases of
 art. 283 c. 4 and 285 c. 3, the reasons of danger; always facts and law,
-with referenced acts attached. -/
+with referenced acts attached. The c. 4 reasons of danger are required
+«inoltre», i.e. on top of the c. 2 contents (partial assessment, a kind of
+rectification) or the c. 3 contents (early inductive assessment). -/
 def avvisoIvaAnnullabile (t : TipoAccIva) (a : AvvisoIva) : Bool :=
+  let contenutiRettifica (p : Bool) := a.erroriEProveIndicati && (!p || a.fattiCertiPresunzioni)
   let specifico := match t with
-    | .rettifica p => a.erroriEProveIndicati && (!p || a.fattiCertiPresunzioni)
+    | .rettifica p => contenutiRettifica p
+    | .parziale p => contenutiRettifica p && a.ragioniPericolo
     | .induttivo => a.imponibileAliquoteDetrazioniRagioni
-    | .parzialeOAnticipato => a.ragioniPericolo
+    | .induttivoAnticipato => a.imponibileAliquoteDetrazioniRagioni && a.ragioniPericolo
   !(a.notificatoDaMesso && specifico && a.motivazioneEAllegati)
 
 /-- @fonte tu_adempimenti 286 6
