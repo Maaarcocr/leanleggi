@@ -7,6 +7,9 @@ import LeanLeggi.Codice.Adempimenti.Art253_258
 import LeanLeggi.Codice.Adempimenti.Art283_290
 import LeanLeggi.Codice.Adempimenti.Art291_294
 import LeanLeggi.Codice.Adempimenti.Art339_347
+import LeanLeggi.Codice.Adempimenti.Art142_150
+import LeanLeggi.Codice.Adempimenti.Art264_268
+import LeanLeggi.Codice.Adempimenti.Art364_368
 /-!
 # TU adempimenti: links involving artt. 181–368
 
@@ -31,7 +34,7 @@ encoding (`termineAccertamento`) on a return filed in year 0 with no
 shifting events: 5 (c. 1), 3 (c. 1 cut by c. 7), 7 (c. 2), 8 (c. 3). -/
 def anniArt293 (c : CasoTermine) (t : Bool) : Nat :=
   let f : FattiTermine := { caso := c, annoDichiarazione := 0, tracciabilitaOltre500 := t }
-  (termineAccertamento f).anno.toNat
+  (ParteB.termineAccertamento f).anno.toNat
 
 theorem anniArt293_valori :
     anniArt293 .ordinario false = 5 ∧ anniArt293 .ordinario true = 3 ∧
@@ -43,12 +46,12 @@ Certificates and receipts are kept «per il periodo previsto dall'articolo
 293»: until the year in which the art. 293 term for that return expires. -/
 def obbligoConservazioneCertificazioniC (f : FattiTermine) (anno : Nat) : Bool :=
   Adempimenti.obbligoConservazioneCertificazioni f.annoDichiarazione.toNat anno
-    ((termineAccertamento f).anno - f.annoDichiarazione).toNat
+    ((ParteB.termineAccertamento f).anno - f.annoDichiarazione).toNat
 
 theorem obbligoConservazioneCertificazioniC_eq (f : FattiTermine) (anno : Nat) :
     obbligoConservazioneCertificazioniC f anno =
       Adempimenti.obbligoConservazioneCertificazioni f.annoDichiarazione.toNat anno
-        ((termineAccertamento f).anno - f.annoDichiarazione).toNat := rfl
+        ((ParteB.termineAccertamento f).anno - f.annoDichiarazione).toNat := rfl
 
 /-- Return filed in 2026: documents kept through 2031 (2028 for tracing VAT
 subjects of art. 293 c. 7). -/
@@ -64,12 +67,12 @@ termini previsti dall'articolo 293 non sono ancora scaduti»: the term is
 computed per period and compared with today. -/
 def retroattivitaUnilateraleC (oggi : ParteB.Data) (periodo : FattiTermine) (stesseCircostanze accessiIniziati : Bool) :
     Bool :=
-  Adempimenti.retroattivitaUnilaterale (ParteB.Data.le oggi (termineAccertamento periodo)) stesseCircostanze
+  Adempimenti.retroattivitaUnilaterale (ParteB.Data.le oggi (ParteB.termineAccertamento periodo)) stesseCircostanze
     accessiIniziati
 
 theorem retroattivitaUnilateraleC_eq (o : ParteB.Data) (p : FattiTermine) (s a : Bool) :
     retroattivitaUnilateraleC o p s a =
-      Adempimenti.retroattivitaUnilaterale (ParteB.Data.le o (termineAccertamento p)) s a := rfl
+      Adempimenti.retroattivitaUnilaterale (ParteB.Data.le o (ParteB.termineAccertamento p)) s a := rfl
 
 example : retroattivitaUnilateraleC ⟨2027, 3, 1⟩ { caso := .ordinario, annoDichiarazione := 2022 } true false = true := by
   decide
@@ -95,10 +98,10 @@ example : termineEsecuzioneC .ordinario false = 10 ∧ termineEsecuzioneC .aiuti
 Consolidated-group assessments may be supplemented until the art. 293 term
 of the consolidating company's return. -/
 def integrazioneConsolidatoAmmessaC (oggi : ParteB.Data) (f : FattiTermine) : Bool :=
-  integrazioneConsolidatoAmmessa oggi (termineAccertamento f)
+  integrazioneConsolidatoAmmessa oggi (ParteB.termineAccertamento f)
 
 theorem integrazioneConsolidatoAmmessaC_eq (o : ParteB.Data) (f : FattiTermine) :
-    integrazioneConsolidatoAmmessaC o f = integrazioneConsolidatoAmmessa o (termineAccertamento f) := rfl
+    integrazioneConsolidatoAmmessaC o f = integrazioneConsolidatoAmmessa o (ParteB.termineAccertamento f) := rfl
 
 example : integrazioneConsolidatoAmmessaC ⟨2031, 12, 31⟩ { caso := .ordinario, annoDichiarazione := 2026 } = true := by
   decide
@@ -110,10 +113,10 @@ example : integrazioneConsolidatoAmmessaC ⟨2031, 12, 31⟩ { caso := .ordinari
 The OSS assessment notice is an enforcement title when issued «nei termini
 di cui all'articolo 293». -/
 def titoloEsecutivoOSSC (emissione : ParteB.Data) (f : FattiTermine) : Bool :=
-  titoloEsecutivoOSS emissione (termineAccertamento f)
+  titoloEsecutivoOSS emissione (ParteB.termineAccertamento f)
 
 theorem titoloEsecutivoOSSC_eq (e : ParteB.Data) (f : FattiTermine) :
-    titoloEsecutivoOSSC e f = titoloEsecutivoOSS e (termineAccertamento f) := rfl
+    titoloEsecutivoOSSC e f = titoloEsecutivoOSS e (ParteB.termineAccertamento f) := rfl
 
 example : titoloEsecutivoOSSC ⟨2034, 1, 2⟩ { caso := .omessaONulla, annoDichiarazione := 2026 } = false := by
   decide
@@ -159,9 +162,9 @@ theorem terminiRaddoppiatiC_eq (c : CasoTermine) (t p : Bool) :
 /-- The doubling of art. 294 c. 3 (as a count of years) agrees with the
 `paradisoFiscale` flag of the art. 293 encoding for cc. 1 and 2. -/
 theorem raddoppio_coerente :
-    (termineAccertamento { caso := .ordinario, annoDichiarazione := 2026, paradisoFiscale := true }).anno
+    (ParteB.termineAccertamento { caso := .ordinario, annoDichiarazione := 2026, paradisoFiscale := true }).anno
         = 2026 + terminiRaddoppiatiC .ordinario false true ∧
-    (termineAccertamento { caso := .omessaONulla, annoDichiarazione := 2026, paradisoFiscale := true }).anno
+    (ParteB.termineAccertamento { caso := .omessaONulla, annoDichiarazione := 2026, paradisoFiscale := true }).anno
         = 2026 + terminiRaddoppiatiC .omessaONulla false true := by
   decide
 
@@ -268,5 +271,93 @@ def termineRegistrazioneGestoreC (anno : Int) (gestoreObbligatoItalia altriStati
 theorem termineRegistrazioneGestoreC_eq (n : Int) (g a s : Bool) (p : Cripto.Prestatore) :
     termineRegistrazioneGestoreC n g a s p =
       Cripto.termineRegistrazioneGestore n g a s (!Cripto.soggettoSezione p) := rfl
+
+/-! ## Art. 49 c. 15 e), art. 146 c. 12 ← art. 293 -/
+
+/-- @fonte tu_adempimenti 49 15 e
+@collega tu_adempimenti 293 1
+ISA reward: «l'anticipazione di almeno un anno … dei termini di decadenza …
+previsti dall'articolo 293, comma 1»: the ordinary length is read off art. 293. -/
+def termineDecadenzaRidottoC (anniAnticipo : Nat) : Nat :=
+  Adempimenti.termineDecadenzaRidotto (anniArt293 .ordinario false) anniAnticipo
+
+theorem termineDecadenzaRidottoC_eq (n : Nat) :
+    termineDecadenzaRidottoC n = Adempimenti.termineDecadenzaRidotto (anniArt293 .ordinario false) n := rfl
+
+example : termineDecadenzaRidottoC 0 = 4 ∧ termineDecadenzaRidottoC 2 = 3 := by decide
+
+/-- @fonte tu_adempimenti 146 12
+@collega tu_adempimenti 293 1
+@collega tu_adempimenti 293 7
+Cooperative-compliance reductions (cc. 9–10) «non si cumulano con quella
+prevista dall'articolo 293, comma 7»: the ordinary length and the c. 7
+reduction are both read off art. 293. -/
+def termineAccertamento146C (certificato certTributaria frode tracciabilita : Bool) : Nat :=
+  Adempimenti.termineAccertamento (anniArt293 .ordinario false) certificato certTributaria frode
+    (anniArt293 .ordinario false - anniArt293 .ordinario tracciabilita)
+
+theorem termineAccertamento146C_eq (a b c t : Bool) :
+    termineAccertamento146C a b c t = Adempimenti.termineAccertamento (anniArt293 .ordinario false) a b c
+      (anniArt293 .ordinario false - anniArt293 .ordinario t) := rfl
+
+/-- Certified system and tax certification (2 + 1 years) on a tracing VAT
+subject (c. 7: 2 years): 2 years, not 0. -/
+example : termineAccertamento146C true true false true = 2 := by decide
+
+/-! ## Art. 8 c. 1 ← art. 268 -/
+
+/-- @fonte tu_adempimenti 8 1
+@collega tu_adempimenti 268 1
+Questionnaires sent «con le modalita' di cui all'articolo 268»: by PEC to the
+address in the index that art. 268 c. 1 assigns to the kind of addressee. -/
+def questionarioRitualmenteInviatoC (raccomandataAR : Bool) (pec : Option String) (d : DestinatarioDigitale) :
+    Bool :=
+  Adempimenti.questionarioRitualmenteInviato raccomandataAR (pec == some (indiceDomicilio d))
+
+theorem questionarioRitualmenteInviatoC_eq (r : Bool) (p : Option String) (d : DestinatarioDigitale) :
+    questionarioRitualmenteInviatoC r p d =
+      Adempimenti.questionarioRitualmenteInviato r (p == some (indiceDomicilio d)) := rfl
+
+/-- A firm reached at its INAD address instead of INI-PEC: not under art. 268. -/
+example : questionarioRitualmenteInviatoC false (some "INAD") .impresaOProfessionista = false := by decide
+
+/-! ## Artt. 364–365-bis c. 17 ← art. 293 -/
+
+/-- The art. 293 c. 1 facts of an ordinary return for tax year `anno` (filed
+the following year). -/
+def periodoOrdinario (anno : Int) : FattiTermine := { caso := .ordinario, annoDichiarazione := anno + 1 }
+
+/-- @fonte tu_adempimenti 364 17
+@fonte tu_adempimenti 365 17
+@fonte tu_adempimenti 365-bis 17
+@collega tu_adempimenti 293 1
+«i termini di decadenza per l'accertamento, di cui all'articolo 293»: the term
+to be extended is computed by art. 293 for the tax year. -/
+def termineAccertamentoCPBC (cfg : ConfigRavvedimento) (anno : Int) (ravveduto : Bool) (f : FattiTermine) :
+    ParteB.Data :=
+  termineAccertamentoCPB cfg anno ravveduto (ParteB.termineAccertamento f)
+
+theorem termineAccertamentoCPBC_eq (c : ConfigRavvedimento) (a : Int) (r : Bool) (f : FattiTermine) :
+    termineAccertamentoCPBC c a r f = termineAccertamentoCPB c a r (ParteB.termineAccertamento f) := rfl
+
+/-- Art. 364 c. 17: «i termini di decadenza per l'accertamento, di cui
+all'articolo 293, relativi alle annualita' oggetto di ravvedimento, sono
+prorogati al 31 dicembre 2027» (art. 365: «al 31 dicembre 2028»; art.
+365-bis: «al 31 dicembre 2029»). Art. 293 c. 1: «entro il 31 dicembre del
+quinto anno successivo a quello in cui e' stata presentata la dichiarazione».
+For the last year each article lists (2021, 2022, 2023), whose return is
+filed the year after, the art. 293 term already falls on the new date: the
+«proroga» extends nothing. -/
+theorem proroga_c17_vuota_ultimo_anno (d : ParteB.Data) :
+    ParteB.termineAccertamento (periodoOrdinario 2021) = cfg364.prorogaRavvedimento ∧ cfg364.anniProroga.contains 2021 ∧
+    ParteB.termineAccertamento (periodoOrdinario 2022) = cfg365.prorogaRavvedimento ∧ cfg365.anniProroga.contains 2022 ∧
+    ParteB.termineAccertamento (periodoOrdinario 2023) = (cfg365bis d).prorogaRavvedimento ∧
+      (cfg365bis d).anniProroga.contains 2023 := by
+  refine ⟨by decide, by decide, by decide, by decide, ?_, ?_⟩ <;> simp only [cfg365bis] <;> decide
+
+/-- The extension does work for the first years: tax year 2018 under art. 364
+moves from 31 Dec 2024 to 31 Dec 2027. -/
+example : ParteB.termineAccertamento (periodoOrdinario 2018) = ⟨2024, 12, 31⟩ ∧
+    termineAccertamentoCPBC cfg364 2018 true (periodoOrdinario 2018) = ⟨2027, 12, 31⟩ := by decide
 
 end LeanLeggi.Codice.Adempimenti.CollegamentiB
