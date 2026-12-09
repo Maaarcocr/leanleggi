@@ -138,6 +138,20 @@ effetti relativamente a tutte le rate.» Returns the instalments covered by
 the intimation. -/
 def rateIntimate139 (rate : List Giorno) : List Giorno := rate
 
+/-- @fonte tu_versamenti 139 4
+Whether instalment `k` (0-based) of a roll split into `numRate` instalments
+is covered by the intimation contained in the notified cartella. For a
+spontaneous roll every instalment is covered, later ones included, so no
+further intimation is needed before enforcing any of them; a single
+instalment is trivially covered. Other split rolls fall outside c. 4
+(`false`: coverage is not established by this rule). -/
+def intimazioneCopreRata139 (ruoloSpontaneo cartellaConIntimazioneNotificata : Bool) (numRate k : Nat) : Bool :=
+  cartellaConIntimazioneNotificata && k < numRate && (numRate ≤ 1 || ruoloSpontaneo)
+
+theorem intimazione139_tutte_le_rate (n k : Nat) (h : k < n) :
+    intimazioneCopreRata139 true true n k = true := by
+  simp [intimazioneCopreRata139, h]
+
 theorem esempio139 : civileDi (terminePrimaRata139 ⟨2027, 11, 20⟩) = ⟨2028, 2, 29⟩ := by decide
 
 /-! ## Art. 140 — Riscossione coattiva -/
@@ -181,12 +195,33 @@ def elencoConforme141 (e : ElencoConservatoria) : Bool :=
 
 /-! ## Art. 142 — Altre gratuità; registro e bollo -/
 
+/-- Services covered by art. 142 c. 1. -/
+inductive Servizio142
+  /-- visure ipotecarie e catastali -/
+  | visura
+  /-- activities of art. 180 c. 2 (attribution of cadastral rent, appraisal
+  of building land) -/
+  | attivitaArt180c2
+  | altro
+  deriving DecidableEq, Repr
+
 /-- @fonte tu_versamenti 142 1
-Offices issue free of charge to the agent and its delegates the mortgage and
-cadastral searches on the properties of debtors and co-obliged, and carry out
-free of charge the activities of art. 180 c. 2. Returns the fee due. -/
+Offices issue free of charge «all'agente della riscossione e ai soggetti da
+esso incaricati le visure ipotecarie e catastali relative agli immobili dei
+debitori iscritti a ruolo e dei coobbligati e svolgono gratuitamente le
+attivita' di cui all'articolo 180, comma 2». Returns the fee due. -/
+def costoServizio142 (s : Servizio142) (richiedente : Attore) (incaricatoAgente : Bool)
+    (immobileDiDebitoreOCoobbligato : Bool) (ordinario : Euro) : Euro :=
+  let perAgente := richiedente == .agenteRiscossione || incaricatoAgente
+  match s with
+  | .visura => if perAgente && immobileDiDebitoreOCoobbligato then 0 else ordinario
+  | .attivitaArt180c2 => if perAgente then 0 else ordinario
+  | .altro => ordinario
+
+/-- @fonte tu_versamenti 142 1
+Searches only (kept for compatibility). -/
 def costoVisure142 (richiedente : Attore) (incaricatoAgente : Bool) (ordinario : Euro) : Euro :=
-  if richiedente == .agenteRiscossione || incaricatoAgente then 0 else ordinario
+  costoServizio142 .visura richiedente incaricatoAgente true ordinario
 
 /-- @fonte tu_versamenti 142 2
 Coercive transfers of unregistered movables sold by the agent: «l'imposta di
@@ -562,10 +597,21 @@ Intervening creditors «debbono notificare all'agente della riscossione un atto
 contenente le indicazioni prescritte dall'articolo 499, secondo comma» c.p.c. -/
 def interventoValido151 (notificatoAgente indicazioni499 : Bool) : Bool := notificatoAgente && indicazioni499
 
+/-- Procedural rights a creditor could claim in the agent's enforcement. -/
+inductive Diritto151
+  | partecipazioneDistribuzione
+  /-- giving impulse to the procedure, provoking the sale, etc. -/
+  | impulsoProcedura
+  | sceltaBeniPignorare
+  | altro
+  deriving DecidableEq, Repr
+
 /-- @fonte tu_versamenti 151 2
 «L'intervento conferisce ai creditori soltanto il diritto di partecipare
-alla distribuzione della somma ricavata.» `true` only for that right. -/
-def dirittoInterveniente151 (partecipazioneDistribuzione : Bool) : Bool := partecipazioneDistribuzione
+alla distribuzione della somma ricavata dalla vendita dei beni pignorati.»
+An intervening creditor has that right and no other. -/
+def dirittoInterveniente151 (d : Diritto151) (interventoValido : Bool) : Bool :=
+  interventoValido && d == .partecipazioneDistribuzione
 
 /-- @fonte tu_versamenti 151 3
 Unsecured creditors intervening after the first-auction date (or, in

@@ -127,7 +127,8 @@ def applicabile (r : Rif) (inPartiEstese : Bool) (e : Entrata) (aRuolo : Bool) :
 
 /-- Art. 122 names art. 75 among the provisions extended to every revenue
 collected by roll, but art. 125 reserves art. 75 to income taxes: for any
-other revenue the extension is void (same for 76, 77, 83, 86). -/
+other revenue the extension is void (same for 76, 77, 83, 86; see
+`AnomalieB.art122_vs_125` for all five, and art. 79, which survives). -/
 theorem art122_svuotato_da_125 (e : Entrata) (h : e.impostaRedditi = false) (p : Bool) :
     applicabile ⟨75, none⟩ p e true = false := by
   simp [applicabile, limite125, soloImposteRedditi125, h]
@@ -191,9 +192,18 @@ threshold in force (the entity's own, or the one of the MEF decrees). -/
 def sogliaEnteLocale123 (deliberata : Option Euro) (sogliaDecreti : Euro) : Euro :=
   deliberata.getD sogliaDecreti
 
-/-- @fonte tu_versamenti 123 6 -/
+/-- @fonte tu_versamenti 123 6
+«gli importi fino a concorrenza dei quali i versamenti non sono dovuti»:
+a payment is due only above the threshold in force. -/
 def versamentoDovutoEnteLocale (importo : Euro) (deliberata : Option Euro) (sogliaDecreti : Euro) : Bool :=
   importo > sogliaEnteLocale123 deliberata sogliaDecreti
+
+/-- @fonte tu_versamenti 123 6
+«… o non sono effettuati i rimborsi»: the same threshold (fixed by the
+entity for each of its taxes, or, failing that, the one of the decrees of
+cc. 2–5) applies to refunds. Returns the refund actually made. -/
+def rimborsoEnteLocale123 (credito : Euro) (deliberata : Option Euro) (sogliaDecreti : Euro) : Euro :=
+  if credito > sogliaEnteLocale123 deliberata sogliaDecreti then credito else 0
 
 /-! ## Art. 127 — Compensazione volontaria -/
 
