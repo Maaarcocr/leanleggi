@@ -71,6 +71,9 @@ The workers who encoded each act noted these while reading the text (Normattiva,
 - **118 c.1**: «articolo 113, comma 6» (refunds are in c.7).
 - **114 c.2**: refers to c.1 «lettera e)», which is «SOPPRESSA».
 - **110 cc.4–5, 112 c.5**: amendments recorded in the notes but not applied to the text.
+- **5 c.2 vs 44 c.1**: the same exclusion cites TU IVA art. 37 c. 1 «h), i), l) e gg)» («esenti e imponibili») in art. 5 and «h), i) e gg)» («esenti») in art. 44 (`AnomalieA.art5_art44_lettereDiverse`).
+- **123 c.2**: «per un terzo … per due terzi … e per il resto»: read additively nothing is left for «il resto» (`AnomalieA.art123c2_restoNullo`).
+- **13 c.1-bis**: «articolo 10, lettera b)» omits «comma 1» (art. 10 has a single comma).
 
 ## TU tributi minori (D.Lgs. 174/2024)
 - **12 c.2 vs c.8**: advance «12,5 per cento» in c.2, raised to 100 % by c.8 «a decorrere dal 2021»; c.2 is dead text.

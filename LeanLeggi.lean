@@ -142,6 +142,7 @@ import LeanLeggi.Codice.Registro.Art132_151
 import LeanLeggi.Codice.Registro.Art152_170
 import LeanLeggi.Codice.Registro.Art171_190
 import LeanLeggi.Codice.Registro.Art191_205
+import LeanLeggi.Codice.Registro.AnomalieA
 import LeanLeggi.Codice.Registro.VocabolarioA
 import LeanLeggi.Codice.Sanzioni.Art001_013
 import LeanLeggi.Codice.Sanzioni.Art014_026
