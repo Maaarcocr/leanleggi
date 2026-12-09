@@ -95,4 +95,28 @@ example : importoIntimato
     { notifica := ⟨2027, 1, 10⟩, termineRicorso := ⟨2027, 3, 11⟩, ricorsoTempestivo := true,
       pericoloRiscossione := false, definitivoODecadenzaRate := false } 900000 = 300000 := by decide
 
+/-! ## Art. 354 c. 1 against TU versamenti art. 96 cc. 3–4 -/
+
+/-- TU adempimenti art. 354 c. 1: «La definizione si perfeziona con il
+versamento di cui all'articolo 353, comma 1, ovvero con il versamento della
+prima rata prevista dall'articolo 353, comma 2», both due «entro venti giorni
+dalla redazione dell'atto» (art. 353 cc. 1–2). TU versamenti art. 96 c. 3:
+«E' esclusa la decadenza in caso di lieve inadempimento dovuto a: … b)
+tardivo versamento della prima rata, non superiore a sette giorni», and c. 4
+b) extends c. 3 to the «versamento in unica soluzione o della prima rata delle
+somme dovute ai sensi dell'articolo 353, comma 1». A first instalment paid
+five days late is a «lieve inadempimento» that TU versamenti forgives (no
+forfeiture), yet under art. 354 the settlement it should keep alive was
+never perfected. -/
+theorem art354_vs_versamenti96_prima_rata :
+    let redazione : Data := ⟨2027, 3, 1⟩
+    let scadenza := terminePrimaRataAdesione redazione
+    let pagamento := scadenza.addGiorni 5
+    definizionePerfezionata redazione (some pagamento) = false ∧
+    Versamenti.lieveInadempimentoApplicabile .unicaOPrimaRata353 = true ∧
+    Versamenti.lieveInadempimento (rata 100000 100000 scadenza (some pagamento)) true = true ∧
+    Versamenti.decadenzaRateazione292 (rata 100000 100000 scadenza (some pagamento)) true
+      (scadenza.addGiorni 90).toGiorno = false := by
+  decide
+
 end LeanLeggi.Codice.Collegamenti.AdempimentiVersamenti
