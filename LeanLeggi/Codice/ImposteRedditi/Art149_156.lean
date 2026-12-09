@@ -204,16 +204,28 @@ def coefficiente (servizi : Bool) (ricavi : Euro) : Option Nat :=
     if ricavi ≤ 2582284 then some 10 else if ricavi ≤ 51645690 then some 15 else none
 
 /-- @fonte tu_imposte_redditi 154 2
-With both kinds, the coefficient follows the prevailing activity; without
-separate records, services are deemed prevailing. -/
+«Per i contribuenti che esercitano contemporaneamente prestazioni di servizi e
+altre attivita' il coefficiente si determina con riferimento all'ammontare dei
+ricavi relativi all'attivita' prevalente. In mancanza della distinta
+annotazione dei ricavi si considerano prevalenti le attivita' di prestazioni di
+servizi.» -/
 def prevalenteServizi (ricaviServizi ricaviAltri : Euro) (annotazioneDistinta : Bool) : Bool :=
   !annotazioneDistinta || ricaviServizi ≥ ricaviAltri
 
-/-- Business income under the flat regime. -/
+/-- @fonte tu_imposte_redditi 154 2
+The band (and so the coefficient) is fixed by the revenues of the prevailing
+activity only; without distinct annotation all revenues count as services.
+The coefficient is then applied to all commercial revenues (c. 1). -/
 def reddito (ricaviServizi ricaviAltri componentiPositivi : Euro) (annotazioneDistinta : Bool) : Option Euro :=
   let s := prevalenteServizi ricaviServizi ricaviAltri annotazioneDistinta
   let ricavi := ricaviServizi + ricaviAltri
-  (coefficiente s ricavi).map fun c => pct ricavi c 100 + componentiPositivi
+  let ricaviPrevalente := if !annotazioneDistinta then ricavi
+    else if s then ricaviServizi else ricaviAltri
+  (coefficiente s ricaviPrevalente).map fun c => pct ricavi c 100 + componentiPositivi
+
+/-- Services 200,000 euro and other 150,000: the band is that of the
+services' revenues (25 %), not of the 350,000 total. -/
+theorem forfait_prevalente : reddito 20000000 15000000 0 true = some 8750000 := by decide
 
 theorem forfait_esempio : reddito 1000000 0 0 true = some 150000 := by decide
 
