@@ -46,15 +46,10 @@ import LeanLeggi.Codice.Adempimenti.Art314_338
 import LeanLeggi.Codice.Adempimenti.Art339_347
 import LeanLeggi.Codice.Adempimenti.Art348_363
 import LeanLeggi.Codice.Adempimenti.Art364_368
-import LeanLeggi.Codice.Adempimenti.CollegamentiA
-import LeanLeggi.Codice.Adempimenti.CollegamentiB
 import LeanLeggi.Codice.Adempimenti.VocabolarioA
 import LeanLeggi.Codice.Adempimenti.VocabolarioB
 import LeanLeggi.Codice.Base
-import LeanLeggi.Codice.Collegamenti.AdempimentiIvaRegistro
-import LeanLeggi.Codice.Collegamenti.AdempimentiRedditi
-import LeanLeggi.Codice.Collegamenti.AdempimentiSanzioni
-import LeanLeggi.Codice.Collegamenti.AdempimentiVersamenti
+import LeanLeggi.Codice.Collegamenti.SanzioniGiustiziaA
 import LeanLeggi.Codice.GiustiziaTributaria.AnomalieA
 import LeanLeggi.Codice.GiustiziaTributaria.AnomalieAllegati
 import LeanLeggi.Codice.GiustiziaTributaria.Art001_012
@@ -66,6 +61,7 @@ import LeanLeggi.Codice.GiustiziaTributaria.Art075_095
 import LeanLeggi.Codice.GiustiziaTributaria.Art096_102
 import LeanLeggi.Codice.GiustiziaTributaria.Art103_118
 import LeanLeggi.Codice.GiustiziaTributaria.Art119_131
+import LeanLeggi.Codice.GiustiziaTributaria.CollegamentiA
 import LeanLeggi.Codice.GiustiziaTributaria.TabelleAB
 import LeanLeggi.Codice.GiustiziaTributaria.TabelleCD
 import LeanLeggi.Codice.GiustiziaTributaria.VocabolarioA
@@ -202,6 +198,7 @@ import LeanLeggi.Codice.Sanzioni.Art058_069
 import LeanLeggi.Codice.Sanzioni.Art069bis_069triciester
 import LeanLeggi.Codice.Sanzioni.Art070_085
 import LeanLeggi.Codice.Sanzioni.Art086_102
+import LeanLeggi.Codice.Sanzioni.CollegamentiA
 import LeanLeggi.Codice.Sanzioni.VocabolarioA
 import LeanLeggi.Codice.TributiMinori.Allegato1
 import LeanLeggi.Codice.TributiMinori.Allegato2

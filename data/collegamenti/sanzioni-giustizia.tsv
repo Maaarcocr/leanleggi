@@ -1,0 +1,141 @@
+# file	decl	param	target	status	reason (kept) / note
+LeanLeggi/Codice/Sanzioni/Art014_026.lean	letteraH	minimoOmessaDichiarazione	tu_sanzioni 27 1	wired	also 28 1 and 30 1; Sanzioni/CollegamentiA letteraHRedditi/Sostituto/Iva
+LeanLeggi/Codice/Sanzioni/Art014_026.lean	riduzioneSanzioneUnica	minimoUnico	tu_sanzioni 13 1	wired	with 14 5 and 13 8; riduzioneSanzioneUnicaC
+LeanLeggi/Codice/Sanzioni/Art014_026.lean	definizioneAgevolata	sommaMinimiPiuGravi	tu_sanzioni 13 1	wired	definizioneAgevolataC
+LeanLeggi/Codice/Sanzioni/Art014_026.lean	definizioneDopoRideterminazione	sommaMinimiPiuGravi	tu_sanzioni 13 1	wired	definizioneDopoRideterminazioneC
+LeanLeggi/Codice/Sanzioni/Art014_026.lean	definizioneAgevolataArt20	sommaMinimiPiuGravi	tu_sanzioni 13 1	wired	definizioneAgevolataArt20C
+LeanLeggi/Codice/Sanzioni/Art069bis_069triciester.lean	acquiescenza	sommaMinimiPiuGravi	tu_sanzioni 13 1	wired	acquiescenzaC
+LeanLeggi/Codice/Sanzioni/Art069bis_069triciester.lean	acquiescenzaDecadenzaAgevolazioni	sommaMinimiPiuGravi	tu_sanzioni 13 1	wired	acquiescenzaDecadenzaAgevolazioniC
+LeanLeggi/Codice/Sanzioni/Art038_057.lean	occultazioneCorrispettivo	sanzioneArt42	tu_sanzioni 42 1	wired	occultazioneCorrispettivoC
+LeanLeggi/Codice/Sanzioni/Art038_057.lean	occultazionePlusvalenzaImmobili	sanzioneArt42	tu_sanzioni 42 1	wired	occultazionePlusvalenzaImmobiliC
+LeanLeggi/Codice/Sanzioni/Art038_057.lean	classificaCredito	inesistenteArt73l	tu_sanzioni 73 1 l	wired	classificaCreditoC
+LeanLeggi/Codice/Sanzioni/Art038_057.lean	classificaCredito	numero2	tu_sanzioni 73 1 l	wired	classificaCreditoC
+LeanLeggi/Codice/Sanzioni/Art038_057.lean	classificaCredito	nonSpettanteArt73m	tu_sanzioni 73 1 m	wired	classificaCreditoC
+LeanLeggi/Codice/Sanzioni/Art001_013.lean	eseguibileControAutore	f.elemento	tu_sanzioni 4 2	wired	elementoArt4, eseguibileControAutoreC
+LeanLeggi/Codice/Sanzioni/Art001_013.lean	eseguibileControAutore	limite	tu_sanzioni 1 4	wired	misuraAggiornata on the 50,000 euro cap; ISTAT variation stays external
+LeanLeggi/Codice/Sanzioni/Art001_013.lean	colpevole	e	tu_sanzioni 4 2	wired	also 4 3; colpevoleC
+LeanLeggi/Codice/Sanzioni/Art070_085.lean	turbativa	casoArt70	tu_sanzioni 70 1	wired	also 70 2; turbativaC
+LeanLeggi/Codice/Sanzioni/Art070_085.lean	dichiarazioneFraudolentaArtifici	casoArt74	tu_sanzioni 74 1	wired	dichiarazioneFraudolentaArtificiC
+LeanLeggi/Codice/Sanzioni/Art070_085.lean	dichiarazioneInfedelePenale	casoArt74o75	tu_sanzioni 74 1	wired	also 75 1; dichiarazioneInfedelePenaleC
+LeanLeggi/Codice/Sanzioni/Art070_085.lean	dichiarazioneInfedelePenale	impostaEvasaMax	tu_sanzioni 73 1 f	wired	also 73 1 g; impostaEvasaMaxC
+LeanLeggi/Codice/Sanzioni/Art070_085.lean	FattiDichiarazione	impostaEvasaMax	tu_sanzioni 73 1 f	wired	also 73 1 g; fattiDichiarazioneC
+LeanLeggi/Codice/Sanzioni/Art086_102.lean	sommaMinimaRiparazione	penaMinimaMesi	tu_sanzioni 76 1	wired	also 74 1; sommaMinimaRiparazioneC takes the Reclusione of the offence
+LeanLeggi/Codice/Sanzioni/Art086_102.lean	indiceA	soglia	tu_sanzioni 76 1 a	wired	also 75 1 a, 77 1; sogliaImpostaEvasa, indiceAC
+LeanLeggi/Codice/Sanzioni/Art086_102.lean	eseguibile	soggettoArt96c2	tu_sanzioni 96 2	wired	eseguibileC
+LeanLeggi/Codice/Sanzioni/Art086_102.lean	parteEseguibileUnica	soggettoArt96c2	tu_sanzioni 96 2	wired	parteEseguibileUnicaC
+LeanLeggi/Codice/Sanzioni/Art086_102.lean	parteEseguibileUnica	unica	tu_sanzioni 13 1	wired	parteEseguibileUnicaC
+LeanLeggi/Codice/Sanzioni/Art086_102.lean	responsabilitaAmministrativaPermane	soggettoArt12c1	tu_sanzioni 12 1	wired	responsabilitaAmministrativaPermaneC
+LeanLeggi/Codice/Sanzioni/Art027_032.lean	infedeleDichiarazioneRedditi	maggiorImpostaOCredito	tu_sanzioni 27 7	wired	infedeleDichiarazioneRedditiC
+LeanLeggi/Codice/Sanzioni/Art027_032.lean	omessaDichiarazioneIva	impostaDovuta	tu_sanzioni 30 1	wired	impostaDovutaIva of the same comma; omessaDichiarazioneIvaC
+LeanLeggi/Codice/Sanzioni/Art027_032.lean	infedeleIva	maggiorImpostaOCredito	tu_sanzioni 30 9	wired	infedeleIvaC
+LeanLeggi/Codice/Sanzioni/Art038_057.lean	divietiArt130	soggettoQualificato	tu_sanzioni 49 4	wired	divietiArt130C
+LeanLeggi/Codice/Sanzioni/Art038_057.lean	violazioneArt130c6	soggettoQualificato	tu_sanzioni 49 4	wired	violazioneArt130c6C
+LeanLeggi/Codice/Sanzioni/Art058_069.lean	recidivaConducente	casoC2	tu_sanzioni 66 2	wired	recidivaConducenteC
+LeanLeggi/Codice/Sanzioni/Art001_013.lean	caricoSanzioneEnte	enteArt5o82	tu_imposte_redditi 82 1	wired	also art. 5; Collegamenti/SanzioniGiustiziaA caricoSanzioneEnteC
+LeanLeggi/Codice/Sanzioni/Art069bis_069triciester.lean	raddoppioParadisi	casoArt294c2	tu_adempimenti 294 2	wired	raddoppioParadisiC
+LeanLeggi/Codice/Sanzioni/Art014_026.lean	termineDecadenza	termineSpeciale	tu_adempimenti 293 1	wired	also 293 2; termineDecadenzaC
+LeanLeggi/Codice/Sanzioni/Art027_032.lean	dichiarazioneTardivaRedditi	t	tu_adempimenti 293 2	wired	tardivitaC, dichiarazioneTardivaRedditiC
+LeanLeggi/Codice/Sanzioni/Art070_085.lean	FattiOmessoVersamento	decadutoResiduo	tu_versamenti 96 1	wired	also 96 3; fattiOmessoVersamentoC
+LeanLeggi/Codice/Sanzioni/Art001_013.lean	interessiAgevolazione	tassoArt98TUVersamenti	tu_versamenti 98 1	wired	interessiAgevolazioneC equals Versamenti.interessiDilazione; the DM rate itself stays an input
+LeanLeggi/Codice/Sanzioni/Art014_026.lean	esecutivaSentenza	quotaEseguibileTUGiustizia	tu_giustizia_trib 126 1	wired	also 126 5; esecutivaSentenzaC
+LeanLeggi/Codice/GiustiziaTributaria/Art119_131.lean	importoDaVersare	dovutoPendenzaPrimo	tu_versamenti 94 1	wired	taxes only (iscrizioneProvvisoria, one third); importoDaVersareTributo
+LeanLeggi/Codice/GiustiziaTributaria/Art096_102.lean	sommaDovutaConciliazione	sanzioniRidotteArt69tricies	tu_sanzioni 69-tricies 1	wired	sommaDovutaConciliazioneC
+LeanLeggi/Codice/GiustiziaTributaria/Art096_102.lean	importoIscrizioneRuolo	sanzioneArt69triciesBis	tu_sanzioni 69-triciesbis 1	wired	importoIscrizioneRuoloC
+LeanLeggi/Codice/GiustiziaTributaria/Art096_102.lean	rateizzazioneSecondoArt353	pianoArt353	tu_adempimenti 353 2	wired	also 353 3; rateizzazioneSecondoArt353C; @parziale removed
+LeanLeggi/Codice/GiustiziaTributaria/Art096_102.lean	interessiSospensione	tassoAnnuoMillesimi	tu_versamenti 118 2	wired	interessiSospensioneC (45 per mille)
+LeanLeggi/Codice/GiustiziaTributaria/Art103_118.lean	interessiSospensioneAppello	tasso	tu_giustizia_trib 96 9	wired	then tu_versamenti 118 2; interessiSospensioneAppelloC
+LeanLeggi/Codice/GiustiziaTributaria/Art103_118.lean	interessiSospensioneCassazione	tasso	tu_giustizia_trib 96 9	wired	then tu_versamenti 118 2; interessiSospensioneCassazioneC
+LeanLeggi/Codice/GiustiziaTributaria/Art060_074.lean	depositoTelematicoObbligatorio	casoComma2	tu_giustizia_trib 61 2	wired	depositoTelematicoObbligatorioC
+LeanLeggi/Codice/GiustiziaTributaria/Art060_074.lean	depositoTelematicoObbligatorio	casoArt129c3	tu_giustizia_trib 129 3	wired	depositoTelematicoObbligatorioC
+LeanLeggi/Codice/GiustiziaTributaria/Art060_074.lean	notificazioneValida	casoArt61c3	tu_giustizia_trib 61 3	wired	notificazioneValidaC
+LeanLeggi/Codice/GiustiziaTributaria/Art060_074.lean	ricorsoPropostoTelematico	casoArt61c3	tu_giustizia_trib 61 3	wired	ricorsoPropostoTelematicoC
+LeanLeggi/Codice/GiustiziaTributaria/Art060_074.lean	copieControdeduzioni	casoArt129c3	tu_giustizia_trib 129 3	wired	copieControdeduzioniC
+LeanLeggi/Codice/GiustiziaTributaria/Art060_074.lean	firmaDigitaleRichiesta	casoEccezionaleArt129c3	tu_giustizia_trib 129 3	wired	firmaDigitaleRichiestaC
+LeanLeggi/Codice/GiustiziaTributaria/Art060_074.lean	provvedimentoNullo	casoEccezionale	tu_giustizia_trib 63 2	wired	provvedimentoNulloC
+LeanLeggi/Codice/GiustiziaTributaria/Art001_012.lean	reclutamentoValido	perConcorsoArt5	tu_giustizia_trib 6 1	wired	also 5 5, 9 1; reclutamentoValidoC
+LeanLeggi/Codice/GiustiziaTributaria/Art001_012.lean	composizioneAssegnata	casoArt49	tu_giustizia_trib 49 1	wired	also 49 2; composizioneAssegnataC
+LeanLeggi/Codice/GiustiziaTributaria/Art075_095.lean	udienzaRiservata	tributiESanzioni	tu_giustizia_trib 57 2	wired	udienzaRiservataC
+LeanLeggi/Codice/GiustiziaTributaria/Art075_095.lean	fissazionePossibile	provvedimentoArt75	tu_giustizia_trib 75 1	wired	also 75 2; fissazionePossibileC
+LeanLeggi/Codice/GiustiziaTributaria/Art060_074.lean	stessaSezione	casoRiunioneArt77c1	tu_giustizia_trib 77 1	wired	stessaSezioneC
+LeanLeggi/Codice/GiustiziaTributaria/Art096_102.lean	termineAppelloAiuti	termineOrdinario	tu_giustizia_trib 108 1	wired	via 69 1; costituzioneAppellatoAiutiTempestiva
+LeanLeggi/Codice/GiustiziaTributaria/Art024_044.lean	trattamentoMassimario	compensiArt19	tu_giustizia_trib 19 5	wired	trattamentoMassimarioC
+LeanLeggi/Codice/GiustiziaTributaria/Art001_012.lean	puoDelegare	numeroSezioni	tu_giustizia_trib 1 4	wired	with tab. A; puoDelegareC
+LeanLeggi/Codice/GiustiziaTributaria/Art013_022.lean	assegnoAlimentare	qualifica	tu_giustizia_trib tab.D	wired	row order of tabella D; assegnoAlimentareC
+LeanLeggi/Codice/GiustiziaTributaria/Art013_022.lean	assegnoAlimentare	stipendioECompetenze	tu_giustizia_trib 20 2	wired	assegnoAlimentareC
+LeanLeggi/Codice/GiustiziaTributaria/Art001_012.lean	numeroSezioni	tabella	tu_giustizia_trib tab.A	wired	pre-existing (TabelleAB numeroSezioniPrimo/Secondo)
+LeanLeggi/Codice/GiustiziaTributaria/Art013_022.lean	stipendio	tabellaD	tu_giustizia_trib tab.D	wired	pre-existing (TabelleCD)
+LeanLeggi/Codice/GiustiziaTributaria/Art024_044.lean	trattamentoCPGT	stipendio28AnniTabellaD	tu_giustizia_trib tab.D	wired	pre-existing (TabelleCD trattamentoCPGTTabellaD)
+LeanLeggi/Codice/Sanzioni/Art001_013.lean	misuraAggiornata	variazioneIstat	ISTAT consumer price index	external
+LeanLeggi/Codice/Sanzioni/Art001_013.lean	imputabile	capacitaIntendereVolere	codice penale / facts	external
+LeanLeggi/Codice/Sanzioni/Art014_026.lean	versamentoRavvedimento	tassoLegale	c.c. art. 1284 (legal interest rate)	external
+LeanLeggi/Codice/Sanzioni/Art014_026.lean	interessiRavvedimentoParziale	tassoLegale	c.c. art. 1284 (legal interest rate)	external
+LeanLeggi/Codice/Sanzioni/Art086_102.lean	sommaMinimaRiparazione	euroPerGiorno	c.p. art. 135 (conversion rate)	external
+LeanLeggi/Codice/Sanzioni/Art086_102.lean	prescrizioneMesi	ordinaria	c.p. art. 157	external
+LeanLeggi/Codice/Sanzioni/Art086_102.lean	foroResiduale	determinabileArt8	c.p.p. art. 8	external
+LeanLeggi/Codice/Sanzioni/Art014_026.lean	condizioneCrisiA	autorizzata	D.Lgs. 14/2019 (CCII)	external
+LeanLeggi/Codice/Sanzioni/Art014_026.lean	condizioneCrisiA	pianoOmologato	D.Lgs. 14/2019 (CCII)	external
+LeanLeggi/Codice/Sanzioni/Art027_032.lean	protezioneDocumentale	d	facts (documentation)	external
+LeanLeggi/Codice/Sanzioni/Art001_013.lean	nonPunibileAdeguamentoPrassi	documentoPrassiAB	administrative practice documents (facts)	external
+LeanLeggi/Codice/GiustiziaTributaria/Art001_012.lean	numeroSezioni	adeguamentoDM	ministerial decree (art. 1 c. 5)	external
+LeanLeggi/Codice/GiustiziaTributaria/Art001_012.lean	linguaBolzanoValida	requisitiDPR752	d.P.R. 752/1976	external
+LeanLeggi/Codice/GiustiziaTributaria/Art013_022.lean	requisitiGeneraliComponente	requisitiMagistratiOrdinari	ordinamento giudiziario (R.D. 12/1941)	external
+LeanLeggi/Codice/GiustiziaTributaria/Art013_022.lean	incompatibileMagistratoSede	incompatibilitaOrdGiud	ordinamento giudiziario (R.D. 12/1941)	external
+LeanLeggi/Codice/GiustiziaTributaria/Art013_022.lean	dimissioniRiammissione	regolaMagistratiOrdinari	rules for ordinary magistrates	external
+LeanLeggi/Codice/GiustiziaTributaria/Art013_022.lean	trattamentoMagistratoTributario	regolaMagistratiOrdinari	rules for ordinary magistrates	external
+LeanLeggi/Codice/GiustiziaTributaria/Art013_022.lean	esitoInfermita	f	medical findings (facts)	external
+LeanLeggi/Codice/GiustiziaTributaria/Art013_022.lean	compensoFissoAnnuo	mensileDM	ministerial decree	external
+LeanLeggi/Codice/GiustiziaTributaria/Art024_044.lean	missioneCPGT	perQualifica	rules on State staff missions	external
+LeanLeggi/Codice/GiustiziaTributaria/Art024_044.lean	missioneCPGT	perDirigenteGenerale	rules on State staff missions	external
+LeanLeggi/Codice/GiustiziaTributaria/Art024_044.lean	indennitaSegreteria	indennitaL221	L. 221/1988	external
+LeanLeggi/Codice/GiustiziaTributaria/Art024_044.lean	trattamentoPersonaleSegreteria	trattamentoAreaMEF	MEF collective agreement	external
+LeanLeggi/Codice/GiustiziaTributaria/Art024_044.lean	personaleAssegnabile	nelContingenteDM	ministerial decree	external
+LeanLeggi/Codice/GiustiziaTributaria/Art045_059.lean	obbligoAstensione	motiviCPC	c.p.c. art. 51	external
+LeanLeggi/Codice/GiustiziaTributaria/Art045_059.lean	obbligoAstensione	casoArt139DPR115	d.P.R. 115/2002 art. 139	external
+LeanLeggi/Codice/GiustiziaTributaria/Art045_059.lean	ricusabile	motiviCPC	c.p.c. art. 52	external
+LeanLeggi/Codice/GiustiziaTributaria/Art045_059.lean	ricusabile	casoArt139DPR115	d.P.R. 115/2002 art. 139	external
+LeanLeggi/Codice/GiustiziaTributaria/Art045_059.lean	compensoConsulente	massimoLegale	d.P.R. 115/2002 tariffs	external
+LeanLeggi/Codice/GiustiziaTributaria/Art060_074.lean	ricorsoTempestivo	sospensioneFeriale	L. 742/1969	external
+LeanLeggi/Codice/GiustiziaTributaria/Art045_059.lean	applicaCPC	compatibile	c.p.c.	external
+LeanLeggi/Codice/GiustiziaTributaria/Art103_118.lean	applicaCPCImpugnazioni	dispostoTU	c.p.c.	external
+LeanLeggi/Codice/GiustiziaTributaria/Art103_118.lean	normaCPCCassazione	compatibile	c.p.c.	external
+LeanLeggi/Codice/GiustiziaTributaria/Art060_074.lean	dirittiCopia	diritti	d.P.R. 115/2002	external
+LeanLeggi/Codice/Sanzioni/Art001_013.lean	determinazioneLegittima	scelta	judge or office	discretion
+LeanLeggi/Codice/Sanzioni/Art001_013.lean	personalitaDaPrecedenti	precedentiFiscali	judge or office	discretion
+LeanLeggi/Codice/Sanzioni/Art001_013.lean	forbiceArt7c4	sproporzione	judge or office	discretion
+LeanLeggi/Codice/Sanzioni/Art001_013.lean	forbiceArt7c4	particolareGravita	judge or office	discretion
+LeanLeggi/Codice/Sanzioni/Art086_102.lean	indiciTenuita	i	judge or office	discretion
+LeanLeggi/Codice/Sanzioni/Art086_102.lean	disposizioneApplicabile	penaleSpeciale	judge or office	discretion
+LeanLeggi/Codice/GiustiziaTributaria/Art119_131.lean	sanzioneRidotta	propria	judge or office	discretion
+LeanLeggi/Codice/GiustiziaTributaria/Art045_059.lean	speseACaricoSoccombente	f	judge or office	discretion
+LeanLeggi/Codice/Sanzioni/Art014_026.lean	interessiRata	tasso	tu_sanzioni 18 3	kept	rate not specified by 18 c.3 nor by tu_adempimenti 353 c.2
+LeanLeggi/Codice/Sanzioni/Art086_102.lean	foroDichiarativi	capoIISezII	tu_sanzioni titolo II capo II sez. II	kept	capo/sezione membership of offences is not in the data
+LeanLeggi/Codice/Sanzioni/Art069bis_069triciester.lean	aumentoForfettari	f	tu_sanzioni titolo II capi I-III, titolo III	kept	titolo/capo structure is not in the data; @parziale kept
+LeanLeggi/Codice/Sanzioni/Art014_026.lean	rinvioMobile	corrispondenza	abrogated provisions	kept	correspondence table old/new provisions is not in the data
+LeanLeggi/Codice/Sanzioni/Art086_102.lean	rinvioAbrogate	corrispondenza	abrogated provisions	kept	correspondence table old/new provisions is not in the data
+LeanLeggi/Codice/GiustiziaTributaria/Art024_044.lean	servizioUtilizzabileSegreteria	servizioArt44	tu_giustizia_trib 44	kept	wrong cross-reference in the text (anomaly already proved); not wired
+LeanLeggi/Codice/Sanzioni/Art069bis_069triciester.lean	sanzioneAdesioneVerbale	minimo	tu_sanzioni 13 1	kept	generic over any sanction minimum (the text refers to the sanctions of 69-viciessexies itself)
+LeanLeggi/Codice/Sanzioni/Art069bis_069triciester.lean	sanzioneAdesione	minimo	tu_sanzioni 13 1	kept	generic over any sanction minimum
+LeanLeggi/Codice/Sanzioni/Art069bis_069triciester.lean	sanzioneConciliazione	minimo	tu_sanzioni 13 1	kept	generic over any sanction minimum; sommaDovutaConciliazioneC takes it as input
+LeanLeggi/Codice/Sanzioni/Art069bis_069triciester.lean	riduzione292c2	sanzione	tu_sanzioni 13 1	kept	generic over any sanction
+LeanLeggi/Codice/Sanzioni/Art014_026.lean	versamentoRavvedimento	minimo	tu_sanzioni 13 1	kept	generic over any sanction minimum
+LeanLeggi/Codice/Sanzioni/Art027_032.lean	omessaDichiarazioneRedditi	imposteDovute	tu_imposte_redditi	kept	needs the full income tax computation
+LeanLeggi/Codice/Sanzioni/Art027_032.lean	sanzioneLiquidazioneArt277	impostaLiquidata	tu_iva 277	kept	amount liquidated by the office: an event, not computed by its target
+LeanLeggi/Codice/Sanzioni/Art027_032.lean	dichiarazioneIvaTardiva	esitoArt277Comunicato	tu_iva 277	kept	event (communication sent), not computed
+LeanLeggi/Codice/Sanzioni/Art001_013.lean	FattiRecidiva	definitaArt14OArt350	tu_sanzioni 14 / tu_adempimenti 350	kept	event (settlement chosen), not computed
+LeanLeggi/Codice/Sanzioni/Art014_026.lean	riduzioneSanzioneUnica	primaViolazione	tu_sanzioni 14 1	kept	FattiRavvedimento event fields (dates, notices), not computed
+LeanLeggi/Codice/Sanzioni/Art038_057.lean	insufficienteValore	beniArt299c5	tu_registro 299 5	kept	classification of goods: facts the target lists, not a function
+LeanLeggi/Codice/Sanzioni/Art038_057.lean	infedeltaValore	beniArt309c6	tu_registro 309 6	kept	classification of goods: facts the target lists, not a function
+LeanLeggi/Codice/Sanzioni/Art001_013.lean	irrogabile	casoEspressamentePrevisto	tu_sanzioni passim	kept	whether some provision expressly provides it: not a single target
+LeanLeggi/Codice/Sanzioni/Art014_026.lean	durataAccessoriaLegittima	minMesi	tu_sanzioni 23	kept	limits differ per accessory sanction
+LeanLeggi/Codice/Sanzioni/Art014_026.lean	durataAccessoriaLegittima	maxMesi	tu_sanzioni 23	kept	limits differ per accessory sanction
+LeanLeggi/Codice/Sanzioni/Art014_026.lean	regimeRiscossione	regimeDelTributo	tu_versamenti	kept	depends on the tax concerned; not a single target
+LeanLeggi/Codice/Sanzioni/Art014_026.lean	enteCompetente	enteAccertamentoTributo	tu_adempimenti	kept	depends on the tax concerned; not a single target
+LeanLeggi/Codice/GiustiziaTributaria/Art024_044.lean	trattamentoIspettore	massimoPresidenti	tu_giustizia_trib 19	kept	maximum of the presidents' pay: an aggregate over persons, not computed
+LeanLeggi/Codice/GiustiziaTributaria/Art024_044.lean	trattamentoMassimario	massimoPresidenti	tu_giustizia_trib 19	kept	maximum of the presidents' pay: an aggregate over persons, not computed
+LeanLeggi/Codice/GiustiziaTributaria/Art060_074.lean	domandaRimborsoTempestiva	termineSpecifico	various acts	kept	specific refund terms are scattered across the TUs
+LeanLeggi/Codice/GiustiziaTributaria/Art119_131.lean	esecutivaSecondoCapo	previstaDagliArt126_128	tu_giustizia_trib 126-128	kept	which act the provision targets is a classification of the case
+LeanLeggi/Codice/Sanzioni/Art001_013.lean	agevolazioneTributo	garanziaRilasciata	tu_versamenti 116	kept	event (guarantee given)
+LeanLeggi/Codice/Sanzioni/Art086_102.lean	responsabilitaAmministrativaPermane	enteArt98c3	tu_sanzioni 98 3	kept	circular with 96 c.2 (theorem art98c3_circolare)
+LeanLeggi/Codice/GiustiziaTributaria/Art013_022.lean	ritardoIllecito	termineLegale	tu_giustizia_trib passim	kept	deadline depends on the act; several provisions
+LeanLeggi/Codice/GiustiziaTributaria/Art119_131.lean	ottemperanzaProponibile	termineLegale	tu_giustizia_trib 128 2	kept	deadline set by the judgment or by other law
+LeanLeggi/Codice/GiustiziaTributaria/Art024_044.lean	trattamentoCPGT	elettoDaiGiudici	tu_giustizia_trib 19 5	kept	constant; agreement with art. 19 proved (cpgt_giudici_tetto_art19)
