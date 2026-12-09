@@ -598,10 +598,20 @@ def partecipazioneDiConcerto (propria altrui : Frazione) (diConcerto : Bool) : F
 For r) 8): income later earned through a foreign PE or a CFC opted under art.
 137 ff. «e' escluso da imposizione fino a concorrenza dell'ammontare dei costi
 la cui deduzione e' stata negata» under art. 197 c. 1; the foreign tax on it
-does not count for art. 185. Returns (taxable income, residual denied costs). -/
-def recuperoDoppiaDeduzione (reddito costiNegatiResidui : Euro) : Euro × Euro :=
+does not count for art. 185. Returns (taxable income, residual denied costs,
+foreign tax creditable under art. 185). The relief applies only to income
+earned through a foreign PE or through a non-resident controlled company for
+which the option of art. 137 ff. was exercised; the foreign tax on the
+excluded part is dropped pro rata. -/
+def recuperoDoppiaDeduzione (tramiteSOEsteraOCFCOptata : Bool) (reddito costiNegatiResidui
+    impostaEstera : Euro) : Euro × Euro × Euro :=
+  if !tramiteSOEsteraOCFCOptata then (reddito, costiNegatiResidui, impostaEstera) else
   let escluso := min (max 0 reddito) costiNegatiResidui
-  (reddito - escluso, costiNegatiResidui - escluso)
+  let impostaRilevante := if reddito ≤ 0 then impostaEstera
+    else impostaEstera - impostaEstera * escluso / reddito
+  (reddito - escluso, costiNegatiResidui - escluso, impostaRilevante)
+
+theorem esempio_recupero : recuperoDoppiaDeduzione true 100 60 20 = (40, 0, 8) := by decide
 
 end A195
 

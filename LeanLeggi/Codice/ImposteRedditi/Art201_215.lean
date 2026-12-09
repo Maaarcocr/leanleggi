@@ -661,6 +661,19 @@ art. 10-bis D.Lgs. 446/1997 (IRAP), art. 222 c. 1 (exemption of study
 grants) and, for social security, art. 2 cc. 26 ff. L. 335/1995. -/
 def esenteComeBorsaArt222 (assegnoDL105ab : Bool) : Bool := assegnoDL105ab
 
+/-- The three regimes c. 1 attaches to the allowances. -/
+structure Trattamento where
+  /-- IRPEF exemption of art. 222 c. 1 -/
+  esenteIRPEFArt222c1 : Bool
+  /-- IRAP treatment of art. 10-bis D.Lgs. 446/1997 -/
+  irapArt10bis : Bool
+  /-- social-security rules of art. 2 cc. 26 ff. L. 335/1995 -/
+  previdenzaL335art2c26 : Bool
+  deriving DecidableEq, Repr
+
+def trattamento (assegnoDL105ab : Bool) : Trattamento :=
+  ⟨assegnoDL105ab, assegnoDL105ab, assegnoDL105ab⟩
+
 /-- @fonte tu_imposte_redditi 215 2
 Student part-time collaborations (art. 11 c. 1 D.Lgs. 68/2012) carry a fee
 «esente da imposte, entro il limite di euro 3.500 annui»; not employment and

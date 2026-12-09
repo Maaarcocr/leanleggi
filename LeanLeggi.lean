@@ -90,6 +90,7 @@ import LeanLeggi.Codice.ImposteRedditi.Art232_243
 import LeanLeggi.Codice.ImposteRedditi.Art244_255
 import LeanLeggi.Codice.ImposteRedditi.Art256_268
 import LeanLeggi.Codice.ImposteRedditi.Art269_280
+import LeanLeggi.Codice.ImposteRedditi.AnomalieC
 import LeanLeggi.Codice.ImposteRedditi.Art281_289
 import LeanLeggi.Codice.ImposteRedditi.Art290_300
 import LeanLeggi.Codice.ImposteRedditi.Art301_307

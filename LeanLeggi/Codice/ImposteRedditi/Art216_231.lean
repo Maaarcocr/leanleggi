@@ -47,6 +47,10 @@ theorem franchigia : redditoConcorrente 2024 true 2500000 = 1500000 := by decide
 
 end A217
 
+/-- «A decorrere dal periodo d'imposta successivo a quello in corso alla data
+del 17 luglio 2023» (artt. 218–220): for a calendar-year tax period, from 2024. -/
+def dalPeriodoSuccessivo17Luglio2023 (periodo : Nat) : Bool := periodo ≥ 2024
+
 /-! ## Art. 218 — Contributi per prepensionamento dei frontalieri -/
 namespace A218
 
@@ -55,8 +59,12 @@ From the period after the one in progress at 17 July 2023, contractual early
 retirement contributions paid by cross-border workers to the foreign
 State's bodies «sono deducibili dal reddito complessivo nell'importo
 risultante da idonea documentazione». -/
-def deducibile (periodoSuccessivo17Luglio2023 : Bool) (documentato : Euro) : Euro :=
-  if periodoSuccessivo17Luglio2023 then documentato else 0
+def deducibile (periodo : Nat) (frontaliere prepensionamentoDiCategoriaContrattuale
+    aCaricoLavoratoreVersoEnteStatoLavoro : Bool) (documentato : Euro) : Euro :=
+  if dalPeriodoSuccessivo17Luglio2023 periodo && frontaliere && prepensionamentoDiCategoriaContrattuale
+     && aCaricoLavoratoreVersoEnteStatoLavoro then max 0 documentato else 0
+
+theorem prima2024 : deducibile 2023 true true true 100 = 0 := by decide
 
 end A218
 
@@ -67,8 +75,10 @@ namespace A219
 From the same period, family allowances paid by the social-security bodies of
 the State where the cross-border worker works are excluded from the IRPEF
 base. -/
-def escluso (periodoSuccessivo17Luglio2023 assegnoEnteStatoLavoro : Bool) : Bool :=
-  periodoSuccessivo17Luglio2023 && assegnoEnteStatoLavoro
+def escluso (periodo : Nat) (frontaliere assegnoSostegnoNucleoFamiliare
+    erogatoDaEntePrevidenzaStatoLavoro : Bool) : Bool :=
+  dalPeriodoSuccessivo17Luglio2023 periodo && frontaliere && assegnoSostegnoNucleoFamiliare &&
+  erogatoDaEntePrevidenzaStatoLavoro
 
 end A219
 
@@ -80,11 +90,16 @@ For a cross-border worker resident in Switzerland (art. 2 b) of the 2020
 Agreement, point 2 of the Protocol), net IRPEF and surcharges on Italian
 employment income «sono ridotte del 20 per cento»; the reductions stated in
 the CU by the withholding agent stand even if a return is filed. -/
-def impostaRidotta (periodoSuccessivo17Luglio2023 frontaliereResidenteSvizzera : Bool)
+def impostaRidotta (periodo : Nat) (frontaliereResidenteSvizzera lavoroDipendenteInItalia : Bool)
     (impostaNettaEAddizionali : Euro) : Euro :=
-  if periodoSuccessivo17Luglio2023 && frontaliereResidenteSvizzera
+  if dalPeriodoSuccessivo17Luglio2023 periodo && frontaliereResidenteSvizzera && lavoroDipendenteInItalia
   then impostaNettaEAddizionali - pct impostaNettaEAddizionali 20 100
   else impostaNettaEAddizionali
+
+/-- Second period of c. 1: the reduction stated in the CU by the withholding
+agent «spetta comunque» in that amount even if the worker files a return. -/
+def riduzioneSpettante (riduzioneInCU _riduzioneRicalcolataInDichiarazione : Euro) : Euro :=
+  riduzioneInCU
 
 end A220
 
@@ -481,8 +496,12 @@ def rimborsoVersamentiSpontanei : Euro := 0
 /-- @fonte tu_imposte_redditi 226 6
 Cc. 3, 4, 5 apply to those moving residence from the period after the one in
 progress at 1 May 2019. -/
-def nuoveRegole (periodoTrasferimentoSuccessivoAl1Maggio2019 : Bool) : Bool :=
-  periodoTrasferimentoSuccessivoAl1Maggio2019
+def nuoveRegole (periodoTrasferimento : Nat) : Bool := periodoTrasferimento ≥ 2020
+
+/-- Number of following periods actually granted: cc. 3–4 rules for moves
+under c. 6, otherwise the five periods of the original regime. -/
+def periodiSuccessiviPerTrasferimento (f : Famiglia) (periodoTrasferimento : Nat) : Nat :=
+  if nuoveRegole periodoTrasferimento then periodiSuccessivi f else periodiSuccessiviBase
 
 /-- Grounds for the c. 7 option. -/
 inductive OpzioneC7 | a_figlioOImmobile | b_treFigliEImmobile
@@ -628,8 +647,16 @@ def ambito (settorePrivato : Bool) (redditoAnnoPrecedente : Euro) (stessoSostitu
 
 /-- @fonte tu_imposte_redditi 228 7
 The sums must be paid under company or territorial agreements of art. 51
-D.Lgs. 81/2015. -/
+D.Lgs. 81/2015 for any of cc. 1–9 to apply. -/
 def contrattoQualificato (aziendaleOTerritorialeArt51 : Bool) : Bool := aziendaleOTerritorialeArt51
+
+/-- Whether a payment enters the regime of cc. 1–9: productivity bonus
+measurable under the c. 8 decree or profit-sharing (c. 1), paid under a
+qualifying agreement (c. 7), private sector and income cap (c. 6). -/
+def regimeApplicabile (premioMisurabileODM partecipazioneUtili aziendaleOTerritorialeArt51
+    settorePrivato : Bool) (redditoAnnoPrecedente : Euro) (stessoSostituto attestazione : Bool) : Bool :=
+  (premioMisurabileODM || partecipazioneUtili) && contrattoQualificato aziendaleOTerritorialeArt51 &&
+  ambito settorePrivato redditoAnnoPrecedente stessoSostituto attestazione
 
 /-- @fonte tu_imposte_redditi 228 8
 A decree of the Labour and Economy Ministers sets the measurement criteria,
