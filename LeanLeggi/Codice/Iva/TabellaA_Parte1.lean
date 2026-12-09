@@ -52,11 +52,13 @@ inductive VoceParteI
   | n6_grassoVolatili
   /-- @fonte tu_iva tab.A I.7
     «pesci freschi (vivi o morti), refrigerati, semplicemente salati o in salamoia, secchi o affumicati, esclusi il salmone e lo storione affumicati (v.d. ex 0304 - ex 0305), derivanti dalla pesca in acque dolci e dalla piscicoltura»
-    Excluded: smoked salmon and sturgeon. -/
-  | n7_pesciAcqueDolci (salmoneOStorioneAffumicato : Bool)
+    Excluded: smoked salmon and sturgeon. Only fish from freshwater fishing or
+    fish farming (`acqueDolciOPiscicoltura`): sea fish are not listed. -/
+  | n7_pesciAcqueDolci (salmoneOStorioneAffumicato : Bool) (acqueDolciOPiscicoltura : Bool)
   /-- @fonte tu_iva tab.A I.8
-    «crostacei o molluschi, compresi i testacei (anche separati dal loro guscio o dalla loro conchiglia), freschi, refrigerati, secchi, salati o in salamoia, crostacei non sgusciati semplicemente cotti in acqua (v.d. ex 0306 - ex 0307), derivanti dalla pesca in …» -/
-  | n8_crostaceiMolluschiAcqueDolci
+    «crostacei o molluschi, compresi i testacei (anche separati dal loro guscio o dalla loro conchiglia), freschi, refrigerati, secchi, salati o in salamoia, crostacei non sgusciati semplicemente cotti in acqua (v.d. ex 0306 - ex 0307), derivanti dalla pesca in acque dolci e da allevamento»
+    Only from freshwater fishing or farming (`acqueDolciOAllevamento`). -/
+  | n8_crostaceiMolluschiAcqueDolci (acqueDolciOAllevamento : Bool)
   /-- @fonte tu_iva tab.A I.9
     «latte e crema di latte freschi non concentrati ne' zuccherati (v.d. 0401)» -/
   | n9_latteCremaFreschi
@@ -218,7 +220,7 @@ def vociDoganaliI : VoceParteI → List VoceDoganale
   | .n5_carniAnimaliN3N4 => [⟨207, true⟩, ⟨208, true⟩, ⟨210, true⟩]
   | .n6_grassoVolatili => [⟨209, true⟩, ⟨1501, true⟩]
   | .n7_pesciAcqueDolci .. => [⟨304, true⟩, ⟨305, true⟩]
-  | .n8_crostaceiMolluschiAcqueDolci => [⟨306, true⟩, ⟨307, true⟩]
+  | .n8_crostaceiMolluschiAcqueDolci .. => [⟨306, true⟩, ⟨307, true⟩]
   | .n9_latteCremaFreschi => [⟨401, false⟩]
   | .n10_burroFormaggiLatticini => [⟨405, true⟩, ⟨406, false⟩]
   | .n11_uovaInGuscio => [⟨407, true⟩]
@@ -278,8 +280,9 @@ def inParteI : VoceParteI → Bool
   | .n4_conigliAltriAnimaliViviApiBachi => true
   | .n5_carniAnimaliN3N4 => true
   | .n6_grassoVolatili => true
-  | .n7_pesciAcqueDolci salmoneOStorioneAffumicato => !salmoneOStorioneAffumicato
-  | .n8_crostaceiMolluschiAcqueDolci => true
+  | .n7_pesciAcqueDolci salmoneOStorioneAffumicato acqueDolciOPiscicoltura =>
+      !salmoneOStorioneAffumicato && acqueDolciOPiscicoltura
+  | .n8_crostaceiMolluschiAcqueDolci acqueDolciOAllevamento => acqueDolciOAllevamento
   | .n9_latteCremaFreschi => true
   | .n10_burroFormaggiLatticini => true
   | .n11_uovaInGuscio => true
@@ -344,6 +347,8 @@ def aliquotaProduttoreAgricolo (v : VoceParteI) (produttoreArt133 : Bool)
   if inParteI v && produttoreArt133 then some percentualeCompensazione else none
 
 theorem parteI_vino_22 : inParteI (.n37_vini false 220) = true ∧ inParteI (.n37_vini false 221) = false := by decide
+theorem parteI_pesci_mare : inParteI (.n7_pesciAcqueDolci false false) = false ∧
+    inParteI (.n7_pesciAcqueDolci false true) = true := by decide
 theorem parteI_tartufi : inParteI (.n16_tartufi false) = false := by decide
 theorem parteI_cavalli_voce : vociDoganaliI .n1_cavalliAsiniMuli = [⟨101, false⟩] := by decide
 theorem parteI_nota : aliquotaProduttoreAgricolo .n12_mieleNaturale true 10 = some 10 ∧

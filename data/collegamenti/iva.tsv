@@ -184,8 +184,8 @@ LeanLeggi/Codice/Iva/TabellaA_Parte1.lean	vociDoganaliI	produttoreArt133	tu_iva 
 LeanLeggi/Codice/Iva/TabellaA_Parte2.lean	veicoloII24Ammesso / differenzaDecadenzaII24	aliquotaSenzaAgevolazione / aliquotaInVigore	tu_iva 34	kept	rate in force at a past date is data
 LeanLeggi/Codice/Iva/TabellaA_Parte2.lean	VoceParteII.n19_caseAbitazione	condizioniNotaI	tu_registro all.1 I.1.notaI.1	wired	Collegamenti.Iva.aliquotaCasaC (added by the PersonePrimaCasa scenario)
 LeanLeggi/Codice/Iva/TabellaA_Parte2.lean	recuperoII19	aliquotaSenzaAgevolazione	tu_iva tab.A IV.114	wired	Collegamenti.Iva.recuperoII19C (added by the PersonePrimaCasa scenario)
-LeanLeggi/Codice/Iva/TabellaA_Parte4.lean	itticoIV11Ammesso	esenteArt37tu	tu_iva 37 1	kept	classification fact on the supply
-LeanLeggi/Codice/Iva/TabellaA_Parte4.lean	immobileIV114Ammesso	esenteArt37q	tu_iva 37 1	kept	classification fact on the supply
+LeanLeggi/Codice/Iva/TabellaA_Parte4.lean	alloggioIV101Ammesso (ricoveroCura, alloggioAccompagnatori)	esenteArt37tu / presso37uOCasaNonConvenzionata	tu_iva 37 1 t; 37 1 u	wired	AliquoteTabelle.aliquotaRicoveroIV101C / aliquotaAccompagnatoriIV101C (review 2: row named the wrong declaration)
+LeanLeggi/Codice/Iva/TabellaA_Parte4.lean	VoceParteIV.n112_trasportoPersone	esenteArt37q	tu_iva 37 1 q	wired	AliquoteTabelle.aliquotaTrasportoIV112C (review 2: row named the wrong declaration)
 LeanLeggi/Codice/Iva/Art108_116.lean	rimborsoNonSospeso	procedimentoDefinito / impostaFattureIllecite	tu_sanzioni 74; 79	kept	offences and the state of the criminal case are facts found by the court
 LeanLeggi/Codice/Iva/Art117_125.lean	compensazioneSospensioneApplicabile	rimborsoOSS	tu_versamenti 108; tu_sanzioni 24	kept	negative renvoi: the comma excludes those provisions, nothing to compute
 LeanLeggi/Codice/Iva/Art001_010.lean	AcquistoIntraAssimilato.d_forzeArmate	esenzioneArt44c1c	tu_iva 44 1 c	kept	the 44 c. 1 c) case presupposes the exempt status of the import, a customs fact

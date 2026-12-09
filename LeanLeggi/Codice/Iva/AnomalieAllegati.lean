@@ -99,8 +99,11 @@ a 350 centimetri cubici»; art. 58 c. 1 c) gives 40 % deduction to road vehicles
 «diversi da quelli di cui alla tabella B, lettera d)», while b) admits tabella B
 goods only «se i beni formano oggetto dell'attivita' propria dell'impresa». A
 motorcycle used also privately by a business that does not trade in them: 40 %
-at 350 cc, 0 % at 351 cc; even used exclusively in the business: 100 % at 350
-cc, 0 % at 351 cc. -/
+at 350 cc, 0 % at 351 cc. The second pair (100 % against 0 % when used
+exclusively in the business) holds only if «per uso privato» in tabella B, d)
+names the vehicle's class rather than its actual use: read as actual use, a
+motorcycle used only in the business is outside tabella B and gets 100 % at any
+cylinder capacity. -/
 theorem moto_350_scalino :
     percentualeDetraibileArt58 (beneArt58 (some (.d_motociclo true 350)) true) { attivitaPropria := false } = 40 ∧
     percentualeDetraibileArt58 (beneArt58 (some (.d_motociclo true 351)) true) { attivitaPropria := false } = 0 ∧
@@ -108,6 +111,25 @@ theorem moto_350_scalino :
       { attivitaPropria := false, usoEsclusivo := true } = 100 ∧
     percentualeDetraibileArt58 (beneArt58 (some (.d_motociclo true 351)) true)
       { attivitaPropria := false, usoEsclusivo := true } = 0 := by decide
+
+/-! ## 7. Note (**) to parte I against art. 133 c. 1: which rate the farmer charges -/
+
+/-- Note (**) to tabella A, parte I: «Per le cessioni dei prodotti agricoli e
+ittici indicati in tale parte della tabella, effettuate dai produttori agricoli
+e ittici di cui all'articolo 133, si applicano le aliquote corrispondenti a
+quelle di compensazione forfettaria». Art. 133 c. 1: «L'imposta si applica con
+le aliquote proprie dei singoli prodotti, salva l'applicazione delle aliquote
+corrispondenti alle percentuali di compensazione» only for passages to the
+c. 2 c) bodies and for sales by the c. 5 subjects. The note (which reproduces
+the pre-1998 wording of art. 34 D.P.R. 633/1972) makes the compensation
+percentage the rate of every such sale; the article makes it the deduction and
+keeps the product's own rate. Honey (own rate 10 %) with a hypothetical 4 %
+compensation percentage on a 1,000 euro sale to an ordinary buyer: 40 euro of
+tax under the note, 100 euro under art. 133. -/
+theorem nota_parteI_vs_art133 :
+    aliquotaProduttoreAgricolo .n12_mieleNaturale true 4 = some 4 ∧
+    ParteB.regimeSpecialeAgricolo (cessioneAgricola .n12_mieleNaturale 100000 10 4) = (10000, 4000) ∧
+    pct 100000 4 100 = 4000 := by decide
 
 /-!
 Leads checked and found consistent (no theorem): the cross-references of the

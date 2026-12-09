@@ -122,6 +122,58 @@ def metanoPerContratto (consumoAnnuoMc unitaImmobiliari : Nat) : Nat × Nat :=
 
 theorem metano_art36_coerente (c u : Nat) : metanoPerContratto c u = ripartizioneMetano c := rfl
 
+/-! ## Art. 37 — exemptions named by tabella A, parte IV, nn. 101) and 112) -/
+
+/-- @fonte tu_iva tab.A IV.101
+@collega tu_iva 37 1 u
+@collega tu_iva 37 1 t
+«prestazioni di ricovero e cura, comprese le prestazioni di maggiore comfort
+alberghiero, diverse da quelle esenti ai sensi dell'articolo 37, comma 1,
+lettere t) e u)»: the exemption computed by `esenteU` (provider of the stay)
+and `esenteT` (health service by a supervised profession, if the stay is billed
+as one). -/
+def aliquotaRicoveroIV101C (e : ErogatoreU) (prestazioneT : Option PrestazioneSanitaria) : Option Int :=
+  aliquotaParteIV (.n101_alloggioRicovero
+    (.ricoveroCura (esenteU e true false || (prestazioneT.map esenteT).getD false)))
+
+theorem aliquotaRicoveroIV101C_eq (e : ErogatoreU) (p : Option PrestazioneSanitaria) :
+    aliquotaRicoveroIV101C e p = aliquotaParteIV (.n101_alloggioRicovero
+      (.ricoveroCura (esenteU e true false || (p.map esenteT).getD false))) := rfl
+
+/-- @fonte tu_iva tab.A IV.101
+@collega tu_iva 37 1 u
+«prestazioni di alloggio rese agli accompagnatori delle persone ricoverate dai
+soggetti di cui all'articolo 37, comma 1, lettera u), e da case di cura non
+convenzionate»: the provider is a u) subject (one whose stays `esenteU`
+exempts) or a non-contracted clinic. -/
+def aliquotaAccompagnatoriIV101C (e : ErogatoreU) : Option Int :=
+  aliquotaParteIV (.n101_alloggioRicovero
+    (.alloggioAccompagnatori (esenteU e true false || e == .clinicaOCasaDiCura false)))
+
+theorem aliquotaAccompagnatoriIV101C_eq (e : ErogatoreU) :
+    aliquotaAccompagnatoriIV101C e = aliquotaParteIV (.n101_alloggioRicovero
+      (.alloggioAccompagnatori (esenteU e true false || e == .clinicaOCasaDiCura false))) := rfl
+
+/-- @fonte tu_iva tab.A IV.112
+@collega tu_iva 37 1 q
+«prestazioni di trasporto di persone ... escluse ... quelle esenti a norma
+dell'articolo 37, comma 1, lettera q)»: the taxi exemption computed by
+`esenteQ`. -/
+def aliquotaTrasportoIV112C (urbanoViaAcquaIII3 veicoloDaPiazza stessoComune : Bool) (distanzaKm : Nat) :
+    Option Int :=
+  aliquotaParteIV (.n112_trasportoPersone urbanoViaAcquaIII3 (esenteQ veicoloDaPiazza stessoComune distanzaKm))
+
+theorem aliquotaTrasportoIV112C_eq (u v s : Bool) (d : Nat) :
+    aliquotaTrasportoIV112C u v s d = aliquotaParteIV (.n112_trasportoPersone u (esenteQ v s d)) := rfl
+
+theorem collegamenti_IV101_IV112 :
+    aliquotaRicoveroIV101C (.clinicaOCasaDiCura true) none = none ∧
+    aliquotaRicoveroIV101C (.clinicaOCasaDiCura false) none = some 10 ∧
+    aliquotaAccompagnatoriIV101C (.clinicaOCasaDiCura false) = some 10 ∧
+    aliquotaAccompagnatoriIV101C .altro = none ∧
+    aliquotaTrasportoIV112C false true false 60 = some 10 ∧
+    aliquotaTrasportoIV112C false true false 40 = none := by decide
+
 /-! ## Art. 24 c. 5 — chargeability of pharmacists' supplies -/
 
 /-- Art. 24 c. 5: supplies by pharmacists of the products of tabella A, parte

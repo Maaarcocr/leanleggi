@@ -152,12 +152,14 @@ def immobileIV114Ammesso : ImmobileIV114 → Bool
 
 /-- Works contracts of n. 117). -/
 inductive AppaltoIV117
-  | costruzioneCaseN114
+  /-- construction of the «case di abitazione di cui al numero 114)»: houses
+  other than A1, A8, A9 -/
+  | costruzioneCaseN114 (cat : CategoriaCatastale)
   | recupero (l : LetteraArt3DPR380)
   deriving DecidableEq, Repr
 
 def appaltoIV117Ammesso : AppaltoIV117 → Bool
-  | .costruzioneCaseN114 => true
+  | .costruzioneCaseN114 cat => nonDiLusso cat
   | .recupero l => recuperoAmmesso l
 
 /-- Leases of n. 120). -/
@@ -824,6 +826,8 @@ theorem parteIV_recupero : aliquotaParteIV (.n116_beniRecupero .b false) = none 
     aliquotaParteIV (.n116_beniRecupero .c false) = some 10 := by decide
 theorem parteIV_casa_non_prima : aliquotaParteIV (.n114_caseFabbricati (.casa .altra false true)) = some 10 ∧
     aliquotaParteIV (.n114_caseFabbricati (.casa .altra true true)) = none := by decide
+theorem parteIV_appalto_lusso : aliquotaParteIV (.n117_appaltiCaseN114Recupero (.costruzioneCaseN114 .A1)) = none ∧
+    aliquotaParteIV (.n117_appaltiCaseN114Recupero (.costruzioneCaseN114 .altra)) = some 10 := by decide
 theorem parteIV_ostriche : aliquotaParteIV (.n11_pesciCrostaceiMolluschi (.crostaceiMolluschi true)) = none := by decide
 theorem parteIV_medicinali_voce : vociDoganaliIV .n97_medicinali = [] := by decide
 
