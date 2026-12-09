@@ -7,7 +7,6 @@ preventivo biennale (finalita' e ambito)
 @nonnormativo tu_adempimenti 86 1 b delegation: ministerial regulation on checks and refunds for assisted taxpayers
 @nonnormativo tu_adempimenti 86 1 c delegation: ministerial regulation on guarantees for damages to taxpayers
 @nonnormativo tu_adempimenti 86 1 d delegation: further implementing provisions by ministerial regulation
-@nonnormativo tu_adempimenti 89 1 statement of purpose of the concordato preventivo biennale (access rule rendered in art. 90)
 -/
 namespace LeanLeggi.Codice.Adempimenti
 open LeanLeggi.Codice
@@ -359,9 +358,14 @@ def adempimento87b (versamento primoFeriale : Data) (ricevutaConsegnata : Bool) 
 Only for sellers who sent the prior communication naming the account. -/
 def regimeTuristiApplicabile (comunicazionePreventivaConConto : Bool) : Bool := comunicazionePreventivaConConto
 
+/-- The art. 49 c. 1 D.Lgs. 231/2007 limit forbids transfers «di importo pari
+o superiore» to it; the raised limit works the same way, so 15,000 euro
+itself is not allowed. -/
 def pagamentoContanteLecito (importo limiteOrdinario : Euro) (straniero nonResidente a b comunicazione : Bool) : Bool :=
   importo < limiteOrdinario ||
-  (straniero && nonResidente && a && b && comunicazione && importo ≤ limiteContanteTuristi)
+  (straniero && nonResidente && a && b && comunicazione && importo < limiteContanteTuristi)
+
+theorem turisti_15000_escluso : pagamentoContanteLecito 1500000 500000 true true true true true = false := by decide
 
 /-- @fonte tu_adempimenti 87 3
 Operations «di importo unitario non inferiore ad euro 1.000» are reported to
@@ -375,11 +379,21 @@ Failing to state due tax credits in the return «non comporta la decadenza dal
 beneficio», for returns of periods after the one in progress at 31 Dec 2022;
 for State/de minimis aid D.M. 115/2017 art. 17 c. 2 still applies. Returns
 whether non-indication causes forfeiture; `none` where this article does not
-decide (earlier periods, or aid governed by D.M. 115/2017). -/
+decide (earlier periods, aid governed by D.M. 115/2017, or credits not due,
+which the article does not cover: «se spettanti»). -/
 def decadenzaPerMancataIndicazione (spettante aiutoDiStato : Bool) (periodo : Nat) : Option Bool :=
-  if periodo ≤ 2022 || aiutoDiStato then none else some !spettante
+  if periodo ≤ 2022 || aiutoDiStato || !spettante then none else some false
 
 /-! ## Artt. 89–90 — Concordato preventivo biennale -/
+
+/-- @fonte tu_adempimenti 89 1
+Who may access the concordato preventivo biennale: «i contribuenti di minori
+dimensioni, titolari di reddito di impresa e di lavoro autonomo derivante
+dall'esercizio di arti e professioni che svolgono attivita' nel territorio
+dello Stato», under the conditions of the chapter (artt. 91 ff., input). -/
+def puoAccedereConcordato (minoriDimensioni redditoImpresaOArtiProfessioni attivitaInItalia
+    condizioniCapo : Bool) : Bool :=
+  minoriDimensioni && redditoImpresaOArtiProfessioni && attivitaInItalia && condizioniCapo
 
 /-- @fonte tu_adempimenti 90 1
 The Agency proposes a two-year definition of business or professional income
