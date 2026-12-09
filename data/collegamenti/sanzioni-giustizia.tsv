@@ -118,6 +118,7 @@ LeanLeggi/Codice/Sanzioni/Art069bis_069triciester.lean	sanzioneAdesione	minimo	t
 LeanLeggi/Codice/Sanzioni/Art069bis_069triciester.lean	sanzioneConciliazione	minimo	tu_sanzioni 13 1	kept	generic over any sanction minimum; sommaDovutaConciliazioneC takes it as input
 LeanLeggi/Codice/Sanzioni/Art069bis_069triciester.lean	riduzione292c2	sanzione	tu_sanzioni 13 1	kept	generic over any sanction
 LeanLeggi/Codice/Sanzioni/Art014_026.lean	versamentoRavvedimento	minimo	tu_sanzioni 13 1	kept	generic over any sanction minimum
+LeanLeggi/Codice/Sanzioni/Art014_026.lean	versamentoRavvedimento	minimo (late payment)	tu_sanzioni 38 1	wired	Sanzioni.Collegamenti.ravvedimentoVersamentoC: the art. 38 c. 1 sanction for the actual delay (added by the PersoneRitardo scenario)
 LeanLeggi/Codice/Sanzioni/Art027_032.lean	omessaDichiarazioneRedditi	imposteDovute	tu_imposte_redditi	kept	needs the full income tax computation
 LeanLeggi/Codice/Sanzioni/Art027_032.lean	sanzioneLiquidazioneArt277	impostaLiquidata	tu_iva 277	kept	amount liquidated by the office: an event, not computed by its target
 LeanLeggi/Codice/Sanzioni/Art027_032.lean	dichiarazioneIvaTardiva	esitoArt277Comunicato	tu_iva 277	kept	event (communication sent), not computed

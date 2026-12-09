@@ -222,6 +222,7 @@ import LeanLeggi.Codice.Scenari.PersoneDipendente
 import LeanLeggi.Codice.Scenari.PersoneForfetario
 import LeanLeggi.Codice.Scenari.PersonePensionato
 import LeanLeggi.Codice.Scenari.PersonePrimaCasa
+import LeanLeggi.Codice.Scenari.PersoneRitardo
 import LeanLeggi.Codice.Scenari.PersoneSuccessione
 import LeanLeggi.Codice.TributiMinori.Allegato1
 import LeanLeggi.Codice.TributiMinori.Allegato2

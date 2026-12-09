@@ -601,4 +601,38 @@ theorem tardiva_30_piu_grave_di_120 :
     dichiarazioneTardivaRedditi (euro 10000) false ⟨some 120, true, false⟩ = Forbice.fissa (euro 7500) ∧
     omessaAiFiniPenali (some 30) = false := by decide
 
+/-! ## Art. 14 c. 4 ← art. 38 c. 1: ravvedimento of a late payment -/
+
+/-- @fonte tu_sanzioni 14 4
+@collega tu_sanzioni 38 1
+@collega tu_sanzioni 14 1
+Ravvedimento of a late direct payment made `giorni` days after the deadline:
+the reduction of c. 1 (from the facts, by `riduzioneRavvedimento`) applies to
+«il minimo» of the sanction for the violation, which for a late payment is the
+art. 38 c. 1 sanction for that delay («Salva l'applicazione dell'articolo 14»
+of its third period: the two reductions stack); legal interest day by day.
+`none` if ravvedimento is precluded (c. 2). -/
+def ravvedimentoVersamentoC (tributo : Euro) (giorni : Nat) (f : FattiRavvedimento) (tassoLegale : Frazione) :
+    Option VersamentoRavvedimento :=
+  (riduzioneRavvedimento f).map fun r =>
+    versamentoRavvedimento tributo (sanzioneArt38c1 tributo (some giorni)) r tassoLegale giorni
+
+/-- The facts of a plain late payment of an Agenzia delle entrate tax with a
+periodic return, regularized `giorni` days after the deadline, within the
+return deadline of the year when `entroDichiarazione`, no notice received. -/
+def fattiTardivoVersamento (giorni : Nat) (entroDichiarazione : Bool) (notifica : Bool := false) :
+    FattiRavvedimento :=
+  { constatata := false, accessiNoti := false, tributoEntrate := true, tributoDoganeAccise := false,
+    notificaLiquidazioneOAccertamento := notifica, soloMancatoPagamento := true,
+    giorniDallaViolazione := giorni, giorniDalTermineDichiarazione := none,
+    entroTermineDichiarazioneAnno := entroDichiarazione, dichiarazionePeriodica := true,
+    schemaAttoComunicato := false, verbaleConstatazione := false, schemaRelativoAlVerbale := false,
+    istanzaAdesione := false, adesioneAlVerbale := false, esclusaLetteraF := false }
+
+/-- 10,000 euro paid 10 days late, legal rate 2 %: art. 38 gives 833.33
+(10/15 of half of 25 %), one tenth is 83.33, interest 5.47. -/
+theorem ravvedimentoVersamentoC_esempio :
+    ravvedimentoVersamentoC 1000000 10 (fattiTardivoVersamento 10 true) (2, 100) = some ⟨1000000, 547, 8333⟩ ∧
+    ravvedimentoVersamentoC 1000000 10 (fattiTardivoVersamento 10 true true) (2, 100) = none := by decide
+
 end LeanLeggi.Codice.Sanzioni.Collegamenti

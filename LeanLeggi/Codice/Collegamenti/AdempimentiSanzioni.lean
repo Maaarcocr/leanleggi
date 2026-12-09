@@ -8,6 +8,7 @@ import LeanLeggi.Codice.Adempimenti.Art348_363
 import LeanLeggi.Codice.Sanzioni.Art014_026
 import LeanLeggi.Codice.Sanzioni.Art032bis_037
 import LeanLeggi.Codice.Sanzioni.Art069bis_069triciester
+import LeanLeggi.Codice.Versamenti.Art089_104
 /-!
 # TU adempimenti → TU sanzioni
 
@@ -179,5 +180,24 @@ give the same maximum for every amount. -/
 theorem rate_adesione_eq_definizione (dovuto : Euro) :
     ParteB.maxRateAdesione dovuto false = Sanzioni.rateMassimeDefinizione dovuto := by
   simp [ParteB.maxRateAdesione, Sanzioni.rateMassimeDefinizione, Sanzioni.euro]
+
+/-! ## Art. 292 c. 2 ← TU sanzioni artt. 38 c. 1, 69-viciesquater c. 1 a); TU versamenti art. 97 -/
+
+/-- @fonte tu_adempimenti 292 2
+@collega tu_sanzioni 69-viciesquater 1 a
+@collega tu_sanzioni 38 1
+@collega tu_versamenti 97 1
+Amount that stops the roll entry after the art. 243 communication on a tax
+declared and not paid: the tax, the art. 38 c. 1 sanction (25 %: the payment
+has not been made) «nella misura di cui all'articolo 69-viciesquater, comma 1,
+lettera a)» (one third), and the 4 % interest of TU versamenti art. 97 c. 1
+from the day after the deadline («gli interessi sono dovuti fino all'ultimo
+giorno del mese antecedente a quello dell'elaborazione della
+comunicazione», `fineInteressi`). Returns (tax, sanction, interest). -/
+def dovutoComunicazioneC (imposta : Euro) (scadenza fineInteressi : Giorno) : Euro × Euro × Euro :=
+  (imposta, Sanzioni.riduzione292c2 (Sanzioni.sanzioneArt38c1 imposta none),
+   Versamenti.interessiRitardataIscrizione imposta scadenza fineInteressi none)
+
+theorem dovutoComunicazioneC_esempio : dovutoComunicazioneC 1000000 0 365 = (1000000, 83333, 40000) := by decide
 
 end LeanLeggi.Codice.Collegamenti.AdempimentiSanzioni
