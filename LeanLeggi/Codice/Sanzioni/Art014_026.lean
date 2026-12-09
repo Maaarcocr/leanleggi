@@ -320,19 +320,23 @@ def limiteDaAtti (f : FattiCessione) : Euro := f.debitoDagliAtti
 /-- @fonte tu_sanzioni 16 1
 Joint liability of the transferee, with benefit of prior enforcement against
 the transferor, «entro i limiti del valore dell'azienda»; with the c. 2 limit,
-the c. 3 release, and the c. 4 lifting of limits on fraud. `debito` = tax and
-sanctions of the covered years. -/
-def responsabilitaCessionario (f : FattiCessione) (debito : Euro) : Euro :=
+the c. 3 release, and the c. 4 lifting of limits on fraud.
+`debitoAnniCoperti` = tax and sanctions of the years covered by c. 1 (see
+`annoCoperto`); `debitoComplessivo` = all the transferor's tax and sanction
+debt, which is owed in full in case of fraud, since c. 4 lifts «le
+limitazioni previste nel presente articolo», the three-year window included. -/
+def responsabilitaCessionario (f : FattiCessione) (debitoAnniCoperti debitoComplessivo : Euro) : Euro :=
   if esclusoCrisi f then 0
-  else if frode f then debito
+  else if frode f then debitoComplessivo
   else if cessionarioLiberato f then 0
-  else min debito (min f.valoreAzienda (limiteDaAtti f))
+  else min debitoAnniCoperti (min f.valoreAzienda (limiteDaAtti f))
 
 /-- @fonte tu_sanzioni 16 4
-In case of fraud the limits of this article do not apply «ancorche' essa sia
-avvenuta con trasferimento frazionato di singoli beni». -/
-theorem frode_senza_limiti (f : FattiCessione) (d : Euro) (h1 : esclusoCrisi f = false)
-    (h2 : frode f = true) : responsabilitaCessionario f d = d := by
+In case of fraud the limits of this article (value of the business, records,
+certificate, years covered) do not apply «ancorche' essa sia avvenuta con
+trasferimento frazionato di singoli beni». -/
+theorem frode_senza_limiti (f : FattiCessione) (d dTot : Euro) (h1 : esclusoCrisi f = false)
+    (h2 : frode f = true) : responsabilitaCessionario f d dTot = dTot := by
   simp [responsabilitaCessionario, h1, h2]
 
 /-- Kinds of transfer of a business. -/
