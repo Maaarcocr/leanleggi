@@ -220,7 +220,7 @@ inductive AttoArt6
 
 /-- @fonte tu_adempimenti 6 1 a
 Invoices: code of the issuer. -/
-def obbligoCodiceFattura : Bool := true
+def soggettiCodiceFattura : List String := ["emittente"]
 
 /-- @fonte tu_adempimenti 6 1 b
 Registration requests, except Annex 1 acts and pre-1978 deeds. -/
@@ -272,7 +272,8 @@ def soggettiCodiceEdilizia : List String := ["dichiaranti", "esecutori", "proget
 
 /-- @fonte tu_adempimenti 6 1 g
 Register applications: code of the persons carrying on the activity / owners. -/
-def obbligoCodiceRegistri : Bool := true
+def soggettiCodiceRegistri : List String :=
+  ["soggetti che esercitano l'attivita'", "parti degli atti su navi e aeromobili", "armatori ed esercenti"]
 
 /-- @fonte tu_adempimenti 6 1 h
 Acts issued on e)-applications: code of beneficiaries, not required if the
@@ -302,13 +303,13 @@ def obbligoCodiceRapporto (aperturaOChiusura : Bool) : Bool := aperturaOChiusura
 /-- @fonte tu_adempimenti 6 1
 Whether the codice fiscale must be stated in an act (summary of a)–n)). -/
 def obbligoCodice : AttoArt6 → Bool
-  | .fattura => obbligoCodiceFattura
+  | .fattura => !soggettiCodiceFattura.isEmpty
   | .richiestaRegistrazione a b => obbligoCodiceRegistrazione a b
   | .schedarioTitoli a => obbligoCodiceSchedario a
   | .dichiarazioneOVersamento => true
   | .domandaLicenza => true
   | .attoEdilizio => true
-  | .iscrizioneRegistro => obbligoCodiceRegistri
+  | .iscrizioneRegistro => !soggettiCodiceRegistri.isEmpty
   | .provvedimentoLicenza a => obbligoCodiceProvvedimento a
   | .titoloSpesa e => obbligoCodiceTitoloSpesa e
   | .contratto e => obbligoCodiceContratto e
@@ -639,7 +640,8 @@ def usoAmmesso : UsoDatiFinanziari → Bool
 /-- @fonte tu_adempimenti 15 4
 The Agency sends «annualmente alle Camere una relazione» on the results,
 including those of the Guardia di finanza. -/
-def relazioneAnnualeDovuta : Bool := true
+def relazioniAnnualiRegolari (anniConRelazione : List Nat) (da a : Nat) : Bool :=
+  (List.range (a + 1 - da)).all (fun i => anniConRelazione.contains (da + i))
 
 /-! ## Art. 16 — Archivio dei rapporti finanziari -/
 

@@ -147,7 +147,7 @@ def esitoVoto (favorevoli contrari : Nat) (votoPresidente : Bool) : Bool :=
 
 /-- @fonte tu_adempimenti 132 8
 Opinions are in writing. -/
-def parereScritto : Bool := true
+def parereFormaValida (scritto : Bool) : Bool := scritto
 
 /-- @fonte tu_adempimenti 132 9
 A final judgment or settlement after the request but before the opinion ends
@@ -190,7 +190,7 @@ def comparizioneAmmessa (richiestaCommissione richiestaSoggetto accordoAutorita 
 
 /-- @fonte tu_adempimenti 133 1
 Members are bound by official secrecy. -/
-def obbligoSegretoMembri : Bool := true
+def vincolatoAlSegreto (membroCommissione : Bool) : Bool := membroCommissione
 
 /-- @fonte tu_adempimenti 133 2
 Breach: c.p. art. 622 applies. -/
@@ -316,14 +316,14 @@ def richiestaOmissioneTempestiva (ricezione richiesta : Data) : Bool := entroGio
 
 /-- @fonte tu_adempimenti 136 4
 The Agency promptly notifies the Commission of what will be published. -/
-def notificaCommissioneUE : Bool := true
+def pubblicazioneRegolare (notificataACommissioneUE : Bool) : Bool := notificataACommissioneUE
 
 /-! ## Art. 137 — Disposizioni varie -/
 
 /-- @fonte tu_adempimenti 137 1
 Information requested under artt. 121 c. 1 and 123 c. 3 is protected by data
 protection and secrecy rules. -/
-def informazioniProtette : Bool := true
+def trattamentoInformazioniLecito (rispettaPrivacyESegreti : Bool) : Bool := rispettaPrivacyESegreti
 
 /-- @fonte tu_adempimenti 137 2
 The procedure does not bar domestic penalty proceedings. -/
@@ -416,6 +416,6 @@ def preclusioneCooperazione (conoscenzaSocieta conoscenzaSupporto : Bool) : Bool
 
 /-- @fonte tu_adempimenti 141 10
 The art. 115 c. 1 c) advance ruling on PE existence remains available. -/
-def ruling115cDisponibile : Bool := true
+def ruling115cAmmesso (istanzaArt115c1c : Bool) (_cooperazioneRafforzata : Bool) : Bool := istanzaArt115c1c
 
 end LeanLeggi.Codice.Adempimenti

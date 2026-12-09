@@ -201,7 +201,8 @@ def questionario159d (impresaOProfessionistaOArt19 : Bool) : Bool := impresaOPro
 
 /-- @fonte tu_adempimenti 159 2 e
 Questionnaires to taxpayers, also about counterparties. -/
-def questionario159e : Bool := true
+def questionario159eAmmesso (datiSpecifici rilevantiAccertamento : Bool) : Bool :=
+  datiSpecifici && rilevantiAccertamento
 
 /-- @fonte tu_adempimenti 159 2 f
 Any person may be asked for documents on specific dealings with the taxpayer

@@ -106,7 +106,7 @@ def prorogaAmmessa (richiestaScrittaMotivata : Bool) : Bool := richiestaScrittaM
 
 /-- @fonte tu_adempimenti 123 3
 The Agency may request further information during the procedure. -/
-def puoRichiedereInformazioni : Bool := true
+def richiestaInformazioniAmmessa (ritenutaNecessaria : Bool) : Bool := ritenutaNecessaria
 
 /-- @fonte tu_adempimenti 123 4
 A final judgment or court settlement before agreement ends the procedure from
@@ -334,7 +334,7 @@ def ricorsoNominaTempestivo (richiesta ricorso : Data) : Bool :=
 /-- @fonte tu_adempimenti 127 6
 The President decides by order open to complaint (TU giustizia art. 76); the
 court notifies it and informs the Agency. -/
-def provvedimentoReclamabile : Bool := true
+def rimedioControNomina : String := "reclamo ai sensi dell'art. 76 TU giustizia tributaria"
 
 /-- @fonte tu_adempimenti 127 7
 Otherwise, c.p.c. rules on appointing arbitrators (Book IV, Title VIII) apply

@@ -189,13 +189,13 @@ def controlloAutomatizzato (sommeNonVersate : Euro) : Bool := sommeNonVersate > 
 
 /-- @fonte tu_adempimenti 96 1 a
 Ordinary bookkeeping and filing duties remain. -/
-def obblighiOrdinariPermangono : Bool := true
+def obblighiOrdinariCpb : List String := ["obblighi contabili ordinari", "obblighi dichiarativi ordinari"]
 /-- @fonte tu_adempimenti 96 1 b
 ISA data are still communicated. -/
-def obbligoModelliIsaCpb : Bool := true
+def obbligoModelliIsaCpb : List String := ["modelli ISA (art. 49)"]
 /-- @fonte tu_adempimenti 96 1
 Duties during the concordato. -/
-def adempimentiCpb : List Bool := [obblighiOrdinariPermangono, obbligoModelliIsaCpb]
+def adempimentiCpb : List String := obblighiOrdinariCpb ++ obbligoModelliIsaCpb
 
 /-- @fonte tu_adempimenti 97 1
 After the biennium, if requirements persist and no exclusion applies, a new

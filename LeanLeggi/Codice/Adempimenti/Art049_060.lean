@@ -338,7 +338,7 @@ def esoneratoDichiarazione (f : FattiEsonero) : Bool :=
 
 /-- @fonte tu_adempimenti 52 5
 The exempt taxpayer may still file. -/
-def puoPresentare (_esonerato : Bool) : Bool := true
+def presentazioneAmmessa (obbligato esonerato : Bool) : Bool := obbligato || esonerato
 
 /-- @fonte tu_adempimenti 52 6
 If several persons must file the same return, one filing discharges all. -/

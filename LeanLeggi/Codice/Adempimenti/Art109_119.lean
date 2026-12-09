@@ -276,7 +276,7 @@ def ricevutaTempestiva (ricezione attestazione : Data) : Bool := entroMesi ricez
 
 /-- @fonte tu_adempimenti 119 8
 Authorities inform each other of the languages they will use. -/
-def obbligoInformazioneLingue : Bool := true
+def scambioLingueRegolare (lingueComunicateReciprocamente : Bool) : Bool := lingueComunicateReciprocamente
 
 /-- Contents of the application, c. 9. -/
 structure ContenutoIstanza where

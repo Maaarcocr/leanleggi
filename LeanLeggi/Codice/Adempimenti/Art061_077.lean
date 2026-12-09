@@ -139,7 +139,7 @@ def accessoDatiAnalitici (anno : Nat) (diretto : Bool) : Bool := anno ≥ 2024 &
 /-- @fonte tu_adempimenti 66 6
 Self-compiled returns remain possible; via CAF or professional under D.M.
 164/1999 art. 13, art. 69 cc. 3–4 and art. 70 apply. -/
-def dichiarazioneAutonomaAmmessa : Bool := true
+def modalitaPresentazioneAmmesse : List String := ["precompilata", "autonomamente compilata"]
 
 /-! ## Art. 67 — Dati da soggetti terzi -/
 
@@ -170,7 +170,7 @@ def scadenzaAltreSpese (annoSpese : Nat) : Data := ⟨annoSpese + 1, 3, 16⟩
 
 /-- @fonte tu_adempimenti 67 7
 The Agency checks third-party data with its powers under this code. -/
-def controlloDatiTerzi : Bool := true
+def soggettoAControlloArt67 (trasmettitoreTerzo : Bool) : Bool := trasmettitoreTerzo
 
 /-! ## Art. 68 — Accettazione e modifica -/
 
@@ -313,7 +313,7 @@ def rilevaPerLimiteCompensazione (rimborsoAssistenza : Bool) : Bool := !rimborso
 /-- @fonte tu_adempimenti 73 1 b
 Excess withholding/substitute-tax payments are offset only by F24, outside
 the art. 3 c. 10 cap. -/
-def scomputoEccedenzaSoloF24 : Bool := true
+def scomputoEccedenzaAmmesso (medianteF24 : Bool) : Bool := medianteF24
 
 /-! ## Art. 74 -/
 
