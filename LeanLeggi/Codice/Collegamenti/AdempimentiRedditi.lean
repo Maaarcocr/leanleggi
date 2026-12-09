@@ -9,6 +9,7 @@ import LeanLeggi.Codice.Adempimenti.Art193_200
 import LeanLeggi.Codice.Adempimenti.Art253_258
 import LeanLeggi.Codice.Adempimenti.Art364_368
 import LeanLeggi.Codice.Adempimenti.Art348_363
+import LeanLeggi.Codice.Adempimenti.Art259_263
 import LeanLeggi.Codice.ImposteRedditi.Art01_10
 import LeanLeggi.Codice.ImposteRedditi.Art011_018
 import LeanLeggi.Codice.ImposteRedditi.Art027_045
@@ -415,5 +416,54 @@ def obbligoCopiaDichiarazioneC (scrittureContabili socio : Bool) (t : TipoSogget
 theorem obbligoCopiaDichiarazioneC_eq (s p : Bool) (t : TipoSoggetto) (u o c : Bool) :
     obbligoCopiaDichiarazioneC s p t u o c =
       ParteB.obbligoCopiaDichiarazione s ((p && soggettoArt5 t u o) || c) := rfl
+
+/-! ## Art. 262 c. 4 ← TU redditi art. 93: earlier losses usable against the assessment -/
+
+/-- Earlier losses of an IRES subject at the end of the assessed period. -/
+structure PerditeAccertamento where
+  /-- reddito imponibile declared for the period, before losses -/
+  redditoDichiarato : Euro
+  /-- earlier losses already used in the return -/
+  usateInDichiarazione : Euro
+  /-- earlier losses left unused at the end of the period -/
+  residue : Euro
+  /-- art. 93 c. 2: period number from incorporation (1 = first) -/
+  periodo : Nat := 100
+  nuovaAttivita : Bool := false
+
+/-- @fonte tu_adempimenti 262 4
+@collega tu_imposte_redditi 93 1
+@collega tu_imposte_redditi 93 2
+«per perdite pregresse devono intendersi quelle che erano utilizzabili alla
+data di chiusura del periodo d'imposta oggetto di accertamento ai sensi degli
+articoli 8 e 93»: under art. 93 c. 1 a loss is usable «in misura non
+superiore all'80 per cento del reddito imponibile» of the period (in full in
+the first three periods, c. 2). With the higher income the period's income is
+the declared one plus the assessed increase; the usable amount is what art. 93
+then allows, less what the return already used, within the unused stock. -/
+def perditePregresseUtilizzabili (p : PerditeAccertamento) (maggiore : Euro) : Euro :=
+  let consentite := (ImposteRedditi.ParteB.A93.utilizzoStartUp p.periodo p.nuovaAttivita
+    (p.usateInDichiarazione + p.residue) (p.redditoDichiarato + maggiore)).1
+  max 0 (min p.residue (consentite - p.usateInDichiarazione))
+
+/-- @fonte tu_adempimenti 262 4
+@collega tu_imposte_redditi 93 1
+Art. 262 c. 4 with the earlier losses computed by art. 93. -/
+def computoPerditeC (maggiore perditePeriodo : Euro) (p : PerditeAccertamento) (istanza : Bool) :
+    Euro × Euro × Euro × Nat :=
+  Adempimenti.ParteB.computoPerdite maggiore perditePeriodo
+    (perditePregresseUtilizzabili p (maggiore - min maggiore perditePeriodo)) istanza
+
+theorem computoPerditeC_eq (m pp : Euro) (p : PerditeAccertamento) (i : Bool) :
+    computoPerditeC m pp p i = Adempimenti.ParteB.computoPerdite m pp
+      (perditePregresseUtilizzabili p (m - min m pp)) i := rfl
+
+/-- Declared 1,000, losses used 800 (the 80 % cap), 500 left; +100 assessed:
+art. 93 allows 80 % of 1,100 = 880, so only 80 more can be offset and 20 of
+the increase stays taxable. Passing the whole 500 to the unwired encoding
+would wipe out the increase. -/
+theorem computoPerditeC_tetto80 :
+    computoPerditeC 100 0 ⟨1000, 800, 500, 100, false⟩ true = (20, 0, 80, 60) ∧
+    Adempimenti.ParteB.computoPerdite 100 0 500 true = (0, 0, 100, 60) := by decide
 
 end LeanLeggi.Codice.Collegamenti.AdempimentiRedditi
