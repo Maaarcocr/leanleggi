@@ -534,4 +534,55 @@ def impostePerFondoChiusoC (base : Euro) (fondoChiusoParte strumentale : Bool) :
 example : impostePerFondoChiusoC 100000000 true true = (1500000, 500000)
     ∧ impostePerFondoChiusoC 100000000 false true = (3000000, 1000000) := by decide
 
+/-! ## Art. 167 c. 3 ← allegato 3, art. 9 c. 4 -/
+
+/-- @fonte tu_registro 167 3
+The pro-rata special duty when segregation ends during the year, net of the
+tariff art. 9 c. 4 duty for the year as in c. 2.
+@collega tu_registro all.3 tariffa.I.9.4 -/
+def bolloSpecialeProRataC (valore : Euro) (anno : Nat) (bolloArt9Corrisposto : Bool)
+    (giorniSegretazione giorniAnno : Int) : Euro :=
+  bolloSpecialeProRata valore
+    (if bolloArt9Corrisposto then Allegati.impostaVoce (.I_9_4 anno) { somma := valore } else 0)
+    giorniSegretazione giorniAnno
+
+theorem bolloSpecialeProRataC_eq (v : Euro) (a : Nat) (g n : Int) :
+    bolloSpecialeProRataC v a true g n
+      = bolloSpecialeProRata v (Allegati.impostaVoce (.I_9_4 a) { somma := v }) g n := rfl
+
+/-! ## Art. 20 c. 4 ← art. 31 -/
+
+/-- @fonte tu_registro 20 4
+Express mention is required when registration was made with the fixed tax
+«a norma dell'articolo 31»: acts treated as under a suspensive condition
+(art. 31 cc. 1 and 3).
+@collega tu_registro 31 1
+@collega tu_registro 31 3 -/
+def menzioneArt31RichiestaC (c : Condizione) : Bool :=
+  menzioneArt31Richiesta (trattataComeSospensiva c)
+
+theorem menzioneArt31RichiestaC_eq (c : Condizione) :
+    menzioneArt31RichiestaC c = menzioneArt31Richiesta (trattataComeSospensiva c) := rfl
+
+example : menzioneArt31RichiestaC .meraVolontaVenditore = true
+    ∧ menzioneArt31RichiestaC .riservaProprieta = false := by decide
+
+/-! ## Allegato 3, tabella art. 4 ← art. 154 -/
+
+/-- @fonte tu_registro all.3 tabella.4.1
+Copies and extracts requested in the State's interest by public offices are
+exempt «quando non ricorre l'ipotesi prevista dall'articolo 154». That
+hypothesis is a judicial proceeding (executive ones included) where the duty
+is due from the State or from a person admitted to legal aid, so it is
+prenotata a debito.
+@collega tu_registro 154 1 -/
+def esenzioneCopieUfficioC (inProcedimentoGiurisdizionale statoOPatrocinio : Bool) : Allegati.EsenzioneBollo :=
+  .e4_1 (inProcedimentoGiurisdizionale && bolloPrenotatoADebito statoOPatrocinio)
+
+theorem esenzioneCopieUfficioC_eq (g s : Bool) :
+    esenzioneCopieUfficioC g s = .e4_1 (g && bolloPrenotatoADebito s) := rfl
+
+example : Allegati.esente (esenzioneCopieUfficioC false true) = true
+    ∧ Allegati.esente (esenzioneCopieUfficioC true true) = false := by decide
+
 end LeanLeggi.Codice.Registro.Collegamenti

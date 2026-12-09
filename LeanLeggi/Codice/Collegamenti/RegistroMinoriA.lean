@@ -703,4 +703,27 @@ theorem art47c5_lacuna :
     ∧ Registro.baseCessione true c 20000000 ≠ Registro.baseImponibile c
     ∧ baseCessioneC false true false .primaCasa 100000 c = 25000000 := by decide
 
+/-- **Anomaly: the bank-draft endorsement note cites the wrong comma of TU
+sanzioni art. 52.**
+
+TU registro allegato 3, tariffa parte I, art. 5 c. 2, nota 1: «Nel caso di
+girata ad altro fine la cambiale si considera come irregolare di bollo a
+tutti gli effetti e si applica la sanzione di cui all'articolo 52, comma 3,
+del testo unico delle sanzioni tributarie».
+
+TU sanzioni art. 52:
+- c. 3 punishes «L'omessa o infedele dichiarazione di conguaglio prevista
+  dall'articolo 150, commi 5 e 10» (80 % of the tax);
+- the rule for bills is c. 2: «le violazioni relative alle cambiali sono
+  punite con la sanzione amministrativa da due a dieci volte l'imposta, con
+  un minimo di euro 100».
+
+The note's draft is an irregular bill, so the reference fits c. 2. Read
+literally, it gives a sanction below the c. 2 minimum: on 100 euro of duty,
+80 euro against 200–1.000 euro. The link is left unwired. -/
+theorem vaglia_art52c3 :
+    Registro.Allegati.vagliaRegolare [.altro] = false
+    ∧ Sanzioni.dichiarazioneConguaglio 10000 none = 8000
+    ∧ Sanzioni.bolloCambiali 10000 = ⟨20000, 100000⟩ := by decide
+
 end LeanLeggi.Codice.Collegamenti

@@ -1,0 +1,143 @@
+LeanLeggi/Codice/Registro/Art001_020.lean	soggettoARegistrazione	FattiAtto2.verbaleArt3,operazioneArt4	tu_registro 3 1; tu_registro 4 1	wired	soggettoARegistrazioneC
+LeanLeggi/Codice/Registro/Art001_020.lean	verbaleTassato	enunciatoArt26	tu_registro 26 1-2	wired	verbaleTassatoC
+LeanLeggi/Codice/Registro/Art001_020.lean	casoUfficio	FattiUfficio.verbaleArt3aOOperazioneArt4,verbaleArt3b,depositoCasoDUsoArt6	tu_registro 3 1; tu_registro 4 1; tu_registro 6 1	wired	Registro.Collegamenti.registrazioneDUfficioC
+LeanLeggi/Codice/Registro/Art001_020.lean	casoUfficio	FattiUfficio.decadenzaArt303	tu_adempimenti 303 1	wired	Collegamenti.casoUfficioC (anomaly art303_termine_ricorrente)
+LeanLeggi/Codice/Registro/Art001_020.lean	menzioneArt31Richiesta	fissaArt31	tu_registro 31 1,3	wired	menzioneArt31RichiestaC
+LeanLeggi/Codice/Registro/Art001_020.lean	sanzioneAvvisoPubblicita	sanzione	tu_sanzioni 38 1	wired	Collegamenti.sanzioneAvvisoPubblicitaC
+LeanLeggi/Codice/Registro/Art001_020.lean	giorniInteressiMora	(interest and sanction of 13 c1)	tu_sanzioni 41-bis 1; tu_versamenti 28 1	wired	Collegamenti.dovutoArt13C
+LeanLeggi/Codice/Registro/Art001_020.lean	obbligoPresentazioneFunzionari	rinvenutoArt19a,ottenutoArt19b	tu_registro 19 1 a-b	kept	facts (acts found or lawfully obtained); art. 19 a-b do not compute them
+LeanLeggi/Codice/Registro/Art001_020.lean	DisposizioneIva	art37	tu_iva 37 1 h,i,l,gg; tu_iva 37 2	wired	Collegamenti.consideraSoggettaIvaC (anomaly art5_art44_lettera_l)
+LeanLeggi/Codice/Registro/Art021_043.lean	impostaRisoluzioneEspressa	aliquotaArt6o10	tu_registro all.1 I.6, I.10	wired	pre-existing in Allegato1 (impostaRisoluzioneEspressaVoce)
+LeanLeggi/Codice/Registro/Art021_043.lean	aliquotaCessioneContratto	aliquotaArt5,cessioneArt5Tariffa	tu_registro all.1 I.5	wired	pre-existing in Allegato1 (aliquotaCessioneContrattoVoce)
+LeanLeggi/Codice/Registro/Art021_043.lean	presuntaDonazione	(threshold scope)	tu_registro 30 1	kept	@parziale on an ambiguity of art. 30 itself, not a link
+LeanLeggi/Codice/Registro/Art044_070.lean	OperazioneIva	esenteArt37	tu_iva 37 1 h,i,gg; tu_iva 37 2	wired	Collegamenti.soggettaIvaArt44C
+LeanLeggi/Codice/Registro/Art044_070.lean	impostaPrincipale	attoArt5o7Tariffa,misuraFissaArt12	tu_registro all.1 I.5, I.7, I.12	wired	pre-existing in Allegato1 (impostaPrincipaleVoce)
+LeanLeggi/Codice/Registro/Art044_070.lean	dovutoAvvisoArt45	sanzione,interessi	tu_sanzioni 41-bis 2; tu_versamenti 28-29	wired	Collegamenti.dovutoAvvisoArt45C (anomaly riduzione_sanzione_divergente)
+LeanLeggi/Codice/Registro/Art044_070.lean	riscossaDallUfficio	(capo V)	tu_registro capo V	kept	pure reference to a whole capo; nothing to compute
+LeanLeggi/Codice/Registro/Art044_070.lean	baseCessione	valoreArt299c10	tu_adempimenti 299 10	wired	Collegamenti.baseCessioneC (restrictive reading; anomaly art47c5_lacuna); @parziale removed
+LeanLeggi/Codice/Registro/Art044_070.lean	baseAsta	giaTassatoArt587	c.p.c. art. 587	external	
+LeanLeggi/Codice/Registro/Art044_070.lean	FattiObbligo	richiedenteArt825	c.p.c. art. 825	external	
+LeanLeggi/Codice/Registro/Art044_070.lean	avvisoArt55	sanzione	tu_sanzioni 41 1	wired	Collegamenti.avvisoArt55C
+LeanLeggi/Codice/Registro/Art044_070.lean	interessiMora	calcoloTUVersamenti	tu_versamenti 28-30	wired	Collegamenti.interessiMoraC; @parziale removed
+LeanLeggi/Codice/Registro/Art044_070.lean	riscuotibileInPendenza	(art. 126 c1 phase)	tu_giustizia_trib 126 1	wired	Collegamenti.complementareDaVersareC
+LeanLeggi/Codice/Registro/Art044_070.lean	pagaInProprio	art61Osservato	tu_registro 61 1	wired	pagaInProprioC
+LeanLeggi/Codice/Registro/Art044_070.lean	vietatoImpiegato	ContestoUso.casoArt67e	tu_registro 67 2 e	wired	vietatoImpiegatoC
+LeanLeggi/Codice/Registro/Art044_070.lean	decorrenzaSpeciale	decisioneArt57a	tu_registro 57 1 a	kept	the date of notification of the decision is a fact
+LeanLeggi/Codice/Registro/Art044_070.lean	interessiSuRimborso	art88	tu_versamenti 88 1; 87 1; 28 1	wired	Collegamenti.interessiSuRimborsoC; @parziale removed
+LeanLeggi/Codice/Registro/Art071_086.lean	esenteIpotecaria	trasferimentoArt89,salvoArt89c3	tu_registro 89 1-3,5	wired	esenteIpotecariaC
+LeanLeggi/Codice/Registro/Art071_086.lean	baseIscrizioneRendita	valoreArt50	tu_registro 50 2; all.4	wired	baseIscrizioneRenditaC
+LeanLeggi/Codice/Registro/Art071_086.lean	impostaCatastale	FattiVoltura (art. 89 transfer)	tu_registro 89	wired	impostaCatastaleC
+LeanLeggi/Codice/Registro/Art071_086.lean	CasoPrenotazione	b_art74GiustiziaTributaria	tu_giustizia_trib 74	kept	classification of the proceeding (fact), not a value of art. 74
+LeanLeggi/Codice/Registro/Art071_086.lean	regimeTavolare	(tavolare regime)	R.D. 499/1929	external	
+LeanLeggi/Codice/Registro/Art087_098.lean	TrasferimentoGratuito	donazionePresuntaArt30	tu_registro 30 1	kept	constructor naming the case; art. 30 threshold is itself @parziale
+LeanLeggi/Codice/Registro/Art087_098.lean	baseConOpzioneArt246	opzioneArt246	tu_adempimenti 246	kept	the option is a taxpayer choice (fact)
+LeanLeggi/Codice/Registro/Art087_098.lean	applicabileATrust	(temporal scope)	tu_registro 90 4	kept	temporal scope only; no link
+LeanLeggi/Codice/Registro/Art087_098.lean	impostaSuccessioneNetta	riduzioniArt110,detrazioniArt111	tu_registro 110 1-5; 111 1	wired	impostaSuccessioneNettaC
+LeanLeggi/Codice/Registro/Art087_098.lean	attivoEreditario	beni (excluded flag)	tu_registro 97 1; 98 1	wired	attivoEreditarioC
+LeanLeggi/Codice/Registro/Art087_098.lean	presuntoNellAttivo	alienatoArt97b	tu_registro 97 1 b	kept	whether the asset was alienated is the fact itself
+LeanLeggi/Codice/Registro/Art087_098.lean	Esclusione97	c_indennitaArtt1751_2122	c.c. artt. 1751, 2122	external	
+LeanLeggi/Codice/Registro/Art099_111.lean	valoreNaveAeromobile	(age/condition adjustment)	tu_registro 100 2	discretion	adjustment left to the office
+LeanLeggi/Codice/Registro/Art099_111.lean	riduzioneSuccessioneRavvicinata	(wording)	tu_registro 110 1	kept	@parziale on an interpretive gap of 110 itself
+LeanLeggi/Codice/Registro/Art099_111.lean	riduzioneImpresaArtigiana	attoArt5c4a	D.Lgs. art. 5 c. 4 a) (external)	external	
+LeanLeggi/Codice/Registro/Art112_118.lean	dichiarazioneDovuta	esoneroArt113c8	tu_registro 113 8	wired	dichiarazioneDovutaC
+LeanLeggi/Codice/Registro/Art112_118.lean	decorrenzaTermini	(scope)	tu_registro 112 10	kept	@parziale on scope of 112 itself, not a link
+LeanLeggi/Codice/Registro/Art112_118.lean	dichiarazioneSostitutivaRichiesta	eventoArt98c4	tu_registro 98 4	wired	dichiarazioneSostitutivaRichiestaC
+LeanLeggi/Codice/Registro/Art112_118.lean	dovutoAvvisoArt118	sanzione48bis,interessi	tu_sanzioni 48-bis 1; tu_versamenti 28-29	wired	Collegamenti.dovutoAvvisoArt118C
+LeanLeggi/Codice/Registro/Art119_131.lean	rinvioArt96TUVersamenti	regola	tu_versamenti 96 5-6; tu_sanzioni 38 1	wired	Collegamenti.sanzioneRataC; @parziale removed
+LeanLeggi/Codice/Registro/Art119_131.lean	riconoscimentoDebitoELegato	provaArt108	tu_registro 108 1	wired	riconoscimentoDebitoELegatoC
+LeanLeggi/Codice/Registro/Art119_131.lean	operazioneTitoliConsentita	svincoloArt130c4	tu_registro 130 4	wired	operazioneTitoliConsentitaC
+LeanLeggi/Codice/Registro/Art132_151.lean	registrazioneGratuita	trasferimentoArt89	tu_registro 89	wired	registrazioneGratuitaC
+LeanLeggi/Codice/Registro/Art132_151.lean	valoreDonato	rettificaArt309	tu_adempimenti 309	discretion	art. 309 cc. 4-6 only give comparison elements for the office; @parziale kept
+LeanLeggi/Codice/Registro/Art132_151.lean	valoreDonato	valoreArtt99_104	tu_registro 99-104	wired	pre-existing in Allegato4 (valoreRenditaRegistro and related)
+LeanLeggi/Codice/Registro/Art132_151.lean	impostaDonazioneNetta	riduzioni110	tu_registro 110	wired	impostaDonazioneNettaC
+LeanLeggi/Codice/Registro/Art132_151.lean	donazioneAMisuraFissa	beneCulturaleConDichiarazione	tu_registro 97 1; 98 2	wired	donazioneAMisuraFissaC
+LeanLeggi/Codice/Registro/Art132_151.lean	impostaConAgevolazioni	(external reliefs)	other laws	external	
+LeanLeggi/Codice/Registro/Art132_151.lean	integrativaAmmessa	decadenzaArt316	tu_adempimenti 316 1	wired	Collegamenti.integrativaAmmessaC
+LeanLeggi/Codice/Registro/Art152_170.lean	iscrizioneARuoloFattureElettroniche / dovutoComunicazioneFE	sanzione38,interessi	tu_sanzioni 52-bis 1; tu_versamenti 28 1	wired	Collegamenti.dovutoComunicazioneFEC
+LeanLeggi/Codice/Registro/Art152_170.lean	modoRiscossioneCoattivaBollo	(ruolo)	tu_versamenti parte I titolo V	kept	renvoi to a whole title of collection procedure; nothing to compute
+LeanLeggi/Codice/Registro/Art152_170.lean	bolloSentenzePenaliDa	regolaArt16Tariffa	tu_registro all.3 tariffa.I.16	wired	pre-existing (bolloSentenzePenali)
+LeanLeggi/Codice/Registro/Art152_170.lean	oggettoRegolarizzazione	casoArt156	tu_registro 156	kept	whether the case falls under art. 156 is a fact
+LeanLeggi/Codice/Registro/Art152_170.lean	regimeAnte1973Vigente	(end term)	later provisions	external	
+LeanLeggi/Codice/Registro/Art152_170.lean	bolloSpecialeNetto	bolloArt9	tu_registro all.3 tariffa.I.9.4	wired	bolloSpecialeNettoC
+LeanLeggi/Codice/Registro/Art152_170.lean	bolloSpecialeProRata	bolloArt9	tu_registro all.3 tariffa.I.9.4	wired	bolloSpecialeProRataC
+LeanLeggi/Codice/Registro/Art152_170.lean	regimeProceduraleEmersione	(procedure)	D.L. 78/2009	external	
+LeanLeggi/Codice/Registro/Art152_170.lean	soggettoPassivoIvafe	obbligatoArt58c1	tu_adempimenti 58 1	wired	Collegamenti.soggettoPassivoIvafeC
+LeanLeggi/Codice/Registro/Art152_170.lean	regimeProceduraleIvafe	(income-tax procedure)	tu_imposte_redditi (procedural renvoi)	kept	renvoi to a whole procedural regime; nothing to compute
+LeanLeggi/Codice/Registro/Art152_170.lean	regimeRedditiPortuali	applicaArt170TUIR	tu_imposte_redditi 170	kept	income-tax regime on transformations; no registro value to compute
+LeanLeggi/Codice/Registro/Art087_098.lean	esenzionePassaggio	(sanction on breach)	tu_sanzioni 50-bis 1	wired	Collegamenti.sanzionePassaggioC
+LeanLeggi/Codice/Registro/Art171_190.lean	esenteArruolamentoPesca	naveDaPescaCategoriaArt8	d.P.R. 1639/1968 art. 8	external	
+LeanLeggi/Codice/Registro/Art171_190.lean	aliquotaFondoChiuso	a	tu_registro all.2 tariffa.2; 79 1	wired	impostePerFondoChiusoC
+LeanLeggi/Codice/Registro/Art171_190.lean	regimeInteressiProjectBond	emessaDaSocietaArt194	D.Lgs. 36/2023 art. 194	external	
+LeanLeggi/Codice/Registro/Art171_190.lean	garanziaProjectBondFissa	relativaAEmissioneArt194	D.Lgs. 36/2023 art. 194	external	
+LeanLeggi/Codice/Registro/Art171_190.lean	startupTurismoEsente	requisitoArt11bis	D.L. 83/2014 art. 11-bis	external	
+LeanLeggi/Codice/Registro/Art171_190.lean	esenteResidenzeUniversitarie	decadenzaArt25c6	D.L. 144/2022 art. 25 c. 6	external	
+LeanLeggi/Codice/Registro/Art171_190.lean	Procedimento186	art618bis825826	c.p.c.	external	
+LeanLeggi/Codice/Registro/Art171_190.lean	cambialeFinanziaria	art1bis	L. 43/1994	external	
+LeanLeggi/Codice/Registro/Art171_190.lean	esenteDismissioneStato	attoArt11quinquiesODismissione	D.L. 203/2005 art. 11-quinquies	external	
+LeanLeggi/Codice/Registro/Art191_205.lean	esenteCooperativaSociale (beneficiarioCooperativaSociale)	Beneficiario89	tu_registro 89 1,4	wired	esenteCooperativaSocialeC
+LeanLeggi/Codice/Registro/Art191_205.lean	agevolazioneCinema	attoArt22	L. 220/2016	external	
+LeanLeggi/Codice/Registro/Art191_205.lean	relativoAttuazioneDlgs76	acquistiArtt10e13,art34c3,suoliArt39	D.Lgs. 76/2020	external	
+LeanLeggi/Codice/Registro/Art191_205.lean	AgevolazioneRichiamata	(external reliefs)	other laws	external	
+LeanLeggi/Codice/Registro/Art191_205.lean	rinvio	(correspondence table)	tu_registro 204 2	kept	per-article correspondence table; an index, not a computation
+LeanLeggi/Codice/Registro/Allegato1.lean	decadenzaPrimaCasa / recuperoDecadenza	sanzione,interessi	tu_sanzioni 44-bis 1; tu_versamenti 28 1	wired	Collegamenti.recuperoDecadenzaC; @parziale removed
+LeanLeggi/Codice/Registro/Allegato1.lean	voceDecretoIngiuntivo	sostitutivoArt644	c.p.c. art. 644	external	
+LeanLeggi/Codice/Registro/Allegato1.lean	rientraII_2_1	contrattoArt5	tu_registro all.1 I.5	kept	classification of the contract is a fact
+LeanLeggi/Codice/Registro/Allegato1.lean	voceLodo	corrispondenteArt8	tu_registro all.1 I.8	kept	the corresponding voce is the act classification (fact)
+LeanLeggi/Codice/Registro/Allegato1.lean	voceAttoEstero	fissaArt44	tu_registro 44	kept	art. 44 fixed status needs the cc. 1-3 regime and facts the voce does not carry
+LeanLeggi/Codice/Registro/Allegato1.lean	voceLocazioneBreve	(measure)	tu_registro all.1 II.3.1	kept	the text gives no measure; nothing to link
+LeanLeggi/Codice/Registro/Allegato1.lean	impostaRegistroVoce etc.	(tariff)	tu_registro 1, 5, 32, 33, 35, 44 2, 45 2	wired	pre-existing in Allegato1
+LeanLeggi/Codice/Registro/Allegato2.lean	impostaIpotecariaVoce etc.	(tariff)	tu_registro 71, 72, 74, 84, 85	wired	pre-existing in Allegato2
+LeanLeggi/Codice/Registro/Allegato4.lean	valoreRenditaRegistro etc.	(prospetto)	tu_registro 50, 52, 99, 102	wired	pre-existing in Allegato4
+LeanLeggi/Codice/Registro/Allegato3.lean	EsenzioneBollo.e3_1	attoArt16Tariffa	tu_registro all.3 tariffa.I.16	wired	pre-existing in Allegato3 (esenzionePenale)
+LeanLeggi/Codice/Registro/Allegato3.lean	EsenzioneBollo.e4_1	ipotesiArt154	tu_registro 154 1	wired	esenzioneCopieUfficioC
+LeanLeggi/Codice/Registro/Allegato3Tariffa.lean	bolloFormalitaArt3c5	corrispostaArt1c2	tu_registro all.3 tariffa.I.1.2	kept	whether the duty was paid with the act is a fact
+LeanLeggi/Codice/Registro/Allegato3Tariffa.lean	bolloDelegazionePagamento	art3L843	L. 843/1978 art. 3	external	
+LeanLeggi/Codice/Registro/Allegato3Tariffa.lean	art105LeggeCambiariaFermo	(saving clause)	R.D. 1669/1933 art. 105	external	
+LeanLeggi/Codice/Registro/Allegato3Tariffa.lean	vagliaRegolare	(sanction cited)	tu_sanzioni 52 3	kept	cited comma (adjustment returns) does not fit bills; anomaly vaglia_art52c3
+LeanLeggi/Codice/Registro/Allegato3Tariffa.lean	bolloLibro	(c.c. art. 2214 books)	c.c. art. 2214	external	
+LeanLeggi/Codice/TributiMinori/Art024_037.lean	impostaBeneficenza	aliq	tu_tributi_minori 27 1; all.2	wired	impostaBeneficenzaC
+LeanLeggi/Codice/TributiMinori/Art051_061.lean	esenzioniCentroAnziani	(canone, titolo II tax)	tu_tributi_minori 52 1; 27 1; all.2	wired	canoneCentroAnzianiC, impostaIntrattenimentoCentroC
+LeanLeggi/Codice/TributiMinori/Art051_061.lean	rateBolletta	canone	tu_tributi_minori 52 1	wired	rateBollettaC
+LeanLeggi/Codice/TributiMinori/Art051_061.lean	trattenutaPensione	canone	tu_tributi_minori 52 1	wired	trattenutaPensioneC
+LeanLeggi/Codice/TributiMinori/Art038_050.lean	impostaCertificato	annua	tu_tributi_minori 39 1	wired	impostaCertificatoC
+LeanLeggi/Codice/TributiMinori/Art038_050.lean	impostaNonImmatricolato	annua	tu_tributi_minori 39 1	wired	impostaNonImmatricolatoC
+LeanLeggi/Codice/TributiMinori/Art062_082.lean	scadenzeDST	impostaAnnoPrec,impostaAnno	tu_tributi_minori 74 1; 73 1	wired	scadenzeDSTC
+LeanLeggi/Codice/TributiMinori/Art062_082.lean	soggettoDST	ricaviMondialiAnnoPrecedente	tu_tributi_minori 64	kept	threshold is on total worldwide revenues, not the art. 73 taxable share
+LeanLeggi/Codice/TributiMinori/Art038_050.lean	omessoVersamentoAeromobili	(sanction)	tu_sanzioni 38 3	wired	Collegamenti.sanzioneAeromobiliC; @parziale removed
+LeanLeggi/Codice/TributiMinori/Art038_050.lean	adempimentoIntermediarioIvie	esoneroArt58c2	tu_adempimenti 58 2	wired	Collegamenti.adempimentoIntermediarioIvieC (intermediary case only)
+LeanLeggi/Codice/TributiMinori/Art038_050.lean	mesiPossesso / ragguaglio (41 c2 subjects)	(soggetti art. 58 c1)	tu_adempimenti 58 1	wired	Collegamenti.soggettoIvieC
+LeanLeggi/Codice/TributiMinori/Art038_050.lean	versamentiIvie	(income-tax procedure)	tu_imposte_redditi (procedural renvoi)	kept	renvoi to the whole income-tax procedural regime
+LeanLeggi/Codice/TributiMinori/Art038_050.lean	imposta43	(per-lot determination)	decree of art. 50	external	ministerial decree
+LeanLeggi/Codice/TributiMinori/Art038_050.lean	debitore	art42	tu_tributi_minori 42	kept	which tax applies (art. 42 or 43) is a classification fact
+LeanLeggi/Codice/TributiMinori/Art001_023.lean	bolloSeparato	bolloOrdinario	tu_registro all.3 tariffa	wired	Collegamenti.bolloSeparatoC
+LeanLeggi/Codice/TributiMinori/Art001_023.lean	esitoDenuncia	(sanction for delay)	tu_sanzioni 56 1 h	kept	56 h applies to any late return whatever the 90-day classification; nothing to select
+LeanLeggi/Codice/TributiMinori/Art001_023.lean	esenteOrganizzazioniAgricole	stipulanteOrganizzazioneArt11	D.Lgs. 102/2004 art. 11	external	
+LeanLeggi/Codice/TributiMinori/Art001_023.lean	rinvioTUVersamenti	(payment rules)	tu_versamenti	kept	pure procedural renvoi; nothing to compute
+LeanLeggi/Codice/TributiMinori/Art001_023.lean	rappresentanteSoggettoArt14	(sanction and inspection rules)	tu_sanzioni 56; tu_adempimenti	kept	renvoi to the sanction and inspection regime as a whole
+LeanLeggi/Codice/TributiMinori/Art001_023.lean	agenteInRegola	tieneRegistroArt7	tu_tributi_minori 7	kept	whether the register is kept is a compliance fact
+LeanLeggi/Codice/TributiMinori/Art001_023.lean	sediAmmesse	agenteArt8	tu_tributi_minori 8 1	kept	whether the insurer uses the art. 8 option is a fact
+LeanLeggi/Codice/TributiMinori/Art001_023.lean	sentenzaStranieraDelibabile	operazioneArt1o4	tu_tributi_minori 1; 4	kept	whether the dispute derives from an art. 1/4 operation is a fact
+LeanLeggi/Codice/TributiMinori/Art001_023.lean	accontoDovuto etc.	(tariff)	tu_tributi_minori all.1	wired	pre-existing in Allegato1 (regimeArt1Allegato1, impostaAllegato1)
+LeanLeggi/Codice/TributiMinori/Art001_023.lean	regimeArt1 / impostaArt1	RegimeArt1 rates	tu_tributi_minori all.1	kept	allegato 1 rates are rationals, art. 1 uses PuntiBase; conversion is lossy
+LeanLeggi/Codice/TributiMinori/Art024_037.lean	baseTitoli	ivaDovuta	tu_iva	kept	the IVA on the ticket is a computed fact of the operator, not one IVA rule
+LeanLeggi/Codice/TributiMinori/Art024_037.lean	emissioneRegolare	(criteria)	decree	discretion	criteria and controls left to the administration
+LeanLeggi/Codice/TributiMinori/Art024_037.lean	termineVersamentoApparecchi	(2003 regime)	external	external	
+LeanLeggi/Codice/TributiMinori/Art024_037.lean	gestioneTelematicaObbligatoria	(institutional rule)	public procedure	external	
+LeanLeggi/Codice/TributiMinori/Art024_037.lean	agevolazione460Spetta	condizioni460Rispettate	D.Lgs. 460/1997	external	
+LeanLeggi/Codice/TributiMinori/Art024_037.lean	tessereComputabili	art328	tu_adempimenti 328	kept	the count of such tickets is a fact
+LeanLeggi/Codice/TributiMinori/Allegato2.lean	soggettoAllegato2 / aliquotaArt27	(tariff)	tu_tributi_minori 24 1; 27 1	wired	pre-existing in Allegato2
+LeanLeggi/Codice/TributiMinori/Art051_061.lean	riscossioneMedianteRuolo	(ruolo)	tu_versamenti parte I titolo V	kept	pure procedural renvoi
+LeanLeggi/Codice/TributiMinori/Art051_061.lean	canoneLocalePubblico	importoConvenzione	convention	external	
+LeanLeggi/Codice/TributiMinori/Art051_061.lean	privilegiLocalePubblico	(art. 332)	tu_adempimenti 332	kept	procedural rule; nothing to compute
+LeanLeggi/Codice/TributiMinori/Art051_061.lean	venditoreSostitutoImposta	(remittance terms)	decree	external	ministerial decree
+LeanLeggi/Codice/TributiMinori/Art083_100.lean	pagamentoTelematico	(mode)	tu_registro 141 1 a	kept	names the payment mode only; consistent with registro 141
+LeanLeggi/Codice/TributiMinori/Art083_100.lean	enteEsenteTributiSpeciali	(catastal services)	tu_registro all.2 tasse 5-7	wired	Collegamenti.tassaServizioEnteC
+LeanLeggi/Codice/TributiMinori/Art083_100.lean	tributoTabellaA etc.	(tabelle)	tu_tributi_minori all.5	wired	pre-existing in Allegato5 (83, 92, 96, 97)
+LeanLeggi/Codice/TributiMinori/Art083_100.lean	esenzioneCooperative	(reliefs)	other laws	external	
+LeanLeggi/Codice/TributiMinori/Art083_100.lean	riscossioneVolontariaRinvio	(rules)	tu_versamenti	kept	pure procedural renvoi
+LeanLeggi/Codice/TributiMinori/Art083_100.lean	stazioneRadioelettrica	stazioneArt160	D.Lgs. 259/2003 art. 160	external	
+LeanLeggi/Codice/TributiMinori/Allegato4.lean	esentePortoArmi	dipendenteCivileArt74	external law	external	
+LeanLeggi/Codice/TributiMinori/Allegato4.lean	soggettoArt14	stazioneArt160	D.Lgs. 259/2003 art. 160	external	
+LeanLeggi/Codice/TributiMinori/Allegato4.lean	Iscrizione15	alboArt31TUF	D.Lgs. 58/1998 art. 31	external	
+LeanLeggi/Codice/TributiMinori/Allegato4.lean	tassa15_9	(«presente legge»)	none	kept	«presente legge» has no referent in the testo unico
+LeanLeggi/Codice/TributiMinori/Allegato4.lean	termineForfait16	termineSaldoIva	IVA balance deadline	kept	no encoding of the annual IVA balance deadline in the TU versamenti/IVA files
