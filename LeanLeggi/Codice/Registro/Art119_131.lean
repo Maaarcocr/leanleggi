@@ -120,8 +120,7 @@ def lieveInadempimentoUnicaSoluzione (dovuto versato : Euro) (giorniRitardo : Na
   lieveInadempimento dovuto versato giorniRitardo
 
 /-- @fonte tu_registro 121 6
-TU versamenti art. 96 cc. 5–6 applies.
-@parziale external reference -/
+TU versamenti art. 96 cc. 5–6 applies (wired in `Collegamenti.sanzioneRataC`). -/
 def rinvioArt96TUVersamenti (regola : Euro → Euro) (x : Euro) : Euro := regola x
 
 theorem rate : rateMassime 2500000 = 12 ∧ rateMassime 50000 = 0 ∧ rateMassime 500000 = 8 := by decide

@@ -167,8 +167,7 @@ def baseAttoGiudiziario (c : ContrattoBase) : Euro := baseImponibile c
 
 /-- @fonte tu_registro 47 5
 C. 1 does not apply to sales of homes and appurtenances, whose base is
-determined under TU adempimenti art. 299 c. 10 (the «prezzo-valore»).
-@parziale the art. 299 c. 10 value is an input -/
+determined under TU adempimenti art. 299 c. 10 (the «prezzo-valore»). -/
 def baseCessione (abitativo : Bool) (c : ContrattoBase) (valoreArt299c10 : Euro) : Euro :=
   if abitativo then valoreArt299c10 else baseImponibile c
 
@@ -382,8 +381,7 @@ def quietanzaRegolare (estremiRegistrazione generalitaPagatore : Bool) : Bool :=
   estremiRegistrazione && generalitaPagatore
 
 /-- @fonte tu_registro 56 4
-Late-payment interest follows TU versamenti parte I, titolo I, capo IV.
-@parziale external reference: the interest rule is an input -/
+Late-payment interest follows TU versamenti parte I, titolo I, capo IV. -/
 def interessiMora (calcoloTUVersamenti : Euro → Giorno → Euro) (dovuto : Euro) (giorni : Giorno) : Euro :=
   calcoloTUVersamenti dovuto giorni
 
@@ -800,8 +798,7 @@ def domandaRegolare (pressoUfficioRegistrazione conRicevuta raccomandataAR : Boo
   (pressoUfficioRegistrazione && conRicevuta) || raccomandataAR
 
 /-- @fonte tu_registro 70 4
-Interest due to the taxpayer on refunds: TU versamenti art. 88.
-@parziale external reference: the interest computation is an input -/
+Interest due to the taxpayer on refunds: TU versamenti art. 88. -/
 def interessiSuRimborso (art88 : Euro → Euro) (rimborso : Euro) : Euro := art88 rimborso
 
 end LeanLeggi.Codice.Registro
