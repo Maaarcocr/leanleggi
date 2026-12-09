@@ -1,0 +1,146 @@
+file	decl	param	target	status	note
+LeanLeggi/Codice/Versamenti/Art001_010.lean	compensabileOggi	CreditoCompensabile.soggettoSoglia5000	tu_versamenti 3 1	kept	the comma lists IVA, income-tax and surcharge, substitute-tax and IRAP credits; VoceF24 a) also covers withholdings and c) also IVA substitutes, so deriving the flag from the voce would be wrong
+LeanLeggi/Codice/Versamenti/Art001_010.lean	f24ScartatoPerLimite	limite	tu_versamenti 3 10	wired	already linked in the original: the default argument is limiteAnnuoCompensazione
+LeanLeggi/Codice/Versamenti/Art001_010.lean	StatoPartitaIva	notificaCessazione	tu_iva 68 19-20	external	facts: day the cessation measure was served
+LeanLeggi/Codice/Versamenti/Art001_010.lean	StatoPartitaIva	notificaEsclusioneVies	tu_iva 68 19	external	facts: day the VIES exclusion was served
+LeanLeggi/Codice/Versamenti/Art001_010.lean	facoltaTelematica	soggettoArt3c2_2bisDpr322	DPR 322/1998 art. 3 cc. 2, 2-bis	external	
+LeanLeggi/Codice/Versamenti/Art001_010.lean	compensazioneAmmessaArt5c7	DebitiIscritti.scadutiNonSospesi	tu_adempimenti 161 7, 247 (roll debts)	external	facts: amounts on the rolls
+LeanLeggi/Codice/Versamenti/Art001_010.lean	recuperoSenzaVisto	(interest and penalties)	tu_sanzioni 38 4-6	kept	TU sanzioni art. 38 c. 4 takes the art. 73 c. 1 l)-m) classification of the credit as input; whether a visto-less offset is «non spettante» or a missing instrumental formality is not decided by any encoding; @parziale kept
+LeanLeggi/Codice/Versamenti/Art001_010.lean	regimeAppalti	Appalto.committenteSostitutoResidente	tu_versamenti 33 1	wired	CollegamentiA.regimeAppaltiC
+LeanLeggi/Codice/Versamenti/Art001_010.lean	sommaDovutaCommittente	sanzioneImpresa	tu_sanzioni 38 1 (and withholding sanctions)	kept	the amount is «pari alla sanzione irrogata all'impresa»: the sanction actually imposed (after reductions, cumulation) is a fact of the contractor's procedure, not a formula
+LeanLeggi/Codice/Versamenti/Art001_010.lean	limiteSubappaltatore	reverseCharge	tu_iva 64 6	wired	Collegamenti.VersamentiAdempimentiIva.limiteSubappaltatoreC; finding CollegamentiA.art7c9_limite_uguale_ordinario
+LeanLeggi/Codice/Versamenti/Art001_010.lean	scadenzaArt8	TipoScadenza.accontoIvaDicembre	tu_iva 111 1	wired	VersamentiAdempimentiIva.scadenzaArt8C
+LeanLeggi/Codice/Versamenti/Art001_010.lean	scadenzaF24EP	TipoScadenza.accontoIvaDicembre	tu_iva 111 1	wired	VersamentiAdempimentiIva.scadenzaF24EPC
+LeanLeggi/Codice/Versamenti/Art001_010.lean	scadenzaUnitaria	(August deferral)	tu_versamenti 11 1	wired	CollegamentiA.scadenzaUnitariaEffettiva
+LeanLeggi/Codice/Versamenti/Art001_010.lean	scadenzaContributiSaldoAcconto	scadenzaDichiarazioneRedditi	DPR 435/2001 art. 17 (income-tax balance deadlines)	external	
+LeanLeggi/Codice/Versamenti/Art001_010.lean	pianoRateale	escluso	tu_versamenti 10 1 (last period)	wired	CollegamentiA.pianoRatealeC
+LeanLeggi/Codice/Versamenti/Art001_010.lean	interessiRata	tassoMensileDiecimillesimi	DM under l. 244/2007 art. 1 c. 150	external	
+LeanLeggi/Codice/Versamenti/Art001_010.lean	tassoInteressiDpr395	tassoDMcomma2	DM under l. 244/2007 art. 1 c. 150	external	
+LeanLeggi/Codice/Versamenti/Art011_032.lean	compensazioneSanzioniAmmessa	entroTerminiArt292	tu_adempimenti 292 2	wired	VersamentiAdempimentiIva.compensazioneSanzioniAmmessaC
+LeanLeggi/Codice/Versamenti/Art011_032.lean	compensazioneSanzioniAmmessa	daComunicazioneIrregolarita	tu_adempimenti 243 4	external	facts: a communication was sent
+LeanLeggi/Codice/Versamenti/Art011_032.lean	compensazioneCreditoPA	CreditoPA.certificatoConData	DL 185/2008 art. 9 c. 3-bis	external	
+LeanLeggi/Codice/Versamenti/Art011_032.lean	art17Applicabile	(DM terms)	DM of art. 17 c. 3	external	@parziale kept
+LeanLeggi/Codice/Versamenti/Art011_032.lean	entePrevidenzialeAmmesso	individuatoConDM	DM	external	
+LeanLeggi/Codice/Versamenti/Art011_032.lean	riscuotitoreAmmesso	posteAbilitataDM	DM	external	
+LeanLeggi/Codice/Versamenti/Art011_032.lean	compensoRiscuotitore	compensoConvenzione	convention with the Agenzia	external	
+LeanLeggi/Codice/Versamenti/Art011_032.lean	regolaApplicabile	compatibile	«in quanto compatibili»	discretion	
+LeanLeggi/Codice/Versamenti/Art011_032.lean	formaRuoloSanzioni689	amministrazioneCompetenteOrdinanza	l. 689/1981	external	
+LeanLeggi/Codice/Versamenti/Art011_032.lean	interessiMoratori	tassoAnnuoDiecimillesimi	DM under l. 244/2007 art. 1 c. 150	external	
+LeanLeggi/Codice/Versamenti/Art011_032.lean	decorrenzaInteressiOmissione	esigibilitaIpotetica	facts	external	
+LeanLeggi/Codice/Versamenti/Art011_032.lean	scadenzaRitenutaMensile	(August deferral)	tu_versamenti 11 1	wired	CollegamentiA.scadenzaRitenutaEffettiva
+LeanLeggi/Codice/Versamenti/Art033_047.lean	ritenutaPeriodoPaga	irpef	tu_imposte_redditi 11 1	wired	VersamentiRedditi.ritenutaPeriodoPagaC
+LeanLeggi/Codice/Versamenti/Art033_047.lean	ritenutaPeriodoPaga	detrazioniLavoroAnnue	tu_imposte_redditi 13 1	wired	VersamentiRedditi.ritenutaPeriodoPagaC
+LeanLeggi/Codice/Versamenti/Art033_047.lean	ritenutaPeriodoPaga	detrazioniFamiliariAnnue	tu_imposte_redditi 12	kept	the art. 12 credits need the family composition, which art. 33 c. 3 a) takes from the employee's declaration; left an input of the wired variant
+LeanLeggi/Codice/Versamenti/Art033_047.lean	ritenutaMensilitaAggiuntiva	irpef	tu_imposte_redditi 11 1	wired	VersamentiRedditi.ritenutaMensilitaAggiuntivaC
+LeanLeggi/Codice/Versamenti/Art033_047.lean	ritenutaArretrati	irpef	tu_imposte_redditi 11 1	wired	VersamentiRedditi.ritenutaArretratiC
+LeanLeggi/Codice/Versamenti/Art033_047.lean	ritenutaArretrati	(art. 23 criteria)	tu_imposte_redditi 23 1, 3	kept	TU redditi art. 23 (aliquotaBiennio) needs each year's income; art. 33 c. 3 c) gives only the biennium total paid by the agent; the rendering and its @parziale are kept
+LeanLeggi/Codice/Versamenti/Art033_047.lean	ritenutaTFR	impostaArt21	tu_imposte_redditi 21 1	wired	VersamentiRedditi.ritenutaTFRC
+LeanLeggi/Codice/Versamenti/Art033_047.lean	ritenutaEredi	aliquotaPrimoScaglione	tu_imposte_redditi 11 1 a	wired	VersamentiRedditi.ritenutaErediC
+LeanLeggi/Codice/Versamenti/Art033_047.lean	conguaglioFineAnno	Conguaglio.impostaDovuta	tu_imposte_redditi 11 1, 11 4	wired	VersamentiRedditi.conguaglioFineAnnoC (detrazioni of artt. 12-14 stay inputs)
+LeanLeggi/Codice/Versamenti/Art033_047.lean	ritenutaAssimilati	ritenutaArt33	tu_versamenti 33 3 a	wired	VersamentiRedditi.ritenutaAssimilatiC
+LeanLeggi/Codice/Versamenti/Art033_047.lean	ritenutaCompensi54e	aliquotaPrimoScaglione	tu_imposte_redditi 11 1 a	wired	VersamentiRedditi.ritenutaCompensi54eC
+LeanLeggi/Codice/Versamenti/Art033_047.lean	ritenutaCompensi54e	addizionali	regional and municipal surcharge acts	external	
+LeanLeggi/Codice/Versamenti/Art033_047.lean	ritenutaPensioniComplementari	aliquotaArt258_259	tu_imposte_redditi 258 4, 259 1-2	wired	VersamentiRedditi.ritenutaPensioniComplementariC; the original's whole-percent rate cannot express 13.50 % (pensioniComplementari_non_intero)
+LeanLeggi/Codice/Versamenti/Art033_047.lean	sostitutivaTFRNetta	creditoL662	l. 662/1996 art. 3 c. 213	external	
+LeanLeggi/Codice/Versamenti/Art033_047.lean	esenteSottoSoglia	enteNonCommercialeArt82c	tu_imposte_redditi 82 1 c	external	facts: the payer's status
+LeanLeggi/Codice/Versamenti/Art033_047.lean	ritenutaProvvigioni	aliquotaPrimoScaglione	tu_imposte_redditi 11 1 a	wired	VersamentiRedditi.ritenutaProvvigioniC
+LeanLeggi/Codice/Versamenti/Art033_047.lean	ritenutaVenditeDomicilio	aliquotaPrimoScaglione	tu_imposte_redditi 11 1 a	wired	VersamentiRedditi.ritenutaVenditeDomicilioC
+LeanLeggi/Codice/Versamenti/Art033_047.lean	ritenutaTartufi	aliquotaPrimoScaglione	tu_imposte_redditi 11 1 a	wired	VersamentiRedditi.ritenutaTartufiC
+LeanLeggi/Codice/Versamenti/Art033_047.lean	rinvioArt43c3c4	(44, 4)	tu_versamenti 44 4	kept	wrong comma cited (AnomalieA.art43_rinvio_comma_errato)
+LeanLeggi/Codice/Versamenti/Art033_047.lean	ritenutaStatoFissa	irpef	tu_imposte_redditi 11 1	wired	VersamentiRedditi.ritenutaStatoFissaC
+LeanLeggi/Codice/Versamenti/Art033_047.lean	ritenutaStatoVariabile	aliquotaPrimoScaglione	tu_imposte_redditi 11 1 a	wired	VersamentiRedditi.ritenutaStatoVariabileC
+LeanLeggi/Codice/Versamenti/Art033_047.lean	ritenutaStatoVariabile	aliquotaScaglioneClasse	State pay scales	external	
+LeanLeggi/Codice/Versamenti/Art033_047.lean	ritenutaStatoArretrati	irpef	tu_imposte_redditi 11 1	wired	VersamentiRedditi.ritenutaStatoArretratiC
+LeanLeggi/Codice/Versamenti/Art033_047.lean	ritenutaStatoArretrati	deduzioni	tu_imposte_redditi 11, 12 (as cited)	kept	cites «deduzioni di cui agli articoli 11 e 12, commi 1 e 2»: art. 11 has no deductions (AnomalieA.art44_arretrati_rinvio_errato)
+LeanLeggi/Codice/Versamenti/Art033_047.lean	ritenutaStatoTFR	impostaArt20	tu_imposte_redditi 20	kept	art. 20 is the substitute tax on foreign capital income (AnomalieA.art44_tfr_rinvio_errato); wiring to art. 21 would rewrite the text
+LeanLeggi/Codice/Versamenti/Art033_047.lean	ritenutaStatoEredi	aliquotaPrimoScaglione	tu_imposte_redditi 11 1 a	wired	VersamentiRedditi.ritenutaStatoErediC
+LeanLeggi/Codice/Versamenti/Art033_047.lean	ritenutaOrganiCostituzionali	ritenutaCriteriComma1	tu_versamenti 44 1 a	wired	VersamentiRedditi.ritenutaOrganiCostituzionaliC
+LeanLeggi/Codice/Versamenti/Art033_047.lean	ritenutaPremiIppici	(4 % rate)	tu_versamenti 43 2	wired	CollegamentiA.premiIppici_aliquota_art43
+LeanLeggi/Codice/Versamenti/Art033_047.lean	ritenutaRedditiDiversiU	aliquotaPrimoScaglione	tu_imposte_redditi 11 1 a	wired	VersamentiRedditi.ritenutaRedditiDiversiUC
+LeanLeggi/Codice/Versamenti/Art033_047.lean	ritenutaRedditiDiversiU	addizionali	regional and municipal surcharge acts	external	
+LeanLeggi/Codice/Versamenti/Art048_055.lean	carenzaAccontoBanche	(penalty, art. 38)	tu_sanzioni 38 1	wired	VersamentiSanzioni.sanzioneCarenzaAccontoBanche
+LeanLeggi/Codice/Versamenti/Art048_055.lean	carenzaAccontoBanche	(«articolo 10, comma 2»)	tu_sanzioni 10 2	kept	the comma does not exist (VersamentiSanzioni.rinvio_art10c2_inesistente)
+LeanLeggi/Codice/Versamenti/Art048_055.lean	eccedenzaAccontoBanche	(interest)	tu_versamenti 83 1	wired	CollegamentiA.rimborsoAccontoBanche
+LeanLeggi/Codice/Versamenti/Art048_055.lean	ritenutaPronticontro	aliquotaSottostante	government/white-list bond share (DM)	external	
+LeanLeggi/Codice/Versamenti/Art048_055.lean	esenteNonResidente	residenteArt67	tu_versamenti 67 1	wired	CollegamentiA.esenteNonResidenteC
+LeanLeggi/Codice/Versamenti/Art048_055.lean	esenzioneDocumentata	documentazioneArt68	tu_versamenti 68 2	external	facts: documents acquired
+LeanLeggi/Codice/Versamenti/Art048_055.lean	sostitutivaVita	aliquotaArt307	tu_imposte_redditi 307 4	wired	VersamentiRedditi.sostitutivaVitaC
+LeanLeggi/Codice/Versamenti/Art048_055.lean	sostitutivaCapitalizzazione	aliquotaArt307	tu_imposte_redditi 307 4	wired	VersamentiRedditi.sostitutivaCapitalizzazioneC
+LeanLeggi/Codice/Versamenti/Art048_055.lean	chiApplica	(income received abroad)	tu_imposte_redditi 20 1	wired	VersamentiRedditi.sostitutivaVitaPercepitaEstero
+LeanLeggi/Codice/Versamenti/Art048_055.lean	redditoVitaNetto	quotaTitoliPubblici	DM of art. 51 c. 4	external	
+LeanLeggi/Codice/Versamenti/Art048_055.lean	eccedenzaCompensabileRiserve	sostitutiveERitenuteAnno	tu_versamenti 51	kept	aggregate of all the insurer's art. 51 taxes of the year; there is no per-insurer facts record to sum over
+LeanLeggi/Codice/Versamenti/Art048_055.lean	importoEsente	valoreNormale	tu_imposte_redditi 119 4	external	facts: normal value
+LeanLeggi/Codice/Versamenti/Art048_055.lean	importoAnticipo	ritenuteIpotetiche	tu_versamenti 55, 57	wired	CollegamentiA.importoAnticipoC
+LeanLeggi/Codice/Versamenti/Art056_071.lean	rimborsoRemunerazioni98c5	quotaIndeducibile	tu_imposte_redditi 98 5	kept	the non-deductible share results from the payer's own IRES computation, not available here
+LeanLeggi/Codice/Versamenti/Art056_071.lean	requisitiMadreFiglia	MadreUE.formaAllegatoI	annex I of directive 2011/96/EU	external	
+LeanLeggi/Codice/Versamenti/Art056_071.lean	beneficioMadreFiglia	abusoArt10bis	statuto del contribuente art. 10-bis	external	
+LeanLeggi/Codice/Versamenti/Art056_071.lean	sostitutivaMonteTitoli	ritenutaArt55	tu_versamenti 55 1, 4, 5	wired	CollegamentiA.sostitutivaMonteTitoliC
+LeanLeggi/Codice/Versamenti/Art056_071.lean	esenzioneMadreFigliaMonteTitoli	condizioni56	tu_versamenti 56 1	wired	CollegamentiA.esenzioneMadreFigliaMonteTitoliC
+LeanLeggi/Codice/Versamenti/Art056_071.lean	esenzioneMadreFigliaMonteTitoli	certificazioneEstera	tu_versamenti 55 1 (as cited)	kept	cites the art. 55 c. 1 requirements (resident individuals), impossible for an EU company (AnomalieA.art57c6_certificazione_impossibile)
+LeanLeggi/Codice/Versamenti/Art056_071.lean	esenteNonResidenteOICR	residenteArt67	tu_versamenti 67 1	wired	CollegamentiA.esenteNonResidenteOICRC
+LeanLeggi/Codice/Versamenti/Art056_071.lean	baseOICR	quotaTitoliPubblici	DM of art. 58 c. 3	external	
+LeanLeggi/Codice/Versamenti/Art056_071.lean	trasparenza	investitoreArt32c3	DL 78/2010 art. 32 c. 3	external	
+LeanLeggi/Codice/Versamenti/Art056_071.lean	rinvioSanzioniArt65c5	4	tu_versamenti 65 4	kept	repealed comma (AnomalieA.art65c5_rinvio_a_comma_abrogato)
+LeanLeggi/Codice/Versamenti/Art056_071.lean	esente67	titoloArt63c1	tu_versamenti 63 1	kept	whether a bond is «di cui all'articolo 63, comma 1» depends on the art. 62 issuer classes and on government-bond status; esenteRitenuta48 answers a different question (art. 48 withholding)
+LeanLeggi/Codice/Versamenti/Art056_071.lean	sostitutivaImpresa	sostitutiva	tu_versamenti 63	external	facts: the tax actually applied by the intermediary
+LeanLeggi/Codice/Versamenti/Art056_071.lean	statoWhiteList	elenco	DM of art. 71 c. 4 c)	external	
+LeanLeggi/Codice/Versamenti/Art072_088.lean	accontoStorico	impostaNettaDichiarata, impostaNettaDovutaSeOmessa	tu_imposte_redditi 11 1, 4, 5	wired	VersamentiRedditi.accontoStoricoC (IRPEF)
+LeanLeggi/Codice/Versamenti/Art072_088.lean	soggettoISAPerPartecipazione	entitaArt5_124_125ConRequisiti	ISA requirements (DM)	external	
+LeanLeggi/Codice/Versamenti/Art072_088.lean	rettificaAccontoIntermediari	(recomputed tax)	tu_imposte_redditi 362	kept	needs the intermediary's IRES recomputed without the art. 362 negative items: no facts record for it
+LeanLeggi/Codice/Versamenti/Art072_088.lean	eccedenzaAcconto	impostaNetta	tu_imposte_redditi 11 4	wired	VersamentiRedditi.eccedenzaAccontoC
+LeanLeggi/Codice/Versamenti/Art072_088.lean	carenzaAcconto	(penalty, art. 38)	tu_sanzioni 38 1	wired	VersamentiSanzioni.sanzioneCarenzaAcconto
+LeanLeggi/Codice/Versamenti/Art072_088.lean	carenzaAcconto	(«articolo 10, comma 2»)	tu_sanzioni 10 2	kept	the comma does not exist (VersamentiSanzioni.rinvio_art10c2_inesistente)
+LeanLeggi/Codice/Versamenti/Art072_088.lean	sanzioneAccontoEsclusa	AccontoVersato.impostaNettaAnno	tu_imposte_redditi 11 4	kept	the record also covers IRES and IRAP (irpef = false), whose net tax has no encoding in the facts here
+LeanLeggi/Codice/Versamenti/Art072_088.lean	rimborsoDopoRicorso	accolto	tu_giustizia_trib 127	discretion	outcome of the appeal
+LeanLeggi/Codice/Versamenti/Art072_088.lean	rimborsoDaLiquidazione	impostaLiquidata	tu_adempimenti 243	kept	the art. 243 encoding returns the corrected return data (correzioni), not a liquidated tax
+LeanLeggi/Codice/Versamenti/Art072_088.lean	rimborsoRitenuteEccedenti	impostaLiquidata	tu_adempimenti 243	kept	same as rimborsoDaLiquidazione
+LeanLeggi/Codice/Versamenti/Art072_088.lean	termineCartellaRecupero	terminiArt293	tu_adempimenti 293 1	wired	VersamentiAdempimentiIva.termineCartellaRecuperoC
+LeanLeggi/Codice/Versamenti/Art072_088.lean	voceElencoConInteressi	interessiArt84	tu_versamenti 84 1	wired	CollegamentiA.voceElencoConInteressiC
+LeanLeggi/Codice/Versamenti/Art072_088.lean	sanzioneMassimaArt33	(the sanction)	tu_sanzioni 33 1	wired	VersamentiSanzioni.sanzioneCessioneGruppo
+LeanLeggi/Codice/Versamenti/Art072_088.lean	decorrenzaInteressiIndiretti	(DM rate)	DM under l. 244/2007	external	
+LeanLeggi/Codice/Versamenti/Art089_104.lean	iscrizioneDefinitivaLiquidazione	liquidato	tu_adempimenti 243, 245	kept	the art. 243 encoding does not compute a liquidated tax
+LeanLeggi/Codice/Versamenti/Art089_104.lean	sospesaPerMAP	processoSospeso	tu_giustizia_trib 88 3 b	discretion	court order
+LeanLeggi/Codice/Versamenti/Art089_104.lean	riscossioneProvvisoriaSospesa	istanzaArt96Accolta	tu_giustizia_trib 96	discretion	court order
+LeanLeggi/Codice/Versamenti/Art089_104.lean	decadenzaRateazione292	scadenzaSuccessiva	tu_adempimenti 292 8	kept	instalment days are Giorno counts of arbitrary origin while the art. 292 c. 8 schedule is in calendar dates; left to the caller to align
+LeanLeggi/Codice/Versamenti/Art089_104.lean	sanzioneDecadenzaAdesione	aliquotaArt38	tu_sanzioni 38 1	wired	VersamentiSanzioni.sanzioneDecadenzaAdesioneC
+LeanLeggi/Codice/Versamenti/Art089_104.lean	baseSanzioneLieve	(the art. 38 penalty)	tu_sanzioni 38 1	wired	VersamentiSanzioni.sanzioneInadempimentoLieve
+LeanLeggi/Codice/Versamenti/Art089_104.lean	iscrizioneEvitata	ravvedimento	tu_sanzioni 14 1-2	wired	VersamentiSanzioni.iscrizioneEvitataC
+LeanLeggi/Codice/Versamenti/Art089_104.lean	interessiDilazione	tassoBp	DM under l. 244/2007	external	
+LeanLeggi/Codice/Versamenti/Art089_104.lean	notificaDigitaleAmmessa	domicilioDigitaleArt268	tu_adempimenti 268	external	facts: the debtor has a digital domicile
+LeanLeggi/Codice/Versamenti/Art105_120.lean	dilazionabile	verificaArt144PrimaDellAccoglimento	tu_versamenti 144	external	facts: a check was made
+LeanLeggi/Codice/Versamenti/Art105_120.lean	art105Applicabile	compatibileCodiceDoganale	customs codes	discretion	
+LeanLeggi/Codice/Versamenti/Art105_120.lean	interessiMora	tassoBp	DM (bank rates)	external	
+LeanLeggi/Codice/Versamenti/Art105_120.lean	normeResidue112	-	c.c. 1193-1194	external	
+LeanLeggi/Codice/Versamenti/Art105_120.lean	limiteSolidarietaFamiliari	valoreBeniCeduti	tu_imposte_redditi 4 1 a-b (persons)	external	facts
+LeanLeggi/Codice/Versamenti/Art105_120.lean	accertamentoResponsabilitaValido	notificatoArt266	tu_adempimenti 266	external	facts: service made
+LeanLeggi/Codice/Versamenti/Art121_135.lean	nonIscrivibile123	diversaDaArt92	tu_versamenti 92 1	wired	CollegamentiB.nonIscrivibile123C
+LeanLeggi/Codice/Versamenti/Art121_135.lean	importoDaRiscuotere123	soglia	MEF decrees of art. 123 c. 2	external	
+LeanLeggi/Codice/Versamenti/Art121_135.lean	sospensioneRuolo131	graviMotivi	giudice del lavoro	discretion	
+LeanLeggi/Codice/Versamenti/Art121_135.lean	sospensioneAmministrativa135	provvedimentoMotivato	creditor body	discretion	
+LeanLeggi/Codice/Versamenti/Art136_152.lean	sospensioneDopoInizio136	graviMotivi, pericoloDannoGraveIrreparabile	tu_versamenti 157	discretion	judge
+LeanLeggi/Codice/Versamenti/Art136_152.lean	esecuzioneSuBeniCautelati147	limiti177Rispettati	tu_versamenti 177	wired	CollegamentiB.esecuzioneSuImmobileCautelato147
+LeanLeggi/Codice/Versamenti/Art136_152.lean	esecuzioneSuBeniCautelati147	adottataArt74	tu_giustizia_trib 74	discretion	court measure
+LeanLeggi/Codice/Versamenti/Art136_152.lean	azioniAmmesse145_5	inidoneitaNotificata	tu_versamenti 120 3	kept	the sender named by art. 145 c. 5 never sends the art. 120 c. 3 communication for non-tax creditors (AnomalieB.art145_c5_eccezione_irraggiungibile)
+LeanLeggi/Codice/Versamenti/Art153_176.lean	quotaPignorabile171	misura545	c.p.c. art. 545	external	
+LeanLeggi/Codice/Versamenti/Art153_176.lean	termineRichiestaValido175	(sanction on default)	tu_sanzioni 69-undecies 1	wired	VersamentiSanzioni.sanzioneTerzo175
+LeanLeggi/Codice/Versamenti/Art177_191.lean	presuppostoIpoteca178	condizioni177	tu_versamenti 177 1-2	wired	CollegamentiB.presuppostoIpoteca178C; finding art178c2_condizioni177_circolari
+LeanLeggi/Codice/Versamenti/Art177_191.lean	ipotecaIscrivibile178	condizioni177	tu_versamenti 177 1-2	wired	CollegamentiB.ipotecaIscrivibile178C
+LeanLeggi/Codice/Versamenti/Art177_191.lean	Immobile177	valore180	tu_versamenti 180 1	kept	the facts record has no cadastral class and income; the value can be computed with VersamentiAdempimentiIva.prezzoBase180C when they are known (soglia177_rendita)
+LeanLeggi/Codice/Versamenti/Art177_191.lean	prezzoBase180	importoArt299c5	tu_adempimenti 299 5	wired	VersamentiAdempimentiIva.prezzoBase180C
+LeanLeggi/Codice/Versamenti/Art177_191.lean	prezzoBaseResiduale180	importoArt299c5	tu_adempimenti 299 5	wired	VersamentiAdempimentiIva.prezzoBaseResiduale180C
+LeanLeggi/Codice/Versamenti/Art177_191.lean	sanzioneCircolazione187	sanzioneArt214c8	d.lgs. 285/1992 art. 214 c. 8	external	
+LeanLeggi/Codice/Versamenti/Art177_191.lean	revocabile190	revocabileSecondoArt166	CCII art. 166	external	
+LeanLeggi/Codice/Versamenti/Art192_208.lean	interessiMora199	interessiArt111	tu_versamenti 111 1	wired	CollegamentiB.interessiMora199C
+LeanLeggi/Codice/Versamenti/Art192_208.lean	cautelariRichiedibili200	necessarie	requesting authority	discretion	
+LeanLeggi/Codice/Versamenti/Art209_222.lean	speseEsecutive209	misuraDecreto	MEF decree	external	
+LeanLeggi/Codice/Versamenti/Art209_222.lean	quotaNotifica209	misuraDecreto	MEF decree	external	
+LeanLeggi/Codice/Versamenti/Art209_222.lean	quotaSgravio209	misuraDecreto	MEF decree	external	
+LeanLeggi/Codice/Versamenti/Art209_222.lean	MotivoDiscaricoAnticipato.assenzaBeni	accessoArt224	tu_versamenti 224 2	external	facts: an access was made
+LeanLeggi/Codice/Versamenti/Art209_222.lean	avvisoPreventivo213	richiestoArt146	tu_versamenti 146 2	wired	CollegamentiB.avvisoPreventivo213C
+LeanLeggi/Codice/Versamenti/Art209_222.lean	adempimentoRilevante214_6	vigoreDecreto	entry into force of the TU	kept	ambiguous date (AnomalieB.art214_c6_vs_c10)
+LeanLeggi/Codice/Versamenti/Art209_222.lean	inizioVerifica216	casoArt211c2	tu_versamenti 211 2	wired	CollegamentiB.inizioVerifica216C
+LeanLeggi/Codice/Versamenti/Art209_222.lean	inizioVerifica217	casoArt211c2	tu_versamenti 211 2	wired	CollegamentiB.inizioVerifica217C; finding art217c2_rinvio_211c2_vuoto
+LeanLeggi/Codice/Versamenti/Art223_243.lean	contributoPerRitenuta238c	-	tu_versamenti 43 2	wired	CollegamentiB.ritenutaContributi238
+LeanLeggi/Codice/Versamenti/Art223_243.lean	leggeRegionaleConforme236	rispettaPrincipi	principles of l. 337/1998	discretion	
+LeanLeggi/Codice/Versamenti/Art223_243.lean	poteriArt161Esercitabili224	autorizzazione	tu_adempimenti 161	external	facts: authorisation given
+LeanLeggi/Codice/Versamenti/Art223_243.lean	regimeFermo238g	decretoArt187c6Adottato	DM	external	
