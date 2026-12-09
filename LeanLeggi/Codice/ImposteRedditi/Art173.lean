@@ -29,15 +29,34 @@ the end of its last period before effectiveness, except offsettable tax
 excesses and non-incentive refund claims, go to the beneficiaries (and to the
 demerged company in a partial demerger) «in proporzione delle rispettive quote
 del patrimonio netto contabile trasferite o rimaste», unless linked to
-specific assets, in which case they follow them.
-@fonte tu_imposte_redditi 173 7
-With back-dating, inventories and securities (artt. 101, 103) are summed
-pro rata by layer with the beneficiaries' opening ones. -/
+specific assets, in which case they follow them. -/
 def quotaPosizione (posizione pnTrasferito pnTotale : Euro) (connessaAElementiTrasferiti : Option Bool) : Euro :=
   match connessaAElementiTrasferiti with
   | some true => posizione
   | some false => 0
   | none => if pnTotale = 0 then 0 else posizione * pnTrasferito / pnTotale
+
+/-- Add `v` to the layer of year `a`, creating it if needed. -/
+def aggiungiStrato : List (Nat × Euro) → Nat × Euro → List (Nat × Euro)
+  | [], x => [x]
+  | y :: ys, x => if y.1 == x.1 then (y.1, y.2 + x.2) :: ys else y :: aggiungiStrato ys x
+
+/-- @fonte tu_imposte_redditi 173 7
+«Se gli effetti della scissione sono fatti retroagire a norma del comma 11, per
+i beni di cui agli articoli 101 e 103 le disposizioni del comma 4 trovano
+applicazione sommando proporzionalmente le voci individuate per periodo di
+formazione in capo alla societa' scissa all'inizio del periodo d'imposta alle
+corrispondenti voci, ove esistano, all'inizio del periodo medesimo presso le
+societa' beneficiarie.» Layers are (year of formation, value); the demerged
+company's layers are taken at the beneficiary's c. 4 share
+`pnTrasferito / pnTotale` and added year by year to the beneficiary's. -/
+def stratiRetrodatazione (stratiScissa stratiBeneficiaria : List (Nat × Euro))
+    (pnTrasferito pnTotale : Euro) : List (Nat × Euro) :=
+  let quota := stratiScissa.map fun x => (x.1, if pnTotale = 0 then 0 else x.2 * pnTrasferito / pnTotale)
+  quota.foldl aggiungiStrato stratiBeneficiaria
+
+theorem strati_esempio :
+    stratiRetrodatazione [(2020, 100), (2021, 50)] [(2021, 10)] 1 2 = [(2021, 35), (2020, 50)] := by decide
 
 /-- @fonte tu_imposte_redditi 173 5
 Advance-payment obligations (own taxes and withholdings) stay with the
@@ -107,9 +126,16 @@ def adempiuto (indicaLuoghi attestazioneTerzi : Bool) (pressoTerzi : Bool) : Boo
   indicaLuoghi && (!pressoTerzi || attestazioneTerzi)
 
 /-- @fonte tu_imposte_redditi 173 15
-Demergers between IRES and non-IRES companies also apply art. 170 cc. 3–5,
-treating the demerged company as transformed for the equity transferred. -/
-def comeTrasformazione (eterogenea : Bool) : Bool := eterogenea
+«Nei confronti della societa' soggetta all'imposta sulle societa' beneficiaria
+della scissione di una societa' non soggetta a tale imposta e nei confronti
+della societa' del secondo tipo beneficiaria della scissione di una societa'
+del primo tipo si applicano anche, in quanto compatibili, l'articolo 170,
+commi 3, 4 e 5, considerando a tal fine la societa' scissa come trasformata per
+la quota di patrimonio netto trasferita alla beneficiaria.» Returns the net
+equity treated as transformed (none: not a mixed demerger). -/
+def comeTrasformazione (scissaSoggettaIres beneficiariaSoggettaIres : Bool) (pnTrasferito : Euro) :
+    Option Euro :=
+  if scissaSoggettaIres != beneficiariaSoggettaIres then some pnTrasferito else none
 
 /-- @fonte tu_imposte_redditi 173 16
 Beneficiaries may use the art. 176 c. 4 substitute tax for the higher values. -/
