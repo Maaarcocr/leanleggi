@@ -1,0 +1,39 @@
+file	decl	param	target	status	note
+LeanLeggi/Codice/Dpr435Dl3/Dpr435Art01_16.lean	prospettoPlafondCompleto	avvaleFacolta	DL 746/1983 art. 1 c. 1 (plafond, now TU IVA)	external	fact: the taxpayer's choice to buy without tax
+LeanLeggi/Codice/Dpr435Dl3/Dpr435Art01_16.lean	MesePlafond	esportazioniAssimilateComunitarie	tu_iva plafond (D.P.R. 633 art. 8 c. 1 a)-b))	kept	monthly amounts «risultante dalle relative fatture e bollette doganali»: records, not a computation of the TU
+LeanLeggi/Codice/Dpr435Dl3/Dpr435Art01_16.lean	esoneroRegistriLibroGiornale	soggettoArt13Dpr600	tu_adempimenti 19 1	wired	Collegamenti.Dpr435Dl3.esoneroRegistriLibroGiornaleTU (obbligatoScrittureImpresa)
+LeanLeggi/Codice/Dpr435Dl3/Dpr435Art01_16.lean	esoneroRegistriLibroGiornale	tieneLibriArt2214	c.c. art. 2214	external	civil-code books kept: a fact
+LeanLeggi/Codice/Dpr435Dl3/Dpr435Art01_16.lean	Annotazione	termine	tu_adempimenti 22 1	wired	Collegamenti.Dpr435Dl3.beniLibroGiornaleTempestivo for the register of depreciable assets
+LeanLeggi/Codice/Dpr435Dl3/Dpr435Art01_16.lean	Annotazione	termine	tu_iva registration terms	kept	VAT register terms vary by register and operation; given per entry
+LeanLeggi/Codice/Dpr435Dl3/Dpr435Art01_16.lean	esoneroRegistroBeniSemplificata	contabilitaSemplificata	tu_adempimenti 23 1, 23 8	wired	Collegamenti.Dpr435Dl3.esoneroRegistroBeniSemplificataTU (esoneroOrdinaria, no option)
+LeanLeggi/Codice/Dpr435Dl3/Dpr435Art01_16.lean	esoneroRegistroBeniProfessionisti	professionista	tu_adempimenti 19 2	wired	Collegamenti.Dpr435Dl3.esoneroRegistroBeniProfessionistiTU (19.2 a, b)
+LeanLeggi/Codice/Dpr435Dl3/Dpr435Art01_16.lean	esoneroRegistriCronologico	opzioneOrdinariaArt3c2Dpr695	D.P.R. 695/1996 art. 3 c. 2	external	option exercised under an act outside the corpus
+LeanLeggi/Codice/Dpr435Dl3/Dpr435Art01_16.lean	datiForniti	richiesta	-	external	fact: request by the Administration
+LeanLeggi/Codice/Dpr435Dl3/Dpr435Art17_19.lean	FattiSaldo	soggetto	tu_imposte_redditi 5 3	wired	Collegamenti.Dpr435Dl3.soggettoSaldoTU (equiparazione)
+LeanLeggi/Codice/Dpr435Dl3/Dpr435Art17_19.lean	termineSaldoSocietaArt5Straordinarie	scadenzaDichiarazione	dpr_322_1998 5 1, 5-bis 1-2	external	D.P.R. 322 filing terms are encoded on another branch; input here
+LeanLeggi/Codice/Dpr435Dl3/Dpr435Art17_19.lean	termineSaldoBilancioDifferito	termineLegale	c.c. artt. 2364, 2478-bis	external	legal term for approving the accounts
+LeanLeggi/Codice/Dpr435Dl3/Dpr435Art17_19.lean	termineSaldoBilancioDifferito	approvazione	-	external	fact: day the accounts were approved
+LeanLeggi/Codice/Dpr435Dl3/Dpr435Art17_19.lean	rateAcconto	acconto	tu_versamenti 72 1, 72 4	wired	Collegamenti.Dpr435Dl3.rateAccontoTU (accontoStorico; 50/50 for ISA)
+LeanLeggi/Codice/Dpr435Dl3/Dpr435Art17_19.lean	termineSecondaRata	inizioPeriodoNonSolare	-	external	fact: start of a non-solar tax period
+LeanLeggi/Codice/Dpr435Dl3/Dl3Art01_05.lean	FattiTrattamento	redditoLavoroAmmesso	tu_imposte_redditi 13 1, 51, 52	wired	Collegamenti.Dpr435Dl3.redditoLavoroAmmessoTU (fonteDetrazioneLavoro)
+LeanLeggi/Codice/Dpr435Dl3/Dl3Art01_05.lean	FattiTrattamento	impostaLordaRedditiLavoro	tu_imposte_redditi 11 1	wired	Collegamenti.Dpr435Dl3.fattiDaTU (impostaLorda on employment income)
+LeanLeggi/Codice/Dpr435Dl3/Dl3Art01_05.lean	FattiTrattamento	detrazioneArt13c1	tu_imposte_redditi 13 1	wired	Collegamenti.Dpr435Dl3.fattiDaTU (detrazioneLavoro on the art. 13 c. 9 income)
+LeanLeggi/Codice/Dpr435Dl3/Dl3Art01_05.lean	FattiTrattamento	redditoComplessivo	dl_3_2020 3 2; tu_imposte_redditi 13 9	wired	Collegamenti.Dpr435Dl3.fattiDaTU; redditoComplessivoTI_eq
+LeanLeggi/Codice/Dpr435Dl3/Dl3Art01_05.lean	FattiTrattamento	impostaLorda	tu_imposte_redditi 11 1	wired	Collegamenti.Dpr435Dl3.fattiDaTU (impostaLorda complessivo oneri)
+LeanLeggi/Codice/Dpr435Dl3/Dl3Art01_05.lean	FattiTrattamento	sommaDetrazioniElencate	tu_imposte_redditi 12, 13 1, 14, 17	kept	art. 13 c. 1 part wired in fattiDaTU; art. 12 and the loan/instalment detrazioni limited to loans and expenses until 31 Dec 2021 need facts the TU encodings do not split by date
+LeanLeggi/Codice/Dpr435Dl3/Dl3Art01_05.lean	FattiTrattamento	giorniLavoro	-	external	fact: days of the working period
+LeanLeggi/Codice/Dpr435Dl3/Dl3Art01_05.lean	rateRecupero	erogato	tu_versamenti 33 4	wired	Collegamenti.Dpr435Dl3.conguaglioConTrattamento (with conguaglioFineAnno)
+LeanLeggi/Codice/Dpr435Dl3/Dl3Art01_05.lean	compensazioneSostituto	debitiF24	tu_versamenti 3 5	kept	voce a) of art. 3 c. 5 (voceCreditoTrattamento); the art. 3 c. 1 window and 5,000-euro rule concern credits from returns and are not applied
+LeanLeggi/Codice/Dpr435Dl3/Dl3Art01_05.lean	redditoComplessivoTI	quotaEsenteAgevolati	DL 78/2010 art. 44 c. 1; D.Lgs. 147/2015 art. 16	external	exempt share of incentivised income, computed under acts outside the encoded TU
+LeanLeggi/Codice/Dpr435Dl3/Dl3Art01_05.lean	redditoComplessivoTI	abitazionePrincipale	tu_imposte_redditi 13 9	wired	redditoComplessivoTI_eq: = redditoPerDetrazioniLavoro + quota
+LeanLeggi/Codice/Dpr435Dl3/Dl3Art01_05.lean	(sostituti of art. 1 c. 3)	-	tu_versamenti 33 1, 44 1, 44 3	wired	Collegamenti.Dpr435Dl3.sostitutoTrattamento
+LeanLeggi/Codice/Versamenti/Art072_088.lean	accontoAlNettoEccedenze	prima, seconda	dpr_435_2001 17 3	wired	Collegamenti.Dpr435Dl3.accontoNettoEccedenze
+LeanLeggi/Codice/Versamenti/Art072_088.lean	rateAccontoISA	-	dpr_435_2001 17 3	wired	Collegamenti.Dpr435Dl3.rateAccontoTU (replaces the 40/60 split)
+LeanLeggi/Codice/Versamenti/Art072_088.lean	accontoTassazioneSeparata	(deadline)	dpr_435_2001 17 1	wired	Collegamenti.Dpr435Dl3.termineAccontoTassazioneSeparata
+LeanLeggi/Codice/Adempimenti/Art078_090.lean	versamentoAutonomo	(deadline)	dpr_435_2001 17 1, 17 2	wired	Collegamenti.Dpr435Dl3.debitoPrecompilata
+LeanLeggi/Codice/Adempimenti/Art091_108.lean	sostitutivaTempestiva	scadenzaSaldo	dpr_435_2001 17 1, 17 2	wired	Collegamenti.Dpr435Dl3.sostitutivaCpbTempestiva, importoSostitutivaCpb
+LeanLeggi/Codice/ImposteRedditi/Art064_075.lean	ammortamentoImpresaMinore	registroTenuto	dpr_435_2001 13 2	wired	Collegamenti.Dpr435Dl3.ammortamentoImpresaMinoreArt13
+LeanLeggi/Codice/ImposteRedditi/Art064_075.lean	beneRelativoImpresaIndividuale	inInventario	dpr_435_2001 13 2	wired	Collegamenti.Dpr435Dl3.beneRelativoImpresaMinoreArt13
+LeanLeggi/Codice/ImposteRedditi/Art111.lean	A111.residuoAffittuario	registroTenuto	dpr_435_2001 13 2	wired	Collegamenti.Dpr435Dl3.residuoAffittuarioArt13
+LeanLeggi/Codice/ImposteRedditi/Art269_280.lean	A280.termine	-	dpr_435_2001 17 1, 17 2	wired	Collegamenti.Dpr435Dl3.termineTU, importoCanoneDta (2016 clause dead from 2027: Anomalie.art280_clausola_2016_inapplicabile)
+LeanLeggi/Sistema/Irpef.lean	trattIntegrativo	r	dl_3_2020 1 1	kept	hand model; Collegamenti.Dpr435Dl3.trattamento_coincide proves agreement except 8,173.92-8,173.95 euro (trattamento_differisce)
