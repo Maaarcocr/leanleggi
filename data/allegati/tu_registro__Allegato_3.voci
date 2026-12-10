@@ -1,0 +1,241 @@
+# tu_registro allegato 3 (imposta di bollo): tariffa parte I (artt. 1-16) and parte II (artt. 17-27), from the Gazzetta Ufficiale text (data/allegati/gu/tu_registro__Allegato_3.gu.txt), and the tabella of absolute exemptions (artt. 1-35). Notes and payment modes with their own rules are separate items.
+tu_registro	all.3	tariffa.I.1.1	Atti rogati, ricevuti o autenticati da notai o da altri pubblici ufficiali e certificati, estratti e copie conformi: per ogni foglio euro 16,00
+tu_registro	all.3	tariffa.I.1.nota1	Per le copie dichiarate conformi l'imposta e' dovuta indipendentemente dal trattamento previsto per l'originale; non dovuta per copie conformi di assegni elettronici non pagati
+tu_registro	all.3	tariffa.I.1.nota2	L'imposta (comma 2) e' dovuta in misura cumulativa, all'atto della richiesta di formalita', mediante versamento
+tu_registro	all.3	tariffa.I.1.2.a	Atti relativi a diritti sugli immobili sottoposti a registrazione telematica: a) trasferimento o costituzione di diritti reali di godimento euro 230,00
+tu_registro	all.3	tariffa.I.1.2.b	b) atti di cui alla lettera a) che comportano anche formalita' nel registro delle imprese euro 300,00
+tu_registro	all.3	tariffa.I.1.2.c	c) tutti gli altri atti che comportano formalita' nei pubblici registri immobiliari euro 155,00
+tu_registro	all.3	tariffa.I.1.2.d	d) atti di cui alla lettera c) che comportano anche formalita' nel registro delle imprese euro 225,00
+tu_registro	all.3	tariffa.I.1.2.e	e) atti concernenti unicamente immobili nei territori del libro fondiario euro 125,00
+tu_registro	all.3	tariffa.I.1.2.f	f) atti di cui alla lettera e) che comportano anche formalita' nel registro delle imprese euro 195,00
+tu_registro	all.3	tariffa.I.1.2.nota1	Quando la formalita' ipotecaria e la voltura catastale vengono richieste successivamente alla registrazione: differenza tra imposta cumulativa e quanto corrisposto
+tu_registro	all.3	tariffa.I.1.2.nota2	Quando formalita', voltura e acquisizione degli atti di cui al comma 4 sono richieste successivamente: differenza
+tu_registro	all.3	tariffa.I.1.3	Altri atti rogati, ricevuti o autenticati sottoposti a registrazione con procedure telematiche e loro copie conformi per uso registrazione
+tu_registro	all.3	tariffa.I.1.3.a	a) atti propri delle societa' e degli enti non ricompresi nel comma 1-bis [comma 2] euro 156,00
+tu_registro	all.3	tariffa.I.1.3.b	b) procure, deleghe e simili euro 30,00
+tu_registro	all.3	tariffa.I.1.3.c	c) atti di cessione di quote sociali euro 15,00
+tu_registro	all.3	tariffa.I.1.3.d	d) tutti gli altri atti euro 45,00
+tu_registro	all.3	tariffa.I.1.4.a	Domande, denunce e atti al registro delle imprese per via telematica: a) ditte individuali euro 17,50
+tu_registro	all.3	tariffa.I.1.4.b	b) societa' di persone euro 59,00
+tu_registro	all.3	tariffa.I.1.4.c	c) societa' di capitali euro 65,00
+tu_registro	all.3	tariffa.I.1.nota3	L'imposta (comma 4) e' dovuta, anche in misura cumulativa, all'atto della trasmissione telematica o della consegna del supporto
+tu_registro	all.3	tariffa.I.1.5.a	Domande di proprieta' industriale per via telematica: a) marchi, novita' vegetali, certificati complementari, topografie euro 48,00
+tu_registro	all.3	tariffa.I.1.5.b	b) brevetto, modello di utilita', disegno e modello con allegati 1)-3) euro 16,00
+tu_registro	all.3	tariffa.I.1.5.c	c) istanza di trascrizione e relativi allegati euro 80,00
+tu_registro	all.3	tariffa.I.1.5.d	d) istanza di annotazione euro 16,00
+tu_registro	all.3	tariffa.I.1.5.e	e) istanze diverse dalle precedenti euro 16,00
+tu_registro	all.3	tariffa.I.1.nota4	L'imposta (comma 5) e' dovuta all'atto della trasmissione telematica o della consegna del supporto
+tu_registro	all.3	tariffa.I.2.1	Scritture private contenenti convenzioni o dichiarazioni ... per ogni foglio euro 16,00
+tu_registro	all.3	tariffa.I.2.nota1	In questo articolo sono comprese: a) fedi di deposito; b) ordini di estrazione di merci
+tu_registro	all.3	tariffa.I.2.nota2	L'imposta e' dovuta anche se la fede di deposito serve quale documento per l'assolvimento dell'IVA
+tu_registro	all.3	tariffa.I.2.nota3	Contratti bancari, finanziari e di credito al consumo (titolo VI TUB) e servizi di investimento: per ogni contratto euro 16,00
+tu_registro	all.3	tariffa.I.2.nota4	Contratti relativi a utenze di servizi di pubblica utilita' a rete, per ogni contratto euro 16,00
+tu_registro	all.3	tariffa.I.2.nota5	Dichiarazioni di conformita' di cui all'articolo 76, commi 6 e 7, del D.Lgs. 285/1992
+tu_registro	all.3	tariffa.I.3.1	Ricorsi straordinari al Presidente della Repubblica; istanze, petizioni, ricorsi e memorie alla PA: per ogni foglio euro 16,00
+tu_registro	all.3	tariffa.I.3.modo1	Contrassegno telematico; per atti all'Agenzia delle entrate e dogane in modo virtuale o art. 3 TU versamenti
+tu_registro	all.3	tariffa.I.3.modo2	Schede del registro generale dei testamenti: contrassegno sul retro di ciascuno dei tre esemplari
+tu_registro	all.3	tariffa.I.3.nota1	Domande di partecipazione a pubblici concorsi o di assunzione e documenti allegati: imposta non dovuta
+tu_registro	all.3	tariffa.I.3.nota2	Istanze concernenti rapporti di impiego prodotte dai dipendenti: non soggette
+tu_registro	all.3	tariffa.I.3.nota3	Domande e documenti della tabella 3 L. 870/1986: versamento su conto corrente postale della motorizzazione
+tu_registro	all.3	tariffa.I.3.nota4	Istanze trasmesse per via telematica (comma 2): misura forfettaria di euro 16,00
+tu_registro	all.3	tariffa.I.3.2	Istanze trasmesse per via telematica alla PA ... euro 16,00
+tu_registro	all.3	tariffa.I.3.3	Note di trascrizione, iscrizione, rinnovazione e annotazione nei registri ... per ogni foglio euro 16,00
+tu_registro	all.3	tariffa.I.3.4	Note e domande nei registri immobiliari trasmesse con procedure telematiche ... euro 59,00
+tu_registro	all.3	tariffa.I.3.4.nota1	L'imposta di importo forfetario e' dovuta all'atto della richiesta di formalita'
+tu_registro	all.3	tariffa.I.3.5.a	Formalita' telematiche per atti non registrati: a) trascrizione, iscrizione, annotazione e voltura collegata euro 108,00
+tu_registro	all.3	tariffa.I.3.5.b	b) voltura catastale da atti che non comportano formalita' nei registri immobiliari euro 15,00
+tu_registro	all.3	tariffa.I.3.5.nota1	L'imposta non si applica se in sede di registrazione e' stata corrisposta l'imposta di cui all'articolo 1, comma 2
+tu_registro	all.3	tariffa.I.4.1	Atti e provvedimenti degli organi della PA rilasciati in estratto o copia conforme: per ogni foglio euro 16,00
+tu_registro	all.3	tariffa.I.4.nota1	Per le copie dichiarate conformi l'imposta e' dovuta indipendentemente dal trattamento dell'originale
+tu_registro	all.3	tariffa.I.4.nota2.a	Esenti: a) duplicati di atti e documenti smarriti
+tu_registro	all.3	tariffa.I.4.nota2.b	b) copie delle cartelle cliniche
+tu_registro	all.3	tariffa.I.4.nota2.c	c) certificati ed estratti dello stato civile e dichiarazioni sostitutive
+tu_registro	all.3	tariffa.I.4.nota2.d	d) denunce di smarrimento e relative certificazioni
+tu_registro	all.3	tariffa.I.4.nota2.e	e) atti e documenti relativi all'istruzione secondaria di 2 grado
+tu_registro	all.3	tariffa.I.4.2	Certificati di successione trasmessi con procedure telematiche, per ogni certificato euro 85,00
+tu_registro	all.3	tariffa.I.4.nota3	L'imposta (comma 2) e' dovuta in misura cumulativa all'atto della trasmissione della dichiarazione di successione
+tu_registro	all.3	tariffa.I.4.3	Certificati, copie ed estratti catastali dalle banche dati informatizzate euro 28,00
+tu_registro	all.3	tariffa.I.4.nota4	L'imposta (comma 3) e' dovuta all'atto della richiesta ed e' comprensiva di quella per la richiesta
+tu_registro	all.3	tariffa.I.4.4	Atti e provvedimenti della PA rilasciati per via telematica euro 16,00
+tu_registro	all.3	tariffa.I.4.nota5	Atti rilasciati per via telematica (comma 4): misura forfettaria di euro 16,00
+tu_registro	all.3	tariffa.I.4.5	Atti di notorieta' e pubblicazioni di matrimonio, per ogni foglio euro 16,00
+tu_registro	all.3	tariffa.I.4.6	Certificati delle curie o dei ministri di culto ad uso civile, per ogni foglio euro 16,00
+tu_registro	all.3	tariffa.I.5.1.a	Cambiali: a) emesse e pagabili nello Stato 12 per mille
+tu_registro	all.3	tariffa.I.5.1.b	b) emesse nello Stato e pagabili all'estero 9 per mille
+tu_registro	all.3	tariffa.I.5.modo1	Contrassegni emessi ai sensi dell'articolo 141 c. 1 a) con data non successiva a quella della cambiale
+tu_registro	all.3	tariffa.I.5.modo2	Autorizzazione al bollo mediante contrassegno di modelli propri di cambiali
+tu_registro	all.3	tariffa.I.5.nota1	Non e' dovuta altra imposta per girate, avalli, proroghe, quietanza e fogli di allungamento
+tu_registro	all.3	tariffa.I.5.nota2	Resta fermo l'articolo 105 della legge cambiaria
+tu_registro	all.3	tariffa.I.5.nota3	Proroga con nuovo titolo: imposta della cambiale; in forma diversa: articolo 2
+tu_registro	all.3	tariffa.I.5.2	Vaglia cambiari all'ordine di banche 11 per mille
+tu_registro	all.3	tariffa.I.5.2.nota1	Vaglia cambiari girati per fine diverso: irregolari di bollo e sanzione dell'articolo 52, comma 3, TU sanzioni
+tu_registro	all.3	tariffa.I.5.3	Cambiali accettate dagli istituti di credito per tratte a copertura di esportazioni 0,1 per mille
+tu_registro	all.3	tariffa.I.5.3.nota1	Moduli propri delle ditte esportatrici, presentati entro trenta giorni; cambiali-tratte; uso diverso
+tu_registro	all.3	tariffa.I.5.4	Cambiali accettate da banche emesse da imprenditori ... e cambiali finanziarie 0,1 per mille
+tu_registro	all.3	tariffa.I.5.4.nota1	Cambiali acquistate dall'impresa emittente o collegate: integrazione fino al comma 1 a)
+tu_registro	all.3	tariffa.I.5.5	Cambiali agrarie 0,1 per mille
+tu_registro	all.3	tariffa.I.5.5.modo	Contrassegni con data non successiva; modelli propri di banche ed enti
+tu_registro	all.3	tariffa.I.5.6	Cambiali per operazioni di credito di cui agli articoli 15 e 16 DPR 601/1973 0,1 per mille
+tu_registro	all.3	tariffa.I.5.7.a	Cambiali e titoli equivalenti L. 227/1977 emessi in Italia: a) all'ordine di operatori nazionali 0,1 per mille
+tu_registro	all.3	tariffa.I.5.7.b	b) all'ordine di istituti italiani o al portatore 0,1 per mille
+tu_registro	all.3	tariffa.I.5.7.nota1	Titoli del comma 7 a) non soggetti a integrazione se dilazione superiore a diciotto mesi; comma 7 b) anche per Mediocredito centrale
+tu_registro	all.3	tariffa.I.5.8	Cambiali di imprese sovvenzionate dalla BEI e dal Consiglio d'Europa 0,1 per mille
+tu_registro	all.3	tariffa.I.6.1	Note di pegno, delegazioni, ordini in derrate, titoli di credito trasferibili: le stesse imposte delle cambiali
+tu_registro	all.3	tariffa.I.6.nota1	Come all'articolo 5
+tu_registro	all.3	tariffa.I.6.nota2	Le delegazioni non negoziabili sono soggette all'imposta fissa dell'articolo 2
+tu_registro	all.3	tariffa.I.6.nota3	3. Fermo quanto previsto nell'articolo 5, comma 6, della tabella ... imposta fissa di euro 16,00
+tu_registro	all.3	tariffa.I.7.1.a	Assegni bancari: a) con i requisiti del R.D. 1736/1933, per ogni assegno euro 0,258
+tu_registro	all.3	tariffa.I.7.1.b	b) senza uno dei requisiti o con data diversa: le stesse imposte delle cambiali
+tu_registro	all.3	tariffa.I.7.nota1	Non e' dovuta l'imposta per girate, quietanza e protesto per mancanza di fondi
+tu_registro	all.3	tariffa.I.7.nota2	Non si considera postdatato l'assegno se la data non differisce di oltre quattro giorni
+tu_registro	all.3	tariffa.I.7.nota3	Assegni tratti su banche estere: imposta all'atto della negoziazione
+tu_registro	all.3	tariffa.I.8.1.a	Assegni circolari: a) conformi al R.D. 1736/1933 6 per mille per ogni anno
+tu_registro	all.3	tariffa.I.8.1.b	b) difformi: le stesse imposte delle cambiali
+tu_registro	all.3	tariffa.I.8.1.nota1	Non e' dovuta l'imposta per le girate e per la quietanza
+tu_registro	all.3	tariffa.I.8.1.nota2	Liquidazione sull'ammontare in circolazione alla fine del trimestre, denuncia entro trenta giorni, versamento nei dieci giorni successivi
+tu_registro	all.3	tariffa.I.8.1.nota3	Banche con piu' sedi: denuncia all'ufficio della sede principale
+tu_registro	all.3	tariffa.I.8.2	Vaglia cambiari della Banca d'Italia 4 per mille per ogni anno
+tu_registro	all.3	tariffa.I.8.2.nota1	Imposta comprensiva di emissione e quietanza, sulla media delle situazioni decadali del trimestre
+tu_registro	all.3	tariffa.I.8.2.nota2	Rate trimestrali versate entro il secondo mese successivo al trimestre
+tu_registro	all.3	tariffa.I.8.2.nota3	Non soggetti i vaglia emessi per il servizio di tesoreria dello Stato
+tu_registro	all.3	tariffa.I.9.1	Fatture, note, conti, ricevute e quietanze, per ogni esemplare euro 2,00
+tu_registro	all.3	tariffa.I.9.modo2	Quietanze di titoli di spesa dello Stato: in modo virtuale all'emissione
+tu_registro	all.3	tariffa.I.9.modo3	Quietanze degli uffici delle dogane: riscossa dagli uffici
+tu_registro	all.3	tariffa.I.9.1.nota1	Ricevute e quietanze relative a piu' percipienti: per ciascun percipiente
+tu_registro	all.3	tariffa.I.9.1.nota2.a	Non dovuta: a) somma non superiore a euro 77,47, salvo quietanze a saldo
+tu_registro	all.3	tariffa.I.9.1.nota2.b	b) quietanza apposta su documenti gia' assoggettati o esenti
+tu_registro	all.3	tariffa.I.9.1.nota2.c	c) quietanze sulle bollette di vendita di tabacchi, fiammiferi, valori postali, lotterie
+tu_registro	all.3	tariffa.I.9.1.nota3	Esenti le ricevute per spese di condominio
+tu_registro	all.3	tariffa.I.9.2	Estratti di conti, lettere e documenti di addebitamento o accreditamento oltre euro 77,47 euro 2,00
+tu_registro	all.3	tariffa.I.9.2.nota1	Documenti tra enti e imprese e propri dipendenti, ausiliari, intermediari: non soggetti
+tu_registro	all.3	tariffa.I.9.3.a	Estratti conto e rendiconti dei libretti: a) cliente persona fisica euro 34,20
+tu_registro	all.3	tariffa.I.9.3.b	all'articolo 9, comma 3, lettera b), della tariffa ... «euro 100,00» sono sostituite dalle seguenti «euro 118,00»
+tu_registro	all.3	tariffa.I.9.3.nota1	Estratto conto inviato almeno una volta l'anno; rapporto al periodo; persona fisica con giacenza media non superiore a euro 5.000 esente
+tu_registro	all.3	tariffa.I.9.3.nota2	all'articolo 9, comma 3, nota 2, e comma 4 della tariffa ... articolo 76, comma 1, lettera i)
+tu_registro	all.3	tariffa.I.9.4	all'articolo 9, ... comma 4 della tariffa ... articolo 76, comma 1, lettera i)
+tu_registro	all.3	tariffa.I.10.1	Ricevute e documenti commerciali negoziati presso banche: per scaglioni euro 2,00 / 2,58 / 4,65 / 6,80
+tu_registro	all.3	tariffa.I.10.nota1	Non e' dovuta imposta per la quietanza
+tu_registro	all.3	tariffa.I.10.nota2	Documenti relativi a percipienti diversi: con riferimento a ciascuno
+tu_registro	all.3	tariffa.I.11.1.a	Libri e registri: a) repertori, libri dell'articolo 2214 c.c., registri bollati e vidimati: per ogni cento pagine euro 16,00
+tu_registro	all.3	tariffa.I.11.modo2	Registri meccanografici: art. 3 TU versamenti, estremi sull'ultima pagina
+tu_registro	all.3	tariffa.I.11.nota1	Pagina = facciata; tabulati meccanografici: ogni facciata utilizzabile
+tu_registro	all.3	tariffa.I.11.nota2	Libri dell'articolo 2214 tenuti da chi non assolve forfettariamente la tassa di bollatura: maggiorata di euro 16,00
+tu_registro	all.3	tariffa.I.12.1	Notificazioni giudiziarie e avvisi in Gazzetta Ufficiale o foglio annunzi legali, per ogni foglio euro 16,00
+tu_registro	all.3	tariffa.I.13.1	Copia degli atti delle societa' da depositarsi a norma dell'articolo 2435 c.c., per ogni foglio euro 16,00
+tu_registro	all.3	tariffa.I.14.1	Certificati rilasciati e atti stragiudiziali compiuti da organi giurisdizionali euro 16,00
+tu_registro	all.3	tariffa.I.14.nota1	Esenti i certificati dell'autorita' giudiziaria relativi alla materia penale
+tu_registro	all.3	tariffa.I.15.1	Atti e provvedimenti dei procedimenti giurisdizionali civili, amministrativi e arbitrali, per ogni foglio euro 16,00
+tu_registro	all.3	tariffa.I.15.modo2	Atti del giudice e del cancelliere su carta libera; imposta per ogni procedimento nelle misure seguenti
+tu_registro	all.3	tariffa.I.15.modo2.a	a) davanti al giudice di pace euro 46,48
+tu_registro	all.3	tariffa.I.15.modo2.b.1	b) Tribunale: 1) cognizione euro 54,23
+tu_registro	all.3	tariffa.I.15.modo2.b.2	2) esecuzione immobiliare euro 123,95
+tu_registro	all.3	tariffa.I.15.modo2.b.3	3) di altra natura, se il valore supera euro 2.582,28, euro 61,97
+tu_registro	all.3	tariffa.I.15.modo2.c	c) Corte di appello euro 46,48
+tu_registro	all.3	tariffa.I.15.modo2.d	d) Corte di cassazione euro 30,99
+tu_registro	all.3	tariffa.I.15.modo2.e	e) procedimenti speciali euro 30,99
+tu_registro	all.3	tariffa.I.15.modo3	Consiglio di Stato e TAR: per ogni procedimento euro 92,96
+tu_registro	all.3	tariffa.I.15.modo4	Originali di sentenze e verbali di conciliazione: versata con l'imposta di registro
+tu_registro	all.3	tariffa.I.15.modo5	Sentenze, verbali di conciliazione e decreti ingiuntivi del giudice di pace: contrassegno telematico
+tu_registro	all.3	tariffa.I.15.modo6	Procure alle liti e per il concordato preventivo: contrassegno telematico
+tu_registro	all.3	tariffa.I.15.nota1	L'imposta per le procure alle liti comprende quella per la certificazione della firma
+tu_registro	all.3	tariffa.I.15.nota2	Non soggette: copie di difese e memorie innanzi ai giudici di pace, copie per il giudice, atti del pubblico ministero
+tu_registro	all.3	tariffa.I.15.nota3	all'articolo 15 della tariffa, parte I, allegato 3, la nota 3, e' abrogata
+tu_registro	all.3	tariffa.I.15.nota4	La parte che per prima si costituisce e' tenuta al pagamento
+tu_registro	all.3	tariffa.I.15.nota5	La parte applica i contrassegni sulla nota di iscrizione a ruolo
+tu_registro	all.3	tariffa.I.15.nota6	Il cancelliere annulla i contrassegni e allega il foglio al fascicolo
+tu_registro	all.3	tariffa.I.15.2	Ricorsi e atti difensivi telematici alle Corti di giustizia tributaria, per ciascun atto euro 24,00
+tu_registro	all.3	tariffa.I.15.2.nota1	L'imposta e' dovuta in misura forfetaria all'atto della presentazione
+tu_registro	all.3	tariffa.I.15.3	Atti d'intimazione ai testimoni, per ogni foglio euro 16,00
+tu_registro	all.3	tariffa.I.15.3.nota1	Non soggetti gli atti d'intimazione innanzi ai giudici di pace e le copie consegnate ai testimoni
+tu_registro	all.3	tariffa.I.15.4	Provvedimento che rende esecutivo il lodo arbitrale euro 54,00
+tu_registro	all.3	tariffa.I.15.4.nota1	L'imposta va corrisposta all'atto della registrazione del provvedimento
+tu_registro	all.3	tariffa.I.16.1.a	Atti in materia penale: a) cauzioni e costituzioni di parte civile, per ogni foglio euro 16,00
+tu_registro	all.3	tariffa.I.16.1.b	b) sentenze e decreti penali di condanna, sentenze di non doversi procedere per remissione di querela, per ogni foglio euro 16,00
+tu_registro	all.3	tariffa.I.16.nota1	Sentenze di non doversi procedere: imposta a carico del remittente della querela
+tu_registro	all.3	tariffa.I.16.2	Atti e documenti dell'azione civile nel procedimento penale, per ogni foglio euro 16,00
+tu_registro	all.3	tariffa.II.17.1	Conti dei curatori e altri amministratori giudiziari, per ogni foglio euro 16,00
+tu_registro	all.3	tariffa.II.17.nota1	Anche agli atti e documenti uniti a corredo dei conti, se non soggetti a bollo fin dall'origine
+tu_registro	all.3	tariffa.II.18.1	Ricevute per versamento o svincolo di depositi presso pubbliche amministrazioni, per ogni ricevuta euro 16,00
+tu_registro	all.3	tariffa.II.18.2	Ricevute e note di consegna di merci, per ogni documento euro 16,00
+tu_registro	all.3	tariffa.II.19.1	Atti dell'articolo 2 sotto forma di corrispondenza, per ogni foglio o esemplare euro 16,00
+tu_registro	all.3	tariffa.II.19.nota1	Dovuta sin dall'origine se forma scritta a pena di nullita', locazioni, cessioni di aziende
+tu_registro	all.3	tariffa.II.20.1	Documenti di movimento di denaro tra casa madre e filiali o ausiliari, per ogni foglio o esemplare euro 16,00
+tu_registro	all.3	tariffa.II.20.nota1	In caso d'uso a condizione che sia depositato il certificato delle qualifiche
+tu_registro	all.3	tariffa.II.20.nota2	Le qualifiche debbono risultare dall'intestazione degli atti
+tu_registro	all.3	tariffa.II.21.1	Documenti, elenchi, ruoli relativi all'esercizio di mestieri, arti o professioni euro 16,00
+tu_registro	all.3	tariffa.II.22.1	Atti e documenti che accompagnano le merci o ne attestano caratteristiche euro 16,00
+tu_registro	all.3	tariffa.II.23.1	Tipi, disegni, calcoli di ingegneri, architetti, ...; lavori contabili, per ogni foglio o esemplare euro 0,52
+tu_registro	all.3	tariffa.II.24.1.a	Titoli di credito dall'estero: a) cambiali, nella stessa misura delle cambiali emesse nello Stato
+tu_registro	all.3	tariffa.II.24.1.modo2	Cambiali gia' assoggettate a imposta da stati esteri: imposta ridotta alla meta'
+tu_registro	all.3	tariffa.II.24.1.b	b) cambiali e titoli equivalenti L. 227/1977 emessi all'estero 0,1 per mille
+tu_registro	all.3	tariffa.II.25.1	Atti, documenti e registri provenienti dall'estero: nella stessa misura degli atti similari
+tu_registro	all.3	tariffa.II.25.nota1	Imposta commisurata a valore in moneta estera: cambio alla data di presentazione per la registrazione
+tu_registro	all.3	tariffa.II.26.1	Biglietti del lotto e delle lotterie e cartelle delle tombole, per ogni esemplare euro 16,00
+tu_registro	all.3	tariffa.II.27.1.a	Atti e scritti non altrimenti previsti: a) per ogni esemplare euro 16,00
+tu_registro	all.3	tariffa.II.27.1.b	b) per ogni cento pagine del registro o estratto euro 16,00
+tu_registro	all.3	tabella.1.1	Petizioni agli organi legislativi; atti e documenti riguardanti la formazione delle liste 
+tu_registro	all.3	tabella.2.1	Elenchi e ruoli concernenti l'ufficio del giudice popolare, la leva militare e altre prest
+tu_registro	all.3	tabella.3.1	Atti, documenti e provvedimenti dei procedimenti in materia penale, di pubblica sicurezza 
+tu_registro	all.3	tabella.4.1	Estratti e copie di qualsiasi atto e documento richiesti nell'interesse dello Stato dai pu
+tu_registro	all.3	tabella.5.1	Atti e copie del procedimento di accertamento e riscossione di qualsiasi tributo, dichiara
+tu_registro	all.3	tabella.5.2	Verbali, decisioni e relative copie delle Corti di giustizia tributaria nonche' copie dei 
+tu_registro	all.3	tabella.5.3	Repertori, libri, registri ed elenchi prescritti dalle leggi tributarie a esclusione dei r
+tu_registro	all.3	tabella.5.4	Atti e copie relativi al procedimento, anche esecutivo, per la riscossione dei tributi, de
+tu_registro	all.3	tabella.5.5	Istanze di rimborso e di sospensione del pagamento di qualsiasi tributo, nonche' documenti
+tu_registro	all.3	tabella.5.6	Delegazioni di pagamento e atti di delega di cui all' articolo 3 della legge 21 dicembre 1
+tu_registro	all.3	tabella.6.1	Fatture e altri documenti di cui agli articoli 9 e 10 della tariffa, allegato 3 riguardant
+tu_registro	all.3	tabella.6.2	Per i suddetti documenti sui quali non risulta evidenziata l'imposta sul valore aggiunto, 
+tu_registro	all.3	tabella.7.1	Fatture, note, conti, ricevute, quietanze e simili documenti, recanti addebitamenti o accr
+tu_registro	all.3	tabella.8.1	Titoli di debito pubblico, buoni del tesoro, certificati speciali di credito ed altri tito
+tu_registro	all.3	tabella.8.2	Azioni, titoli di quote sociali, obbligazioni ed altri titoli negoziabili emessi in serie,
+tu_registro	all.3	tabella.8.3	Quietanze per il rimborso dei titoli, buoni, azioni e quote di cui ai precedenti commi non
+tu_registro	all.3	tabella.9.1	Copie, estratti, certificati, dichiarazioni e attestazioni di qualsiasi genere rilasciati 
+tu_registro	all.3	tabella.9.2	Domande per il conseguimento di sussidi o per l'ammissione in istituti di beneficenza e re
+tu_registro	all.3	tabella.9.3	Quietanze relative a oblazioni a scopo di beneficenza a condizione che sull'atto risulti t
+tu_registro	all.3	tabella.10.1	Certificati anagrafici richiesti dalle societa' sportive, su disposizione delle rispettive
+tu_registro	all.3	tabella.11.1	Domande di contributi, comunque denominati, destinati a favore di soggetti colpiti da even
+tu_registro	all.3	tabella.12.1	Atti e documenti in materia di assicurazioni sociali obbligatorie e di assegni familiari, 
+tu_registro	all.3	tabella.12.2	Domande, certificati, documenti, ricorsi occorrenti per la liquidazione e il pagamento del
+tu_registro	all.3	tabella.12.3	Domande e relativa documentazione per l'iscrizione nelle liste di collocamento presso i ce
+tu_registro	all.3	tabella.13.1	Certificati concernenti gli accertamenti che le leggi sanitarie demandano agli uffici sani
+tu_registro	all.3	tabella.14.1	Atti e documenti necessari per l'ammissione, frequenza ed esami nella scuola dell'obbligo 
+tu_registro	all.3	tabella.14.2	Domande e documenti per il conseguimento di borse di studio e di presalari e relative quie
+tu_registro	all.3	tabella.14.3	Istanze, dichiarazioni o atti equivalenti relativi alla dispensa, all'esonero o alla frequ
+tu_registro	all.3	tabella.15.1	Atti e provvedimenti del procedimento innanzi alla Corte costituzionale.
+tu_registro	all.3	tabella.15.2.a	in materia di assicurazioni sociali obbligatorie e di assegni familiari;
+tu_registro	all.3	tabella.15.2.b	individuali di lavoro o concernenti rapporti di pubblico impiego;
+tu_registro	all.3	tabella.15.2.c	in materia di pensioni dirette o di riversibilita';
+tu_registro	all.3	tabella.15.3	Atti relativi ai provvedimenti di conciliazione davanti ai centri per l'impiego o previsti
+tu_registro	all.3	tabella.15.4	Atti e documenti relativi all'esecuzione immobiliare nei procedimenti di cui alle lettere 
+tu_registro	all.3	tabella.15.5	Atti e provvedimenti dei procedimenti innanzi al conciliatore, compreso il mandato special
+tu_registro	all.3	tabella.16.1	Atti della procedura della tutela dei minori e degli interdetti, compresi l'inventario, i 
+tu_registro	all.3	tabella.17.1	Contrassegno invalidi, rilasciato ai sensi dell'articolo 381 del regolamento di esecuzione
+tu_registro	all.3	tabella.18.1	Domande per ottenere certificati e altri atti e documenti esenti da imposta di bollo; doma
+tu_registro	all.3	tabella.18.2	Dichiarazioni sostitutive delle certificazioni e dell'atto di notorieta' rese ai sensi deg
+tu_registro	all.3	tabella.19.1	Bollette e altri documenti doganali di ogni specie, certificati di origine.
+tu_registro	all.3	tabella.19.2	Atti, documenti e registri relativi al movimento, a qualsiasi titolo, e alla compravendita
+tu_registro	all.3	tabella.19.3	Fatture emesse in relazione a esportazioni di merci, fatture proforma e copie di fatture c
+tu_registro	all.3	tabella.19.4	Ricevute delle somme affidate da enti e imprese ai propri dipendenti e ausiliari o interme
+tu_registro	all.3	tabella.19.5	Domande di autorizzazione d'importazione ai sensi dell'articolo 135 del Trattato sul funzi
+tu_registro	all.3	tabella.19.6	La disciplina prevista agli effetti dell'imposta di bollo per le fatture e gli altri docum
+tu_registro	all.3	tabella.20.1	Atti e documenti posti in essere da amministrazioni dello Stato, regioni, province, comuni
+tu_registro	all.3	tabella.21.1	Atti che autorita', pubblici funzionari e ministri di culto sono tenuti a trasmettere all'
+tu_registro	all.3	tabella.22.1	Passaporti e documenti equipollenti; carte di identita' e documenti equipollenti.
+tu_registro	all.3	tabella.22.2.a	per gli emigranti, considerati tali ai sensi delle norme sulle emigrazioni, che si recano 
+tu_registro	all.3	tabella.22.2.b	per gli italiani all'estero che fruiscono di rimpatrio consolare o rientrino per prestare 
+tu_registro	all.3	tabella.22.2.c	per i ministri del culto e religiosi che siano missionari;
+tu_registro	all.3	tabella.22.2.d	per gli indigenti.
+tu_registro	all.3	tabella.23.1	Atti costitutivi e modificativi delle societa' di mutuo soccorso, cooperative e loro conso
+tu_registro	all.3	tabella.24.1	Atti relativi ai trasferimenti di terreni destinati alla formazione o all'arrotondamento d
+tu_registro	all.3	tabella.24.2	Domande, certificazioni, attestazioni, documenti, note di trascrizione ipotecaria, e relat
+tu_registro	all.3	tabella.25.1	Domande, atti e relativa documentazione, per la concessione di aiuti comunitari e nazional
+tu_registro	all.3	tabella.26.1	Atti e documenti relativi alla procedura di espropriazione per causa di pubblica utilita' 
+tu_registro	all.3	tabella.27.1	Testamenti in qualunque forma redatti e schede dei testamenti segreti.
+tu_registro	all.3	tabella.28.1	Biglietti e abbonamenti per trasporto di persone nonche' domande e documenti comunque occo
+tu_registro	all.3	tabella.29.1	Contratti di lavoro e d'impiego sia individuali che collettivi, contratti di locazione di 
+tu_registro	all.3	tabella.30.1	Quietanze degli stipendi, pensioni, paghe, assegni, premi, indennita' e competenze di qual
+tu_registro	all.3	tabella.31.1	Conti delle gestioni degli agenti dello Stato, delle regioni, province, comuni e relative 
+tu_registro	all.3	tabella.32.1	Atti, documenti, istanze, contratti, nonche' copie anche se dichiarate conformi, estratti,
+tu_registro	all.3	tabella.33.1	Atti costitutivi, statuti ed ogni altro atto necessario per l'adempimento di obblighi dei 
+tu_registro	all.3	tabella.34.1	Istanze, atti e provvedimenti relativi al riconoscimento in Italia di brevetti per invenzi
+tu_registro	all.3	tabella.35.1	Conti di base riservati alle fasce di clientela socialmente svantaggiate individuate ai se

@@ -1,0 +1,1847 @@
+{
+ "accertamento:1": [
+  "tu_adempimenti:52"
+ ],
+ "accertamento:12-bis": [
+  "tu_adempimenti:61"
+ ],
+ "accertamento:13": [
+  "tu_adempimenti:19"
+ ],
+ "accertamento:14": [
+  "tu_adempimenti:20"
+ ],
+ "accertamento:15": [
+  "tu_adempimenti:21"
+ ],
+ "accertamento:16": [
+  "tu_adempimenti:22"
+ ],
+ "accertamento:18": [
+  "tu_adempimenti:23"
+ ],
+ "accertamento:18-bis": [
+  "tu_adempimenti:24"
+ ],
+ "accertamento:18-ter": [
+  "tu_adempimenti:25"
+ ],
+ "accertamento:19": [
+  "tu_adempimenti:26"
+ ],
+ "accertamento:2": [
+  "tu_adempimenti:53",
+  "tu_versamenti:56"
+ ],
+ "accertamento:20": [
+  "tu_adempimenti:27"
+ ],
+ "accertamento:21": [
+  "tu_adempimenti:28"
+ ],
+ "accertamento:22": [
+  "tu_adempimenti:29"
+ ],
+ "accertamento:23": [
+  "tu_sanzioni:69-septies",
+  "tu_versamenti:33"
+ ],
+ "accertamento:24": [
+  "tu_versamenti:34"
+ ],
+ "accertamento:25": [
+  "tu_versamenti:38"
+ ],
+ "accertamento:25-bis": [
+  "tu_sanzioni:69-octies",
+  "tu_versamenti:39"
+ ],
+ "accertamento:25-quater": [
+  "tu_versamenti:42"
+ ],
+ "accertamento:25-ter": [
+  "tu_sanzioni:36",
+  "tu_versamenti:40"
+ ],
+ "accertamento:26": [
+  "tu_versamenti:48"
+ ],
+ "accertamento:26-bis": [
+  "tu_versamenti:50"
+ ],
+ "accertamento:26-quater": [
+  "tu_versamenti:53"
+ ],
+ "accertamento:26-quinquies": [
+  "tu_versamenti:58"
+ ],
+ "accertamento:26-ter": [
+  "tu_versamenti:51"
+ ],
+ "accertamento:27": [
+  "tu_versamenti:55"
+ ],
+ "accertamento:27-bis": [
+  "tu_versamenti:56"
+ ],
+ "accertamento:27-ter": [
+  "tu_versamenti:57"
+ ],
+ "accertamento:28": [
+  "tu_versamenti:43"
+ ],
+ "accertamento:29": [
+  "tu_versamenti:44"
+ ],
+ "accertamento:3": [
+  "tu_adempimenti:54"
+ ],
+ "accertamento:30": [
+  "tu_versamenti:45"
+ ],
+ "accertamento:31": [
+  "tu_adempimenti:159",
+  "tu_adempimenti:242"
+ ],
+ "accertamento:31-bis": [
+  "tu_adempimenti:173",
+  "tu_adempimenti:174",
+  "tu_adempimenti:175",
+  "tu_adempimenti:176",
+  "tu_adempimenti:177"
+ ],
+ "accertamento:31-quater": [
+  "tu_adempimenti:116"
+ ],
+ "accertamento:31-ter": [
+  "tu_adempimenti:115"
+ ],
+ "accertamento:32": [
+  "tu_adempimenti:159"
+ ],
+ "accertamento:33": [
+  "tu_adempimenti:161"
+ ],
+ "accertamento:36": [
+  "tu_adempimenti:178"
+ ],
+ "accertamento:36-bis": [
+  "tu_adempimenti:243"
+ ],
+ "accertamento:36-ter": [
+  "tu_adempimenti:245"
+ ],
+ "accertamento:37": [
+  "tu_adempimenti:252"
+ ],
+ "accertamento:38": [
+  "tu_adempimenti:253"
+ ],
+ "accertamento:38-bis": [
+  "tu_adempimenti:161",
+  "tu_adempimenti:247"
+ ],
+ "accertamento:39": [
+  "tu_adempimenti:254"
+ ],
+ "accertamento:4": [
+  "tu_adempimenti:55"
+ ],
+ "accertamento:40": [
+  "tu_adempimenti:256"
+ ],
+ "accertamento:40-bis": [
+  "tu_adempimenti:257"
+ ],
+ "accertamento:41": [
+  "tu_adempimenti:258"
+ ],
+ "accertamento:41-bis": [
+  "tu_adempimenti:259"
+ ],
+ "accertamento:41-ter": [
+  "tu_adempimenti:261"
+ ],
+ "accertamento:42": [
+  "tu_adempimenti:262"
+ ],
+ "accertamento:43": [
+  "tu_adempimenti:293"
+ ],
+ "accertamento:44": [
+  "tu_adempimenti:263"
+ ],
+ "accertamento:5": [
+  "tu_adempimenti:56"
+ ],
+ "accertamento:51": [
+  "tu_adempimenti:159"
+ ],
+ "accertamento:58": [
+  "tu_adempimenti:264"
+ ],
+ "accertamento:59": [
+  "tu_adempimenti:265"
+ ],
+ "accertamento:6": [
+  "tu_adempimenti:57"
+ ],
+ "accertamento:60": [
+  "tu_adempimenti:266"
+ ],
+ "accertamento:60-bis": [
+  "tu_adempimenti:267"
+ ],
+ "accertamento:60-ter": [
+  "tu_adempimenti:268"
+ ],
+ "accertamento:62": [
+  "tu_adempimenti:269"
+ ],
+ "accertamento:63": [
+  "tu_adempimenti:270"
+ ],
+ "accertamento:64": [
+  "tu_versamenti:2"
+ ],
+ "accertamento:65": [
+  "tu_adempimenti:271"
+ ],
+ "accertamento:66": [
+  "tu_adempimenti:272"
+ ],
+ "accertamento:67": [
+  "tu_adempimenti:273"
+ ],
+ "accertamento:68": [
+  "tu_adempimenti:296"
+ ],
+ "accertamento:69": [
+  "tu_adempimenti:274"
+ ],
+ "accertamento:70": [
+  "tu_adempimenti:297"
+ ],
+ "contenzioso_546:1": [
+  "tu_giustizia_trib:45"
+ ],
+ "contenzioso_546:10": [
+  "tu_giustizia_trib:55"
+ ],
+ "contenzioso_546:11": [
+  "tu_giustizia_trib:56"
+ ],
+ "contenzioso_546:12": [
+  "tu_giustizia_trib:57"
+ ],
+ "contenzioso_546:14": [
+  "tu_giustizia_trib:58"
+ ],
+ "contenzioso_546:15": [
+  "tu_giustizia_trib:59"
+ ],
+ "contenzioso_546:16": [
+  "tu_giustizia_trib:60"
+ ],
+ "contenzioso_546:16-bis": [
+  "tu_giustizia_trib:61"
+ ],
+ "contenzioso_546:17": [
+  "tu_giustizia_trib:62"
+ ],
+ "contenzioso_546:17-ter": [
+  "tu_giustizia_trib:63"
+ ],
+ "contenzioso_546:18": [
+  "tu_giustizia_trib:64"
+ ],
+ "contenzioso_546:19": [
+  "tu_giustizia_trib:65"
+ ],
+ "contenzioso_546:2": [
+  "tu_giustizia_trib:46"
+ ],
+ "contenzioso_546:20": [
+  "tu_giustizia_trib:66"
+ ],
+ "contenzioso_546:21": [
+  "tu_giustizia_trib:67"
+ ],
+ "contenzioso_546:22": [
+  "tu_giustizia_trib:68"
+ ],
+ "contenzioso_546:23": [
+  "tu_giustizia_trib:69"
+ ],
+ "contenzioso_546:24": [
+  "tu_giustizia_trib:70"
+ ],
+ "contenzioso_546:25": [
+  "tu_giustizia_trib:71"
+ ],
+ "contenzioso_546:25-bis": [
+  "tu_giustizia_trib:72"
+ ],
+ "contenzioso_546:26": [
+  "tu_giustizia_trib:73"
+ ],
+ "contenzioso_546:27": [
+  "tu_giustizia_trib:75"
+ ],
+ "contenzioso_546:28": [
+  "tu_giustizia_trib:76"
+ ],
+ "contenzioso_546:29": [
+  "tu_giustizia_trib:77"
+ ],
+ "contenzioso_546:3": [
+  "tu_giustizia_trib:47"
+ ],
+ "contenzioso_546:30": [
+  "tu_giustizia_trib:78"
+ ],
+ "contenzioso_546:31": [
+  "tu_giustizia_trib:79"
+ ],
+ "contenzioso_546:32": [
+  "tu_giustizia_trib:80"
+ ],
+ "contenzioso_546:33": [
+  "tu_giustizia_trib:81"
+ ],
+ "contenzioso_546:34": [
+  "tu_giustizia_trib:82"
+ ],
+ "contenzioso_546:34-bis": [
+  "tu_giustizia_trib:83"
+ ],
+ "contenzioso_546:35": [
+  "tu_giustizia_trib:84"
+ ],
+ "contenzioso_546:36": [
+  "tu_giustizia_trib:85"
+ ],
+ "contenzioso_546:37": [
+  "tu_giustizia_trib:86"
+ ],
+ "contenzioso_546:38": [
+  "tu_giustizia_trib:87"
+ ],
+ "contenzioso_546:39": [
+  "tu_giustizia_trib:88"
+ ],
+ "contenzioso_546:4": [
+  "tu_giustizia_trib:48"
+ ],
+ "contenzioso_546:4-bis": [
+  "tu_giustizia_trib:49"
+ ],
+ "contenzioso_546:40": [
+  "tu_giustizia_trib:89"
+ ],
+ "contenzioso_546:41": [
+  "tu_giustizia_trib:90"
+ ],
+ "contenzioso_546:42": [
+  "tu_giustizia_trib:91"
+ ],
+ "contenzioso_546:43": [
+  "tu_giustizia_trib:92"
+ ],
+ "contenzioso_546:44": [
+  "tu_giustizia_trib:93"
+ ],
+ "contenzioso_546:45": [
+  "tu_giustizia_trib:94"
+ ],
+ "contenzioso_546:46": [
+  "tu_giustizia_trib:95"
+ ],
+ "contenzioso_546:47": [
+  "tu_giustizia_trib:96"
+ ],
+ "contenzioso_546:47-bis": [
+  "tu_giustizia_trib:97"
+ ],
+ "contenzioso_546:47-ter": [
+  "tu_giustizia_trib:98"
+ ],
+ "contenzioso_546:48": [
+  "tu_giustizia_trib:99"
+ ],
+ "contenzioso_546:48-bis": [
+  "tu_giustizia_trib:100",
+  "tu_giustizia_trib:101"
+ ],
+ "contenzioso_546:48-ter": [
+  "tu_giustizia_trib:102"
+ ],
+ "contenzioso_546:49": [
+  "tu_giustizia_trib:103"
+ ],
+ "contenzioso_546:5": [
+  "tu_giustizia_trib:50"
+ ],
+ "contenzioso_546:50": [
+  "tu_giustizia_trib:104"
+ ],
+ "contenzioso_546:51": [
+  "tu_giustizia_trib:105"
+ ],
+ "contenzioso_546:52": [
+  "tu_giustizia_trib:106"
+ ],
+ "contenzioso_546:53": [
+  "tu_giustizia_trib:107"
+ ],
+ "contenzioso_546:54": [
+  "tu_giustizia_trib:108"
+ ],
+ "contenzioso_546:55": [
+  "tu_giustizia_trib:109"
+ ],
+ "contenzioso_546:56": [
+  "tu_giustizia_trib:110"
+ ],
+ "contenzioso_546:57": [
+  "tu_giustizia_trib:111"
+ ],
+ "contenzioso_546:58": [
+  "tu_giustizia_trib:112"
+ ],
+ "contenzioso_546:59": [
+  "tu_giustizia_trib:113"
+ ],
+ "contenzioso_546:6": [
+  "tu_giustizia_trib:51"
+ ],
+ "contenzioso_546:60": [
+  "tu_giustizia_trib:114"
+ ],
+ "contenzioso_546:61": [
+  "tu_giustizia_trib:115"
+ ],
+ "contenzioso_546:62": [
+  "tu_giustizia_trib:116"
+ ],
+ "contenzioso_546:62-bis": [
+  "tu_giustizia_trib:117"
+ ],
+ "contenzioso_546:63": [
+  "tu_giustizia_trib:118"
+ ],
+ "contenzioso_546:64": [
+  "tu_giustizia_trib:120"
+ ],
+ "contenzioso_546:65": [
+  "tu_giustizia_trib:121"
+ ],
+ "contenzioso_546:66": [
+  "tu_giustizia_trib:122"
+ ],
+ "contenzioso_546:67": [
+  "tu_giustizia_trib:123"
+ ],
+ "contenzioso_546:67-bis": [
+  "tu_giustizia_trib:125"
+ ],
+ "contenzioso_546:68": [
+  "tu_giustizia_trib:126"
+ ],
+ "contenzioso_546:69": [
+  "tu_giustizia_trib:127"
+ ],
+ "contenzioso_546:7": [
+  "tu_giustizia_trib:52"
+ ],
+ "contenzioso_546:70": [
+  "tu_giustizia_trib:128"
+ ],
+ "contenzioso_546:79": [
+  "tu_giustizia_trib:129"
+ ],
+ "contenzioso_546:8": [
+  "tu_giustizia_trib:53"
+ ],
+ "contenzioso_546:9": [
+  "tu_giustizia_trib:54"
+ ],
+ "iva:1": [
+  "tu_iva:1"
+ ],
+ "iva:10": [
+  "tu_iva:37"
+ ],
+ "iva:11": [
+  "tu_iva:30"
+ ],
+ "iva:12": [
+  "tu_iva:31"
+ ],
+ "iva:13": [
+  "tu_iva:27"
+ ],
+ "iva:14": [
+  "tu_iva:28"
+ ],
+ "iva:15": [
+  "tu_iva:29"
+ ],
+ "iva:16": [
+  "tu_iva:34"
+ ],
+ "iva:17": [
+  "tu_iva:64"
+ ],
+ "iva:17-ter": [
+  "tu_iva:65"
+ ],
+ "iva:18": [
+  "tu_iva:55"
+ ],
+ "iva:19": [
+  "tu_iva:56",
+  "tu_iva:58",
+  "tu_iva:59"
+ ],
+ "iva:19-bis": [
+  "tu_iva:57"
+ ],
+ "iva:19-ter": [
+  "tu_iva:60"
+ ],
+ "iva:2": [
+  "tu_iva:5"
+ ],
+ "iva:2-bis": [
+  "tu_iva:7"
+ ],
+ "iva:20": [
+  "tu_iva:62"
+ ],
+ "iva:21": [
+  "tu_iva:72"
+ ],
+ "iva:21-bis": [
+  "tu_iva:73"
+ ],
+ "iva:22": [
+  "tu_iva:81"
+ ],
+ "iva:23": [
+  "tu_iva:86"
+ ],
+ "iva:24": [
+  "tu_iva:87"
+ ],
+ "iva:25": [
+  "tu_iva:88"
+ ],
+ "iva:26": [
+  "tu_iva:92"
+ ],
+ "iva:27": [
+  "tu_iva:109"
+ ],
+ "iva:3": [
+  "tu_iva:10"
+ ],
+ "iva:30": [
+  "tu_iva:114"
+ ],
+ "iva:30-bis": [
+  "tu_iva:112"
+ ],
+ "iva:30-ter": [
+  "tu_iva:115"
+ ],
+ "iva:32": [
+  "tu_iva:93"
+ ],
+ "iva:34": [
+  "tu_iva:133"
+ ],
+ "iva:34-bis": [
+  "tu_iva:135"
+ ],
+ "iva:34-ter": [
+  "tu_iva:136"
+ ],
+ "iva:35": [
+  "tu_iva:68"
+ ],
+ "iva:35-bis": [
+  "tu_iva:69"
+ ],
+ "iva:35-quater": [
+  "tu_iva:71"
+ ],
+ "iva:35-ter": [
+  "tu_iva:70"
+ ],
+ "iva:36": [
+  "tu_iva:63"
+ ],
+ "iva:36-bis": [
+  "tu_iva:94"
+ ],
+ "iva:38": [
+  "tu_iva:117",
+  "tu_iva:118",
+  "tu_iva:119"
+ ],
+ "iva:38-bis": [
+  "tu_iva:116",
+  "tu_sanzioni:30"
+ ],
+ "iva:38-quater": [
+  "tu_iva:51"
+ ],
+ "iva:38-ter": [
+  "tu_iva:120"
+ ],
+ "iva:39": [
+  "tu_iva:95"
+ ],
+ "iva:4": [
+  "tu_iva:3"
+ ],
+ "iva:40": [
+  "tu_adempimenti:275"
+ ],
+ "iva:40-bis": [
+  "tu_iva:102"
+ ],
+ "iva:40-quater": [
+  "tu_iva:104"
+ ],
+ "iva:40-quinquies": [
+  "tu_iva:105"
+ ],
+ "iva:40-sexies": [
+  "tu_iva:106"
+ ],
+ "iva:40-ter": [
+  "tu_iva:103"
+ ],
+ "iva:5": [
+  "tu_iva:4"
+ ],
+ "iva:52": [
+  "tu_adempimenti:161"
+ ],
+ "iva:54": [
+  "tu_adempimenti:283"
+ ],
+ "iva:54-bis": [
+  "tu_adempimenti:276",
+  "tu_adempimenti:277"
+ ],
+ "iva:54-quater": [
+  "tu_adempimenti:279"
+ ],
+ "iva:54-quinquies": [
+  "tu_adempimenti:284"
+ ],
+ "iva:54-ter": [
+  "tu_adempimenti:278"
+ ],
+ "iva:55": [
+  "tu_adempimenti:285"
+ ],
+ "iva:56": [
+  "tu_adempimenti:286"
+ ],
+ "iva:57": [
+  "tu_adempimenti:293"
+ ],
+ "iva:6": [
+  "tu_iva:24"
+ ],
+ "iva:6-bis": [
+  "tu_iva:12"
+ ],
+ "iva:6-quater": [
+  "tu_iva:14"
+ ],
+ "iva:6-ter": [
+  "tu_iva:13"
+ ],
+ "iva:60": [
+  "tu_adempimenti:287"
+ ],
+ "iva:60-bis": [
+  "tu_adempimenti:288"
+ ],
+ "iva:62": [
+  "tu_iva:113"
+ ],
+ "iva:63": [
+  "tu_adempimenti:161"
+ ],
+ "iva:64": [
+  "tu_adempimenti:289"
+ ],
+ "iva:65": [
+  "tu_adempimenti:290"
+ ],
+ "iva:66": [
+  "tu_adempimenti:296"
+ ],
+ "iva:66-bis": [
+  "tu_adempimenti:291"
+ ],
+ "iva:67": [
+  "tu_iva:11"
+ ],
+ "iva:68": [
+  "tu_iva:44"
+ ],
+ "iva:69": [
+  "tu_iva:33"
+ ],
+ "iva:7": [
+  "tu_iva:2"
+ ],
+ "iva:7-bis": [
+  "tu_iva:15"
+ ],
+ "iva:7-octies": [
+  "tu_iva:23"
+ ],
+ "iva:7-quater": [
+  "tu_iva:18"
+ ],
+ "iva:7-quinquies": [
+  "tu_iva:19"
+ ],
+ "iva:7-septies": [
+  "tu_iva:22"
+ ],
+ "iva:7-sexies": [
+  "tu_iva:20"
+ ],
+ "iva:7-ter": [
+  "tu_iva:17"
+ ],
+ "iva:70": [
+  "tu_iva:67",
+  "tu_iva:130",
+  "tu_iva:131",
+  "tu_iva:156",
+  "tu_iva:158",
+  "tu_iva:159",
+  "tu_iva:160",
+  "tu_iva:161",
+  "tu_iva:162",
+  "tu_iva:163",
+  "tu_iva:164",
+  "tu_iva:165",
+  "tu_iva:166",
+  "tu_iva:167"
+ ],
+ "iva:70-bis": [
+  "tu_iva:121"
+ ],
+ "iva:70-decies": [
+  "tu_iva:129"
+ ],
+ "iva:70-novies": [
+  "tu_iva:128"
+ ],
+ "iva:70-octies": [
+  "tu_iva:127"
+ ],
+ "iva:70-quater": [
+  "tu_iva:123"
+ ],
+ "iva:70-quinquies": [
+  "tu_iva:124"
+ ],
+ "iva:70-septies": [
+  "tu_iva:126"
+ ],
+ "iva:70-sexies": [
+  "tu_iva:125"
+ ],
+ "iva:70-ter": [
+  "tu_iva:122"
+ ],
+ "iva:71": [
+  "tu_iva:50"
+ ],
+ "iva:72": [
+  "tu_iva:52"
+ ],
+ "iva:73": [
+  "tu_iva:91"
+ ],
+ "iva:73-bis": [
+  "tu_iva:155"
+ ],
+ "iva:74": [
+  "tu_iva:139"
+ ],
+ "iva:74-bis": [
+  "tu_iva:140"
+ ],
+ "iva:74-octies": [
+  "tu_iva:153"
+ ],
+ "iva:74-quater": [
+  "tu_iva:142"
+ ],
+ "iva:74-quinquies": [
+  "tu_iva:149"
+ ],
+ "iva:74-septies": [
+  "tu_iva:152"
+ ],
+ "iva:74-sexies": [
+  "tu_iva:150",
+  "tu_iva:151"
+ ],
+ "iva:74-ter": [
+  "tu_iva:141"
+ ],
+ "iva:75": [
+  "tu_adempimenti:297"
+ ],
+ "iva:76": [
+  "tu_iva:168"
+ ],
+ "iva:8": [
+  "tu_iva:45"
+ ],
+ "iva:8-bis": [
+  "tu_iva:48"
+ ],
+ "iva:9": [
+  "tu_iva:49"
+ ],
+ "riscossione:1": [
+  "tu_versamenti:89"
+ ],
+ "riscossione:10": [
+  "tu_versamenti:89"
+ ],
+ "riscossione:11": [
+  "tu_versamenti:90"
+ ],
+ "riscossione:12": [
+  "tu_versamenti:91"
+ ],
+ "riscossione:12-bis": [
+  "tu_versamenti:123"
+ ],
+ "riscossione:14": [
+  "tu_versamenti:93"
+ ],
+ "riscossione:15": [
+  "tu_versamenti:94"
+ ],
+ "riscossione:15-bis": [
+  "tu_versamenti:95"
+ ],
+ "riscossione:15-ter": [
+  "tu_versamenti:96"
+ ],
+ "riscossione:19": [
+  "tu_versamenti:105"
+ ],
+ "riscossione:19-bis": [
+  "tu_versamenti:119"
+ ],
+ "riscossione:2": [
+  "tu_versamenti:31"
+ ],
+ "riscossione:20": [
+  "tu_versamenti:97"
+ ],
+ "riscossione:21": [
+  "tu_versamenti:98"
+ ],
+ "riscossione:22": [
+  "tu_versamenti:99"
+ ],
+ "riscossione:24": [
+  "tu_versamenti:100",
+  "tu_versamenti:110"
+ ],
+ "riscossione:25": [
+  "tu_versamenti:101"
+ ],
+ "riscossione:25-bis": [
+  "tu_versamenti:106"
+ ],
+ "riscossione:26": [
+  "tu_versamenti:102"
+ ],
+ "riscossione:26-bis": [
+  "tu_versamenti:103"
+ ],
+ "riscossione:28": [
+  "tu_versamenti:104"
+ ],
+ "riscossione:28-bis": [
+  "tu_versamenti:107"
+ ],
+ "riscossione:28-quater": [
+  "tu_versamenti:109"
+ ],
+ "riscossione:28-quinquies": [
+  "tu_versamenti:16"
+ ],
+ "riscossione:28-sexies": [
+  "tu_versamenti:17"
+ ],
+ "riscossione:28-ter": [
+  "tu_versamenti:108"
+ ],
+ "riscossione:29": [
+  "tu_versamenti:110"
+ ],
+ "riscossione:30": [
+  "tu_versamenti:111"
+ ],
+ "riscossione:31": [
+  "tu_versamenti:112"
+ ],
+ "riscossione:32": [
+  "tu_versamenti:113"
+ ],
+ "riscossione:33": [
+  "tu_versamenti:114",
+  "tu_versamenti:188"
+ ],
+ "riscossione:34": [
+  "tu_versamenti:115",
+  "tu_versamenti:188"
+ ],
+ "riscossione:35": [
+  "tu_versamenti:116"
+ ],
+ "riscossione:36": [
+  "tu_versamenti:117"
+ ],
+ "riscossione:37": [
+  "tu_versamenti:75"
+ ],
+ "riscossione:38": [
+  "tu_versamenti:76"
+ ],
+ "riscossione:39": [
+  "tu_versamenti:118"
+ ],
+ "riscossione:41": [
+  "tu_versamenti:77"
+ ],
+ "riscossione:42": [
+  "tu_versamenti:79"
+ ],
+ "riscossione:42-bis": [
+  "tu_versamenti:80"
+ ],
+ "riscossione:43": [
+  "tu_versamenti:82"
+ ],
+ "riscossione:43-bis": [
+  "tu_versamenti:85"
+ ],
+ "riscossione:43-ter": [
+  "tu_sanzioni:33",
+  "tu_versamenti:86"
+ ],
+ "riscossione:44": [
+  "tu_versamenti:83"
+ ],
+ "riscossione:44-bis": [
+  "tu_versamenti:84"
+ ],
+ "riscossione:45": [
+  "tu_versamenti:140"
+ ],
+ "riscossione:47": [
+  "tu_versamenti:141"
+ ],
+ "riscossione:47-bis": [
+  "tu_versamenti:142"
+ ],
+ "riscossione:48": [
+  "tu_versamenti:143"
+ ],
+ "riscossione:48-bis": [
+  "tu_versamenti:144"
+ ],
+ "riscossione:49": [
+  "tu_versamenti:145"
+ ],
+ "riscossione:50": [
+  "tu_versamenti:146"
+ ],
+ "riscossione:51": [
+  "tu_versamenti:148"
+ ],
+ "riscossione:52": [
+  "tu_versamenti:149"
+ ],
+ "riscossione:53": [
+  "tu_versamenti:150"
+ ],
+ "riscossione:54": [
+  "tu_versamenti:151"
+ ],
+ "riscossione:55": [
+  "tu_versamenti:152"
+ ],
+ "riscossione:56": [
+  "tu_versamenti:153"
+ ],
+ "riscossione:57": [
+  "tu_versamenti:154"
+ ],
+ "riscossione:58": [
+  "tu_versamenti:155"
+ ],
+ "riscossione:59": [
+  "tu_versamenti:156"
+ ],
+ "riscossione:6": [
+  "tu_versamenti:24"
+ ],
+ "riscossione:60": [
+  "tu_versamenti:157"
+ ],
+ "riscossione:61": [
+  "tu_versamenti:158"
+ ],
+ "riscossione:62": [
+  "tu_versamenti:159"
+ ],
+ "riscossione:63": [
+  "tu_versamenti:160"
+ ],
+ "riscossione:64": [
+  "tu_versamenti:161"
+ ],
+ "riscossione:65": [
+  "tu_versamenti:162"
+ ],
+ "riscossione:66": [
+  "tu_versamenti:142",
+  "tu_versamenti:163"
+ ],
+ "riscossione:67": [
+  "tu_versamenti:164"
+ ],
+ "riscossione:68": [
+  "tu_versamenti:165"
+ ],
+ "riscossione:69": [
+  "tu_versamenti:166"
+ ],
+ "riscossione:70": [
+  "tu_versamenti:167"
+ ],
+ "riscossione:71": [
+  "tu_versamenti:168"
+ ],
+ "riscossione:72": [
+  "tu_versamenti:169"
+ ],
+ "riscossione:72-bis": [
+  "tu_versamenti:170"
+ ],
+ "riscossione:72-ter": [
+  "tu_versamenti:171"
+ ],
+ "riscossione:73": [
+  "tu_versamenti:172"
+ ],
+ "riscossione:74": [
+  "tu_versamenti:173"
+ ],
+ "riscossione:75": [
+  "tu_versamenti:174"
+ ],
+ "riscossione:75-bis": [
+  "tu_sanzioni:69-undecies",
+  "tu_versamenti:175"
+ ],
+ "riscossione:75-ter": [
+  "tu_versamenti:176"
+ ],
+ "riscossione:76": [
+  "tu_versamenti:177"
+ ],
+ "riscossione:77": [
+  "tu_versamenti:178"
+ ],
+ "riscossione:78": [
+  "tu_versamenti:179"
+ ],
+ "riscossione:79": [
+  "tu_versamenti:180"
+ ],
+ "riscossione:8": [
+  "tu_versamenti:32"
+ ],
+ "riscossione:80": [
+  "tu_versamenti:181"
+ ],
+ "riscossione:81": [
+  "tu_versamenti:182"
+ ],
+ "riscossione:82": [
+  "tu_versamenti:183"
+ ],
+ "riscossione:83": [
+  "tu_versamenti:184"
+ ],
+ "riscossione:84": [
+  "tu_versamenti:185"
+ ],
+ "riscossione:85": [
+  "tu_versamenti:186"
+ ],
+ "riscossione:86": [
+  "tu_versamenti:187"
+ ],
+ "riscossione:87": [
+  "tu_versamenti:188"
+ ],
+ "riscossione:88": [
+  "tu_versamenti:189"
+ ],
+ "riscossione:89": [
+  "tu_versamenti:190"
+ ],
+ "riscossione:9": [
+  "tu_versamenti:32"
+ ],
+ "riscossione:90": [
+  "tu_versamenti:191"
+ ],
+ "sanzioni_471:1": [
+  "tu_sanzioni:27"
+ ],
+ "sanzioni_471:10": [
+  "tu_sanzioni:35"
+ ],
+ "sanzioni_471:11": [
+  "tu_sanzioni:36"
+ ],
+ "sanzioni_471:12": [
+  "tu_sanzioni:37"
+ ],
+ "sanzioni_471:13": [
+  "tu_sanzioni:38"
+ ],
+ "sanzioni_471:14": [
+  "tu_sanzioni:39"
+ ],
+ "sanzioni_471:15": [
+  "tu_sanzioni:40"
+ ],
+ "sanzioni_471:2": [
+  "tu_sanzioni:28"
+ ],
+ "sanzioni_471:3": [
+  "tu_sanzioni:29"
+ ],
+ "sanzioni_471:5": [
+  "tu_sanzioni:30"
+ ],
+ "sanzioni_471:6": [
+  "tu_sanzioni:31"
+ ],
+ "sanzioni_471:7": [
+  "tu_sanzioni:32"
+ ],
+ "sanzioni_471:8": [
+  "tu_sanzioni:33"
+ ],
+ "sanzioni_471:9": [
+  "tu_sanzioni:34"
+ ],
+ "sanzioni_472:10": [
+  "tu_sanzioni:11"
+ ],
+ "sanzioni_472:11": [
+  "tu_sanzioni:12"
+ ],
+ "sanzioni_472:12": [
+  "tu_sanzioni:13"
+ ],
+ "sanzioni_472:13": [
+  "tu_sanzioni:14"
+ ],
+ "sanzioni_472:13-bis": [
+  "tu_sanzioni:15"
+ ],
+ "sanzioni_472:14": [
+  "tu_sanzioni:16"
+ ],
+ "sanzioni_472:15": [
+  "tu_sanzioni:17"
+ ],
+ "sanzioni_472:16": [
+  "tu_sanzioni:18"
+ ],
+ "sanzioni_472:16-bis": [
+  "tu_sanzioni:19"
+ ],
+ "sanzioni_472:17": [
+  "tu_sanzioni:20"
+ ],
+ "sanzioni_472:17-bis": [
+  "tu_sanzioni:20"
+ ],
+ "sanzioni_472:18": [
+  "tu_sanzioni:21"
+ ],
+ "sanzioni_472:2": [
+  "tu_sanzioni:1",
+  "tu_sanzioni:10"
+ ],
+ "sanzioni_472:20": [
+  "tu_sanzioni:22"
+ ],
+ "sanzioni_472:21": [
+  "tu_sanzioni:23"
+ ],
+ "sanzioni_472:22": [
+  "tu_giustizia_trib:74"
+ ],
+ "sanzioni_472:23": [
+  "tu_sanzioni:24"
+ ],
+ "sanzioni_472:24": [
+  "tu_sanzioni:25"
+ ],
+ "sanzioni_472:26": [
+  "tu_sanzioni:26"
+ ],
+ "sanzioni_472:3": [
+  "tu_sanzioni:2"
+ ],
+ "sanzioni_472:4": [
+  "tu_sanzioni:3"
+ ],
+ "sanzioni_472:5": [
+  "tu_sanzioni:4"
+ ],
+ "sanzioni_472:6": [
+  "tu_sanzioni:5"
+ ],
+ "sanzioni_472:7": [
+  "tu_sanzioni:7"
+ ],
+ "sanzioni_472:8": [
+  "tu_sanzioni:8"
+ ],
+ "sanzioni_472:9": [
+  "tu_sanzioni:9"
+ ],
+ "tuir:1": [
+  "tu_imposte_redditi:1"
+ ],
+ "tuir:10": [
+  "tu_imposte_redditi:10"
+ ],
+ "tuir:100": [
+  "tu_imposte_redditi:109"
+ ],
+ "tuir:101": [
+  "tu_imposte_redditi:110"
+ ],
+ "tuir:102": [
+  "tu_imposte_redditi:111"
+ ],
+ "tuir:102-bis": [
+  "tu_imposte_redditi:111"
+ ],
+ "tuir:103": [
+  "tu_imposte_redditi:112"
+ ],
+ "tuir:104": [
+  "tu_imposte_redditi:113"
+ ],
+ "tuir:105": [
+  "tu_imposte_redditi:114"
+ ],
+ "tuir:106": [
+  "tu_imposte_redditi:115"
+ ],
+ "tuir:107": [
+  "tu_imposte_redditi:116"
+ ],
+ "tuir:108": [
+  "tu_imposte_redditi:117"
+ ],
+ "tuir:109": [
+  "tu_imposte_redditi:118"
+ ],
+ "tuir:11": [
+  "tu_imposte_redditi:11"
+ ],
+ "tuir:110": [
+  "tu_imposte_redditi:119"
+ ],
+ "tuir:111": [
+  "tu_imposte_redditi:120"
+ ],
+ "tuir:112": [
+  "tu_imposte_redditi:121"
+ ],
+ "tuir:113": [
+  "tu_imposte_redditi:122"
+ ],
+ "tuir:114": [
+  "tu_imposte_redditi:123"
+ ],
+ "tuir:115": [
+  "tu_imposte_redditi:124"
+ ],
+ "tuir:116": [
+  "tu_imposte_redditi:125"
+ ],
+ "tuir:117": [
+  "tu_imposte_redditi:126"
+ ],
+ "tuir:118": [
+  "tu_imposte_redditi:127"
+ ],
+ "tuir:119": [
+  "tu_imposte_redditi:128"
+ ],
+ "tuir:12": [
+  "tu_imposte_redditi:12"
+ ],
+ "tuir:120": [
+  "tu_imposte_redditi:129"
+ ],
+ "tuir:121": [
+  "tu_imposte_redditi:130"
+ ],
+ "tuir:122": [
+  "tu_imposte_redditi:131"
+ ],
+ "tuir:124": [
+  "tu_imposte_redditi:132"
+ ],
+ "tuir:125": [
+  "tu_imposte_redditi:133"
+ ],
+ "tuir:126": [
+  "tu_imposte_redditi:134"
+ ],
+ "tuir:127": [
+  "tu_imposte_redditi:135"
+ ],
+ "tuir:129": [
+  "tu_imposte_redditi:136"
+ ],
+ "tuir:13": [
+  "tu_imposte_redditi:13"
+ ],
+ "tuir:130": [
+  "tu_imposte_redditi:137"
+ ],
+ "tuir:131": [
+  "tu_imposte_redditi:138"
+ ],
+ "tuir:132": [
+  "tu_imposte_redditi:139"
+ ],
+ "tuir:133": [
+  "tu_imposte_redditi:140"
+ ],
+ "tuir:134": [
+  "tu_imposte_redditi:141"
+ ],
+ "tuir:136": [
+  "tu_imposte_redditi:142"
+ ],
+ "tuir:137": [
+  "tu_imposte_redditi:143"
+ ],
+ "tuir:138": [
+  "tu_imposte_redditi:144"
+ ],
+ "tuir:139": [
+  "tu_imposte_redditi:145"
+ ],
+ "tuir:139-bis": [
+  "tu_imposte_redditi:146"
+ ],
+ "tuir:140": [
+  "tu_imposte_redditi:147"
+ ],
+ "tuir:142": [
+  "tu_imposte_redditi:148"
+ ],
+ "tuir:143": [
+  "tu_imposte_redditi:151"
+ ],
+ "tuir:144": [
+  "tu_imposte_redditi:152"
+ ],
+ "tuir:145": [
+  "tu_imposte_redditi:154"
+ ],
+ "tuir:146": [
+  "tu_imposte_redditi:155"
+ ],
+ "tuir:147": [
+  "tu_imposte_redditi:156"
+ ],
+ "tuir:148": [
+  "tu_imposte_redditi:157"
+ ],
+ "tuir:149": [
+  "tu_imposte_redditi:158"
+ ],
+ "tuir:15": [
+  "tu_imposte_redditi:14"
+ ],
+ "tuir:151": [
+  "tu_imposte_redditi:149"
+ ],
+ "tuir:152": [
+  "tu_imposte_redditi:150"
+ ],
+ "tuir:153": [
+  "tu_imposte_redditi:159"
+ ],
+ "tuir:155": [
+  "tu_imposte_redditi:290"
+ ],
+ "tuir:156": [
+  "tu_imposte_redditi:291"
+ ],
+ "tuir:157": [
+  "tu_imposte_redditi:292"
+ ],
+ "tuir:157-bis": [
+  "tu_imposte_redditi:293"
+ ],
+ "tuir:158": [
+  "tu_imposte_redditi:294"
+ ],
+ "tuir:159": [
+  "tu_imposte_redditi:295"
+ ],
+ "tuir:16": [
+  "tu_imposte_redditi:16"
+ ],
+ "tuir:16-bis": [
+  "tu_imposte_redditi:17"
+ ],
+ "tuir:16-ter": [
+  "tu_imposte_redditi:18"
+ ],
+ "tuir:160": [
+  "tu_imposte_redditi:296"
+ ],
+ "tuir:161": [
+  "tu_imposte_redditi:297"
+ ],
+ "tuir:162": [
+  "tu_imposte_redditi:183"
+ ],
+ "tuir:162-bis": [
+  "tu_imposte_redditi:161"
+ ],
+ "tuir:163": [
+  "tu_imposte_redditi:160"
+ ],
+ "tuir:164": [
+  "tu_imposte_redditi:168"
+ ],
+ "tuir:165": [
+  "tu_imposte_redditi:185"
+ ],
+ "tuir:166": [
+  "tu_imposte_redditi:193"
+ ],
+ "tuir:166-bis": [
+  "tu_imposte_redditi:192",
+  "tu_sanzioni:33"
+ ],
+ "tuir:167": [
+  "tu_imposte_redditi:186"
+ ],
+ "tuir:168-ter": [
+  "tu_imposte_redditi:184"
+ ],
+ "tuir:169": [
+  "tu_imposte_redditi:187"
+ ],
+ "tuir:17": [
+  "tu_imposte_redditi:19"
+ ],
+ "tuir:170": [
+  "tu_imposte_redditi:170"
+ ],
+ "tuir:171": [
+  "tu_imposte_redditi:171"
+ ],
+ "tuir:172": [
+  "tu_imposte_redditi:172"
+ ],
+ "tuir:173": [
+  "tu_imposte_redditi:173"
+ ],
+ "tuir:174": [
+  "tu_imposte_redditi:174"
+ ],
+ "tuir:175": [
+  "tu_imposte_redditi:175"
+ ],
+ "tuir:176": [
+  "tu_imposte_redditi:176"
+ ],
+ "tuir:177": [
+  "tu_imposte_redditi:177"
+ ],
+ "tuir:177-bis": [
+  "tu_imposte_redditi:178"
+ ],
+ "tuir:177-ter": [
+  "tu_imposte_redditi:179"
+ ],
+ "tuir:178": [
+  "tu_imposte_redditi:188"
+ ],
+ "tuir:179": [
+  "tu_imposte_redditi:189"
+ ],
+ "tuir:18": [
+  "tu_imposte_redditi:20"
+ ],
+ "tuir:180": [
+  "tu_imposte_redditi:190"
+ ],
+ "tuir:181": [
+  "tu_imposte_redditi:191"
+ ],
+ "tuir:182": [
+  "tu_imposte_redditi:180"
+ ],
+ "tuir:183": [
+  "tu_imposte_redditi:181"
+ ],
+ "tuir:184": [
+  "tu_imposte_redditi:182"
+ ],
+ "tuir:185": [
+  "tu_imposte_redditi:365"
+ ],
+ "tuir:186": [
+  "tu_imposte_redditi:366"
+ ],
+ "tuir:187": [
+  "tu_imposte_redditi:367"
+ ],
+ "tuir:188-bis": [
+  "tu_imposte_redditi:368"
+ ],
+ "tuir:189": [
+  "tu_imposte_redditi:369"
+ ],
+ "tuir:19": [
+  "tu_imposte_redditi:21"
+ ],
+ "tuir:191": [
+  "tu_imposte_redditi:370"
+ ],
+ "tuir:2": [
+  "tu_imposte_redditi:2"
+ ],
+ "tuir:20-bis": [
+  "tu_imposte_redditi:22"
+ ],
+ "tuir:21": [
+  "tu_imposte_redditi:23"
+ ],
+ "tuir:22": [
+  "tu_imposte_redditi:24"
+ ],
+ "tuir:23": [
+  "tu_imposte_redditi:25"
+ ],
+ "tuir:24": [
+  "tu_imposte_redditi:26"
+ ],
+ "tuir:24-bis": [
+  "tu_imposte_redditi:246"
+ ],
+ "tuir:24-ter": [
+  "tu_imposte_redditi:247"
+ ],
+ "tuir:25": [
+  "tu_imposte_redditi:27"
+ ],
+ "tuir:26": [
+  "tu_imposte_redditi:28"
+ ],
+ "tuir:27": [
+  "tu_imposte_redditi:29"
+ ],
+ "tuir:28": [
+  "tu_imposte_redditi:30"
+ ],
+ "tuir:29": [
+  "tu_imposte_redditi:31"
+ ],
+ "tuir:3": [
+  "tu_imposte_redditi:3"
+ ],
+ "tuir:30": [
+  "tu_imposte_redditi:32"
+ ],
+ "tuir:31": [
+  "tu_imposte_redditi:33"
+ ],
+ "tuir:32": [
+  "tu_imposte_redditi:34"
+ ],
+ "tuir:33": [
+  "tu_imposte_redditi:35"
+ ],
+ "tuir:34": [
+  "tu_imposte_redditi:36"
+ ],
+ "tuir:35": [
+  "tu_imposte_redditi:37"
+ ],
+ "tuir:36": [
+  "tu_imposte_redditi:38"
+ ],
+ "tuir:37": [
+  "tu_imposte_redditi:39"
+ ],
+ "tuir:38": [
+  "tu_imposte_redditi:40"
+ ],
+ "tuir:39": [
+  "tu_imposte_redditi:41"
+ ],
+ "tuir:4": [
+  "tu_imposte_redditi:4"
+ ],
+ "tuir:40": [
+  "tu_imposte_redditi:42"
+ ],
+ "tuir:41": [
+  "tu_imposte_redditi:43"
+ ],
+ "tuir:42": [
+  "tu_imposte_redditi:44"
+ ],
+ "tuir:43": [
+  "tu_imposte_redditi:45"
+ ],
+ "tuir:44": [
+  "tu_imposte_redditi:46"
+ ],
+ "tuir:45": [
+  "tu_imposte_redditi:47"
+ ],
+ "tuir:46": [
+  "tu_imposte_redditi:48"
+ ],
+ "tuir:47": [
+  "tu_imposte_redditi:49"
+ ],
+ "tuir:47-bis": [
+  "tu_imposte_redditi:162"
+ ],
+ "tuir:48": [
+  "tu_imposte_redditi:50"
+ ],
+ "tuir:49": [
+  "tu_imposte_redditi:51"
+ ],
+ "tuir:5": [
+  "tu_imposte_redditi:5"
+ ],
+ "tuir:50": [
+  "tu_imposte_redditi:52"
+ ],
+ "tuir:51": [
+  "tu_imposte_redditi:53"
+ ],
+ "tuir:52": [
+  "tu_imposte_redditi:54"
+ ],
+ "tuir:53": [
+  "tu_imposte_redditi:55"
+ ],
+ "tuir:54": [
+  "tu_imposte_redditi:56"
+ ],
+ "tuir:54-bis": [
+  "tu_imposte_redditi:57"
+ ],
+ "tuir:54-octies": [
+  "tu_imposte_redditi:63"
+ ],
+ "tuir:54-quater": [
+  "tu_imposte_redditi:59"
+ ],
+ "tuir:54-quinquies": [
+  "tu_imposte_redditi:60"
+ ],
+ "tuir:54-septies": [
+  "tu_imposte_redditi:62"
+ ],
+ "tuir:54-sexies": [
+  "tu_imposte_redditi:61"
+ ],
+ "tuir:54-ter": [
+  "tu_imposte_redditi:58"
+ ],
+ "tuir:55": [
+  "tu_imposte_redditi:64"
+ ],
+ "tuir:56": [
+  "tu_imposte_redditi:65"
+ ],
+ "tuir:56-bis": [
+  "tu_imposte_redditi:66"
+ ],
+ "tuir:57": [
+  "tu_imposte_redditi:68"
+ ],
+ "tuir:58": [
+  "tu_imposte_redditi:69"
+ ],
+ "tuir:59": [
+  "tu_imposte_redditi:70"
+ ],
+ "tuir:6": [
+  "tu_imposte_redditi:6"
+ ],
+ "tuir:60": [
+  "tu_imposte_redditi:71"
+ ],
+ "tuir:61": [
+  "tu_imposte_redditi:72"
+ ],
+ "tuir:64": [
+  "tu_imposte_redditi:73"
+ ],
+ "tuir:65": [
+  "tu_imposte_redditi:74"
+ ],
+ "tuir:66": [
+  "tu_imposte_redditi:75"
+ ],
+ "tuir:67": [
+  "tu_imposte_redditi:76"
+ ],
+ "tuir:68": [
+  "tu_imposte_redditi:77"
+ ],
+ "tuir:69": [
+  "tu_imposte_redditi:78"
+ ],
+ "tuir:7": [
+  "tu_imposte_redditi:7"
+ ],
+ "tuir:70": [
+  "tu_imposte_redditi:79"
+ ],
+ "tuir:71": [
+  "tu_imposte_redditi:80"
+ ],
+ "tuir:72": [
+  "tu_imposte_redditi:81"
+ ],
+ "tuir:73": [
+  "tu_imposte_redditi:82"
+ ],
+ "tuir:74": [
+  "tu_imposte_redditi:83"
+ ],
+ "tuir:75": [
+  "tu_imposte_redditi:84"
+ ],
+ "tuir:76": [
+  "tu_imposte_redditi:85"
+ ],
+ "tuir:77": [
+  "tu_imposte_redditi:86"
+ ],
+ "tuir:78": [
+  "tu_imposte_redditi:87"
+ ],
+ "tuir:79": [
+  "tu_imposte_redditi:88"
+ ],
+ "tuir:8": [
+  "tu_imposte_redditi:8"
+ ],
+ "tuir:80": [
+  "tu_imposte_redditi:89"
+ ],
+ "tuir:81": [
+  "tu_imposte_redditi:90"
+ ],
+ "tuir:82": [
+  "tu_imposte_redditi:91"
+ ],
+ "tuir:83": [
+  "tu_imposte_redditi:92"
+ ],
+ "tuir:84": [
+  "tu_imposte_redditi:93"
+ ],
+ "tuir:85": [
+  "tu_imposte_redditi:94"
+ ],
+ "tuir:86": [
+  "tu_imposte_redditi:95"
+ ],
+ "tuir:87": [
+  "tu_imposte_redditi:96"
+ ],
+ "tuir:88": [
+  "tu_imposte_redditi:97"
+ ],
+ "tuir:89": [
+  "tu_imposte_redditi:98"
+ ],
+ "tuir:9": [
+  "tu_imposte_redditi:9"
+ ],
+ "tuir:90": [
+  "tu_imposte_redditi:99"
+ ],
+ "tuir:91": [
+  "tu_imposte_redditi:100"
+ ],
+ "tuir:92": [
+  "tu_imposte_redditi:101"
+ ],
+ "tuir:92-bis": [
+  "tu_imposte_redditi:101"
+ ],
+ "tuir:93": [
+  "tu_imposte_redditi:102"
+ ],
+ "tuir:94": [
+  "tu_imposte_redditi:103"
+ ],
+ "tuir:95": [
+  "tu_imposte_redditi:104"
+ ],
+ "tuir:96": [
+  "tu_imposte_redditi:105"
+ ],
+ "tuir:99": [
+  "tu_imposte_redditi:108"
+ ]
+}

@@ -1,0 +1,38 @@
+file	decl	param	target	status	note
+LeanLeggi/Codice/Dpr322/Art01_02.lean	integrativaAmmessa	termineAccertamento	tu_adempimenti 293 1; 293 6	wired	LeanLeggi/Codice/Collegamenti/Dpr322.lean integrativaAmmessaC (art. 43 DPR 600 → TU adempimenti 367 c. 3)
+LeanLeggi/Codice/Dpr322/Art08_09.lean	integrativaIvaAmmessa	termineAccertamento	tu_adempimenti 293 1	wired	LeanLeggi/Codice/Collegamenti/Dpr322.lean integrativaIvaAmmessaC (art. 57 DPR 633)
+LeanLeggi/Codice/Dpr322/Art03.lean	obbligoConservazioneDichiarante	fineTermineAccertamento	tu_adempimenti 293 1	wired	LeanLeggi/Codice/Collegamenti/Dpr322.lean obbligoConservazioneDichiaranteC
+LeanLeggi/Codice/Dpr322/Art03.lean	obbligoConservazioneIncaricato	fineTermineAccertamento	tu_adempimenti 293 1	wired	LeanLeggi/Codice/Collegamenti/Dpr322.lean obbligoConservazioneIncaricatoC
+LeanLeggi/Codice/Dpr322/Art04.lean	obbligoConservazioneAttestazioni	fineTermineAccertamento	tu_adempimenti 293 1	wired	LeanLeggi/Codice/Collegamenti/Dpr322.lean obbligoConservazioneAttestazioniC
+LeanLeggi/Codice/Dpr322/Art08_09.lean	detrazioneNeiTermini	ultimoAnnoDichiarazione	tu_iva 56 1	wired	LeanLeggi/Codice/Collegamenti/Dpr322.lean detrazioneNeiTerminiC = Iva.detrazioneTempestiva (art. 19 c. 1 DPR 633)
+LeanLeggi/Codice/Dpr322/Art01_02.lean	esitoFirmaRevisore	(sanction flag)	tu_sanzioni 34 5	wired	LeanLeggi/Codice/Collegamenti/Dpr322.lean esitoFirmaRevisoreC (art. 9 c. 5 D.Lgs. 471)
+LeanLeggi/Codice/Dpr322/Art04.lean	sanzioneCUTotale	(deroga art. 12 D.Lgs. 472)	tu_sanzioni 13 1	wired	LeanLeggi/Codice/Collegamenti/Dpr322.lean sanzioneCUInDerogaC (deroga to concorso)
+LeanLeggi/Codice/Dpr322/Art03.lean	trasmissioneInGruppoAmmessa	trasmittenteNelGruppo,dichiaranteNelGruppo	tu_versamenti 86 4	wired	LeanLeggi/Codice/Collegamenti/Dpr322.lean trasmissioneInGruppoAmmessaC (art. 43-ter c. 4 DPR 602)
+LeanLeggi/Codice/Dpr322/Art03.lean	trasmissioneInGruppoAmmessa	gruppoConObbligato	dpr_322_1998 3 2	kept	whether some group member is an obliged filer is a fact about other entities
+LeanLeggi/Codice/Dpr322/Art03.lean	trattamentoDatiIncaricato	misureConvenzioniC11	tu_adempimenti 61 1	wired	LeanLeggi/Codice/Collegamenti/Dpr322.lean trattamentoDatiIncaricatoC (art. 12-bis c. 1 DPR 600); conventions of c. 11 stay facts
+LeanLeggi/Codice/Dpr322/Art04.lean	accessoDatiCU	delegatoIncaricatoArt3c3	dpr_322_1998 3 3	wired	LeanLeggi/Codice/Collegamenti/Dpr322.lean accessoDatiCUC
+LeanLeggi/Codice/Dpr322/Art03.lean	FattiSoggetto	tenutoComunicazioneStudi	art. 62-bis DL 331/1993 (studi di settore / ISA)	external	
+LeanLeggi/Codice/Dpr322/Art03.lean	FattiSoggetto	tenutoDichiarazioneIva,tenutoIrap,tenutoDichiarazioneSostituti	tu_iva 88 1; tu_imposte_redditi; dpr_322_1998 4 1	kept	filing obligations of the subject are facts of the case
+LeanLeggi/Codice/Dpr322/Art03.lean	FattiIncaricato	associazioneArt32,caf	D.Lgs. 241/1997 art. 32	external	not in the corpus
+LeanLeggi/Codice/Dpr322/Art03.lean	FattiIncaricato	individuatoDM	ministerial decree	discretion	
+LeanLeggi/Codice/Dpr322/Art04.lean	comunicazioneElenchiOrgani	organoArt29c3	tu_versamenti 44 3	kept	TU versamenti 44 c. 3 lists the bodies but has no predicate on them
+LeanLeggi/Codice/Dpr322/Art04.lean	sostituibileConComunicazione1745	dividendoArt27	DPR 600/1973 art. 27; L. 1745/1962	external	
+LeanLeggi/Codice/Dpr322/Art04.lean	esoneroCUForfettari	percipienteForfettarioOVantaggio	tu_imposte_redditi 232	kept	the recipient's regime is a fact
+LeanLeggi/Codice/Dpr322/Art04.lean	datoDaIndicare	acquisibileDirettamente	provvedimento	discretion	
+LeanLeggi/Codice/Dpr322/Art08_09.lean	versamentoUnificatoUtenze	soggettoArt73c1e	tu_iva 91 1 e	kept	TU IVA 91 c. 1 e) is an enum of decree scope, no predicate
+LeanLeggi/Codice/Dpr322/Art08_09.lean	FattiIva	esoneratoNormaSpecifica	various	kept	exemptions by special rules
+LeanLeggi/Codice/Dpr322/Art05.lean	termineScissioneTotale	(designated company)	tu_imposte_redditi 173 14	kept	anomaly scissione_comma14_non_designa: TUIR 123-bis c. 14 no longer exists
+LeanLeggi/Codice/Dpr322/Art05.lean	termineDichiarazioneIlorImmobile	vendita	tu_imposte_redditi 181	kept	anomaly dichiarazioneIlor_inapplicabile
+LeanLeggi/Codice/Iva/Art068_071.lean	obbligoTrasmissioneIntermediario	incaricato	dpr_322_1998 3 3	wired	LeanLeggi/Codice/Collegamenti/Dpr322.lean obbligoTrasmissioneIntermediarioC
+LeanLeggi/Codice/Adempimenti/Art032_048.lean	delegabile	intermediarioArt3c3	dpr_322_1998 3 3	wired	LeanLeggi/Codice/Collegamenti/Dpr322.lean delegabileC
+LeanLeggi/Codice/Adempimenti/Art078_090.lean	professionistaPuoVistare	abilitatoArt3c3ab	dpr_322_1998 3 3 a; 3 3 b	wired	LeanLeggi/Codice/Collegamenti/Dpr322.lean professionistaPuoVistareC
+LeanLeggi/Codice/Adempimenti/Art061_077.lean	trasmittenteAmmesso	intermediarioArt3	dpr_322_1998 3 3; 3 2-bis	wired	LeanLeggi/Codice/Collegamenti/Dpr322.lean trasmittenteAmmessoC (c. 2-bis group role stays a fact)
+LeanLeggi/Codice/Versamenti/Art001_010.lean	facoltaTelematica	soggettoArt3c2_2bisDpr322	dpr_322_1998 3 2; 3 2-bis	wired	LeanLeggi/Codice/Collegamenti/Dpr322.lean facoltaTelematicaC (c. 2-bis membership stays a fact)
+LeanLeggi/Codice/ImposteRedditi/Art301_307.lean	obbligoComunicazioneAmministrato	(deadline)	dpr_322_1998 4 4-bis	wired	LeanLeggi/Codice/Collegamenti/Dpr322.lean scadenzaComunicazioneAmministratoC
+LeanLeggi/Codice/Versamenti/Art056_071.lean	scadenzaSaldoContoUnico	(annual report deadline)	dpr_322_1998 4 4-bis	wired	LeanLeggi/Codice/Collegamenti/Dpr322.lean scadenzeContoUnicoC
+LeanLeggi/Codice/Sanzioni/Art058_069.lean	trasmissioneTelematica	(intermediary, deadline)	dpr_322_1998 3 3; 2 1	wired	LeanLeggi/Codice/Collegamenti/Dpr322.lean sanzioneTrasmissioneIncaricatoC
+LeanLeggi/Codice/Adempimenti/Art061_077.lean	datoEspostoInDichiarazione	comunicatoArt65	dpr_322_1998 4 6-quinquies	wired	LeanLeggi/Codice/Collegamenti/Dpr322.lean datoEsposto_coerente (equal rules)
+LeanLeggi/Codice/Adempimenti/Art061_077.lean	spedizioneDallEsteroAmmessa	redditiImpresaOAutonomo	dpr_322_1998 3 5	kept	divergence proved: LeanLeggi/Codice/Collegamenti/Dpr322.lean spedizioneEstero_divergenza
+LeanLeggi/Codice/Sanzioni/Art032bis_037.lean	elementiDichiarazioneSostituti	(elements of art. 4)	dpr_322_1998 4 1	kept	constant range, no parameter to wire
+LeanLeggi/Codice/Iva/Art068_071.lean	sottoscrizioneTelematica	(rule text)	dpr_322_1998 1 6	kept	@parziale in TU IVA; the rule is Dpr322.oggettoSottoscrizione
+LeanLeggi/Codice/Iva/Art068_071.lean	conservazioneDichiarazioni	(rule text)	dpr_322_1998 3 9	kept	@parziale in TU IVA; wired here via obbligoConservazioneDichiaranteC

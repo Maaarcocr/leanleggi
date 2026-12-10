@@ -1,0 +1,10 @@
+name = "leanleggi"
+version = "0.1.0"
+defaultTargets = ["LeanLeggi"]
+
+[[lean_lib]]
+name = "LeanLeggi"
+
+[[lean_exe]]
+name = "lint"
+root = "Main"
