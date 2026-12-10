@@ -55,6 +55,7 @@ import LeanLeggi.Codice.Collegamenti.AdempimentiIvaRegistro
 import LeanLeggi.Codice.Collegamenti.AdempimentiRedditi
 import LeanLeggi.Codice.Collegamenti.AdempimentiSanzioni
 import LeanLeggi.Codice.Collegamenti.AdempimentiVersamenti
+import LeanLeggi.Codice.Collegamenti.Dpr322
 import LeanLeggi.Codice.Collegamenti.ImposteRedditi
 import LeanLeggi.Codice.Collegamenti.Iva
 import LeanLeggi.Codice.Collegamenti.RegistroMinoriA
@@ -62,6 +63,13 @@ import LeanLeggi.Codice.Collegamenti.SanzioniGiustiziaA
 import LeanLeggi.Codice.Collegamenti.VersamentiAdempimentiIva
 import LeanLeggi.Codice.Collegamenti.VersamentiRedditi
 import LeanLeggi.Codice.Collegamenti.VersamentiSanzioni
+import LeanLeggi.Codice.Dpr322.Anomalie
+import LeanLeggi.Codice.Dpr322.Art01_02
+import LeanLeggi.Codice.Dpr322.Art03
+import LeanLeggi.Codice.Dpr322.Art04
+import LeanLeggi.Codice.Dpr322.Art05
+import LeanLeggi.Codice.Dpr322.Art08_09
+import LeanLeggi.Codice.Dpr322.Vocabolario
 import LeanLeggi.Codice.GiustiziaTributaria.AnomalieA
 import LeanLeggi.Codice.GiustiziaTributaria.AnomalieAllegati
 import LeanLeggi.Codice.GiustiziaTributaria.Art001_012
